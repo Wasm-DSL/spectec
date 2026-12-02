@@ -6,5 +6,16 @@
     totalize
     unthe
     sideconditions
+    typefamilyremoval
+    else
+    undep
+    utils
+    subexpansion
+    uncaseremoval
+    aliasDemut
+    improveids
+    ite
+    elsesimp
+    letintromech
   )
 )

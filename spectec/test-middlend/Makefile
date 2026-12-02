@@ -22,12 +22,11 @@ all: test
 
 # Test
 
-.PHONY: test $(TESTS)
+.PHONY: test
 
-test: $(TESTS)
+test:
+	dune runtest
 
-$(TESTS): test-%: $(SPECCLONE) $(EXE)
-	(cd $(SPECCLONE)/$* && $(EXE) -l *.$(EXT))
 
 
 # Executable

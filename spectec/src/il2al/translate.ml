@@ -993,6 +993,7 @@ and translate_prem prem =
     if args <> [] then error prem.at "Cannot handle rule arguments";
     translate_rulepr id exp
   | Il.IterPr (pr, iterexp) -> translate_iterpr pr iterexp
+  | Il.NegPr _ -> error at "encountered a negated premise"
 
 
 (* `premise list` -> `instr list` (return instructions) -> `instr list` *)

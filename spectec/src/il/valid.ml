@@ -357,6 +357,13 @@ and infer_exp (env : Env.t) e : typ =
   | CaseE _ -> e.note (* error e.at "cannot infer type of case constructor" *)
   | CvtE (_, _, t2) -> NumT t2 $ e.at
   | SubE (_, _, t2) -> t2
+  | IfE (_, e2, e3) ->
+    let t2 = infer_exp env e2 in
+    let t3 = infer_exp env e3 in
+    if Eq.eq_typ t2 t3 then
+      t2
+    else
+      error e.at "cannot infer type of if expression: branches have different types"
 
 
 and valid_exp ?(side = `Rhs) env e t =
@@ -511,6 +518,10 @@ and valid_exp ?(side = `Rhs) env e t =
     let t1, _qs, _prems = find_case cases op e1.at in
     valid_mixop env op;
     valid_exp ~side env e1 t1
+  | IfE (e1, e2, e3) ->
+    valid_exp ~side env e1 (BoolT $ e1.at);
+    valid_exp ~side env e2 t;
+    valid_exp ~side env e3 t
   | CvtE (e1, nt1, nt2) ->
     valid_exp ~side env e1 (NumT nt1 $ e1.at);
     equiv_typ env (NumT nt2 $e.at) t e.at;
@@ -644,6 +655,7 @@ and valid_prem env prem =
     let _it, env' = valid_iterexp env ite prem.at in
     let _env'' = valid_prem env' prem' in
     env  (* TODO: out it *)
+  | NegPr prem' -> valid_prem env prem'
 
 and valid_prems env prems = List.fold_left valid_prem env prems
 

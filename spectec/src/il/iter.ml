@@ -168,7 +168,7 @@ and exp e =
   | StrE (efs, _) -> list expfield efs
   | DotE (e1, at) -> exp e1; atom at
   | CompE (e1, e2) | MemE (e1, e2) | CatE (e1, e2) | IdxE (e1, e2) -> exp e1; exp e2
-  | SliceE (e1, e2, e3) -> exp e1; exp e2; exp e3
+  | SliceE (e1, e2, e3) | IfE (e1, e2, e3) -> exp e1; exp e2; exp e3
   | UpdE (e1, p, e2) | ExtE (e1, p, e2) -> exp e1; path p; exp e2
   | CallE (x, as_) -> defid x; args as_
   | IterE (e1, it) -> iterexp exp e1 it
@@ -211,6 +211,7 @@ and prem pr =
   | ElsePr -> ()
   | IterPr (pr1, it) -> iterexp prem pr1 it
   | LetPr (qs, e1, e2) -> params qs; exp e1; exp e2
+  | NegPr pr1 -> prem pr1
 
 and prems prs = list prem prs
 

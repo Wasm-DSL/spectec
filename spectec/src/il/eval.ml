@@ -535,6 +535,13 @@ and reduce_exp static env e : exp result =
       Ok {e1' with note = e.note}
     | _ -> Ok (SubE (e1', t1', t2') $> e)
     )
+  | IfE (e1, e2, e3) ->
+    let** e1' = reduce_exp static env e1 in
+    (match e1'.it with
+    | BoolE true -> reduce_exp static env e2
+    | BoolE false -> reduce_exp static env e3
+    | _ -> Ok (IfE (e1', e2, e3) $> e) (* do not reduce arms *)
+    )
 
 and reduce_iter static env iter : iter result =
   match iter with
@@ -696,6 +703,12 @@ and reduce_prem env prem : subst option result =
     let** e1' = reduce_exp false env e1 in
     let** e2' = reduce_exp false env e2 in
     match_exp false env Subst.empty e2' e1'
+  | NegPr prem ->
+    (match reduce_prem env prem with
+    | Ok None -> Ok None
+    | Ok (Some _s) -> Error None
+    | Error _ -> Ok (Some Subst.empty)
+    )
   | IterPr (prem1, iterexp) ->
     let** iter', xes' = reduce_iterexp false env iterexp in
     (* Distinguish between let-defined variables, which flow outwards,
@@ -1356,4 +1369,6 @@ let reduce_arg = reduce_arg false
 
 let match_iter = match_iter false
 let match_exp = match_exp false
+let match_arg_static = match_arg true
 let match_arg = match_arg false
+

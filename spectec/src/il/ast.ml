@@ -78,6 +78,7 @@ and exp' =
   | SliceE of exp * exp * exp               (* exp[exp : exp] *)
   | UpdE of exp * path * exp                (* exp[path = exp] *)
   | ExtE of exp * path * exp                (* exp[path =.. exp] *)
+  | IfE of exp * exp * exp                  (* `if` exp exp exp *)
   | CallE of id * arg list                  (* defid( arg* ) *)
   | IterE of exp * iterexp                  (* exp iter *)
   | CvtE of exp * numtyp * numtyp           (* exp : typ1 <:> typ2 *)
@@ -160,6 +161,7 @@ and prem' =
   | LetPr of quant list * exp * exp                   (* binding *)
   | ElsePr                                            (* otherwise *)
   | IterPr of prem * iterexp                          (* iteration *)
+  | NegPr of prem                                     (* negated premise *)
 
 and hintdef = hintdef' phrase
 and hintdef' =

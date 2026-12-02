@@ -1,26 +1,12 @@
-(*
-This transformation totalizes partial functions.
-
-Partial functions are recognized by the partial flag hint (for now, inference
-would be possible).
-
-The declarations are changed:
-
- * the return type is wrapped in the option type `?`
- * all clauses rhs' are wrapped in the option type injection `?(…)`
- * a catch-all clause is added returning `null`
-
-All calls to such functions are wrapped in option projection `THE e`.
-
-*)
-
 open Util
 open Source
 open Il.Ast
+open Il.Walk
+open Il
 
 (* Errors *)
 
-let _error at msg = Error.error at "totality" msg
+let error at msg = Error.error at "totality" msg
 
 (* Environment *)
 
@@ -42,188 +28,100 @@ let register_partial (env : env) (id :id) =
 (* Transformation *)
 
 (* The main transformation case *)
-let rec t_exp env exp =
-  let exp' = t_exp2 env exp in
-  match exp'.it with
+let t_exp env exp =
+  match exp.it with
   | CallE (f, _) when is_partial env f ->
-    {exp' with it = TheE {exp' with note = IterT (exp'.note, Opt) $ exp'.at}}
-  | _ -> exp'
+    {exp with it = TheE {exp with note = IterT (exp.note, Opt) $ exp.at}}
+  | _ -> exp
+
+let has_partial_call env exp = 
+  match exp.it with
+  | TheE ({ it = CallE (f, _); _}) when is_partial env f -> (true, false)
+  | _ -> (false, true)
 
 
-(* Type traversal *)
+(* An expression exp is well formed if:
+  - For all sub expressions exp' of exp, 
+    - exp' is not a partial function call or 
+    - exp' is a partial function call and there does not exist a 
+      sub expression exp'' of exp' that is a partial function call.
+*)
+let wf_exp env exp = 
+  let exists_checker = { exists_base_checker with collect_exp = has_partial_call env } in
+  match exp.it with
+  | TheE ({ it = CallE (f, _); _} as exp') when is_partial env f && collect_exp exists_checker exp' ->
+    (false, false)
+  | _ -> (true, true)
 
-and t_typ env x = { x with it = t_typ' env x.it }
+let fix_exp env eps exp =
+  match exp.it with
+  | TheE ({ it = CallE (f, _); _} as exp') when is_partial env f ->
+    let id = (Fresh.fresh_varid "iter_val") $ exp'.at  in 
+    eps := (id, exp') :: !eps;
+    { exp with it = VarE id }
+  | _ -> exp
 
-and t_typ' env = function
-  | VarT (id, args) -> VarT (id, t_args env args)
-  | (BoolT | NumT _ | TextT) as t -> t
-  | TupT xts -> TupT (List.map (fun (id, t) -> (id, t_typ env t)) xts)
-  | IterT (t, iter) -> IterT (t_typ env t, t_iter env iter)
+let fix_partial_funcs env exp = 
+  let forall_checker = { forall_base_checker with collect_exp = wf_exp env } in
+  let is_wf = collect_exp forall_checker exp in
+  match exp.it with
+  (* If there is a call in the root of the RHS then just return that *)
+  | TheE ({ it = CallE (f, _); _} as exp') when is_partial env f && is_wf ->
+    exp'
+  | _ when is_wf ->
+    (* Apply transformation to wrap an option iteration on the rhs *)
+    let eps_ref = ref [] in 
+    let t = { base_transformer with transform_exp = fix_exp env eps_ref } in
+    let t_e = transform_exp t exp in 
+    let free_vars = Free.free_exp t_e in 
+    let eps' = List.filter (fun (id, _) -> Free.Set.mem id.it free_vars.varid) !eps_ref in
+    if eps' = [] then 
+      { exp with it = OptE (Some exp); note = IterT (exp.note, Opt) $ exp.at } 
+    else 
+      { exp with it = IterE (t_e, (Opt, eps')); note = IterT (exp.note, Opt) $ exp.at }  
+  | _ -> error exp.at "Partial function call chains are not supported."
 
-and t_deftyp env x = { x with it = t_deftyp' env x.it }
+let has_catch_all clauses = 
+  List.exists (fun clause ->
+    let DefD (_, args, _, prems) = clause.it in
+    List.for_all (fun a -> 
+      match a.it with
+      | ExpA {it = VarE _; _} -> true
+      | TypA _ | DefA _ -> true
+      | _ -> false 
+    ) args && List.for_all (fun p -> p.it = ElsePr) prems
+  ) clauses
 
-and t_deftyp' env = function
-  | AliasT t -> AliasT (t_typ env t)
-  | StructT typfields -> StructT (List.map (t_typfield env) typfields)
-  | VariantT typcases -> VariantT (List.map (t_typcase env) typcases)
-
-and t_typfield env (atom, (t, quants, prems), hints) =
-  (atom, (t_typ env t, t_params env quants, t_prems env prems), hints)
-and t_typcase env (atom, (t, quants, prems), hints) =
-  (atom, (t_typ env t, t_params env quants, t_prems env prems), hints)
-
-
-(* Expr traversal *)
-
-and t_exp2 env x = { x with it = t_exp' env x.it; note = t_typ env x.note }
-
-and t_exp' env = function
-  | (VarE _ | BoolE _ | NumE _ | TextE _) as e -> e
-  | UnE (unop, nto, exp) -> UnE (unop, nto, t_exp env exp)
-  | BinE (binop, nto, exp1, exp2) -> BinE (binop, nto, t_exp env exp1, t_exp env exp2)
-  | CmpE (cmpop, nto, exp1, exp2) -> CmpE (cmpop, nto, t_exp env exp1, t_exp env exp2)
-  | IdxE (exp1, exp2) -> IdxE (t_exp env exp1, t_exp env exp2)
-  | SliceE (exp1, exp2, exp3) -> SliceE (t_exp env exp1, t_exp env exp2, t_exp env exp3)
-  | UpdE (exp1, path, exp2) -> UpdE (t_exp env exp1, t_path env path, t_exp env exp2)
-  | ExtE (exp1, path, exp2) -> ExtE (t_exp env exp1, t_path env path, t_exp env exp2)
-  | StrE (fields, ch) -> StrE (List.map (fun (a, e) -> a, t_exp env e) fields, ch)
-  | DotE (e, a) -> DotE (t_exp env e, a)
-  | CompE (exp1, exp2) -> CompE (t_exp env exp1, t_exp env exp2)
-  | LenE exp -> LenE (t_exp env exp)
-  | TupE es -> TupE (List.map (t_exp env) es)
-  | CallE (a, args) -> CallE (a, List.map (t_arg env) args)
-  | IterE (e, iterexp) -> IterE (t_exp env e, t_iterexp env iterexp)
-  | ProjE (e, i) -> ProjE (t_exp env e, i)
-  | UncaseE (e, mixop) -> UncaseE (t_exp env e, mixop)
-  | OptE None -> OptE None
-  | OptE (Some exp) -> OptE (Some (t_exp env exp))
-  | TheE exp -> TheE (t_exp env exp)
-  | ListE es -> ListE (List.map (t_exp env) es)
-  | LiftE exp -> LiftE (t_exp env exp)
-  | CatE (exp1, exp2) -> CatE (t_exp env exp1, t_exp env exp2)
-  | MemE (exp1, exp2) -> MemE (t_exp env exp1, t_exp env exp2)
-  | CaseE (mixop, e, ch) -> CaseE (mixop, t_exp env e, ch)
-  | CvtE (exp, t1, t2) -> CvtE (t_exp env exp, t1, t2)
-  | SubE (exp, t1, t2) -> SubE (t_exp env exp, t_typ env t1, t_typ env t2)
-
-and t_iter env = function
-  | ListN (e, id_opt) -> ListN (t_exp env e, id_opt)
-  | i -> i
-
-and t_iterexp env (iter, xes) =
-  (t_iter env iter, List.map (fun (x, e) -> x, t_exp env e) xes)
-
-and t_path' env = function
-  | RootP -> RootP
-  | IdxP (path, e) -> IdxP (t_path env path, t_exp env e)
-  | SliceP (path, e1, e2) -> SliceP (t_path env path, t_exp env e1, t_exp env e2)
-  | DotP (path, a) -> DotP (t_path env path, a)
-
-and t_path env x = { x with it = t_path' env x.it; note = t_typ env x.note }
-
-and t_sym' env = function
-  | VarG (id, args) -> VarG (id, t_args env args)
-  | (NumG _ | TextG _ | EpsG) as g -> g
-  | SeqG syms -> SeqG (List.map (t_sym env) syms)
-  | AltG syms -> AltG (List.map (t_sym env) syms)
-  | RangeG (sym1, sym2) -> RangeG (t_sym env sym1, t_sym env sym2)
-  | IterG (sym, iter) -> IterG (t_sym env sym, t_iterexp env iter)
-  | AttrG (e, sym) -> AttrG (t_exp env e, t_sym env sym)
-
-and t_sym env x = { x with it = t_sym' env x.it }
-
-and t_arg' env = function
-  | ExpA exp -> ExpA (t_exp env exp)
-  | TypA t -> TypA (t_typ env t)
-  | DefA id -> DefA id
-  | GramA sym -> GramA (t_sym env sym)
-
-and t_arg env x = { x with it = t_arg' env x.it }
-
-and t_param' env = function
-  | ExpP (id, t) -> ExpP (id, t_typ env t)
-  | TypP id -> TypP id
-  | DefP (id, ps, t) -> DefP (id, t_params env ps, t_typ env t)
-  | GramP (id, ps, t) -> GramP (id, t_params env ps, t_typ env t)
-
-and t_param env x = { x with it = t_param' env x.it }
-
-and t_args env = List.map (t_arg env)
-and t_params env = List.map (t_param env)
-
-and t_prem' env = function
-  | RulePr (id, args, mixop, exp) -> RulePr (id, t_args env args, mixop, t_exp env exp)
-  | IfPr e -> IfPr (t_exp env e)
-  | LetPr (qs, e1, e2) -> LetPr (t_params env qs, t_exp env e1, t_exp env e2)
-  | ElsePr -> ElsePr
-  | IterPr (prem, iterexp) -> IterPr (t_prem env prem, t_iterexp env iterexp)
-
-and t_prem env x = { x with it = t_prem' env x.it }
-
-and t_prems env = List.map (t_prem env)
-
-let t_clause' env = function
- | DefD (params, lhs, rhs, prems) ->
-   DefD (t_params env params, t_args env lhs, t_exp env rhs, t_prems env prems)
-
-let t_clause env (clause : clause) = { clause with it = t_clause' env clause.it }
-
-let t_inst' env = function
- | InstD (params, args, deftyp) ->
-   InstD (t_params env params, t_args env args, t_deftyp env deftyp)
-
-let t_inst env (inst : inst) = { inst with it = t_inst' env inst.it }
-
-let t_insts env = List.map (t_inst env)
-
-let t_prod' env = function
- | ProdD (params, lhs, rhs, prems) ->
-   ProdD (t_params env params, t_sym env lhs, t_exp env rhs, t_prems env prems)
-
-let t_prod env (prod : prod) = { prod with it = t_prod' env prod.it }
-
-let t_rule' env = function
-  | RuleD (id, params, mixop, exp, prems) ->
-    RuleD (id, t_params env params, mixop, t_exp env exp, t_prems env prems)
-
-let t_rule env x = { x with it = t_rule' env x.it }
-
-let rec t_def' env = function
-  | RecD defs -> RecD (List.map (t_def env) defs)
+let rec t_def env d = 
+  let t = { base_transformer with transform_exp = t_exp env } in
+  match d.it with
+  | RecD defs -> RecD (List.map (t_def env) defs) $ d.at
   | DecD (id, params, typ, clauses) ->
-    let params' = t_params env params in
-    let typ' = t_typ env typ in
-    let clauses' = List.map (t_clause env) clauses in
+    let params' = List.map (transform_param t) params in
+    let typ' = transform_typ t typ in
+    let clauses' = List.map (transform_clause t) clauses in
     if is_partial env id then
       let typ'' = IterT (typ', Opt) $ no_region in
       let clauses'' = List.map (fun clause -> match clause.it with
-        DefD (params, lhs, rhs, prems) ->
+        DefD (quants, lhs, rhs, prems) ->
           { clause with
-            it = DefD (t_params env params, lhs, OptE (Some rhs) $$ no_region % typ'', prems) }
+            it = DefD (List.map (transform_param t) quants, lhs, fix_partial_funcs env rhs, prems) }
         ) clauses' in
       let params, args = List.mapi (fun i param -> match param.it with
         | ExpP (_, typI) ->
           let x = ("x" ^ string_of_int i) $ no_region in
           [ExpP (x, typI) $ x.at], ExpA (VarE x $$ no_region % typI) $ no_region
-        | TypP id -> [], TypA (VarT (id, []) $ no_region) $ no_region
+        | TypP id -> [TypP id $ no_region], TypA (VarT (id, []) $ no_region) $ no_region
         | DefP (id, _, _) -> [], DefA id $ no_region
         | GramP (id, _, _) -> [], GramA (VarG (id, []) $ no_region) $ no_region
         ) params' |> List.split in
       let catch_all = DefD (List.concat params, args,
-        OptE None $$ no_region % typ'', []) $ no_region in
-      DecD (id, params', typ'', clauses'' @ [ catch_all ])
+        OptE None $$ no_region % typ'', [ElsePr $ no_region]) $ no_region in
+      let last_c = if has_catch_all clauses'' then [] else [catch_all] in
+      DecD (id, params', typ'', clauses'' @ last_c) $ d.at
     else
-      DecD (id, params', typ', clauses')
-  | TypD (id, params, insts) ->
-    TypD (id, t_params env params, t_insts env insts)
-  | RelD (id, params, mixop, typ, rules) ->
-    RelD (id, t_params env params, mixop, t_typ env typ, List.map (t_rule env) rules)
-  | GramD (id, params, typ, prods) ->
-    GramD (id, t_params env params, typ, List.map (t_prod env) prods)
-  | HintD _ as def -> def
-
-and t_def env x = { x with it = t_def' env x.it }
-
+      DecD (id, params', typ', clauses') $ d.at
+  | _ -> transform_def t d
 
 let is_partial_hint hint = hint.hintid.it = "partial"
 
@@ -237,4 +135,3 @@ let transform (defs : script) =
   let env = new_env () in
   List.iter (register_hints env) defs;
   List.map (t_def env) defs
-

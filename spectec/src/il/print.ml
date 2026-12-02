@@ -164,6 +164,8 @@ and string_of_exp e =
   | CaseE (op, e1, ch) ->
     string_of_check ch ^
     string_of_mixop op ^ "_" ^ string_of_typ_name e.note ^ string_of_exp_args e1
+  | IfE (e1, e2, e3) ->
+    "(if " ^ string_of_exp e1 ^ " then " ^ string_of_exp e2 ^ " else " ^ string_of_exp e3 ^ ")"
   | CvtE (e1, nt1, nt2) ->
     "(" ^ string_of_exp e1 ^ " : " ^ string_of_numtyp nt1 ^ " <:> " ^ string_of_numtyp nt2 ^ ")"
   | SubE (e1, t1, t2) ->
@@ -235,6 +237,7 @@ and string_of_prem prem =
     string_of_prem prem' ^ string_of_iterexp iter
   | IterPr (prem', iter) ->
     "(" ^ string_of_prem prem' ^ ")" ^ string_of_iterexp iter
+  | NegPr prem' -> "~ " ^ string_of_prem prem'
 
 
 (* Definitions *)
