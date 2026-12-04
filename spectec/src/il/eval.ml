@@ -668,7 +668,7 @@ and reduce_exp_call static env id args clauses at : exp option result =
       )
     | Ok (Some s) ->
       match reduce_prems env s prems with
-      | Ok (Some _s') -> Ok (Some (Subst.subst_exp s e))
+      | Ok (Some s') -> Ok (Some (Subst.subst_exp s' e))
       | Error _ -> reduce_exp_call static env id args clauses' at
       | Ok None ->
         if not !assume_coherent_matches then Ok None else
@@ -905,7 +905,7 @@ and match_exp' static env s e1 e2 : subst option result =
       Error None
   | _, VarE id ->
     (* Treat as a fresh pattern variable. *)
-    let** e1' = reduce_exp static env (SubE (e1, e1.note, e2.note) $$ e1.at % e2.note) in
+    let** e1' = reduce_exp static env (SubE (e1, e1.note, e2'.note) $$ e1.at % e2'.note) in
     Ok (Some (Subst.add_varid s id e1'))
   | BoolE b1, BoolE b2 when b1 = b2 -> Ok (Some s)
   | NumE n1, NumE n2 when n1 = n2 -> Ok (Some s)

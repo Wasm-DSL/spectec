@@ -1273,6 +1273,10 @@ def $Jnn_addrtype(var_0 : addrtype) : Jnn
   def $Jnn_addrtype(I32_addrtype) = I32_Jnn
   def $Jnn_addrtype(I64_addrtype) = I64_Jnn
 
+def $Jnn_packtype(var_0 : packtype) : Jnn
+  def $Jnn_packtype(I8_packtype) = I8_Jnn
+  def $Jnn_packtype(I16_packtype) = I16_Jnn
+
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 syntax Lnn = lanetype
 
@@ -1942,55 +1946,55 @@ def $subst_moduletype(v_moduletype : moduletype, var_0 : typevar*, var_1 : typeu
 def $subst_all_valtype(v_valtype : valtype, var_0 : typeuse*) : valtype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_valtype{t : valtype, v_n : nat, tu_lst : typeuse*, i : nat}(t, tu_lst) = $subst_valtype(t, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93062,)),))^(i#93062<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93952,)),))^(i#93952<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_reftype(v_reftype : reftype, var_0 : typeuse*) : reftype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_reftype{rt : reftype, v_n : nat, tu_lst : typeuse*, i : nat}(rt, tu_lst) = $subst_reftype(rt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93064,)),))^(i#93064<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93954,)),))^(i#93954<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_deftype(v_deftype : deftype, var_0 : typeuse*) : deftype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_deftype{dt : deftype, v_n : nat, tu_lst : typeuse*, i : nat}(dt, tu_lst) = $subst_deftype(dt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93066,)),))^(i#93066<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93956,)),))^(i#93956<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_tagtype(v_tagtype : tagtype, var_0 : typeuse*) : tagtype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_tagtype{jt : typeuse, v_n : nat, tu_lst : typeuse*, i : nat}(jt, tu_lst) = $subst_tagtype(jt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93068,)),))^(i#93068<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93958,)),))^(i#93958<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_globaltype(v_globaltype : globaltype, var_0 : typeuse*) : globaltype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_globaltype{gt : globaltype, v_n : nat, tu_lst : typeuse*, i : nat}(gt, tu_lst) = $subst_globaltype(gt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93070,)),))^(i#93070<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93960,)),))^(i#93960<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_memtype(v_memtype : memtype, var_0 : typeuse*) : memtype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_memtype{mt : memtype, v_n : nat, tu_lst : typeuse*, i : nat}(mt, tu_lst) = $subst_memtype(mt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93072,)),))^(i#93072<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93962,)),))^(i#93962<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_tabletype(v_tabletype : tabletype, var_0 : typeuse*) : tabletype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_tabletype{tt : tabletype, v_n : nat, tu_lst : typeuse*, i : nat}(tt, tu_lst) = $subst_tabletype(tt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93074,)),))^(i#93074<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93964,)),))^(i#93964<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_externtype(v_externtype : externtype, var_0 : typeuse*) : externtype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_externtype{xt : externtype, v_n : nat, tu_lst : typeuse*, i : nat}(xt, tu_lst) = $subst_externtype(xt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93076,)),))^(i#93076<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93966,)),))^(i#93966<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 def $subst_all_moduletype(v_moduletype : moduletype, var_0 : typeuse*) : moduletype
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
   def $subst_all_moduletype{mmt : moduletype, v_n : nat, tu_lst : typeuse*, i : nat}(mmt, tu_lst) = $subst_moduletype(mmt, _IDX_typevar(`%`_typeidx(i,))^(i<v_n){}, tu_lst)
-    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93078,)),))^(i#93078<v_n){}
+    -- (wf_typevar: `%`(_IDX_typevar(`%`_typeidx(i#93968,)),))^(i#93968<v_n){}
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
@@ -2309,50 +2313,36 @@ syntax pack_ = iN
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
 syntax lane_ = 
-  | mk_lane__0(v_numtype : numtype, var_x : num_)
-  | mk_lane__1(v_packtype : packtype, var_x : pack_)
-  | mk_lane__2(v_Jnn : Jnn, var_x : iN)
+  | mk_lane__0(v_Jnn : Jnn, var_x : iN)
+  | mk_lane__1(v_Fnn : Fnn, var_x : fN)
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
 relation wf_lane_: `%%`(lanetype, lane_)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  rule lane__case_0{v_lanetype : lanetype, v_numtype : numtype, var_x : num_}:
-    `%%`(v_lanetype, mk_lane__0_lane_(v_numtype, var_x))
-    -- wf_num_: `%%`(v_numtype, var_x)
-    -- if (v_lanetype = $lanetype_numtype(v_numtype))
-
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  rule lane__case_1{v_lanetype : lanetype, v_packtype : packtype, var_x : pack_}:
-    `%%`(v_lanetype, mk_lane__1_lane_(v_packtype, var_x))
-    -- wf_uN: `%%`($psize(v_packtype), var_x)
-    -- if (v_lanetype = $lanetype_packtype(v_packtype))
-
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  rule lane__case_2{v_lanetype : lanetype, v_Jnn : Jnn, var_x : iN}:
-    `%%`(v_lanetype, mk_lane__2_lane_(v_Jnn, var_x))
+  rule lane__case_0{v_lanetype : lanetype, v_Jnn : Jnn, var_x : iN}:
+    `%%`(v_lanetype, mk_lane__0_lane_(v_Jnn, var_x))
     -- wf_uN: `%%`($lsize($lanetype_Jnn(v_Jnn)), var_x)
     -- if (v_lanetype = $lanetype_Jnn(v_Jnn))
 
-;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-def $proj_lane__0(var_x : lane_) : num_?
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  def $proj_lane__0{v_numtype : numtype, var_x : num_}(mk_lane__0_lane_(v_numtype, var_x)) = ?(var_x)
+  rule lane__case_1{v_lanetype : lanetype, v_Fnn : Fnn, var_x : fN}:
+    `%%`(v_lanetype, mk_lane__1_lane_(v_Fnn, var_x))
+    -- wf_fN: `%%`($sizenn($numtype_Fnn(v_Fnn)), var_x)
+    -- if (v_lanetype = $lanetype_Fnn(v_Fnn))
+
+;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
+def $proj_lane__0(var_x : lane_) : iN?
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
+  def $proj_lane__0{v_Jnn : Jnn, var_x : iN}(mk_lane__0_lane_(v_Jnn, var_x)) = ?(var_x)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
   def $proj_lane__0{var_x : lane_}(var_x) = ?()
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-def $proj_lane__1(var_x : lane_) : pack_?
+def $proj_lane__1(var_x : lane_) : fN?
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  def $proj_lane__1{v_packtype : packtype, var_x : pack_}(mk_lane__1_lane_(v_packtype, var_x)) = ?(var_x)
+  def $proj_lane__1{v_Fnn : Fnn, var_x : fN}(mk_lane__1_lane_(v_Fnn, var_x)) = ?(var_x)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
   def $proj_lane__1{var_x : lane_}(var_x) = ?()
-
-;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-def $proj_lane__2(var_x : lane_) : iN?
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  def $proj_lane__2{v_Jnn : Jnn, var_x : iN}(mk_lane__2_lane_(v_Jnn, var_x)) = ?(var_x)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  def $proj_lane__2{var_x : lane_}(var_x) = ?()
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
 syntax vec_ = vN
@@ -3355,21 +3345,21 @@ relation wf_vcvtop__Jnn_1_M_1_Fnn_2_M_2: `%%%%%`(Jnn, M, Fnn, M, vcvtop__Jnn_1_M
     -- if (((($sizenn2($numtype_Fnn(Fnn_2)) = $lsizenn1($lanetype_Jnn(Jnn_1))) /\ ($lsizenn1($lanetype_Jnn(Jnn_1)) = 32)) /\ (half_opt = ?())) \/ (($sizenn2($numtype_Fnn(Fnn_2)) = (2 * $lsizenn1($lanetype_Jnn(Jnn_1)))) /\ (half_opt = ?(LOW_half))))
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-syntax vcvtop__Fnn_1_M_1_Jnn_2_M_2 = 
+syntax vcvtop__Fnn_1_M_1_Inn_2_M_2 = 
   | TRUNC_SAT(v_sx : sx, zero_opt : zero?)
   | RELAXED_TRUNC(v_sx : sx, zero_opt : zero?)
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-relation wf_vcvtop__Fnn_1_M_1_Jnn_2_M_2: `%%%%%`(Fnn, M, Jnn, M, vcvtop__Fnn_1_M_1_Jnn_2_M_2)
+relation wf_vcvtop__Fnn_1_M_1_Inn_2_M_2: `%%%%%`(Fnn, M, Inn, M, vcvtop__Fnn_1_M_1_Inn_2_M_2)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  rule vcvtop__Fnn_1_M_1_Jnn_2_M_2_case_0{Fnn_1 : Fnn, M_1 : M, Jnn_2 : Jnn, M_2 : M, v_sx : sx, zero_opt : zero?}:
-    `%%%%%`(Fnn_1, M_1, Jnn_2, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))
-    -- if (((($sizenn1($numtype_Fnn(Fnn_1)) = $lsizenn2($lanetype_Jnn(Jnn_2))) /\ ($lsizenn2($lanetype_Jnn(Jnn_2)) = 32)) /\ (zero_opt = ?())) \/ (($sizenn1($numtype_Fnn(Fnn_1)) = (2 * $lsizenn2($lanetype_Jnn(Jnn_2)))) /\ (zero_opt = ?(ZERO_zero))))
+  rule vcvtop__Fnn_1_M_1_Inn_2_M_2_case_0{Fnn_1 : Fnn, M_1 : M, Inn_2 : Inn, M_2 : M, v_sx : sx, zero_opt : zero?}:
+    `%%%%%`(Fnn_1, M_1, Inn_2, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))
+    -- if (((($sizenn1($numtype_Fnn(Fnn_1)) = $lsizenn2($lanetype_addrtype(Inn_2))) /\ ($lsizenn2($lanetype_addrtype(Inn_2)) = 32)) /\ (zero_opt = ?())) \/ (($sizenn1($numtype_Fnn(Fnn_1)) = (2 * $lsizenn2($lanetype_addrtype(Inn_2)))) /\ (zero_opt = ?(ZERO_zero))))
 
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  rule vcvtop__Fnn_1_M_1_Jnn_2_M_2_case_1{Fnn_1 : Fnn, M_1 : M, Jnn_2 : Jnn, M_2 : M, v_sx : sx, zero_opt : zero?}:
-    `%%%%%`(Fnn_1, M_1, Jnn_2, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))
-    -- if (((($sizenn1($numtype_Fnn(Fnn_1)) = $lsizenn2($lanetype_Jnn(Jnn_2))) /\ ($lsizenn2($lanetype_Jnn(Jnn_2)) = 32)) /\ (zero_opt = ?())) \/ (($sizenn1($numtype_Fnn(Fnn_1)) = (2 * $lsizenn2($lanetype_Jnn(Jnn_2)))) /\ (zero_opt = ?(ZERO_zero))))
+  rule vcvtop__Fnn_1_M_1_Inn_2_M_2_case_1{Fnn_1 : Fnn, M_1 : M, Inn_2 : Inn, M_2 : M, v_sx : sx, zero_opt : zero?}:
+    `%%%%%`(Fnn_1, M_1, Inn_2, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))
+    -- if (((($sizenn1($numtype_Fnn(Fnn_1)) = $lsizenn2($lanetype_addrtype(Inn_2))) /\ ($lsizenn2($lanetype_addrtype(Inn_2)) = 32)) /\ (zero_opt = ?())) \/ (($sizenn1($numtype_Fnn(Fnn_1)) = (2 * $lsizenn2($lanetype_addrtype(Inn_2)))) /\ (zero_opt = ?(ZERO_zero))))
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
 syntax vcvtop__Fnn_1_M_1_Fnn_2_M_2 = 
@@ -3392,7 +3382,7 @@ relation wf_vcvtop__Fnn_1_M_1_Fnn_2_M_2: `%%%%%`(Fnn, M, Fnn, M, vcvtop__Fnn_1_M
 syntax vcvtop__ = 
   | mk_vcvtop___0(Jnn_1 : Jnn, M_1 : M, Jnn_2 : Jnn, M_2 : M, var_x : vcvtop__Jnn_1_M_1_Jnn_2_M_2)
   | mk_vcvtop___1(Jnn_1 : Jnn, M_1 : M, Fnn_2 : Fnn, M_2 : M, var_x : vcvtop__Jnn_1_M_1_Fnn_2_M_2)
-  | mk_vcvtop___2(Fnn_1 : Fnn, M_1 : M, Jnn_2 : Jnn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Jnn_2_M_2)
+  | mk_vcvtop___2(Fnn_1 : Fnn, M_1 : M, Inn_2 : Inn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Inn_2_M_2)
   | mk_vcvtop___3(Fnn_1 : Fnn, M_1 : M, Fnn_2 : Fnn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Fnn_2_M_2)
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
@@ -3416,13 +3406,13 @@ relation wf_vcvtop__: `%%%`(shape, shape, vcvtop__)
     -- if (shape_2 = `%X%`_shape($lanetype_Fnn(Fnn_2), M_2))
 
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  rule vcvtop___case_2{shape_1 : shape, shape_2 : shape, Fnn_1 : Fnn, M_1 : M, Jnn_2 : Jnn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Jnn_2_M_2}:
-    `%%%`(shape_1, shape_2, mk_vcvtop___2_vcvtop__(Fnn_1, M_1, Jnn_2, M_2, var_x))
+  rule vcvtop___case_2{shape_1 : shape, shape_2 : shape, Fnn_1 : Fnn, M_1 : M, Inn_2 : Inn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Inn_2_M_2}:
+    `%%%`(shape_1, shape_2, mk_vcvtop___2_vcvtop__(Fnn_1, M_1, Inn_2, M_2, var_x))
     -- wf_dim: `%`(M_1,)
     -- wf_dim: `%`(M_2,)
-    -- wf_vcvtop__Fnn_1_M_1_Jnn_2_M_2: `%%%%%`(Fnn_1, M_1, Jnn_2, M_2, var_x)
+    -- wf_vcvtop__Fnn_1_M_1_Inn_2_M_2: `%%%%%`(Fnn_1, M_1, Inn_2, M_2, var_x)
     -- if (shape_1 = `%X%`_shape($lanetype_Fnn(Fnn_1), M_1))
-    -- if (shape_2 = `%X%`_shape($lanetype_Jnn(Jnn_2), M_2))
+    -- if (shape_2 = `%X%`_shape($lanetype_addrtype(Inn_2), M_2))
 
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
   rule vcvtop___case_3{shape_1 : shape, shape_2 : shape, Fnn_1 : Fnn, M_1 : M, Fnn_2 : Fnn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Fnn_2_M_2}:
@@ -3448,9 +3438,9 @@ def $proj_vcvtop___1(var_x : vcvtop__) : vcvtop__Jnn_1_M_1_Fnn_2_M_2?
   def $proj_vcvtop___1{var_x : vcvtop__}(var_x) = ?()
 
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-def $proj_vcvtop___2(var_x : vcvtop__) : vcvtop__Fnn_1_M_1_Jnn_2_M_2?
+def $proj_vcvtop___2(var_x : vcvtop__) : vcvtop__Fnn_1_M_1_Inn_2_M_2?
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
-  def $proj_vcvtop___2{Fnn_1 : Fnn, M_1 : M, Jnn_2 : Jnn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Jnn_2_M_2}(mk_vcvtop___2_vcvtop__(Fnn_1, M_1, Jnn_2, M_2, var_x)) = ?(var_x)
+  def $proj_vcvtop___2{Fnn_1 : Fnn, M_1 : M, Inn_2 : Inn, M_2 : M, var_x : vcvtop__Fnn_1_M_1_Inn_2_M_2}(mk_vcvtop___2_vcvtop__(Fnn_1, M_1, Inn_2, M_2, var_x)) = ?(var_x)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
   def $proj_vcvtop___2{var_x : vcvtop__}(var_x) = ?()
 
@@ -3547,7 +3537,7 @@ relation wf_vloadop_: `%%`(vectype, vloadop_)
     `%%`(v_vectype, `SHAPE%X%_%`_vloadop_(v_sz, v_M, v_sx))
     -- wf_sz: `%`(v_sz,)
     -- wf_dim: `%`(v_M,)
-    -- if ((($proj_sz_0(v_sz).0 * $proj_dim_0(v_M).0) : nat <:> rat) = (($vsize(v_vectype) : nat <:> rat) / (2 : nat <:> rat)))
+    -- if (((($proj_sz_0(v_sz).0 * $proj_dim_0(v_M).0) : nat <:> rat) = (($vsize(v_vectype) : nat <:> rat) / (2 : nat <:> rat))) /\ ($proj_dim_0(v_M).0 > 1))
 
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
   rule vloadop__case_1{v_vectype : vectype, var_0 : sz}:
@@ -4647,13 +4637,13 @@ def $free_catch(v_catch : catch) : free
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:585.1-585.44
+;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:591.1-591.44
 def $shift_labelidxs(var_0 : labelidx*) : labelidx*
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:586.1-586.32
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:592.1-592.32
   def $shift_labelidxs([]) = []
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:587.1-587.66
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:593.1-593.66
   def $shift_labelidxs{labelidx'_lst : labelidx*}([`%`_labelidx(0,)] ++ labelidx'_lst) = $shift_labelidxs(labelidx'_lst)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:588.1-588.91
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:594.1-594.91
   def $shift_labelidxs{v_labelidx : uN, labelidx'_lst : labelidx*}([v_labelidx] ++ labelidx'_lst) = [`%`_labelidx(((($proj_uN_0(v_labelidx).0 : nat <:> int) - (1 : nat <:> int)) : int <:> nat),)] ++ $shift_labelidxs(labelidx'_lst)
     -- wf_uN: `%%`(32, `%`_uN(((($proj_uN_0(v_labelidx).0 : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))
 }
@@ -4661,233 +4651,233 @@ def $shift_labelidxs(var_0 : labelidx*) : labelidx*
 ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:421.1-421.30
+;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:427.1-427.30
 def $free_instr(v_instr : instr) : free
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:436.1-436.26
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:442.1-442.26
   def $free_instr(NOP_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:437.1-437.34
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:443.1-443.34
   def $free_instr(UNREACHABLE_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:438.1-438.27
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:444.1-444.27
   def $free_instr(DROP_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:439.1-439.86
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:445.1-445.86
   def $free_instr{valtype_lst_opt : valtype*?}(SELECT_instr(valtype_lst_opt)) = $free_opt($free_list($free_valtype(v_valtype)*{v_valtype <- valtype_lst})?{valtype_lst <- valtype_lst_opt})
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:441.1-441.92
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:447.1-447.92
   def $free_instr{v_blocktype : blocktype, instr_lst : instr*}(BLOCK_instr(v_blocktype, instr_lst)) = $free_blocktype(v_blocktype) +++ $free_block(instr_lst)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:442.1-442.91
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:448.1-448.91
   def $free_instr{v_blocktype : blocktype, instr_lst : instr*}(LOOP_instr(v_blocktype, instr_lst)) = $free_blocktype(v_blocktype) +++ $free_block(instr_lst)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:443.1-444.79
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:449.1-450.79
   def $free_instr{v_blocktype : blocktype, instr_1_lst : instr*, instr_2_lst : instr*}(`IF%%ELSE%`_instr(v_blocktype, instr_1_lst, instr_2_lst)) = $free_blocktype(v_blocktype) +++ $free_block(instr_1_lst) +++ $free_block(instr_2_lst)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:446.1-446.56
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:452.1-452.56
   def $free_instr{v_labelidx : uN}(BR_instr(v_labelidx)) = $free_labelidx(v_labelidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:447.1-447.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:453.1-453.59
   def $free_instr{v_labelidx : uN}(BR_IF_instr(v_labelidx)) = $free_labelidx(v_labelidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:448.1-449.69
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:454.1-455.69
   def $free_instr{labelidx_lst : labelidx*, labelidx' : uN}(BR_TABLE_instr(labelidx_lst, labelidx')) = $free_list($free_labelidx(v_labelidx)*{v_labelidx <- labelidx_lst}) +++ $free_labelidx(labelidx')
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:450.1-450.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:456.1-456.64
   def $free_instr{v_labelidx : uN}(BR_ON_NULL_instr(v_labelidx)) = $free_labelidx(v_labelidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:451.1-451.68
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:457.1-457.68
   def $free_instr{v_labelidx : uN}(BR_ON_NON_NULL_instr(v_labelidx)) = $free_labelidx(v_labelidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:452.1-453.83
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:458.1-459.83
   def $free_instr{v_labelidx : uN, reftype_1 : reftype, reftype_2 : reftype}(BR_ON_CAST_instr(v_labelidx, reftype_1, reftype_2)) = $free_labelidx(v_labelidx) +++ $free_reftype(reftype_1) +++ $free_reftype(reftype_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:454.1-455.83
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:460.1-461.83
   def $free_instr{v_labelidx : uN, reftype_1 : reftype, reftype_2 : reftype}(BR_ON_CAST_FAIL_instr(v_labelidx, reftype_1, reftype_2)) = $free_labelidx(v_labelidx) +++ $free_reftype(reftype_1) +++ $free_reftype(reftype_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:457.1-457.55
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:463.1-463.55
   def $free_instr{v_funcidx : uN}(CALL_instr(v_funcidx)) = $free_funcidx(v_funcidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:458.1-458.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:464.1-464.59
   def $free_instr{v_typeuse : typeuse}(CALL_REF_instr(v_typeuse)) = $free_typeuse(v_typeuse)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:459.1-460.53
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:465.1-466.53
   def $free_instr{v_tableidx : uN, v_typeuse : typeuse}(CALL_INDIRECT_instr(v_tableidx, v_typeuse)) = $free_tableidx(v_tableidx) +++ $free_typeuse(v_typeuse)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:461.1-461.29
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:467.1-467.29
   def $free_instr(RETURN_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:462.1-462.62
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:468.1-468.62
   def $free_instr{v_funcidx : uN}(RETURN_CALL_instr(v_funcidx)) = $free_funcidx(v_funcidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:463.1-463.66
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:469.1-469.66
   def $free_instr{v_typeuse : typeuse}(RETURN_CALL_REF_instr(v_typeuse)) = $free_typeuse(v_typeuse)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:464.1-465.53
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:470.1-471.53
   def $free_instr{v_tableidx : uN, v_typeuse : typeuse}(RETURN_CALL_INDIRECT_instr(v_tableidx, v_typeuse)) = $free_tableidx(v_tableidx) +++ $free_typeuse(v_typeuse)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:467.1-467.53
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:473.1-473.53
   def $free_instr{v_tagidx : uN}(THROW_instr(v_tagidx)) = $free_tagidx(v_tagidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:468.1-468.32
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:474.1-474.32
   def $free_instr(THROW_REF_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:469.1-470.87
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:475.1-476.87
   def $free_instr{v_blocktype : blocktype, catch_lst : catch*, instr_lst : instr*}(TRY_TABLE_instr(v_blocktype, `%`_list(catch_lst,), instr_lst)) = $free_blocktype(v_blocktype) +++ $free_list($free_catch(v_catch)*{v_catch <- catch_lst}) +++ $free_block(instr_lst)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:472.1-472.63
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:478.1-478.63
   def $free_instr{v_numtype : numtype, numlit : num_}(CONST_instr(v_numtype, numlit)) = $free_numtype(v_numtype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:473.1-473.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:479.1-479.60
   def $free_instr{v_numtype : numtype, unop : unop_}(UNOP_instr(v_numtype, unop)) = $free_numtype(v_numtype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:474.1-474.62
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:480.1-480.62
   def $free_instr{v_numtype : numtype, binop : binop_}(BINOP_instr(v_numtype, binop)) = $free_numtype(v_numtype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:475.1-475.64
-  def $free_instr{v_numtype : numtype, testop : testop_}(TESTOP_instr(v_numtype, testop)) = $free_numtype(v_numtype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:476.1-476.62
-  def $free_instr{v_numtype : numtype, relop : relop_}(RELOP_instr(v_numtype, relop)) = $free_numtype(v_numtype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:477.1-478.55
-  def $free_instr{numtype_1 : numtype, numtype_2 : numtype, cvtop : cvtop__}(CVTOP_instr(numtype_1, numtype_2, cvtop)) = $free_numtype(numtype_1) +++ $free_numtype(numtype_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:480.1-480.64
-  def $free_instr{v_vectype : vectype, veclit : uN}(VCONST_instr(v_vectype, veclit)) = $free_vectype(v_vectype)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:481.1-481.64
+  def $free_instr{v_numtype : numtype, testop : testop_}(TESTOP_instr(v_numtype, testop)) = $free_numtype(v_numtype)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:482.1-482.62
+  def $free_instr{v_numtype : numtype, relop : relop_}(RELOP_instr(v_numtype, relop)) = $free_numtype(v_numtype)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:483.1-484.55
+  def $free_instr{numtype_1 : numtype, numtype_2 : numtype, cvtop : cvtop__}(CVTOP_instr(numtype_1, numtype_2, cvtop)) = $free_numtype(numtype_1) +++ $free_numtype(numtype_2)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:486.1-486.64
+  def $free_instr{v_vectype : vectype, veclit : uN}(VCONST_instr(v_vectype, veclit)) = $free_vectype(v_vectype)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:487.1-487.64
   def $free_instr{v_vectype : vectype, v_vvunop : vvunop}(VVUNOP_instr(v_vectype, v_vvunop)) = $free_vectype(v_vectype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:482.1-482.66
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:488.1-488.66
   def $free_instr{v_vectype : vectype, v_vvbinop : vvbinop}(VVBINOP_instr(v_vectype, v_vvbinop)) = $free_vectype(v_vectype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:483.1-483.68
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:489.1-489.68
   def $free_instr{v_vectype : vectype, v_vvternop : vvternop}(VVTERNOP_instr(v_vectype, v_vvternop)) = $free_vectype(v_vectype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:484.1-484.68
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:490.1-490.68
   def $free_instr{v_vectype : vectype, v_vvtestop : vvtestop}(VVTESTOP_instr(v_vectype, v_vvtestop)) = $free_vectype(v_vectype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:485.1-485.56
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:491.1-491.56
   def $free_instr{v_shape : shape, vunop : vunop_}(VUNOP_instr(v_shape, vunop)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:486.1-486.58
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:492.1-492.58
   def $free_instr{v_shape : shape, vbinop : vbinop_}(VBINOP_instr(v_shape, vbinop)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:487.1-487.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:493.1-493.60
   def $free_instr{v_shape : shape, vternop : vternop_}(VTERNOP_instr(v_shape, vternop)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:488.1-488.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:494.1-494.60
   def $free_instr{v_shape : shape, vtestop : vtestop_}(VTESTOP_instr(v_shape, vtestop)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:489.1-489.58
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:495.1-495.58
   def $free_instr{v_shape : shape, vrelop : vrelop_}(VRELOP_instr(v_shape, vrelop)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:490.1-490.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:496.1-496.64
   def $free_instr{v_ishape : ishape, vshiftop : vshiftop_}(VSHIFTOP_instr(v_ishape, vshiftop)) = $free_shape($proj_ishape_0(v_ishape).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:491.1-491.55
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:497.1-497.55
   def $free_instr{v_ishape : ishape}(VBITMASK_instr(v_ishape)) = $free_shape($proj_ishape_0(v_ishape).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:492.1-492.66
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:498.1-498.66
   def $free_instr{v_bshape : bshape, vswizzlop : vswizzlop_}(VSWIZZLOP_instr(v_bshape, vswizzlop)) = $free_shape($proj_bshape_0(v_bshape).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:493.1-493.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:499.1-499.64
   def $free_instr{v_bshape : bshape, laneidx_lst : laneidx*}(VSHUFFLE_instr(v_bshape, laneidx_lst)) = $free_shape($proj_bshape_0(v_bshape).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:494.1-495.49
-  def $free_instr{ishape_1 : ishape, ishape_2 : ishape, vextunop : vextunop__}(VEXTUNOP_instr(ishape_1, ishape_2, vextunop)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:496.1-497.49
-  def $free_instr{ishape_1 : ishape, ishape_2 : ishape, vextbinop : vextbinop__}(VEXTBINOP_instr(ishape_1, ishape_2, vextbinop)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:498.1-499.49
-  def $free_instr{ishape_1 : ishape, ishape_2 : ishape, vextternop : vextternop__}(VEXTTERNOP_instr(ishape_1, ishape_2, vextternop)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:500.1-501.49
+  def $free_instr{ishape_1 : ishape, ishape_2 : ishape, vextunop : vextunop__}(VEXTUNOP_instr(ishape_1, ishape_2, vextunop)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:502.1-503.49
+  def $free_instr{ishape_1 : ishape, ishape_2 : ishape, vextbinop : vextbinop__}(VEXTBINOP_instr(ishape_1, ishape_2, vextbinop)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:504.1-505.49
+  def $free_instr{ishape_1 : ishape, ishape_2 : ishape, vextternop : vextternop__}(VEXTTERNOP_instr(ishape_1, ishape_2, vextternop)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:506.1-507.49
   def $free_instr{ishape_1 : ishape, ishape_2 : ishape, v_sx : sx}(VNARROW_instr(ishape_1, ishape_2, v_sx)) = $free_shape($proj_ishape_0(ishape_1).0) +++ $free_shape($proj_ishape_0(ishape_2).0)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:502.1-503.47
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:508.1-509.47
   def $free_instr{shape_1 : shape, shape_2 : shape, vcvtop : vcvtop__}(VCVTOP_instr(shape_1, shape_2, vcvtop)) = $free_shape(shape_1) +++ $free_shape(shape_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:504.1-504.51
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:510.1-510.51
   def $free_instr{v_shape : shape}(VSPLAT_instr(v_shape)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:505.1-505.70
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:511.1-511.70
   def $free_instr{v_shape : shape, sx_opt : sx?, v_laneidx : uN}(VEXTRACT_LANE_instr(v_shape, sx_opt, v_laneidx)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:506.1-506.66
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:512.1-512.66
   def $free_instr{v_shape : shape, v_laneidx : uN}(VREPLACE_LANE_instr(v_shape, v_laneidx)) = $free_shape(v_shape)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:508.1-508.62
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:514.1-514.62
   def $free_instr{v_heaptype : heaptype}(`REF.NULL`_instr(v_heaptype)) = $free_heaptype(v_heaptype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:509.1-509.34
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:515.1-515.34
   def $free_instr(`REF.IS_NULL`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:510.1-510.38
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:516.1-516.38
   def $free_instr(`REF.AS_NON_NULL`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:511.1-511.29
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:517.1-517.29
   def $free_instr(`REF.EQ`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:512.1-512.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:518.1-518.59
   def $free_instr{v_reftype : reftype}(`REF.TEST`_instr(v_reftype)) = $free_reftype(v_reftype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:513.1-513.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:519.1-519.59
   def $free_instr{v_reftype : reftype}(`REF.CAST`_instr(v_reftype)) = $free_reftype(v_reftype)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:514.1-514.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:520.1-520.59
   def $free_instr{v_funcidx : uN}(`REF.FUNC`_instr(v_funcidx)) = $free_funcidx(v_funcidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:515.1-515.30
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:521.1-521.30
   def $free_instr(`REF.I31`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:517.1-517.33
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:523.1-523.33
   def $free_instr{v_sx : sx}(`I31.GET`_instr(v_sx)) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:519.1-519.61
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:525.1-525.61
   def $free_instr{v_typeidx : uN}(`STRUCT.NEW`_instr(v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:520.1-520.69
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:526.1-526.69
   def $free_instr{v_typeidx : uN}(`STRUCT.NEW_DEFAULT`_instr(v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:521.1-521.69
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:527.1-527.69
   def $free_instr{sx_opt : sx?, v_typeidx : uN, v_u32 : uN}(`STRUCT.GET`_instr(sx_opt, v_typeidx, v_u32)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:522.1-522.65
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:528.1-528.65
   def $free_instr{v_typeidx : uN, v_u32 : uN}(`STRUCT.SET`_instr(v_typeidx, v_u32)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:524.1-524.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:530.1-530.60
   def $free_instr{v_typeidx : uN}(`ARRAY.NEW`_instr(v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:525.1-525.68
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:531.1-531.68
   def $free_instr{v_typeidx : uN}(`ARRAY.NEW_DEFAULT`_instr(v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:526.1-526.70
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:532.1-532.70
   def $free_instr{v_typeidx : uN, v_u32 : uN}(`ARRAY.NEW_FIXED`_instr(v_typeidx, v_u32)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:527.1-528.51
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:533.1-534.51
   def $free_instr{v_typeidx : uN, v_dataidx : uN}(`ARRAY.NEW_DATA`_instr(v_typeidx, v_dataidx)) = $free_typeidx(v_typeidx) +++ $free_dataidx(v_dataidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:529.1-530.51
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:535.1-536.51
   def $free_instr{v_typeidx : uN, v_elemidx : uN}(`ARRAY.NEW_ELEM`_instr(v_typeidx, v_elemidx)) = $free_typeidx(v_typeidx) +++ $free_elemidx(v_elemidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:531.1-531.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:537.1-537.64
   def $free_instr{sx_opt : sx?, v_typeidx : uN}(`ARRAY.GET`_instr(sx_opt, v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:532.1-532.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:538.1-538.60
   def $free_instr{v_typeidx : uN}(`ARRAY.SET`_instr(v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:533.1-533.32
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:539.1-539.32
   def $free_instr(`ARRAY.LEN`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:534.1-534.61
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:540.1-540.61
   def $free_instr{v_typeidx : uN}(`ARRAY.FILL`_instr(v_typeidx)) = $free_typeidx(v_typeidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:535.1-536.55
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:541.1-542.55
   def $free_instr{typeidx_1 : uN, typeidx_2 : uN}(`ARRAY.COPY`_instr(typeidx_1, typeidx_2)) = $free_typeidx(typeidx_1) +++ $free_typeidx(typeidx_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:537.1-538.51
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:543.1-544.51
   def $free_instr{v_typeidx : uN, v_dataidx : uN}(`ARRAY.INIT_DATA`_instr(v_typeidx, v_dataidx)) = $free_typeidx(v_typeidx) +++ $free_dataidx(v_dataidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:539.1-540.51
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:545.1-546.51
   def $free_instr{v_typeidx : uN, v_elemidx : uN}(`ARRAY.INIT_ELEM`_instr(v_typeidx, v_elemidx)) = $free_typeidx(v_typeidx) +++ $free_elemidx(v_elemidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:542.1-542.41
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:548.1-548.41
   def $free_instr(`EXTERN.CONVERT_ANY`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:543.1-543.41
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:549.1-549.41
   def $free_instr(`ANY.CONVERT_EXTERN`_instr) = {TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []}
     -- wf_free: `%`({TYPES [], FUNCS [], GLOBALS [], TABLES [], MEMS [], ELEMS [], DATAS [], LOCALS [], LABELS [], TAGS []},)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:545.1-545.63
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:551.1-551.63
   def $free_instr{v_localidx : uN}(`LOCAL.GET`_instr(v_localidx)) = $free_localidx(v_localidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:546.1-546.63
-  def $free_instr{v_localidx : uN}(`LOCAL.SET`_instr(v_localidx)) = $free_localidx(v_localidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:547.1-547.63
-  def $free_instr{v_localidx : uN}(`LOCAL.TEE`_instr(v_localidx)) = $free_localidx(v_localidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:549.1-549.67
-  def $free_instr{v_globalidx : uN}(`GLOBAL.GET`_instr(v_globalidx)) = $free_globalidx(v_globalidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:550.1-550.67
-  def $free_instr{v_globalidx : uN}(`GLOBAL.SET`_instr(v_globalidx)) = $free_globalidx(v_globalidx)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:552.1-552.63
-  def $free_instr{v_tableidx : uN}(`TABLE.GET`_instr(v_tableidx)) = $free_tableidx(v_tableidx)
+  def $free_instr{v_localidx : uN}(`LOCAL.SET`_instr(v_localidx)) = $free_localidx(v_localidx)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:553.1-553.63
+  def $free_instr{v_localidx : uN}(`LOCAL.TEE`_instr(v_localidx)) = $free_localidx(v_localidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:555.1-555.67
+  def $free_instr{v_globalidx : uN}(`GLOBAL.GET`_instr(v_globalidx)) = $free_globalidx(v_globalidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:556.1-556.67
+  def $free_instr{v_globalidx : uN}(`GLOBAL.SET`_instr(v_globalidx)) = $free_globalidx(v_globalidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:558.1-558.63
+  def $free_instr{v_tableidx : uN}(`TABLE.GET`_instr(v_tableidx)) = $free_tableidx(v_tableidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:559.1-559.63
   def $free_instr{v_tableidx : uN}(`TABLE.SET`_instr(v_tableidx)) = $free_tableidx(v_tableidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:554.1-554.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:560.1-560.64
   def $free_instr{v_tableidx : uN}(`TABLE.SIZE`_instr(v_tableidx)) = $free_tableidx(v_tableidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:555.1-555.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:561.1-561.64
   def $free_instr{v_tableidx : uN}(`TABLE.GROW`_instr(v_tableidx)) = $free_tableidx(v_tableidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:556.1-556.64
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:562.1-562.64
   def $free_instr{v_tableidx : uN}(`TABLE.FILL`_instr(v_tableidx)) = $free_tableidx(v_tableidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:557.1-558.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:563.1-564.59
   def $free_instr{tableidx_1 : uN, tableidx_2 : uN}(`TABLE.COPY`_instr(tableidx_1, tableidx_2)) = $free_tableidx(tableidx_1) +++ $free_tableidx(tableidx_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:559.1-560.53
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:565.1-566.53
   def $free_instr{v_tableidx : uN, v_elemidx : uN}(`TABLE.INIT`_instr(v_tableidx, v_elemidx)) = $free_tableidx(v_tableidx) +++ $free_elemidx(v_elemidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:561.1-561.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:567.1-567.60
   def $free_instr{v_elemidx : uN}(`ELEM.DROP`_instr(v_elemidx)) = $free_elemidx(v_elemidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:563.1-564.49
-  def $free_instr{v_numtype : numtype, loadop_opt : loadop_?, v_memidx : uN, v_memarg : memarg}(LOAD_instr(v_numtype, loadop_opt, v_memidx, v_memarg)) = $free_numtype(v_numtype) +++ $free_memidx(v_memidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:565.1-566.49
-  def $free_instr{v_numtype : numtype, storeop_opt : storeop_?, v_memidx : uN, v_memarg : memarg}(STORE_instr(v_numtype, storeop_opt, v_memidx, v_memarg)) = $free_numtype(v_numtype) +++ $free_memidx(v_memidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:567.1-568.49
-  def $free_instr{v_vectype : vectype, vloadop_opt : vloadop_?, v_memidx : uN, v_memarg : memarg}(VLOAD_instr(v_vectype, vloadop_opt, v_memidx, v_memarg)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:569.1-570.49
-  def $free_instr{v_vectype : vectype, v_sz : sz, v_memidx : uN, v_memarg : memarg, v_laneidx : uN}(VLOAD_LANE_instr(v_vectype, v_sz, v_memidx, v_memarg, v_laneidx)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
+  def $free_instr{v_numtype : numtype, loadop_opt : loadop_?, v_memidx : uN, v_memarg : memarg}(LOAD_instr(v_numtype, loadop_opt, v_memidx, v_memarg)) = $free_numtype(v_numtype) +++ $free_memidx(v_memidx)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:571.1-572.49
-  def $free_instr{v_vectype : vectype, v_memidx : uN, v_memarg : memarg}(VSTORE_instr(v_vectype, v_memidx, v_memarg)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
+  def $free_instr{v_numtype : numtype, storeop_opt : storeop_?, v_memidx : uN, v_memarg : memarg}(STORE_instr(v_numtype, storeop_opt, v_memidx, v_memarg)) = $free_numtype(v_numtype) +++ $free_memidx(v_memidx)
   ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:573.1-574.49
+  def $free_instr{v_vectype : vectype, vloadop_opt : vloadop_?, v_memidx : uN, v_memarg : memarg}(VLOAD_instr(v_vectype, vloadop_opt, v_memidx, v_memarg)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:575.1-576.49
+  def $free_instr{v_vectype : vectype, v_sz : sz, v_memidx : uN, v_memarg : memarg, v_laneidx : uN}(VLOAD_LANE_instr(v_vectype, v_sz, v_memidx, v_memarg, v_laneidx)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:577.1-578.49
+  def $free_instr{v_vectype : vectype, v_memidx : uN, v_memarg : memarg}(VSTORE_instr(v_vectype, v_memidx, v_memarg)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:579.1-580.49
   def $free_instr{v_vectype : vectype, v_sz : sz, v_memidx : uN, v_memarg : memarg, v_laneidx : uN}(VSTORE_LANE_instr(v_vectype, v_sz, v_memidx, v_memarg, v_laneidx)) = $free_vectype(v_vectype) +++ $free_memidx(v_memidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:575.1-575.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:581.1-581.59
   def $free_instr{v_memidx : uN}(`MEMORY.SIZE`_instr(v_memidx)) = $free_memidx(v_memidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:576.1-576.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:582.1-582.59
   def $free_instr{v_memidx : uN}(`MEMORY.GROW`_instr(v_memidx)) = $free_memidx(v_memidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:577.1-577.59
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:583.1-583.59
   def $free_instr{v_memidx : uN}(`MEMORY.FILL`_instr(v_memidx)) = $free_memidx(v_memidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:578.1-579.51
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:584.1-585.51
   def $free_instr{memidx_1 : uN, memidx_2 : uN}(`MEMORY.COPY`_instr(memidx_1, memidx_2)) = $free_memidx(memidx_1) +++ $free_memidx(memidx_2)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:580.1-581.49
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:586.1-587.49
   def $free_instr{v_memidx : uN, v_dataidx : uN}(`MEMORY.INIT`_instr(v_memidx, v_dataidx)) = $free_memidx(v_memidx) +++ $free_dataidx(v_dataidx)
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:582.1-582.60
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:588.1-588.60
   def $free_instr{v_dataidx : uN}(`DATA.DROP`_instr(v_dataidx)) = $free_dataidx(v_dataidx)
 
-;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:422.1-422.31
+;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:428.1-428.31
 def $free_block(var_0 : instr*) : free
-  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:590.1-591.47
+  ;; ../../../../specification/wasm-3.0/1.3-syntax.instructions.spectec:596.1-597.47
   def $free_block{instr_lst : instr*}(instr_lst) = v_free[LABELS_free = $shift_labelidxs(v_free.LABELS_free)]
     -- let{v_free : free} v_free = $free_list($free_instr(instr#6)*{instr#6 <- instr_lst})
 }
@@ -8072,23 +8062,23 @@ def $fun_sx(v_storagetype : storagetype) : sx?
 ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
 def $fun_zero(v_lanetype : lanetype) : lane_
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $fun_zero(I32_lanetype) = mk_lane__2_lane_(I32_Jnn, `%`_uN(0,))
-    -- wf_lane_: `%%`($lanetype_Jnn(I32_Jnn), mk_lane__2_lane_(I32_Jnn, `%`_uN(0,)))
+  def $fun_zero(I32_lanetype) = mk_lane__0_lane_(I32_Jnn, `%`_uN(0,))
+    -- wf_lane_: `%%`($lanetype_Jnn(I32_Jnn), mk_lane__0_lane_(I32_Jnn, `%`_uN(0,)))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $fun_zero(I64_lanetype) = mk_lane__2_lane_(I64_Jnn, `%`_uN(0,))
-    -- wf_lane_: `%%`($lanetype_Jnn(I64_Jnn), mk_lane__2_lane_(I64_Jnn, `%`_uN(0,)))
+  def $fun_zero(I64_lanetype) = mk_lane__0_lane_(I64_Jnn, `%`_uN(0,))
+    -- wf_lane_: `%%`($lanetype_Jnn(I64_Jnn), mk_lane__0_lane_(I64_Jnn, `%`_uN(0,)))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $fun_zero(I8_lanetype) = mk_lane__2_lane_(I8_Jnn, `%`_uN(0,))
-    -- wf_lane_: `%%`($lanetype_Jnn(I8_Jnn), mk_lane__2_lane_(I8_Jnn, `%`_uN(0,)))
+  def $fun_zero(I8_lanetype) = mk_lane__0_lane_(I8_Jnn, `%`_uN(0,))
+    -- wf_lane_: `%%`($lanetype_Jnn(I8_Jnn), mk_lane__0_lane_(I8_Jnn, `%`_uN(0,)))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $fun_zero(I16_lanetype) = mk_lane__2_lane_(I16_Jnn, `%`_uN(0,))
-    -- wf_lane_: `%%`($lanetype_Jnn(I16_Jnn), mk_lane__2_lane_(I16_Jnn, `%`_uN(0,)))
+  def $fun_zero(I16_lanetype) = mk_lane__0_lane_(I16_Jnn, `%`_uN(0,))
+    -- wf_lane_: `%%`($lanetype_Jnn(I16_Jnn), mk_lane__0_lane_(I16_Jnn, `%`_uN(0,)))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $fun_zero(F32_lanetype) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, $fzero($size($numtype_Fnn(F32_Fnn)))))
-    -- wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, $fzero($size($numtype_Fnn(F32_Fnn))))))
+  def $fun_zero(F32_lanetype) = mk_lane__1_lane_(F32_Fnn, $fzero($size($numtype_Fnn(F32_Fnn))))
+    -- wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__1_lane_(F32_Fnn, $fzero($size($numtype_Fnn(F32_Fnn)))))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $fun_zero(F64_lanetype) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, $fzero($size($numtype_Fnn(F64_Fnn)))))
-    -- wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, $fzero($size($numtype_Fnn(F64_Fnn))))))
+  def $fun_zero(F64_lanetype) = mk_lane__1_lane_(F64_Fnn, $fzero($size($numtype_Fnn(F64_Fnn))))
+    -- wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__1_lane_(F64_Fnn, $fzero($size($numtype_Fnn(F64_Fnn)))))
 
 ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
 def $bool(v_bool : bool) : nat
@@ -8446,23 +8436,23 @@ def $reinterpret__(numtype_1 : numtype, numtype_2 : numtype, v_num_ : num_) : nu
 ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
 def $lpacknum_(v_lanetype : lanetype, v_num_ : num_) : lane_
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lpacknum_{c : num_}(I32_lanetype, c) = mk_lane__0_lane_(I32_numtype, c)
-    -- wf_lane_: `%%`($lanetype_numtype(I32_numtype), mk_lane__0_lane_(I32_numtype, c))
+  def $lpacknum_{c : uN}(I32_lanetype, mk_num__0_num_(I32_Inn, c)) = mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c)
+    -- wf_lane_: `%%`($lanetype_addrtype(I32_Inn), mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lpacknum_{c : num_}(I64_lanetype, c) = mk_lane__0_lane_(I64_numtype, c)
-    -- wf_lane_: `%%`($lanetype_numtype(I64_numtype), mk_lane__0_lane_(I64_numtype, c))
+  def $lpacknum_{c : uN}(I64_lanetype, mk_num__0_num_(I64_Inn, c)) = mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c)
+    -- wf_lane_: `%%`($lanetype_addrtype(I64_Inn), mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lpacknum_{c : num_}(F32_lanetype, c) = mk_lane__0_lane_(F32_numtype, c)
-    -- wf_lane_: `%%`($lanetype_numtype(F32_numtype), mk_lane__0_lane_(F32_numtype, c))
+  def $lpacknum_{c : fN}(F32_lanetype, mk_num__1_num_(F32_Fnn, c)) = mk_lane__1_lane_(F32_Fnn, c)
+    -- wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__1_lane_(F32_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lpacknum_{c : num_}(F64_lanetype, c) = mk_lane__0_lane_(F64_numtype, c)
-    -- wf_lane_: `%%`($lanetype_numtype(F64_numtype), mk_lane__0_lane_(F64_numtype, c))
+  def $lpacknum_{c : fN}(F64_lanetype, mk_num__1_num_(F64_Fnn, c)) = mk_lane__1_lane_(F64_Fnn, c)
+    -- wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__1_lane_(F64_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lpacknum_{c : uN}(I8_lanetype, mk_num__0_num_(I32_Inn, c)) = mk_lane__1_lane_(I8_packtype, $wrap__($size($lunpack($lanetype_packtype(I8_packtype))), $psize(I8_packtype), c))
-    -- wf_lane_: `%%`($lanetype_packtype(I8_packtype), mk_lane__1_lane_(I8_packtype, $wrap__($size($lunpack($lanetype_packtype(I8_packtype))), $psize(I8_packtype), c)))
+  def $lpacknum_{c : uN}(I8_lanetype, mk_num__0_num_(I32_Inn, c)) = mk_lane__0_lane_($Jnn_packtype(I8_packtype), $wrap__($size($lunpack($lanetype_packtype(I8_packtype))), $psize(I8_packtype), c))
+    -- wf_lane_: `%%`($lanetype_packtype(I8_packtype), mk_lane__0_lane_($Jnn_packtype(I8_packtype), $wrap__($size($lunpack($lanetype_packtype(I8_packtype))), $psize(I8_packtype), c)))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lpacknum_{c : uN}(I16_lanetype, mk_num__0_num_(I32_Inn, c)) = mk_lane__1_lane_(I16_packtype, $wrap__($size($lunpack($lanetype_packtype(I16_packtype))), $psize(I16_packtype), c))
-    -- wf_lane_: `%%`($lanetype_packtype(I16_packtype), mk_lane__1_lane_(I16_packtype, $wrap__($size($lunpack($lanetype_packtype(I16_packtype))), $psize(I16_packtype), c)))
+  def $lpacknum_{c : uN}(I16_lanetype, mk_num__0_num_(I32_Inn, c)) = mk_lane__0_lane_($Jnn_packtype(I16_packtype), $wrap__($size($lunpack($lanetype_packtype(I16_packtype))), $psize(I16_packtype), c))
+    -- wf_lane_: `%%`($lanetype_packtype(I16_packtype), mk_lane__0_lane_($Jnn_packtype(I16_packtype), $wrap__($size($lunpack($lanetype_packtype(I16_packtype))), $psize(I16_packtype), c)))
 
 ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
 def $cpacknum_(v_storagetype : storagetype, v_lit_ : lit_) : lit_
@@ -8486,18 +8476,34 @@ def $cpacknum_(v_storagetype : storagetype, v_lit_ : lit_) : lit_
 ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
 def $lunpacknum_(v_lanetype : lanetype, v_lane_ : lane_) : num_
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lunpacknum_{c : num_}(I32_lanetype, mk_lane__0_lane_(I32_numtype, c)) = c
+  def $lunpacknum_{c : uN}(I32_lanetype, mk_lane__0_lane_(I32_Jnn, c)) = mk_num__0_num_(I32_Inn, c)
+    -- wf_num_: `%%`($lunpack($lanetype_addrtype(I32_Inn)), mk_num__0_num_(I32_Inn, c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lunpacknum_{c : num_}(I64_lanetype, mk_lane__0_lane_(I64_numtype, c)) = c
+  def $lunpacknum_{c : uN}(I32_lanetype, mk_lane__0_lane_(I32_Jnn, c)) = mk_num__0_num_(I32_Inn, c)
+    -- wf_num_: `%%`($lunpack($lanetype_addrtype(I32_Inn)), mk_num__0_num_(I32_Inn, c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lunpacknum_{c : num_}(F32_lanetype, mk_lane__0_lane_(F32_numtype, c)) = c
+  def $lunpacknum_{c : uN}(I64_lanetype, mk_lane__0_lane_(I64_Jnn, c)) = mk_num__0_num_(I64_Inn, c)
+    -- wf_num_: `%%`($lunpack($lanetype_addrtype(I64_Inn)), mk_num__0_num_(I64_Inn, c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lunpacknum_{c : num_}(F64_lanetype, mk_lane__0_lane_(F64_numtype, c)) = c
+  def $lunpacknum_{c : uN}(I64_lanetype, mk_lane__0_lane_(I64_Jnn, c)) = mk_num__0_num_(I64_Inn, c)
+    -- wf_num_: `%%`($lunpack($lanetype_addrtype(I64_Inn)), mk_num__0_num_(I64_Inn, c))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lunpacknum_{c : uN}(I8_lanetype, mk_lane__1_lane_(I8_packtype, c)) = mk_num__0_num_(I32_Inn, $extend__($psize(I8_packtype), $size($lunpack($lanetype_packtype(I8_packtype))), U_sx, c))
+  def $lunpacknum_{c : fN}(F32_lanetype, mk_lane__1_lane_(F32_Fnn, c)) = mk_num__1_num_(F32_Fnn, c)
+    -- wf_num_: `%%`($lunpack($lanetype_Fnn(F32_Fnn)), mk_num__1_num_(F32_Fnn, c))
+  ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
+  def $lunpacknum_{c : fN}(F64_lanetype, mk_lane__1_lane_(F64_Fnn, c)) = mk_num__1_num_(F64_Fnn, c)
+    -- wf_num_: `%%`($lunpack($lanetype_Fnn(F64_Fnn)), mk_num__1_num_(F64_Fnn, c))
+  ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
+  def $lunpacknum_{c : uN}(I8_lanetype, mk_lane__0_lane_(I8_Jnn, c)) = mk_num__0_num_(I32_Inn, $extend__($psize(I8_packtype), $size($lunpack($lanetype_packtype(I8_packtype))), U_sx, c))
     -- wf_num_: `%%`($lunpack($lanetype_packtype(I8_packtype)), mk_num__0_num_(I32_Inn, $extend__($psize(I8_packtype), $size($lunpack($lanetype_packtype(I8_packtype))), U_sx, c)))
   ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
-  def $lunpacknum_{c : uN}(I16_lanetype, mk_lane__1_lane_(I16_packtype, c)) = mk_num__0_num_(I32_Inn, $extend__($psize(I16_packtype), $size($lunpack($lanetype_packtype(I16_packtype))), U_sx, c))
+  def $lunpacknum_{c : uN}(I8_lanetype, mk_lane__0_lane_(I8_Jnn, c)) = mk_num__0_num_(I32_Inn, $extend__($psize(I8_packtype), $size($lunpack($lanetype_packtype(I8_packtype))), U_sx, c))
+    -- wf_num_: `%%`($lunpack($lanetype_packtype(I8_packtype)), mk_num__0_num_(I32_Inn, $extend__($psize(I8_packtype), $size($lunpack($lanetype_packtype(I8_packtype))), U_sx, c)))
+  ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
+  def $lunpacknum_{c : uN}(I16_lanetype, mk_lane__0_lane_(I16_Jnn, c)) = mk_num__0_num_(I32_Inn, $extend__($psize(I16_packtype), $size($lunpack($lanetype_packtype(I16_packtype))), U_sx, c))
+    -- wf_num_: `%%`($lunpack($lanetype_packtype(I16_packtype)), mk_num__0_num_(I32_Inn, $extend__($psize(I16_packtype), $size($lunpack($lanetype_packtype(I16_packtype))), U_sx, c)))
+  ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
+  def $lunpacknum_{c : uN}(I16_lanetype, mk_lane__0_lane_(I16_Jnn, c)) = mk_num__0_num_(I32_Inn, $extend__($psize(I16_packtype), $size($lunpack($lanetype_packtype(I16_packtype))), U_sx, c))
     -- wf_num_: `%%`($lunpack($lanetype_packtype(I16_packtype)), mk_num__0_num_(I32_Inn, $extend__($psize(I16_packtype), $size($lunpack($lanetype_packtype(I16_packtype))), U_sx, c)))
 
 ;; ../../../../specification/wasm-3.0/3.1-numerics.scalar.spectec
@@ -8939,37 +8945,21 @@ def $zeroop(shape_1 : shape, shape_2 : shape, v_vcvtop__ : vcvtop__) : zero?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $zeroop{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I16_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I8_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I8_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I16_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I16_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I8_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I8_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I16_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I16_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = zero_opt
+  def $zeroop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = zero_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $zeroop{M_1 : dim, M_2 : dim, v_zero : zero}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(v_zero))) = ?(v_zero)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
@@ -9038,37 +9028,21 @@ def $halfop(shape_1 : shape, shape_2 : shape, v_vcvtop__ : vcvtop__) : half?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $halfop{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I16_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx))) = half_opt
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I8_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I8_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I16_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I16_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I8_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I8_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I16_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I16_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt))) = ?()
+  def $halfop{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $halfop{M_1 : dim, M_2 : dim, v_zero : zero}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(v_zero))) = ?()
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
@@ -9106,472 +9080,486 @@ def $irelaxed_swizzle_lane_(v_N : N, var_0 : iN*, v_iN : iN) : iN
     -- wf_uN: `%%`(v_N, `%`_uN(0,))
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivunop_(v_shape : shape, def $f_(v_N : N, v_iN : iN) : iN, v_vec_ : vec_) : vec_*
+def $ivunop_(v_shape : shape, def $f_(v_N : N, v_iN : iN) : iN, v_vec_ : vec_) : vec_*?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#5)*{c#5 <- c_lst})]
+  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#5)*{c#5 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#2)))*{c_1#2 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#2)))*{c_1#2 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#4)))*{c#4 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#4)))*{c#4 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#8)*{c#8 <- c_lst})]
+  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#8)*{c#8 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#4)))*{c_1#4 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#4)))*{c_1#4 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#7)))*{c#7 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#7)))*{c#7 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#11)*{c#11 <- c_lst})]
+  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#11)*{c#11 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#6)))*{c_1#6 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#6)))*{c_1#6 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#10)))*{c#10 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#10)))*{c#10 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#14)*{c#14 <- c_lst})]
+  def $ivunop_{v_M : dim, def $f_(v_N : N, v_iN : iN) : iN, v_1 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#14)*{c#14 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#8)))*{c_1#8 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#8)))*{c_1#8 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#13)))*{c#13 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#13)))*{c#13 <- c_lst}
+  def $ivunop_{x0 : shape, x2 : vec_}(x0, def $f_, x2) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fvunop_(v_shape : shape, def $f_(v_N : N, v_fN : fN) : fN*, v_vec_ : vec_) : vec_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvunop_{v_M : dim, def $f_(v_N : N, v_fN : fN) : fN*, v_1 : uN}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), !($proj_lane__0(c#17)))*{c#17 <- c_lst#3})*{c_lst#3 <- c_lst_lst}
+  def $fvunop_{v_M : dim, def $f_(v_N : N, v_fN : fN) : fN*, v_1 : uN}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), mk_lane__1_lane_(F32_Fnn, !($proj_lane__1(c#17)))*{c#17 <- c_lst#3})*{c_lst#3 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_1)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, iter_0#97))*{iter_0#97 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#10)))))}*{c_1#10 <- c_1_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__1_lane_(F32_Fnn, iter_0#97)*{iter_0#97 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#10)))}*{c_1#10 <- c_1_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), !($proj_lane__0(c#16)))))*{c#16 <- c_lst#2}*{c_lst#2 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, iter_0#98))))*{iter_0#98 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#11)))))}*{c_1#11 <- c_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M)), mk_lane__1_lane_(F32_Fnn, !($proj_lane__1(c#16)))))*{c#16 <- c_lst#2}*{c_lst#2 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__1_lane_(F32_Fnn, iter_0#98)))*{iter_0#98 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#11)))}*{c_1#11 <- c_1_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvunop_{v_M : dim, def $f_(v_N : N, v_fN : fN) : fN*, v_1 : uN}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), !($proj_lane__0(c#20)))*{c#20 <- c_lst#6})*{c_lst#6 <- c_lst_lst}
+  def $fvunop_{v_M : dim, def $f_(v_N : N, v_fN : fN) : fN*, v_1 : uN}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), mk_lane__1_lane_(F64_Fnn, !($proj_lane__1(c#20)))*{c#20 <- c_lst#6})*{c_lst#6 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_1)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, iter_0#99))*{iter_0#99 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#13)))))}*{c_1#13 <- c_1_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__1_lane_(F64_Fnn, iter_0#99)*{iter_0#99 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#13)))}*{c_1#13 <- c_1_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), !($proj_lane__0(c#19)))))*{c#19 <- c_lst#5}*{c_lst#5 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, iter_0#100))))*{iter_0#100 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#14)))))}*{c_1#14 <- c_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M)), mk_lane__1_lane_(F64_Fnn, !($proj_lane__1(c#19)))))*{c#19 <- c_lst#5}*{c_lst#5 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__1_lane_(F64_Fnn, iter_0#100)))*{iter_0#100 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#14)))}*{c_1#14 <- c_1_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivbinop_(v_shape : shape, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_vec_ : vec_, v_vec__0 : vec_) : vec_*
+def $ivbinop_(v_shape : shape, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_vec_ : vec_, v_vec__0 : vec_) : vec_*?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#23)*{c#23 <- c_lst})]
+  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#23)*{c#23 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#16)), !($proj_lane__2(c_2#2)))*{c_1#16 <- c_1_lst, c_2#2 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#16)), !($proj_lane__0(c_2#2)))*{c_1#16 <- c_1_lst, c_2#2 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#22)))*{c#22 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#22)))*{c#22 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#26)*{c#26 <- c_lst})]
+  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#26)*{c#26 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#18)), !($proj_lane__2(c_2#4)))*{c_1#18 <- c_1_lst, c_2#4 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#18)), !($proj_lane__0(c_2#4)))*{c_1#18 <- c_1_lst, c_2#4 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#25)))*{c#25 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#25)))*{c#25 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#29)*{c#29 <- c_lst})]
+  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#29)*{c#29 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#20)), !($proj_lane__2(c_2#6)))*{c_1#20 <- c_1_lst, c_2#6 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#20)), !($proj_lane__0(c_2#6)))*{c_1#20 <- c_1_lst, c_2#6 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#28)))*{c#28 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#28)))*{c#28 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#32)*{c#32 <- c_lst})]
+  def $ivbinop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#32)*{c#32 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#22)), !($proj_lane__2(c_2#8)))*{c_1#22 <- c_1_lst, c_2#8 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#22)), !($proj_lane__0(c_2#8)))*{c_1#22 <- c_1_lst, c_2#8 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#31)))*{c#31 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#31)))*{c#31 <- c_lst}
+  def $ivbinop_{x0 : shape, x2 : vec_, x3 : vec_}(x0, def $f_, x2, x3) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivbinopsx_(v_shape : shape, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_vec_ : vec_, v_vec__0 : vec_) : vec_*
+def $ivbinopsx_(v_shape : shape, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_vec_ : vec_, v_vec__0 : vec_) : vec_*?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#35)*{c#35 <- c_lst})]
+  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#35)*{c#35 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#24)), !($proj_lane__2(c_2#10)))*{c_1#24 <- c_1_lst, c_2#10 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#24)), !($proj_lane__0(c_2#10)))*{c_1#24 <- c_1_lst, c_2#10 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#34)))*{c#34 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#34)))*{c#34 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#38)*{c#38 <- c_lst})]
+  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#38)*{c#38 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#26)), !($proj_lane__2(c_2#12)))*{c_1#26 <- c_1_lst, c_2#12 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#26)), !($proj_lane__0(c_2#12)))*{c_1#26 <- c_1_lst, c_2#12 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#37)))*{c#37 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#37)))*{c#37 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#41)*{c#41 <- c_lst})]
+  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#41)*{c#41 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#28)), !($proj_lane__2(c_2#14)))*{c_1#28 <- c_1_lst, c_2#14 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#28)), !($proj_lane__0(c_2#14)))*{c_1#28 <- c_1_lst, c_2#14 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#40)))*{c#40 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#40)))*{c#40 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, v_2) = [$inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#44)*{c#44 <- c_lst})]
+  def $ivbinopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, v_2) = ?([$inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#44)*{c#44 <- c_lst})])
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#30)), !($proj_lane__2(c_2#16)))*{c_1#30 <- c_1_lst, c_2#16 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#30)), !($proj_lane__0(c_2#16)))*{c_1#30 <- c_1_lst, c_2#16 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#43)))*{c#43 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#43)))*{c#43 <- c_lst}
+  def $ivbinopsx_{x0 : shape, x2 : sx, x3 : vec_, x4 : vec_}(x0, def $f_, x2, x3, x4) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivbinopsxnd_(v_shape : shape, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_vec_ : vec_, v_vec__0 : vec_) : vec_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, !($proj_lane__2(c#47)))*{c#47 <- c_lst#9})*{c_lst#9 <- c_lst_lst}
+  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, !($proj_lane__0(c#47)))*{c#47 <- c_lst#9})*{c_lst#9 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I32_Jnn, iter_0#101)*{iter_0#101 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#32)), !($proj_lane__2(c_2#18)))}*{c_1#32 <- c_1_lst, c_2#18 <- c_2_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I32_Jnn, iter_0#101)*{iter_0#101 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#32)), !($proj_lane__0(c_2#18)))}*{c_1#32 <- c_1_lst, c_2#18 <- c_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, !($proj_lane__2(c#46)))))*{c#46 <- c_lst#8}*{c_lst#8 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I32_Jnn), mk_lane__2_lane_(I32_Jnn, iter_0#102)))*{iter_0#102 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#33)), !($proj_lane__2(c_2#19)))}*{c_1#33 <- c_1_lst, c_2#19 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, !($proj_lane__0(c#46)))))*{c#46 <- c_lst#8}*{c_lst#8 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I32_Jnn), mk_lane__0_lane_(I32_Jnn, iter_0#102)))*{iter_0#102 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#33)), !($proj_lane__0(c_2#19)))}*{c_1#33 <- c_1_lst, c_2#19 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, !($proj_lane__2(c#50)))*{c#50 <- c_lst#12})*{c_lst#12 <- c_lst_lst}
+  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, !($proj_lane__0(c#50)))*{c#50 <- c_lst#12})*{c_lst#12 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I64_Jnn, iter_0#103)*{iter_0#103 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#35)), !($proj_lane__2(c_2#21)))}*{c_1#35 <- c_1_lst, c_2#21 <- c_2_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I64_Jnn, iter_0#103)*{iter_0#103 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#35)), !($proj_lane__0(c_2#21)))}*{c_1#35 <- c_1_lst, c_2#21 <- c_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, !($proj_lane__2(c#49)))))*{c#49 <- c_lst#11}*{c_lst#11 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I64_Jnn), mk_lane__2_lane_(I64_Jnn, iter_0#104)))*{iter_0#104 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#36)), !($proj_lane__2(c_2#22)))}*{c_1#36 <- c_1_lst, c_2#22 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, !($proj_lane__0(c#49)))))*{c#49 <- c_lst#11}*{c_lst#11 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I64_Jnn), mk_lane__0_lane_(I64_Jnn, iter_0#104)))*{iter_0#104 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#36)), !($proj_lane__0(c_2#22)))}*{c_1#36 <- c_1_lst, c_2#22 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, !($proj_lane__2(c#53)))*{c#53 <- c_lst#15})*{c_lst#15 <- c_lst_lst}
+  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, !($proj_lane__0(c#53)))*{c#53 <- c_lst#15})*{c_lst#15 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I8_Jnn, iter_0#105)*{iter_0#105 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#38)), !($proj_lane__2(c_2#24)))}*{c_1#38 <- c_1_lst, c_2#24 <- c_2_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I8_Jnn, iter_0#105)*{iter_0#105 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#38)), !($proj_lane__0(c_2#24)))}*{c_1#38 <- c_1_lst, c_2#24 <- c_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, !($proj_lane__2(c#52)))))*{c#52 <- c_lst#14}*{c_lst#14 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I8_Jnn), mk_lane__2_lane_(I8_Jnn, iter_0#106)))*{iter_0#106 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#39)), !($proj_lane__2(c_2#25)))}*{c_1#39 <- c_1_lst, c_2#25 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, !($proj_lane__0(c#52)))))*{c#52 <- c_lst#14}*{c_lst#14 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I8_Jnn), mk_lane__0_lane_(I8_Jnn, iter_0#106)))*{iter_0#106 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#39)), !($proj_lane__0(c_2#25)))}*{c_1#39 <- c_1_lst, c_2#25 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, !($proj_lane__2(c#56)))*{c#56 <- c_lst#18})*{c_lst#18 <- c_lst_lst}
+  def $ivbinopsxnd_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN*, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, !($proj_lane__0(c#56)))*{c#56 <- c_lst#18})*{c_lst#18 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I16_Jnn, iter_0#107)*{iter_0#107 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#41)), !($proj_lane__2(c_2#27)))}*{c_1#41 <- c_1_lst, c_2#27 <- c_2_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I16_Jnn, iter_0#107)*{iter_0#107 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#41)), !($proj_lane__0(c_2#27)))}*{c_1#41 <- c_1_lst, c_2#27 <- c_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, !($proj_lane__2(c#55)))))*{c#55 <- c_lst#17}*{c_lst#17 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I16_Jnn), mk_lane__2_lane_(I16_Jnn, iter_0#108)))*{iter_0#108 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#42)), !($proj_lane__2(c_2#28)))}*{c_1#42 <- c_1_lst, c_2#28 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, !($proj_lane__0(c#55)))))*{c#55 <- c_lst#17}*{c_lst#17 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I16_Jnn), mk_lane__0_lane_(I16_Jnn, iter_0#108)))*{iter_0#108 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#42)), !($proj_lane__0(c_2#28)))}*{c_1#42 <- c_1_lst, c_2#28 <- c_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fvbinop_(v_shape : shape, def $f_(v_N : N, v_fN : fN, v_fN : fN) : fN*, v_vec_ : vec_, v_vec__0 : vec_) : vec_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvbinop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), !($proj_lane__0(c#59)))*{c#59 <- c_lst#21})*{c_lst#21 <- c_lst_lst}
+  def $fvbinop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), mk_lane__1_lane_(F32_Fnn, !($proj_lane__1(c#59)))*{c#59 <- c_lst#21})*{c_lst#21 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_2)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, iter_0#109))*{iter_0#109 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#44)))), !($proj_num__1(!($proj_lane__0(c_2#30)))))}*{c_1#44 <- c_1_lst, c_2#30 <- c_2_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__1_lane_(F32_Fnn, iter_0#109)*{iter_0#109 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#44)), !($proj_lane__1(c_2#30)))}*{c_1#44 <- c_1_lst, c_2#30 <- c_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), !($proj_lane__0(c#58)))))*{c#58 <- c_lst#20}*{c_lst#20 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, iter_0#110))))*{iter_0#110 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#45)))), !($proj_num__1(!($proj_lane__0(c_2#31)))))}*{c_1#45 <- c_1_lst, c_2#31 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M)), mk_lane__1_lane_(F32_Fnn, !($proj_lane__1(c#58)))))*{c#58 <- c_lst#20}*{c_lst#20 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__1_lane_(F32_Fnn, iter_0#110)))*{iter_0#110 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#45)), !($proj_lane__1(c_2#31)))}*{c_1#45 <- c_1_lst, c_2#31 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvbinop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), !($proj_lane__0(c#62)))*{c#62 <- c_lst#24})*{c_lst#24 <- c_lst_lst}
+  def $fvbinop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), mk_lane__1_lane_(F64_Fnn, !($proj_lane__1(c#62)))*{c#62 <- c_lst#24})*{c_lst#24 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_2)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, iter_0#111))*{iter_0#111 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#47)))), !($proj_num__1(!($proj_lane__0(c_2#33)))))}*{c_1#47 <- c_1_lst, c_2#33 <- c_2_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__1_lane_(F64_Fnn, iter_0#111)*{iter_0#111 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#47)), !($proj_lane__1(c_2#33)))}*{c_1#47 <- c_1_lst, c_2#33 <- c_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), !($proj_lane__0(c#61)))))*{c#61 <- c_lst#23}*{c_lst#23 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, iter_0#112))))*{iter_0#112 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#48)))), !($proj_num__1(!($proj_lane__0(c_2#34)))))}*{c_1#48 <- c_1_lst, c_2#34 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M)), mk_lane__1_lane_(F64_Fnn, !($proj_lane__1(c#61)))))*{c#61 <- c_lst#23}*{c_lst#23 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__1_lane_(F64_Fnn, iter_0#112)))*{iter_0#112 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#48)), !($proj_lane__1(c_2#34)))}*{c_1#48 <- c_1_lst, c_2#34 <- c_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivternopnd_(v_shape : shape, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_vec_ : vec_, v_vec__0 : vec_, v_vec__1 : vec_) : vec_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, !($proj_lane__2(c#65)))*{c#65 <- c_lst#27})*{c_lst#27 <- c_lst_lst}
+  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, !($proj_lane__0(c#65)))*{c#65 <- c_lst#27})*{c_lst#27 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
     -- let{c_3_lst : lane_*} c_3_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_3)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I32_Jnn, iter_0#113)*{iter_0#113 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#50)), !($proj_lane__2(c_2#36)), !($proj_lane__2(c_3#2)))}*{c_1#50 <- c_1_lst, c_2#36 <- c_2_lst, c_3#2 <- c_3_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I32_Jnn, iter_0#113)*{iter_0#113 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#50)), !($proj_lane__0(c_2#36)), !($proj_lane__0(c_3#2)))}*{c_1#50 <- c_1_lst, c_2#36 <- c_2_lst, c_3#2 <- c_3_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, !($proj_lane__2(c#64)))))*{c#64 <- c_lst#26}*{c_lst#26 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I32_Jnn), mk_lane__2_lane_(I32_Jnn, iter_0#114)))*{iter_0#114 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#51)), !($proj_lane__2(c_2#37)), !($proj_lane__2(c_3#3)))}*{c_1#51 <- c_1_lst, c_2#37 <- c_2_lst, c_3#3 <- c_3_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, !($proj_lane__0(c#64)))))*{c#64 <- c_lst#26}*{c_lst#26 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I32_Jnn), mk_lane__0_lane_(I32_Jnn, iter_0#114)))*{iter_0#114 <- $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#51)), !($proj_lane__0(c_2#37)), !($proj_lane__0(c_3#3)))}*{c_1#51 <- c_1_lst, c_2#37 <- c_2_lst, c_3#3 <- c_3_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, !($proj_lane__2(c#68)))*{c#68 <- c_lst#30})*{c_lst#30 <- c_lst_lst}
+  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, !($proj_lane__0(c#68)))*{c#68 <- c_lst#30})*{c_lst#30 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
     -- let{c_3_lst : lane_*} c_3_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_3)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I64_Jnn, iter_0#115)*{iter_0#115 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#53)), !($proj_lane__2(c_2#39)), !($proj_lane__2(c_3#5)))}*{c_1#53 <- c_1_lst, c_2#39 <- c_2_lst, c_3#5 <- c_3_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I64_Jnn, iter_0#115)*{iter_0#115 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#53)), !($proj_lane__0(c_2#39)), !($proj_lane__0(c_3#5)))}*{c_1#53 <- c_1_lst, c_2#39 <- c_2_lst, c_3#5 <- c_3_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, !($proj_lane__2(c#67)))))*{c#67 <- c_lst#29}*{c_lst#29 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I64_Jnn), mk_lane__2_lane_(I64_Jnn, iter_0#116)))*{iter_0#116 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#54)), !($proj_lane__2(c_2#40)), !($proj_lane__2(c_3#6)))}*{c_1#54 <- c_1_lst, c_2#40 <- c_2_lst, c_3#6 <- c_3_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, !($proj_lane__0(c#67)))))*{c#67 <- c_lst#29}*{c_lst#29 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I64_Jnn), mk_lane__0_lane_(I64_Jnn, iter_0#116)))*{iter_0#116 <- $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#54)), !($proj_lane__0(c_2#40)), !($proj_lane__0(c_3#6)))}*{c_1#54 <- c_1_lst, c_2#40 <- c_2_lst, c_3#6 <- c_3_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, !($proj_lane__2(c#71)))*{c#71 <- c_lst#33})*{c_lst#33 <- c_lst_lst}
+  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, !($proj_lane__0(c#71)))*{c#71 <- c_lst#33})*{c_lst#33 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
     -- let{c_3_lst : lane_*} c_3_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_3)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I8_Jnn, iter_0#117)*{iter_0#117 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#56)), !($proj_lane__2(c_2#42)), !($proj_lane__2(c_3#8)))}*{c_1#56 <- c_1_lst, c_2#42 <- c_2_lst, c_3#8 <- c_3_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I8_Jnn, iter_0#117)*{iter_0#117 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#56)), !($proj_lane__0(c_2#42)), !($proj_lane__0(c_3#8)))}*{c_1#56 <- c_1_lst, c_2#42 <- c_2_lst, c_3#8 <- c_3_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, !($proj_lane__2(c#70)))))*{c#70 <- c_lst#32}*{c_lst#32 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I8_Jnn), mk_lane__2_lane_(I8_Jnn, iter_0#118)))*{iter_0#118 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#57)), !($proj_lane__2(c_2#43)), !($proj_lane__2(c_3#9)))}*{c_1#57 <- c_1_lst, c_2#43 <- c_2_lst, c_3#9 <- c_3_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, !($proj_lane__0(c#70)))))*{c#70 <- c_lst#32}*{c_lst#32 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I8_Jnn), mk_lane__0_lane_(I8_Jnn, iter_0#118)))*{iter_0#118 <- $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#57)), !($proj_lane__0(c_2#43)), !($proj_lane__0(c_3#9)))}*{c_1#57 <- c_1_lst, c_2#43 <- c_2_lst, c_3#9 <- c_3_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, !($proj_lane__2(c#74)))*{c#74 <- c_lst#36})*{c_lst#36 <- c_lst_lst}
+  def $ivternopnd_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN, v_iN : iN) : iN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, !($proj_lane__0(c#74)))*{c#74 <- c_lst#36})*{c_lst#36 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
     -- let{c_3_lst : lane_*} c_3_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_3)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__2_lane_(I16_Jnn, iter_0#119)*{iter_0#119 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#59)), !($proj_lane__2(c_2#45)), !($proj_lane__2(c_3#11)))}*{c_1#59 <- c_1_lst, c_2#45 <- c_2_lst, c_3#11 <- c_3_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_(I16_Jnn, iter_0#119)*{iter_0#119 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#59)), !($proj_lane__0(c_2#45)), !($proj_lane__0(c_3#11)))}*{c_1#59 <- c_1_lst, c_2#45 <- c_2_lst, c_3#11 <- c_3_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, !($proj_lane__2(c#73)))))*{c#73 <- c_lst#35}*{c_lst#35 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Jnn(I16_Jnn), mk_lane__2_lane_(I16_Jnn, iter_0#120)))*{iter_0#120 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#60)), !($proj_lane__2(c_2#46)), !($proj_lane__2(c_3#12)))}*{c_1#60 <- c_1_lst, c_2#46 <- c_2_lst, c_3#12 <- c_3_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, !($proj_lane__0(c#73)))))*{c#73 <- c_lst#35}*{c_lst#35 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Jnn(I16_Jnn), mk_lane__0_lane_(I16_Jnn, iter_0#120)))*{iter_0#120 <- $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#60)), !($proj_lane__0(c_2#46)), !($proj_lane__0(c_3#12)))}*{c_1#60 <- c_1_lst, c_2#46 <- c_2_lst, c_3#12 <- c_3_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fvternop_(v_shape : shape, def $f_(v_N : N, v_fN : fN, v_fN : fN, v_fN : fN) : fN*, v_vec_ : vec_, v_vec__0 : vec_, v_vec__1 : vec_) : vec_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvternop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), !($proj_lane__0(c#77)))*{c#77 <- c_lst#39})*{c_lst#39 <- c_lst_lst}
+  def $fvternop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), mk_lane__1_lane_(F32_Fnn, !($proj_lane__1(c#77)))*{c#77 <- c_lst#39})*{c_lst#39 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_2)
     -- let{c_3_lst : lane_*} c_3_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_3)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, iter_0#121))*{iter_0#121 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#62)))), !($proj_num__1(!($proj_lane__0(c_2#48)))), !($proj_num__1(!($proj_lane__0(c_3#14)))))}*{c_1#62 <- c_1_lst, c_2#48 <- c_2_lst, c_3#14 <- c_3_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__1_lane_(F32_Fnn, iter_0#121)*{iter_0#121 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#62)), !($proj_lane__1(c_2#48)), !($proj_lane__1(c_3#14)))}*{c_1#62 <- c_1_lst, c_2#48 <- c_2_lst, c_3#14 <- c_3_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), !($proj_lane__0(c#76)))))*{c#76 <- c_lst#38}*{c_lst#38 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, iter_0#122))))*{iter_0#122 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#63)))), !($proj_num__1(!($proj_lane__0(c_2#49)))), !($proj_num__1(!($proj_lane__0(c_3#15)))))}*{c_1#63 <- c_1_lst, c_2#49 <- c_2_lst, c_3#15 <- c_3_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M)), mk_lane__1_lane_(F32_Fnn, !($proj_lane__1(c#76)))))*{c#76 <- c_lst#38}*{c_lst#38 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Fnn(F32_Fnn), mk_lane__1_lane_(F32_Fnn, iter_0#122)))*{iter_0#122 <- $f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#63)), !($proj_lane__1(c_2#49)), !($proj_lane__1(c_3#15)))}*{c_1#63 <- c_1_lst, c_2#49 <- c_2_lst, c_3#15 <- c_3_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvternop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), !($proj_lane__0(c#80)))*{c#80 <- c_lst#42})*{c_lst#42 <- c_lst_lst}
+  def $fvternop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN, v_fN : fN) : fN*, v_1 : uN, v_2 : uN, v_3 : uN}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1, v_2, v_3) = $inv_lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), mk_lane__1_lane_(F64_Fnn, !($proj_lane__1(c#80)))*{c#80 <- c_lst#42})*{c_lst#42 <- c_lst_lst}
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_2)
     -- let{c_3_lst : lane_*} c_3_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_3)
-    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, iter_0#123))*{iter_0#123 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#65)))), !($proj_num__1(!($proj_lane__0(c_2#51)))), !($proj_num__1(!($proj_lane__0(c_3#17)))))}*{c_1#65 <- c_1_lst, c_2#51 <- c_2_lst, c_3#17 <- c_3_lst})
+    -- let{c_lst_lst : lane_**} c_lst_lst = $setproduct_(syntax lane_, mk_lane__1_lane_(F64_Fnn, iter_0#123)*{iter_0#123 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#65)), !($proj_lane__1(c_2#51)), !($proj_lane__1(c_3#17)))}*{c_1#65 <- c_1_lst, c_2#51 <- c_2_lst, c_3#17 <- c_3_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), !($proj_lane__0(c#79)))))*{c#79 <- c_lst#41}*{c_lst#41 <- c_lst_lst}
-    -- (wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, iter_0#124))))*{iter_0#124 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#66)))), !($proj_num__1(!($proj_lane__0(c_2#52)))), !($proj_num__1(!($proj_lane__0(c_3#18)))))}*{c_1#66 <- c_1_lst, c_2#52 <- c_2_lst, c_3#18 <- c_3_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M)), mk_lane__1_lane_(F64_Fnn, !($proj_lane__1(c#79)))))*{c#79 <- c_lst#41}*{c_lst#41 <- c_lst_lst}
+    -- (wf_lane_: `%%`($lanetype_Fnn(F64_Fnn), mk_lane__1_lane_(F64_Fnn, iter_0#124)))*{iter_0#124 <- $f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#66)), !($proj_lane__1(c_2#52)), !($proj_lane__1(c_3#18)))}*{c_1#66 <- c_1_lst, c_2#52 <- c_2_lst, c_3#18 <- c_3_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivrelop_(v_shape : shape, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_vec_ : vec_, v_vec__0 : vec_) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#83)*{c#83 <- c_lst})
+  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#83)*{c#83 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#68)), !($proj_lane__2(c_2#54)))).0,))*{c_1#68 <- c_1_lst, c_2#54 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#68)), !($proj_lane__0(c_2#54)))).0,))*{c_1#68 <- c_1_lst, c_2#54 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#82)))*{c#82 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#69)), !($proj_lane__2(c_2#55)))).0,)))*{c_1#69 <- c_1_lst, c_2#55 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#82)))*{c#82 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#69)), !($proj_lane__0(c_2#55)))).0,)))*{c_1#69 <- c_1_lst, c_2#55 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#86)*{c#86 <- c_lst})
+  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#86)*{c#86 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#71)), !($proj_lane__2(c_2#57)))).0,))*{c_1#71 <- c_1_lst, c_2#57 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#71)), !($proj_lane__0(c_2#57)))).0,))*{c_1#71 <- c_1_lst, c_2#57 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#85)))*{c#85 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#72)), !($proj_lane__2(c_2#58)))).0,)))*{c_1#72 <- c_1_lst, c_2#58 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#85)))*{c#85 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#72)), !($proj_lane__0(c_2#58)))).0,)))*{c_1#72 <- c_1_lst, c_2#58 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#89)*{c#89 <- c_lst})
+  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#89)*{c#89 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#74)), !($proj_lane__2(c_2#60)))).0,))*{c_1#74 <- c_1_lst, c_2#60 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#74)), !($proj_lane__0(c_2#60)))).0,))*{c_1#74 <- c_1_lst, c_2#60 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#88)))*{c#88 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#75)), !($proj_lane__2(c_2#61)))).0,)))*{c_1#75 <- c_1_lst, c_2#61 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#88)))*{c#88 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#75)), !($proj_lane__0(c_2#61)))).0,)))*{c_1#75 <- c_1_lst, c_2#61 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#92)*{c#92 <- c_lst})
+  def $ivrelop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : u32, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#92)*{c#92 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#77)), !($proj_lane__2(c_2#63)))).0,))*{c_1#77 <- c_1_lst, c_2#63 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#77)), !($proj_lane__0(c_2#63)))).0,))*{c_1#77 <- c_1_lst, c_2#63 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#91)))*{c#91 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#78)), !($proj_lane__2(c_2#64)))).0,)))*{c_1#78 <- c_1_lst, c_2#64 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#91)))*{c#91 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#78)), !($proj_lane__0(c_2#64)))).0,)))*{c_1#78 <- c_1_lst, c_2#64 <- c_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivrelopsx_(v_shape : shape, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_vec_ : vec_, v_vec__0 : vec_) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#95)*{c#95 <- c_lst})
+  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#95)*{c#95 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#80)), !($proj_lane__2(c_2#66)))).0,))*{c_1#80 <- c_1_lst, c_2#66 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#80)), !($proj_lane__0(c_2#66)))).0,))*{c_1#80 <- c_1_lst, c_2#66 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#94)))*{c#94 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#81)), !($proj_lane__2(c_2#67)))).0,)))*{c_1#81 <- c_1_lst, c_2#67 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#94)))*{c#94 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#81)), !($proj_lane__0(c_2#67)))).0,)))*{c_1#81 <- c_1_lst, c_2#67 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#98)*{c#98 <- c_lst})
+  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#98)*{c#98 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#83)), !($proj_lane__2(c_2#69)))).0,))*{c_1#83 <- c_1_lst, c_2#69 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#83)), !($proj_lane__0(c_2#69)))).0,))*{c_1#83 <- c_1_lst, c_2#69 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#97)))*{c#97 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#84)), !($proj_lane__2(c_2#70)))).0,)))*{c_1#84 <- c_1_lst, c_2#70 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#97)))*{c#97 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#84)), !($proj_lane__0(c_2#70)))).0,)))*{c_1#84 <- c_1_lst, c_2#70 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#101)*{c#101 <- c_lst})
+  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#101)*{c#101 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#86)), !($proj_lane__2(c_2#72)))).0,))*{c_1#86 <- c_1_lst, c_2#72 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#86)), !($proj_lane__0(c_2#72)))).0,))*{c_1#86 <- c_1_lst, c_2#72 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#100)))*{c#100 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#87)), !($proj_lane__2(c_2#73)))).0,)))*{c_1#87 <- c_1_lst, c_2#73 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#100)))*{c#100 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#87)), !($proj_lane__0(c_2#73)))).0,)))*{c_1#87 <- c_1_lst, c_2#73 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#104)*{c#104 <- c_lst})
+  def $ivrelopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : u32, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#104)*{c#104 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#89)), !($proj_lane__2(c_2#75)))).0,))*{c_1#89 <- c_1_lst, c_2#75 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, `%`_iN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#89)), !($proj_lane__0(c_2#75)))).0,))*{c_1#89 <- c_1_lst, c_2#75 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#103)))*{c#103 <- c_lst}
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#90)), !($proj_lane__2(c_2#76)))).0,)))*{c_1#90 <- c_1_lst, c_2#76 <- c_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#103)))*{c#103 <- c_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#90)), !($proj_lane__0(c_2#76)))).0,)))*{c_1#90 <- c_1_lst, c_2#76 <- c_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fvrelop_(v_shape : shape, def $f_(v_N : N, v_fN : fN, v_fN : fN) : u32, v_vec_ : vec_, v_vec__0 : vec_) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvrelop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : u32, v_1 : uN, v_2 : uN, v_Inn : addrtype}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_addrtype(v_Inn), v_M), mk_lane__0_lane_($numtype_addrtype(v_Inn), mk_num__0_num_(v_Inn, `%`_uN($proj_uN_0(c#107).0,)))*{c#107 <- c_lst})
+  def $fvrelop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : u32, v_1 : uN, v_2 : uN, v_Inn : addrtype}(`%X%`_shape(F32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_addrtype(v_Inn), v_M), mk_lane__0_lane_($Jnn_addrtype(v_Inn), `%`_uN($proj_uN_0(c#107).0,))*{c#107 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $sizenn($numtype_Fnn(F32_Fnn)), S_sx, `%`_iN($proj_uN_0($f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#92)))), !($proj_num__1(!($proj_lane__0(c_2#78)))))).0,))*{c_1#92 <- c_1_lst, c_2#78 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $sizenn($numtype_Fnn(F32_Fnn)), S_sx, `%`_iN($proj_uN_0($f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#92)), !($proj_lane__1(c_2#78)))).0,))*{c_1#92 <- c_1_lst, c_2#78 <- c_2_lst}
     -- if ($isize(v_Inn) = $fsize(F32_Fnn))
     -- wf_shape: `%`(`%X%`_shape($lanetype_addrtype(v_Inn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(v_Inn), v_M)), mk_lane__0_lane_($numtype_addrtype(v_Inn), mk_num__0_num_(v_Inn, `%`_uN($proj_uN_0(c#106).0,)))))*{c#106 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(v_Inn), v_M)), mk_lane__0_lane_($Jnn_addrtype(v_Inn), `%`_uN($proj_uN_0(c#106).0,))))*{c#106 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F32_Fnn), v_M),)
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#93)))), !($proj_num__1(!($proj_lane__0(c_2#79)))))).0,)))*{c_1#93 <- c_1_lst, c_2#79 <- c_2_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($sizenn($numtype_Fnn(F32_Fnn)), !($proj_lane__1(c_1#93)), !($proj_lane__1(c_2#79)))).0,)))*{c_1#93 <- c_1_lst, c_2#79 <- c_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fvrelop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : u32, v_1 : uN, v_2 : uN, v_Inn : addrtype}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_addrtype(v_Inn), v_M), mk_lane__0_lane_($numtype_addrtype(v_Inn), mk_num__0_num_(v_Inn, `%`_uN($proj_uN_0(c#110).0,)))*{c#110 <- c_lst})
+  def $fvrelop_{v_M : dim, def $f_(v_N : N, v_fN : fN, v_fN : fN) : u32, v_1 : uN, v_2 : uN, v_Inn : addrtype}(`%X%`_shape(F64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_addrtype(v_Inn), v_M), mk_lane__0_lane_($Jnn_addrtype(v_Inn), `%`_uN($proj_uN_0(c#110).0,))*{c#110 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $extend__(1, $sizenn($numtype_Fnn(F64_Fnn)), S_sx, `%`_iN($proj_uN_0($f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#95)))), !($proj_num__1(!($proj_lane__0(c_2#81)))))).0,))*{c_1#95 <- c_1_lst, c_2#81 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $extend__(1, $sizenn($numtype_Fnn(F64_Fnn)), S_sx, `%`_iN($proj_uN_0($f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#95)), !($proj_lane__1(c_2#81)))).0,))*{c_1#95 <- c_1_lst, c_2#81 <- c_2_lst}
     -- if ($isize(v_Inn) = $fsize(F64_Fnn))
     -- wf_shape: `%`(`%X%`_shape($lanetype_addrtype(v_Inn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(v_Inn), v_M)), mk_lane__0_lane_($numtype_addrtype(v_Inn), mk_num__0_num_(v_Inn, `%`_uN($proj_uN_0(c#109).0,)))))*{c#109 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(v_Inn), v_M)), mk_lane__0_lane_($Jnn_addrtype(v_Inn), `%`_uN($proj_uN_0(c#109).0,))))*{c#109 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M),)
-    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_num__1(!($proj_lane__0(c_1#96)))), !($proj_num__1(!($proj_lane__0(c_2#82)))))).0,)))*{c_1#96 <- c_1_lst, c_2#82 <- c_2_lst}
+    -- (wf_uN: `%%`(1, `%`_uN($proj_uN_0($f_($sizenn($numtype_Fnn(F64_Fnn)), !($proj_lane__1(c_1#96)), !($proj_lane__1(c_2#82)))).0,)))*{c_1#96 <- c_1_lst, c_2#82 <- c_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivshiftop_(v_shape : shape, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_vec_ : vec_, v_u32 : u32) : vec_
+def $ivshiftop_(v_shape : shape, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_vec_ : vec_, v_u32 : u32) : vec_?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#113)*{c#113 <- c_lst})
+  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#113)*{c#113 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#98)), `%`_iN($proj_uN_0(i).0,))*{c_1#98 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#98)), `%`_iN($proj_uN_0(i).0,))*{c_1#98 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#112)))*{c#112 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#112)))*{c#112 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I32_Jnn)), `%`_uN($proj_uN_0(i).0,))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#116)*{c#116 <- c_lst})
+  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#116)*{c#116 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#100)), `%`_iN($proj_uN_0(i).0,))*{c_1#100 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#100)), `%`_iN($proj_uN_0(i).0,))*{c_1#100 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#115)))*{c#115 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#115)))*{c#115 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I64_Jnn)), `%`_uN($proj_uN_0(i).0,))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#119)*{c#119 <- c_lst})
+  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#119)*{c#119 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#102)), `%`_iN($proj_uN_0(i).0,))*{c_1#102 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#102)), `%`_iN($proj_uN_0(i).0,))*{c_1#102 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#118)))*{c#118 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#118)))*{c#118 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I8_Jnn)), `%`_uN($proj_uN_0(i).0,))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#122)*{c#122 <- c_lst})
+  def $ivshiftop_{v_M : dim, def $f_(v_N : N, v_iN : iN, v_iN : iN) : iN, v_1 : uN, i : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#122)*{c#122 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#104)), `%`_iN($proj_uN_0(i).0,))*{c_1#104 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#104)), `%`_iN($proj_uN_0(i).0,))*{c_1#104 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#121)))*{c#121 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#121)))*{c#121 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I16_Jnn)), `%`_uN($proj_uN_0(i).0,))
+  def $ivshiftop_{x0 : shape, x2 : vec_, x3 : u32}(x0, def $f_, x2, x3) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivshiftopsx_(v_shape : shape, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_vec_ : vec_, v_u32 : u32) : vec_
+def $ivshiftopsx_(v_shape : shape, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_vec_ : vec_, v_u32 : u32) : vec_?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#125)*{c#125 <- c_lst})
+  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_sx, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#125)*{c#125 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#106)), `%`_iN($proj_uN_0(i).0,))*{c_1#106 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#106)), `%`_iN($proj_uN_0(i).0,))*{c_1#106 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#124)))*{c#124 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#124)))*{c#124 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I32_Jnn)), `%`_uN($proj_uN_0(i).0,))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#128)*{c#128 <- c_lst})
+  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_sx, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#128)*{c#128 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#108)), `%`_iN($proj_uN_0(i).0,))*{c_1#108 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#108)), `%`_iN($proj_uN_0(i).0,))*{c_1#108 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#127)))*{c#127 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#127)))*{c#127 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I64_Jnn)), `%`_uN($proj_uN_0(i).0,))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#131)*{c#131 <- c_lst})
+  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_sx, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#131)*{c#131 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#110)), `%`_iN($proj_uN_0(i).0,))*{c_1#110 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#110)), `%`_iN($proj_uN_0(i).0,))*{c_1#110 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#130)))*{c#130 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#130)))*{c#130 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I8_Jnn)), `%`_uN($proj_uN_0(i).0,))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, i) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#134)*{c#134 <- c_lst})
+  def $ivshiftopsx_{v_M : dim, def $f_(v_N : N, v_sx : sx, v_iN : iN, v_iN : iN) : iN, v_sx : sx, v_1 : uN, i : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_sx, v_1, i) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#134)*{c#134 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#112)), `%`_iN($proj_uN_0(i).0,))*{c_1#112 <- c_1_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#112)), `%`_iN($proj_uN_0(i).0,))*{c_1#112 <- c_1_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#133)))*{c#133 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#133)))*{c#133 <- c_lst}
     -- wf_uN: `%%`($lsize($lanetype_Jnn(I16_Jnn)), `%`_uN($proj_uN_0(i).0,))
+  def $ivshiftopsx_{x0 : shape, x2 : sx, x3 : vec_, x4 : u32}(x0, def $f_, x2, x3, x4) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivbitmaskop_(v_shape : shape, v_vec_ : vec_) : u32
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $ivbitmaskop_{v_M : dim, v_1 : uN, c : uN}(`%X%`_shape(I32_lanetype, v_M), v_1) = $irev_(32, c)
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
-    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, !($proj_lane__2(c_1#114)), `%`_iN(0,))).0,)*{c_1#114 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
+    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, !($proj_lane__0(c_1#114)), `%`_iN(0,))).0,)*{c_1#114 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
     -- wf_uN: `%%`(32, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, !($proj_lane__2(c_1#115)), `%`_iN(0,))).0,),))*{c_1#115 <- c_1_lst}
+    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I32_Jnn)), S_sx, !($proj_lane__0(c_1#115)), `%`_iN(0,))).0,),))*{c_1#115 <- c_1_lst}
     -- wf_bit: `%`(`%`_bit(0,),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $ivbitmaskop_{v_M : dim, v_1 : uN, c : uN}(`%X%`_shape(I64_lanetype, v_M), v_1) = $irev_(32, c)
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
-    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, !($proj_lane__2(c_1#117)), `%`_iN(0,))).0,)*{c_1#117 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
+    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, !($proj_lane__0(c_1#117)), `%`_iN(0,))).0,)*{c_1#117 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
     -- wf_uN: `%%`(32, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, !($proj_lane__2(c_1#118)), `%`_iN(0,))).0,),))*{c_1#118 <- c_1_lst}
+    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I64_Jnn)), S_sx, !($proj_lane__0(c_1#118)), `%`_iN(0,))).0,),))*{c_1#118 <- c_1_lst}
     -- wf_bit: `%`(`%`_bit(0,),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $ivbitmaskop_{v_M : dim, v_1 : uN, c : uN}(`%X%`_shape(I8_lanetype, v_M), v_1) = $irev_(32, c)
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
-    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, !($proj_lane__2(c_1#120)), `%`_iN(0,))).0,)*{c_1#120 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
+    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, !($proj_lane__0(c_1#120)), `%`_iN(0,))).0,)*{c_1#120 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
     -- wf_uN: `%%`(32, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, !($proj_lane__2(c_1#121)), `%`_iN(0,))).0,),))*{c_1#121 <- c_1_lst}
+    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I8_Jnn)), S_sx, !($proj_lane__0(c_1#121)), `%`_iN(0,))).0,),))*{c_1#121 <- c_1_lst}
     -- wf_bit: `%`(`%`_bit(0,),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $ivbitmaskop_{v_M : dim, v_1 : uN, c : uN}(`%X%`_shape(I16_lanetype, v_M), v_1) = $irev_(32, c)
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
-    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, !($proj_lane__2(c_1#123)), `%`_iN(0,))).0,)*{c_1#123 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
+    -- if ($ibits_(32, c) = `%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, !($proj_lane__0(c_1#123)), `%`_iN(0,))).0,)*{c_1#123 <- c_1_lst} ++ `%`_bit(0,)^(((32 : nat <:> int) - ($proj_dim_0(v_M).0 : nat <:> int)) : int <:> nat){})
     -- wf_uN: `%%`(32, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, !($proj_lane__2(c_1#124)), `%`_iN(0,))).0,),))*{c_1#124 <- c_1_lst}
+    -- (wf_bit: `%`(`%`_bit($proj_uN_0($ilt_($lsizenn($lanetype_Jnn(I16_Jnn)), S_sx, !($proj_lane__0(c_1#124)), `%`_iN(0,))).0,),))*{c_1#124 <- c_1_lst}
     -- wf_bit: `%`(`%`_bit(0,),)
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivswizzlop_(v_shape : shape, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_vec_ : vec_, v_vec__0 : vec_) : vec_
+def $ivswizzlop_(v_shape : shape, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_vec_ : vec_, v_vec__0 : vec_) : vec_?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__2_lane_(I32_Jnn, c#137)*{c#137 <- c_lst})
+  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), def $f_, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), mk_lane__0_lane_(I32_Jnn, c#137)*{c#137 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__2(c_1#126))*{c_1#126 <- c_1_lst}, !($proj_lane__2(c_2#84)))*{c_2#84 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I32_Jnn)), !($proj_lane__0(c_1#126))*{c_1#126 <- c_1_lst}, !($proj_lane__0(c_2#84)))*{c_2#84 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__2_lane_(I32_Jnn, c#136)))*{c#136 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M)), mk_lane__0_lane_(I32_Jnn, c#136)))*{c#136 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__2_lane_(I64_Jnn, c#140)*{c#140 <- c_lst})
+  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), def $f_, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), mk_lane__0_lane_(I64_Jnn, c#140)*{c#140 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__2(c_1#128))*{c_1#128 <- c_1_lst}, !($proj_lane__2(c_2#86)))*{c_2#86 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I64_Jnn)), !($proj_lane__0(c_1#128))*{c_1#128 <- c_1_lst}, !($proj_lane__0(c_2#86)))*{c_2#86 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__2_lane_(I64_Jnn, c#139)))*{c#139 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M)), mk_lane__0_lane_(I64_Jnn, c#139)))*{c#139 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__2_lane_(I8_Jnn, c#143)*{c#143 <- c_lst})
+  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), def $f_, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), mk_lane__0_lane_(I8_Jnn, c#143)*{c#143 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__2(c_1#130))*{c_1#130 <- c_1_lst}, !($proj_lane__2(c_2#88)))*{c_2#88 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I8_Jnn)), !($proj_lane__0(c_1#130))*{c_1#130 <- c_1_lst}, !($proj_lane__0(c_2#88)))*{c_2#88 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__2_lane_(I8_Jnn, c#142)))*{c#142 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M)), mk_lane__0_lane_(I8_Jnn, c#142)))*{c#142 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__2_lane_(I16_Jnn, c#146)*{c#146 <- c_lst})
+  def $ivswizzlop_{v_M : dim, def $f_(v_N : N, iN*, v_iN : iN) : iN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), def $f_, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), mk_lane__0_lane_(I16_Jnn, c#146)*{c#146 <- c_lst}))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__2(c_1#132))*{c_1#132 <- c_1_lst}, !($proj_lane__2(c_2#90)))*{c_2#90 <- c_2_lst}
+    -- let{c_lst : iN*} c_lst = $f_($lsizenn($lanetype_Jnn(I16_Jnn)), !($proj_lane__0(c_1#132))*{c_1#132 <- c_1_lst}, !($proj_lane__0(c_2#90)))*{c_2#90 <- c_2_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__2_lane_(I16_Jnn, c#145)))*{c#145 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M)), mk_lane__0_lane_(I16_Jnn, c#145)))*{c#145 <- c_lst}
+  def $ivswizzlop_{x0 : shape, x2 : vec_, x3 : vec_}(x0, def $f_, x2, x3) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $ivshufflop_(v_shape : shape, var_0 : laneidx*, v_vec_ : vec_, v_vec__0 : vec_) : vec_
+def $ivshufflop_(v_shape : shape, var_0 : laneidx*, v_vec_ : vec_, v_vec__0 : vec_) : vec_?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), i_lst, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), c_lst)
+  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), i_lst, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), c_lst))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), v_2)
-    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#93311).0]*{i#93311 <- i_lst}
+    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#94201).0]*{i#94201 <- i_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), i_lst, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), c_lst)
+  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), i_lst, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), c_lst))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), v_2)
-    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#93314).0]*{i#93314 <- i_lst}
+    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#94204).0]*{i#94204 <- i_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), i_lst, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), c_lst)
+  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), i_lst, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), c_lst))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), v_2)
-    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#93317).0]*{i#93317 <- i_lst}
+    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#94207).0]*{i#94207 <- i_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), i_lst, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), c_lst)
+  def $ivshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), i_lst, v_1, v_2) = ?($inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), c_lst))
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), v_2)
-    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#93320).0]*{i#93320 <- i_lst}
+    -- let{c_lst : lane_*} c_lst = c_1_lst ++ c_2_lst[$proj_uN_0(i#94210).0]*{i#94210 <- i_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
+  def $ivshufflop_{x0 : shape, x1 : laneidx*, x2 : vec_, x3 : vec_}(x0, x1, x2, x3) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $vvunop_(v_vectype : vectype, v_vvunop : vvunop, v_vec_ : vec_) : vec_*
@@ -9639,151 +9627,151 @@ def $fun_vunop_(v_shape : shape, v_vunop_ : vunop_, v_vec_ : vec_) : vec_*
   def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(F64_lanetype, v_M), mk_vunop__1_vunop_(F64_Fnn, v_M, NEAREST_vunop_Fnn_M), v) = $fvunop_(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M), def $fnearest_, v)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Fnn(F64_Fnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vunop__0_vunop_(I32_Jnn, v_M, ABS_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iabs_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vunop__0_vunop_(I32_Jnn, v_M, ABS_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iabs_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vunop__0_vunop_(I64_Jnn, v_M, ABS_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iabs_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vunop__0_vunop_(I64_Jnn, v_M, ABS_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iabs_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vunop__0_vunop_(I8_Jnn, v_M, ABS_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iabs_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vunop__0_vunop_(I8_Jnn, v_M, ABS_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iabs_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vunop__0_vunop_(I16_Jnn, v_M, ABS_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iabs_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vunop__0_vunop_(I16_Jnn, v_M, ABS_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iabs_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vunop__0_vunop_(I32_Jnn, v_M, NEG_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ineg_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vunop__0_vunop_(I32_Jnn, v_M, NEG_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ineg_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vunop__0_vunop_(I64_Jnn, v_M, NEG_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ineg_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vunop__0_vunop_(I64_Jnn, v_M, NEG_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ineg_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vunop__0_vunop_(I8_Jnn, v_M, NEG_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ineg_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vunop__0_vunop_(I8_Jnn, v_M, NEG_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ineg_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vunop__0_vunop_(I16_Jnn, v_M, NEG_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ineg_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vunop__0_vunop_(I16_Jnn, v_M, NEG_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ineg_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vunop__0_vunop_(I32_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ipopcnt_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vunop__0_vunop_(I32_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ipopcnt_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vunop__0_vunop_(I64_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ipopcnt_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vunop__0_vunop_(I64_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ipopcnt_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vunop__0_vunop_(I8_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ipopcnt_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vunop__0_vunop_(I8_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ipopcnt_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vunop__0_vunop_(I16_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = $ivunop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ipopcnt_, v)
+  def $fun_vunop_{v_M : dim, v : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vunop__0_vunop_(I16_Jnn, v_M, POPCNT_vunop_Jnn_M), v) = !($ivunop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ipopcnt_, v))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fun_vbinop_(v_shape : shape, v_vbinop_ : vbinop_, v_vec_ : vec_, v_vec__0 : vec_) : vec_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iadd_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iadd_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iadd_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iadd_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iadd_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iadd_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iadd_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, ADD_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iadd_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $isub_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $isub_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $isub_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $isub_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $isub_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $isub_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $isub_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, SUB_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $isub_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $imul_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $imul_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $imul_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $imul_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $imul_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $imul_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = $ivbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $imul_, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, MUL_vbinop_Jnn_M), v_1, v_2) = !($ivbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $imul_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, ADD_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iadd_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, SUB_SAT_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $isub_sat_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $imin_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $imin_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $imin_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $imin_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $imin_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $imin_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $imin_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, MIN_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $imin_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $imax_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $imax_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $imax_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $imax_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $imax_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $imax_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $imax_, v_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, MAX_vbinop_Jnn_M(v_sx)), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $imax_, v_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, AVGRU_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iavgr_, U_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, v_M), mk_vbinop__0_vbinop_(I64_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, v_M), mk_vbinop__0_vbinop_(I8_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = $ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2)
+  def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, v_M), mk_vbinop__0_vbinop_(I16_Jnn, v_M, Q15MULR_SATS_vbinop_Jnn_M), v_1, v_2) = !($ivbinopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $iq15mulr_sat_, S_sx, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vbinop_{v_M : dim, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, v_M), mk_vbinop__0_vbinop_(I32_Jnn, v_M, RELAXED_Q15MULRS_vbinop_Jnn_M), v_1, v_2) = $ivbinopsxnd_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $irelaxed_q15mulr_, S_sx, v_1, v_2)
@@ -9999,293 +9987,165 @@ def $fun_vrelop_(v_shape : shape, v_vrelop_ : vrelop_, v_vec_ : vec_, v_vec__0 :
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $lcvtop__(shape_1 : shape, shape_2 : shape, v_vcvtop__ : vcvtop__, v_lane_ : lane_) : lane_*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I32_Jnn, c_1)) = [mk_lane__2_lane_(I32_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I32_Jnn, c_1)) = [mk_lane__0_lane_(I32_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I64_Jnn, c_1)) = [mk_lane__2_lane_(I32_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I64_Jnn, c_1)) = [mk_lane__0_lane_(I32_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I8_Jnn, c_1)) = [mk_lane__2_lane_(I32_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I8_Jnn, c_1)) = [mk_lane__0_lane_(I32_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I16_Jnn, c_1)) = [mk_lane__2_lane_(I32_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I32_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I16_Jnn, c_1)) = [mk_lane__0_lane_(I32_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I32_Jnn, c_1)) = [mk_lane__2_lane_(I64_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I32_Jnn, c_1)) = [mk_lane__0_lane_(I64_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I64_Jnn, c_1)) = [mk_lane__2_lane_(I64_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I64_Jnn, c_1)) = [mk_lane__0_lane_(I64_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I8_Jnn, c_1)) = [mk_lane__2_lane_(I64_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I8_Jnn, c_1)) = [mk_lane__0_lane_(I64_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I16_Jnn, c_1)) = [mk_lane__2_lane_(I64_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I64_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I16_Jnn, c_1)) = [mk_lane__0_lane_(I64_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I32_Jnn, c_1)) = [mk_lane__2_lane_(I8_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I32_Jnn, c_1)) = [mk_lane__0_lane_(I8_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I64_Jnn, c_1)) = [mk_lane__2_lane_(I8_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I64_Jnn, c_1)) = [mk_lane__0_lane_(I8_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I8_Jnn, c_1)) = [mk_lane__2_lane_(I8_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I8_Jnn, c_1)) = [mk_lane__0_lane_(I8_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I16_Jnn, c_1)) = [mk_lane__2_lane_(I8_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I8_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I16_Jnn, c_1)) = [mk_lane__0_lane_(I8_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I32_Jnn, c_1)) = [mk_lane__2_lane_(I16_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I32_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I32_Jnn, c_1)) = [mk_lane__0_lane_(I16_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I64_Jnn, c_1)) = [mk_lane__2_lane_(I16_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I64_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I64_Jnn, c_1)) = [mk_lane__0_lane_(I16_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I8_Jnn, c_1)) = [mk_lane__2_lane_(I16_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I8_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I8_Jnn, c_1)) = [mk_lane__0_lane_(I16_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__2_lane_(I16_Jnn, c_1)) = [mk_lane__2_lane_(I16_Jnn, c)]
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_half : half, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), mk_vcvtop___0_vcvtop__(I16_Jnn, M_1, I16_Jnn, M_2, EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(v_half, v_sx)), mk_lane__0_lane_(I16_Jnn, c_1)) = [mk_lane__0_lane_(I16_Jnn, c)]
     -- let{c : iN} c = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I32_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I32_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I32_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I32_Jnn, c_1)) = [mk_lane__1_lane_(F32_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I64_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I64_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I64_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I64_Jnn, c_1)) = [mk_lane__1_lane_(F32_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I8_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I8_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I8_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I8_Jnn, c_1)) = [mk_lane__1_lane_(F32_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I16_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I16_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___1_vcvtop__(I16_Jnn, M_1, F32_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I16_Jnn, c_1)) = [mk_lane__1_lane_(F32_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I32_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I32_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I32_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I32_Jnn, c_1)) = [mk_lane__1_lane_(F64_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I64_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I64_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I64_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I64_Jnn, c_1)) = [mk_lane__1_lane_(F64_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I8_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I8_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I8_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I8_Jnn, c_1)) = [mk_lane__1_lane_(F64_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I16_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__2_lane_(I16_Jnn, c_1)) = [mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c))]
+  def $lcvtop__{M_1 : dim, M_2 : dim, half_opt : half?, v_sx : sx, c_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___1_vcvtop__(I16_Jnn, M_1, F64_Fnn, M_2, CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(half_opt, v_sx)), mk_lane__0_lane_(I16_Jnn, c_1)) = [mk_lane__1_lane_(F64_Fnn, c)]
     -- let{c : fN} c = $convert__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), v_sx, c_1)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#157))?{c#157 <- c_opt})
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F32_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#157)?{c#157 <- c_opt})
     -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#156))))?{c#156 <- c_opt}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#156)))?{c#156 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#160))?{c#160 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#159))))?{c#159 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#163))?{c#163 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#162))))?{c#162 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#166))?{c#166 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#165))))?{c#165 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#169))?{c#169 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#168))))?{c#168 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#172))?{c#172 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#171))))?{c#171 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#175))?{c#175 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#174))))?{c#174 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#178))?{c#178 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#177))))?{c#177 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#181))?{c#181 <- c_opt})
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F64_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#160)?{c#160 <- c_opt})
     -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#180))))?{c#180 <- c_opt}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#159)))?{c#159 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#184))?{c#184 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#183))))?{c#183 <- c_opt}
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F32_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#163)?{c#163 <- c_opt})
+    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#162)))?{c#162 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#187))?{c#187 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#186))))?{c#186 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#190))?{c#190 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#189))))?{c#189 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#193))?{c#193 <- c_opt})
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Inn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F64_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#166)?{c#166 <- c_opt})
     -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#192))))?{c#192 <- c_opt}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#165)))?{c#165 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#196))?{c#196 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#195))))?{c#195 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#199))?{c#199 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#198))))?{c#198 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#202))?{c#202 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $trunc_sat__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#201))))?{c#201 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#205))?{c#205 <- c_opt})
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F32_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#169)?{c#169 <- c_opt})
     -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#204))))?{c#204 <- c_opt}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#168)))?{c#168 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#208))?{c#208 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#207))))?{c#207 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#211))?{c#211 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#210))))?{c#210 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#214))?{c#214 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#213))))?{c#213 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#217))?{c#217 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#216))))?{c#216 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#220))?{c#220 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#219))))?{c#219 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#223))?{c#223 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#222))))?{c#222 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#226))?{c#226 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#225))))?{c#225 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#229))?{c#229 <- c_opt})
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F64_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#172)?{c#172 <- c_opt})
     -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#228))))?{c#228 <- c_opt}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I32_Inn), c#171)))?{c#171 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#232))?{c#232 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#231))))?{c#231 <- c_opt}
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F32_Fnn, M_1, I64_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F32_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#175)?{c#175 <- c_opt})
+    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#174)))?{c#174 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#235))?{c#235 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#234))))?{c#234 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I32_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#238))?{c#238 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I32_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I32_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I32_Inn), mk_num__0_num_(I32_Inn, c#237))))?{c#237 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#241))?{c#241 <- c_opt})
+  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Inn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(v_sx, zero_opt)), mk_lane__1_lane_(F64_Fnn, c_1)) = lift(mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#178)?{c#178 <- c_opt})
     -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#240))))?{c#240 <- c_opt}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($Jnn_addrtype(I64_Inn), c#177)))?{c#177 <- c_opt}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#244))?{c#244 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#243))))?{c#243 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#247))?{c#247 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#246))))?{c#246 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, v_sx : sx, zero_opt : zero?, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), mk_vcvtop___2_vcvtop__(F64_Fnn, M_1, I64_Jnn, M_2, RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(v_sx, zero_opt)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = lift(mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#250))?{c#250 <- c_opt})
-    -- let{c_opt : iN?} c_opt = $relaxed_trunc__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_addrtype(I64_Inn)), v_sx, c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_addrtype(I64_Inn), M_2)), mk_lane__0_lane_($numtype_addrtype(I64_Inn), mk_num__0_num_(I64_Inn, c#249))))?{c#249 <- c_opt}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#253))*{c#253 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__1_lane_(F32_Fnn, c_1)) = mk_lane__1_lane_(F32_Fnn, c#181)*{c#181 <- c_lst}
     -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#252))))*{c#252 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c#180)))*{c#180 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#256))*{c#256 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#255))))*{c#255 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F64_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#259))*{c#259 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#258))))*{c#258 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F64_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#262))*{c#262 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#261))))*{c#261 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#265))*{c#265 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__1_lane_(F64_Fnn, c_1)) = mk_lane__1_lane_(F32_Fnn, c#184)*{c#184 <- c_lst}
     -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#264))))*{c#264 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c#183)))*{c#183 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F32_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#268))*{c#268 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#267))))*{c#267 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F64_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__1_lane_(F32_Fnn, c_1)) = mk_lane__1_lane_(F64_Fnn, c#187)*{c#187 <- c_lst}
+    -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c#186)))*{c#186 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F64_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#271))*{c#271 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F64_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__1_lane_(F64_Fnn, c_1)) = mk_lane__1_lane_(F64_Fnn, c#190)*{c#190 <- c_lst}
     -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#270))))*{c#270 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c#189)))*{c#189 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F64_Fnn, M_2, DEMOTE_vcvtop__Fnn_1_M_1_Fnn_2_M_2(ZERO_zero)), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#274))*{c#274 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $demote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#273))))*{c#273 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#277))*{c#277 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__1_lane_(F32_Fnn, c_1)) = mk_lane__1_lane_(F32_Fnn, c#193)*{c#193 <- c_lst}
     -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#276))))*{c#276 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c#192)))*{c#192 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F32_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#280))*{c#280 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#279))))*{c#279 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F64_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#283))*{c#283 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#282))))*{c#282 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F64_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F32_numtype, mk_num__1_num_(F32_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#286))*{c#286 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#285))))*{c#285 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F32_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#289))*{c#289 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F32_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__1_lane_(F64_Fnn, c_1)) = mk_lane__1_lane_(F32_Fnn, c#196)*{c#196 <- c_lst}
     -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#288))))*{c#288 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__1_lane_(F32_Fnn, c#195)))*{c#195 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F32_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F32_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#292))*{c#292 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F32_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F32_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F32_Fnn), mk_num__1_num_(F32_Fnn, c#291))))*{c#291 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F32_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F32_Fnn, M_1, F64_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__1_lane_(F32_Fnn, c_1)) = mk_lane__1_lane_(F64_Fnn, c#199)*{c#199 <- c_lst}
+    -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F32_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c#198)))*{c#198 <- c_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F64_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#295))*{c#295 <- c_lst}
+  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F64_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__1_lane_(F64_Fnn, c_1)) = mk_lane__1_lane_(F64_Fnn, c#202)*{c#202 <- c_lst}
     -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#294))))*{c#294 <- c_lst}
-  ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $lcvtop__{M_1 : dim, M_2 : dim, c_1 : fN}(`%X%`_shape(F64_lanetype, M_1), `%X%`_shape(F64_lanetype, M_2), mk_vcvtop___3_vcvtop__(F64_Fnn, M_1, F64_Fnn, M_2, PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2), mk_lane__0_lane_(F64_numtype, mk_num__1_num_(F64_Fnn, c_1))) = mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#298))*{c#298 <- c_lst}
-    -- let{c_lst : fN*} c_lst = $promote__($lsizenn1($lanetype_Fnn(F64_Fnn)), $lsizenn2($lanetype_Fnn(F64_Fnn)), c_1)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__0_lane_($numtype_Fnn(F64_Fnn), mk_num__1_num_(F64_Fnn, c#297))))*{c#297 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Fnn(F64_Fnn), M_2)), mk_lane__1_lane_(F64_Fnn, c#201)))*{c#201 <- c_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fun_vcvtop__(shape_1 : shape, shape_2 : shape, v_vcvtop__ : vcvtop__, v_vec_ : vec_) : vec_
@@ -10320,35 +10180,35 @@ def $fun_vcvtop__(shape_1 : shape, shape_2 : shape, v_vcvtop__ : vcvtop__, v_vec
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fun_vshiftop_(v_ishape : ishape, v_vshiftop_ : vshiftop_, v_vec_ : vec_, v_u32 : u32) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I32_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = $ivshiftop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I32_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I32_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = !($ivshiftop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I32_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I32_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I64_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = $ivshiftop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I64_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I64_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = !($ivshiftop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I64_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I64_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I8_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = $ivshiftop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I8_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I8_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = !($ivshiftop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I8_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I8_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I16_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = $ivshiftop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I16_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I16_Jnn, v_M, SHL_vshiftop_Jnn_M), v, i) = !($ivshiftop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ishl_, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I16_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I16_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I32_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = $ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I32_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I32_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = !($ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I32_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I32_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I64_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = $ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I64_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I64_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = !($ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I64_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I64_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I8_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = $ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I8_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I8_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = !($ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I8_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I8_Jnn))),))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I16_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = $ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I16_Jnn))),))
+  def $fun_vshiftop_{v_M : dim, v_sx : sx, v : uN, i : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, v_M),), mk_vshiftop__0_vshiftop_(I16_Jnn, v_M, SHR_vshiftop_Jnn_M(v_sx)), v, i) = !($ivshiftopsx_(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M), def $ishr_, v_sx, v, `%`_u32(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I16_Jnn))),)))
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), v_M),)
     -- wf_uN: `%%`(32, `%`_uN(($proj_uN_0(i).0 \ $lsizenn($lanetype_Jnn(I16_Jnn))),))
 
@@ -10370,17 +10230,19 @@ def $vbitmaskop_(v_ishape : ishape, v_vec_ : vec_) : u32
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $fun_vswizzlop_(v_bshape : bshape, v_vswizzlop_ : vswizzlop_, v_vec_ : vec_, v_vec__0 : vec_) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vswizzlop_{v_M : dim, v_1 : uN, v_2 : uN}(`%`_bshape(`%X%`_shape(I8_lanetype, v_M),), mk_vswizzlop__0_vswizzlop_(v_M, SWIZZLE_vswizzlop_M), v_1, v_2) = $ivswizzlop_(`%X%`_shape(I8_lanetype, v_M), def $iswizzle_lane_, v_1, v_2)
+  def $fun_vswizzlop_{v_M : dim, v_1 : uN, v_2 : uN}(`%`_bshape(`%X%`_shape(I8_lanetype, v_M),), mk_vswizzlop__0_vswizzlop_(v_M, SWIZZLE_vswizzlop_M), v_1, v_2) = !($ivswizzlop_(`%X%`_shape(I8_lanetype, v_M), def $iswizzle_lane_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape(I8_lanetype, v_M),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $fun_vswizzlop_{v_M : dim, v_1 : uN, v_2 : uN}(`%`_bshape(`%X%`_shape(I8_lanetype, v_M),), mk_vswizzlop__0_vswizzlop_(v_M, RELAXED_SWIZZLE_vswizzlop_M), v_1, v_2) = $ivswizzlop_(`%X%`_shape(I8_lanetype, v_M), def $irelaxed_swizzle_lane_, v_1, v_2)
+  def $fun_vswizzlop_{v_M : dim, v_1 : uN, v_2 : uN}(`%`_bshape(`%X%`_shape(I8_lanetype, v_M),), mk_vswizzlop__0_vswizzlop_(v_M, RELAXED_SWIZZLE_vswizzlop_M), v_1, v_2) = !($ivswizzlop_(`%X%`_shape(I8_lanetype, v_M), def $irelaxed_swizzle_lane_, v_1, v_2))
     -- wf_shape: `%`(`%X%`_shape(I8_lanetype, v_M),)
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-def $vshufflop_(v_bshape : bshape, var_0 : laneidx*, v_vec_ : vec_, v_vec__0 : vec_) : vec_
+def $vshufflop_(v_bshape : bshape, var_0 : laneidx*, v_vec_ : vec_, v_vec__0 : vec_) : vec_?
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vshufflop_{v_M : dim, i_lst : laneidx*, v_1 : uN, v_2 : uN}(`%`_bshape(`%X%`_shape(I8_lanetype, v_M),), i_lst, v_1, v_2) = $ivshufflop_(`%X%`_shape(I8_lanetype, v_M), i_lst, v_1, v_2)
     -- wf_shape: `%`(`%X%`_shape(I8_lanetype, v_M),)
+  def $vshufflop_{x0 : bshape, x1 : laneidx*, x2 : vec_, x3 : vec_}(x0, x1, x2, x3) = ?()
+    -- otherwise
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $vnarrowop__(shape_1 : shape, shape_2 : shape, v_sx : sx, v_vec_ : vec_, v_vec__0 : vec_) : vec_
@@ -10388,316 +10250,316 @@ def $vnarrowop__(shape_1 : shape, shape_2 : shape, v_sx : sx, v_vec_ : vec_, v_v
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#148)))*{c_1#148 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_2#100)))*{c_2#100 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c'_1#2)*{c'_1#2 <- c'_1_lst} ++ mk_lane__2_lane_(I32_Jnn, c'_2#2)*{c'_2#2 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#148)))*{c_1#148 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_2#100)))*{c_2#100 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c'_1#2)*{c'_1#2 <- c'_1_lst} ++ mk_lane__0_lane_(I32_Jnn, c'_2#2)*{c'_2#2 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_1#3)))*{c'_1#3 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_2#3)))*{c'_2#3 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_1#3)))*{c'_1#3 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_2#3)))*{c'_2#3 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#150)))*{c_1#150 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_2#102)))*{c_2#102 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c'_1#5)*{c'_1#5 <- c'_1_lst} ++ mk_lane__2_lane_(I32_Jnn, c'_2#5)*{c'_2#5 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#150)))*{c_1#150 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_2#102)))*{c_2#102 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c'_1#5)*{c'_1#5 <- c'_1_lst} ++ mk_lane__0_lane_(I32_Jnn, c'_2#5)*{c'_2#5 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_1#6)))*{c'_1#6 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_2#6)))*{c'_2#6 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_1#6)))*{c'_1#6 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_2#6)))*{c'_2#6 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#152)))*{c_1#152 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_2#104)))*{c_2#104 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c'_1#8)*{c'_1#8 <- c'_1_lst} ++ mk_lane__2_lane_(I32_Jnn, c'_2#8)*{c'_2#8 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#152)))*{c_1#152 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_2#104)))*{c_2#104 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c'_1#8)*{c'_1#8 <- c'_1_lst} ++ mk_lane__0_lane_(I32_Jnn, c'_2#8)*{c'_2#8 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_1#9)))*{c'_1#9 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_2#9)))*{c'_2#9 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_1#9)))*{c'_1#9 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_2#9)))*{c'_2#9 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#154)))*{c_1#154 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_2#106)))*{c_2#106 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c'_1#11)*{c'_1#11 <- c'_1_lst} ++ mk_lane__2_lane_(I32_Jnn, c'_2#11)*{c'_2#11 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#154)))*{c_1#154 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_2#106)))*{c_2#106 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c'_1#11)*{c'_1#11 <- c'_1_lst} ++ mk_lane__0_lane_(I32_Jnn, c'_2#11)*{c'_2#11 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_1#12)))*{c'_1#12 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c'_2#12)))*{c'_2#12 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_1#12)))*{c'_1#12 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c'_2#12)))*{c'_2#12 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#156)))*{c_1#156 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_2#108)))*{c_2#108 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c'_1#14)*{c'_1#14 <- c'_1_lst} ++ mk_lane__2_lane_(I64_Jnn, c'_2#14)*{c'_2#14 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#156)))*{c_1#156 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_2#108)))*{c_2#108 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c'_1#14)*{c'_1#14 <- c'_1_lst} ++ mk_lane__0_lane_(I64_Jnn, c'_2#14)*{c'_2#14 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_1#15)))*{c'_1#15 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_2#15)))*{c'_2#15 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_1#15)))*{c'_1#15 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_2#15)))*{c'_2#15 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#158)))*{c_1#158 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_2#110)))*{c_2#110 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c'_1#17)*{c'_1#17 <- c'_1_lst} ++ mk_lane__2_lane_(I64_Jnn, c'_2#17)*{c'_2#17 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#158)))*{c_1#158 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_2#110)))*{c_2#110 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c'_1#17)*{c'_1#17 <- c'_1_lst} ++ mk_lane__0_lane_(I64_Jnn, c'_2#17)*{c'_2#17 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_1#18)))*{c'_1#18 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_2#18)))*{c'_2#18 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_1#18)))*{c'_1#18 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_2#18)))*{c'_2#18 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#160)))*{c_1#160 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_2#112)))*{c_2#112 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c'_1#20)*{c'_1#20 <- c'_1_lst} ++ mk_lane__2_lane_(I64_Jnn, c'_2#20)*{c'_2#20 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#160)))*{c_1#160 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_2#112)))*{c_2#112 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c'_1#20)*{c'_1#20 <- c'_1_lst} ++ mk_lane__0_lane_(I64_Jnn, c'_2#20)*{c'_2#20 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_1#21)))*{c'_1#21 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_2#21)))*{c'_2#21 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_1#21)))*{c'_1#21 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_2#21)))*{c'_2#21 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#162)))*{c_1#162 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_2#114)))*{c_2#114 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c'_1#23)*{c'_1#23 <- c'_1_lst} ++ mk_lane__2_lane_(I64_Jnn, c'_2#23)*{c'_2#23 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#162)))*{c_1#162 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_2#114)))*{c_2#114 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c'_1#23)*{c'_1#23 <- c'_1_lst} ++ mk_lane__0_lane_(I64_Jnn, c'_2#23)*{c'_2#23 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_1#24)))*{c'_1#24 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c'_2#24)))*{c'_2#24 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_1#24)))*{c'_1#24 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c'_2#24)))*{c'_2#24 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#164)))*{c_1#164 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_2#116)))*{c_2#116 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c'_1#26)*{c'_1#26 <- c'_1_lst} ++ mk_lane__2_lane_(I8_Jnn, c'_2#26)*{c'_2#26 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#164)))*{c_1#164 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_2#116)))*{c_2#116 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c'_1#26)*{c'_1#26 <- c'_1_lst} ++ mk_lane__0_lane_(I8_Jnn, c'_2#26)*{c'_2#26 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_1#27)))*{c'_1#27 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_2#27)))*{c'_2#27 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_1#27)))*{c'_1#27 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_2#27)))*{c'_2#27 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#166)))*{c_1#166 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_2#118)))*{c_2#118 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c'_1#29)*{c'_1#29 <- c'_1_lst} ++ mk_lane__2_lane_(I8_Jnn, c'_2#29)*{c'_2#29 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#166)))*{c_1#166 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_2#118)))*{c_2#118 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c'_1#29)*{c'_1#29 <- c'_1_lst} ++ mk_lane__0_lane_(I8_Jnn, c'_2#29)*{c'_2#29 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_1#30)))*{c'_1#30 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_2#30)))*{c'_2#30 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_1#30)))*{c'_1#30 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_2#30)))*{c'_2#30 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#168)))*{c_1#168 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_2#120)))*{c_2#120 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c'_1#32)*{c'_1#32 <- c'_1_lst} ++ mk_lane__2_lane_(I8_Jnn, c'_2#32)*{c'_2#32 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#168)))*{c_1#168 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_2#120)))*{c_2#120 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c'_1#32)*{c'_1#32 <- c'_1_lst} ++ mk_lane__0_lane_(I8_Jnn, c'_2#32)*{c'_2#32 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_1#33)))*{c'_1#33 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_2#33)))*{c'_2#33 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_1#33)))*{c'_1#33 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_2#33)))*{c'_2#33 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#170)))*{c_1#170 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_2#122)))*{c_2#122 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c'_1#35)*{c'_1#35 <- c'_1_lst} ++ mk_lane__2_lane_(I8_Jnn, c'_2#35)*{c'_2#35 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#170)))*{c_1#170 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_2#122)))*{c_2#122 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c'_1#35)*{c'_1#35 <- c'_1_lst} ++ mk_lane__0_lane_(I8_Jnn, c'_2#35)*{c'_2#35 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_1#36)))*{c'_1#36 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c'_2#36)))*{c'_2#36 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_1#36)))*{c'_1#36 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c'_2#36)))*{c'_2#36 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#172)))*{c_1#172 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_2#124)))*{c_2#124 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c'_1#38)*{c'_1#38 <- c'_1_lst} ++ mk_lane__2_lane_(I16_Jnn, c'_2#38)*{c'_2#38 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#172)))*{c_1#172 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I32_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_2#124)))*{c_2#124 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c'_1#38)*{c'_1#38 <- c'_1_lst} ++ mk_lane__0_lane_(I16_Jnn, c'_2#38)*{c'_2#38 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_1#39)))*{c'_1#39 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_2#39)))*{c'_2#39 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_1#39)))*{c'_1#39 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_2#39)))*{c'_2#39 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#174)))*{c_1#174 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_2#126)))*{c_2#126 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c'_1#41)*{c'_1#41 <- c'_1_lst} ++ mk_lane__2_lane_(I16_Jnn, c'_2#41)*{c'_2#41 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#174)))*{c_1#174 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I64_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_2#126)))*{c_2#126 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c'_1#41)*{c'_1#41 <- c'_1_lst} ++ mk_lane__0_lane_(I16_Jnn, c'_2#41)*{c'_2#41 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_1#42)))*{c'_1#42 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_2#42)))*{c'_2#42 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_1#42)))*{c'_1#42 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_2#42)))*{c'_2#42 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#176)))*{c_1#176 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_2#128)))*{c_2#128 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c'_1#44)*{c'_1#44 <- c'_1_lst} ++ mk_lane__2_lane_(I16_Jnn, c'_2#44)*{c'_2#44 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#176)))*{c_1#176 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I8_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_2#128)))*{c_2#128 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c'_1#44)*{c'_1#44 <- c'_1_lst} ++ mk_lane__0_lane_(I16_Jnn, c'_2#44)*{c'_2#44 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_1#45)))*{c'_1#45 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_2#45)))*{c'_2#45 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_1#45)))*{c'_1#45 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_2#45)))*{c'_2#45 <- c'_2_lst}
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $vnarrowop__{M_1 : dim, M_2 : dim, v_sx : sx, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), v_sx, v_1, v_2) = v
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)
-    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#178)))*{c_1#178 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_2#130)))*{c_2#130 <- c_2_lst}
-    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c'_1#47)*{c'_1#47 <- c'_1_lst} ++ mk_lane__2_lane_(I16_Jnn, c'_2#47)*{c'_2#47 <- c'_2_lst})
+    -- let{c'_1_lst : iN*} c'_1_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#178)))*{c_1#178 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $narrow__($lsize($lanetype_Jnn(I16_Jnn)), $lsize($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_2#130)))*{c_2#130 <- c_2_lst}
+    -- let{v : vec_} v = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c'_1#47)*{c'_1#47 <- c'_1_lst} ++ mk_lane__0_lane_(I16_Jnn, c'_2#47)*{c'_2#47 <- c'_2_lst})
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_1#48)))*{c'_1#48 <- c'_1_lst}
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c'_2#48)))*{c'_2#48 <- c'_2_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_1#48)))*{c'_1#48 <- c'_1_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c'_2#48)))*{c'_2#48 <- c'_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivadd_pairwise_(v_N : N, var_0 : iN*) : iN*
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $ivadd_pairwise_{v_N : nat, i_lst : iN*, j_1_lst : N*, j_2_lst : N*}(v_N, i_lst) = $iadd_(v_N, `%`_iN(j_1,), `%`_iN(j_2,))*{j_1 <- j_1_lst, j_2 <- j_2_lst}
-    -- if ($concat_(syntax N, [j_1#1 j_2#1]*{j_1#1 <- j_1_lst, j_2#1 <- j_2_lst}) = $proj_uN_0(i#93359).0*{i#93359 <- i_lst})
+    -- if ($concat_(syntax N, [j_1#1 j_2#1]*{j_1#1 <- j_1_lst, j_2#1 <- j_2_lst}) = $proj_uN_0(i#94249).0*{i#94249 <- i_lst})
     -- (wf_uN: `%%`(v_N, `%`_uN(j_1#2,)))*{j_1#2 <- j_1_lst}
     -- (wf_uN: `%%`(v_N, `%`_uN(j_2#2,)))*{j_2#2 <- j_2_lst}
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivextunop__(shape_1 : shape, shape_2 : shape, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_vec_ : vec_) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#307)*{c#307 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#211)*{c#211 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#180)))*{c_1#180 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#180)))*{c_1#180 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#306)))*{c#306 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#210)))*{c#210 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#310)*{c#310 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#214)*{c#214 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#182)))*{c_1#182 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#182)))*{c_1#182 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#309)))*{c#309 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#213)))*{c#213 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#313)*{c#313 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#217)*{c#217 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#184)))*{c_1#184 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#184)))*{c_1#184 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#312)))*{c#312 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#216)))*{c#216 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#316)*{c#316 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#220)*{c#220 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__2(c_1#186)))*{c_1#186 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), v_sx, !($proj_lane__0(c_1#186)))*{c_1#186 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#315)))*{c#315 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#219)))*{c#219 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#319)*{c#319 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#223)*{c#223 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#188)))*{c_1#188 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#188)))*{c_1#188 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#318)))*{c#318 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#222)))*{c#222 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#322)*{c#322 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#226)*{c#226 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#190)))*{c_1#190 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#190)))*{c_1#190 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#321)))*{c#321 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#225)))*{c#225 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#325)*{c#325 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#229)*{c#229 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#192)))*{c_1#192 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#192)))*{c_1#192 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#324)))*{c#324 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#228)))*{c#228 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#328)*{c#328 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#232)*{c#232 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__2(c_1#194)))*{c_1#194 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), v_sx, !($proj_lane__0(c_1#194)))*{c_1#194 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#327)))*{c#327 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#231)))*{c#231 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#331)*{c#331 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#235)*{c#235 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#196)))*{c_1#196 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#196)))*{c_1#196 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#330)))*{c#330 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#234)))*{c#234 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#334)*{c#334 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#238)*{c#238 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#198)))*{c_1#198 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#198)))*{c_1#198 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#333)))*{c#333 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#237)))*{c#237 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#337)*{c#337 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#241)*{c#241 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#200)))*{c_1#200 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#200)))*{c_1#200 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#336)))*{c#336 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#240)))*{c#240 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#340)*{c#340 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#244)*{c#244 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__2(c_1#202)))*{c_1#202 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), v_sx, !($proj_lane__0(c_1#202)))*{c_1#202 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#339)))*{c#339 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#243)))*{c#243 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#343)*{c#343 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#247)*{c#247 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#204)))*{c_1#204 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#204)))*{c_1#204 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#342)))*{c#342 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#246)))*{c#246 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#346)*{c#346 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#250)*{c#250 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#206)))*{c_1#206 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#206)))*{c_1#206 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#345)))*{c#345 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#249)))*{c#249 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#349)*{c#349 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#253)*{c#253 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#208)))*{c_1#208 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#208)))*{c_1#208 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#348)))*{c#348 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#252)))*{c#252 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#352)*{c#352 <- c_lst})
+  def $ivextunop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*) : iN*, v_sx : sx, v_1 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, v_sx, v_1) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#256)*{c#256 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__2(c_1#210)))*{c_1#210 <- c_1_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), v_sx, !($proj_lane__0(c_1#210)))*{c_1#210 <- c_1_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#351)))*{c#351 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#255)))*{c#255 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
@@ -10778,164 +10640,164 @@ def $ivdot_(v_N : N, var_0 : iN*, var_1 : iN*) : iN*
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
 def $ivextbinop__(shape_1 : shape, shape_2 : shape, def $f_(v_N : N, iN*, iN*) : iN*, v_sx : sx, v_sx_0 : sx, v_laneidx : laneidx, v_laneidx_0 : laneidx, v_vec_ : vec_, v_vec__0 : vec_) : vec_
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#355)*{c#355 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#259)*{c#259 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__2(c_1#212)))*{c_1#212 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__2(c_2#132)))*{c_2#132 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__0(c_1#212)))*{c_1#212 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__0(c_2#132)))*{c_2#132 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#354)))*{c#354 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#258)))*{c#258 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#358)*{c#358 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#262)*{c#262 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__2(c_1#214)))*{c_1#214 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__2(c_2#134)))*{c_2#134 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__0(c_1#214)))*{c_1#214 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__0(c_2#134)))*{c_2#134 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#357)))*{c#357 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#261)))*{c#261 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#361)*{c#361 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#265)*{c#265 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__2(c_1#216)))*{c_1#216 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__2(c_2#136)))*{c_2#136 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__0(c_1#216)))*{c_1#216 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__0(c_2#136)))*{c_2#136 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#360)))*{c#360 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#264)))*{c#264 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, c#364)*{c#364 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I32_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, c#268)*{c#268 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__2(c_1#218)))*{c_1#218 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__2(c_2#138)))*{c_2#138 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_1, !($proj_lane__0(c_1#218)))*{c_1#218 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I32_Jnn)), sx_2, !($proj_lane__0(c_2#138)))*{c_2#138 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I32_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, c#363)))*{c#363 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, c#267)))*{c#267 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#367)*{c#367 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#271)*{c#271 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__2(c_1#220)))*{c_1#220 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__2(c_2#140)))*{c_2#140 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__0(c_1#220)))*{c_1#220 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__0(c_2#140)))*{c_2#140 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#366)))*{c#366 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#270)))*{c#270 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#370)*{c#370 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#274)*{c#274 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__2(c_1#222)))*{c_1#222 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__2(c_2#142)))*{c_2#142 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__0(c_1#222)))*{c_1#222 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__0(c_2#142)))*{c_2#142 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#369)))*{c#369 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#273)))*{c#273 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#373)*{c#373 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#277)*{c#277 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__2(c_1#224)))*{c_1#224 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__2(c_2#144)))*{c_2#144 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__0(c_1#224)))*{c_1#224 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__0(c_2#144)))*{c_2#144 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#372)))*{c#372 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#276)))*{c#276 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, c#376)*{c#376 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I64_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, c#280)*{c#280 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__2(c_1#226)))*{c_1#226 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__2(c_2#146)))*{c_2#146 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_1, !($proj_lane__0(c_1#226)))*{c_1#226 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I64_Jnn)), sx_2, !($proj_lane__0(c_2#146)))*{c_2#146 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I64_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, c#375)))*{c#375 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, c#279)))*{c#279 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#379)*{c#379 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#283)*{c#283 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__2(c_1#228)))*{c_1#228 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__2(c_2#148)))*{c_2#148 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__0(c_1#228)))*{c_1#228 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__0(c_2#148)))*{c_2#148 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#378)))*{c#378 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#282)))*{c#282 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#382)*{c#382 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#286)*{c#286 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__2(c_1#230)))*{c_1#230 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__2(c_2#150)))*{c_2#150 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__0(c_1#230)))*{c_1#230 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__0(c_2#150)))*{c_2#150 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#381)))*{c#381 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#285)))*{c#285 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#385)*{c#385 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#289)*{c#289 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__2(c_1#232)))*{c_1#232 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__2(c_2#152)))*{c_2#152 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__0(c_1#232)))*{c_1#232 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__0(c_2#152)))*{c_2#152 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#384)))*{c#384 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#288)))*{c#288 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, c#388)*{c#388 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I8_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, c#292)*{c#292 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__2(c_1#234)))*{c_1#234 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__2(c_2#154)))*{c_2#154 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_1, !($proj_lane__0(c_1#234)))*{c_1#234 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I8_Jnn)), sx_2, !($proj_lane__0(c_2#154)))*{c_2#154 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I8_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, c#387)))*{c#387 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, c#291)))*{c#291 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#391)*{c#391 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I32_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#295)*{c#295 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__2(c_1#236)))*{c_1#236 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__2(c_2#156)))*{c_2#156 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__0(c_1#236)))*{c_1#236 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__0(c_2#156)))*{c_2#156 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#390)))*{c#390 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#294)))*{c#294 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#394)*{c#394 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I64_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#298)*{c#298 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__2(c_1#238)))*{c_1#238 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__2(c_2#158)))*{c_2#158 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__0(c_1#238)))*{c_1#238 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__0(c_2#158)))*{c_2#158 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#393)))*{c#393 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#297)))*{c#297 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#397)*{c#397 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I8_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#301)*{c#301 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__2(c_1#240)))*{c_1#240 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__2(c_2#160)))*{c_2#160 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__0(c_1#240)))*{c_1#240 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__0(c_2#160)))*{c_2#160 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#396)))*{c#396 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#300)))*{c#300 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
-  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, c#400)*{c#400 <- c_lst})
+  def $ivextbinop__{M_1 : dim, M_2 : dim, def $f_(v_N : N, iN*, iN*) : iN*, sx_1 : sx, sx_2 : sx, i : uN, k : uN, v_1 : uN, v_2 : uN}(`%X%`_shape(I16_lanetype, M_1), `%X%`_shape(I16_lanetype, M_2), def $f_, sx_1, sx_2, i, k, v_1, v_2) = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, c#304)*{c#304 <- c_lst})
     -- let{c_1_lst : lane_*} c_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_1)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
     -- let{c_2_lst : lane_*} c_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), v_2)[$proj_uN_0(i).0 : $proj_uN_0(k).0]
-    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__2(c_1#242)))*{c_1#242 <- c_1_lst}
-    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__2(c_2#162)))*{c_2#162 <- c_2_lst}
+    -- let{c'_1_lst : iN*} c'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_1, !($proj_lane__0(c_1#242)))*{c_1#242 <- c_1_lst}
+    -- let{c'_2_lst : iN*} c'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), $lsizenn2($lanetype_Jnn(I16_Jnn)), sx_2, !($proj_lane__0(c_2#162)))*{c_2#162 <- c_2_lst}
     -- let{c_lst : iN*} c_lst = $f_($lsizenn2($lanetype_Jnn(I16_Jnn)), c'_1_lst, c'_2_lst)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, c#399)))*{c#399 <- c_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, c#303)))*{c#303 <- c_lst}
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
 
 ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
@@ -11254,256 +11116,256 @@ def $fun_vextternop__(ishape_1 : ishape, ishape_2 : ishape, v_vextternop__ : vex
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I32_Jnn))), $lsizenn2($lanetype_Jnn(I32_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#2)))*{ci_1#2 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#2)))*{ci_2#2 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#2)))*{ci_1#2 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#2)))*{ci_2#2 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I32_Jnn)), S_sx, ci#2)*{ci#2 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, iter_0#125)*{iter_0#125 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, iter_0#125)*{iter_0#125 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, iter_0#126)))*{iter_0#126 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, iter_0#126)))*{iter_0#126 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, M_1),), `%`_ishape(`%X%`_shape(I32_lanetype, M_2),), mk_vextternop___0_vextternop__(I64_Jnn, M_1, I32_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I64_Jnn))), $lsizenn2($lanetype_Jnn(I32_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#4)))*{ci_1#4 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#4)))*{ci_2#4 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#4)))*{ci_1#4 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#4)))*{ci_2#4 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I32_Jnn)), S_sx, ci#4)*{ci#4 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, iter_0#127)*{iter_0#127 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, iter_0#127)*{iter_0#127 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, iter_0#128)))*{iter_0#128 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, iter_0#128)))*{iter_0#128 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, M_1),), `%`_ishape(`%X%`_shape(I32_lanetype, M_2),), mk_vextternop___0_vextternop__(I8_Jnn, M_1, I32_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I8_Jnn))), $lsizenn2($lanetype_Jnn(I32_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#6)))*{ci_1#6 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#6)))*{ci_2#6 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#6)))*{ci_1#6 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#6)))*{ci_2#6 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I32_Jnn)), S_sx, ci#6)*{ci#6 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, iter_0#129)*{iter_0#129 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, iter_0#129)*{iter_0#129 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, iter_0#130)))*{iter_0#130 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, iter_0#130)))*{iter_0#130 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, M_1),), `%`_ishape(`%X%`_shape(I32_lanetype, M_2),), mk_vextternop___0_vextternop__(I16_Jnn, M_1, I32_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I16_Jnn))), $lsizenn2($lanetype_Jnn(I32_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#8)))*{ci_1#8 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#8)))*{ci_2#8 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#8)))*{ci_1#8 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#8)))*{ci_2#8 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I32_Jnn)), S_sx, ci#8)*{ci#8 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__2_lane_(I32_Jnn, iter_0#131)*{iter_0#131 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_lane__0_lane_(I32_Jnn, iter_0#131)*{iter_0#131 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__2_lane_(I32_Jnn, iter_0#132)))*{iter_0#132 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2)), mk_lane__0_lane_(I32_Jnn, iter_0#132)))*{iter_0#132 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I32_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_2), mk_vbinop__0_vbinop_(I32_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, M_1),), `%`_ishape(`%X%`_shape(I64_lanetype, M_2),), mk_vextternop___0_vextternop__(I32_Jnn, M_1, I64_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I32_Jnn))), $lsizenn2($lanetype_Jnn(I64_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#10)))*{ci_1#10 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#10)))*{ci_2#10 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#10)))*{ci_1#10 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#10)))*{ci_2#10 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I64_Jnn)), S_sx, ci#10)*{ci#10 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, iter_0#133)*{iter_0#133 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, iter_0#133)*{iter_0#133 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, iter_0#134)))*{iter_0#134 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, iter_0#134)))*{iter_0#134 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, M_1),), `%`_ishape(`%X%`_shape(I64_lanetype, M_2),), mk_vextternop___0_vextternop__(I64_Jnn, M_1, I64_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I64_Jnn))), $lsizenn2($lanetype_Jnn(I64_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#12)))*{ci_1#12 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#12)))*{ci_2#12 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#12)))*{ci_1#12 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#12)))*{ci_2#12 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I64_Jnn)), S_sx, ci#12)*{ci#12 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, iter_0#135)*{iter_0#135 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, iter_0#135)*{iter_0#135 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, iter_0#136)))*{iter_0#136 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, iter_0#136)))*{iter_0#136 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, M_1),), `%`_ishape(`%X%`_shape(I64_lanetype, M_2),), mk_vextternop___0_vextternop__(I8_Jnn, M_1, I64_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I8_Jnn))), $lsizenn2($lanetype_Jnn(I64_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#14)))*{ci_1#14 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#14)))*{ci_2#14 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#14)))*{ci_1#14 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#14)))*{ci_2#14 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I64_Jnn)), S_sx, ci#14)*{ci#14 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, iter_0#137)*{iter_0#137 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, iter_0#137)*{iter_0#137 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, iter_0#138)))*{iter_0#138 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, iter_0#138)))*{iter_0#138 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, M_1),), `%`_ishape(`%X%`_shape(I64_lanetype, M_2),), mk_vextternop___0_vextternop__(I16_Jnn, M_1, I64_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I16_Jnn))), $lsizenn2($lanetype_Jnn(I64_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#16)))*{ci_1#16 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#16)))*{ci_2#16 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#16)))*{ci_1#16 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#16)))*{ci_2#16 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I64_Jnn)), S_sx, ci#16)*{ci#16 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__2_lane_(I64_Jnn, iter_0#139)*{iter_0#139 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_lane__0_lane_(I64_Jnn, iter_0#139)*{iter_0#139 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__2_lane_(I64_Jnn, iter_0#140)))*{iter_0#140 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2)), mk_lane__0_lane_(I64_Jnn, iter_0#140)))*{iter_0#140 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I64_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_2), mk_vbinop__0_vbinop_(I64_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, M_1),), `%`_ishape(`%X%`_shape(I8_lanetype, M_2),), mk_vextternop___0_vextternop__(I32_Jnn, M_1, I8_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I32_Jnn))), $lsizenn2($lanetype_Jnn(I8_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#18)))*{ci_1#18 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#18)))*{ci_2#18 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#18)))*{ci_1#18 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#18)))*{ci_2#18 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I8_Jnn)), S_sx, ci#18)*{ci#18 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, iter_0#141)*{iter_0#141 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, iter_0#141)*{iter_0#141 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, iter_0#142)))*{iter_0#142 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, iter_0#142)))*{iter_0#142 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, M_1),), `%`_ishape(`%X%`_shape(I8_lanetype, M_2),), mk_vextternop___0_vextternop__(I64_Jnn, M_1, I8_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I64_Jnn))), $lsizenn2($lanetype_Jnn(I8_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#20)))*{ci_1#20 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#20)))*{ci_2#20 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#20)))*{ci_1#20 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#20)))*{ci_2#20 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I8_Jnn)), S_sx, ci#20)*{ci#20 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, iter_0#143)*{iter_0#143 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, iter_0#143)*{iter_0#143 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, iter_0#144)))*{iter_0#144 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, iter_0#144)))*{iter_0#144 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, M_1),), `%`_ishape(`%X%`_shape(I8_lanetype, M_2),), mk_vextternop___0_vextternop__(I8_Jnn, M_1, I8_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I8_Jnn))), $lsizenn2($lanetype_Jnn(I8_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#22)))*{ci_1#22 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#22)))*{ci_2#22 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#22)))*{ci_1#22 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#22)))*{ci_2#22 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I8_Jnn)), S_sx, ci#22)*{ci#22 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, iter_0#145)*{iter_0#145 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, iter_0#145)*{iter_0#145 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, iter_0#146)))*{iter_0#146 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, iter_0#146)))*{iter_0#146 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, M_1),), `%`_ishape(`%X%`_shape(I8_lanetype, M_2),), mk_vextternop___0_vextternop__(I16_Jnn, M_1, I8_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I16_Jnn))), $lsizenn2($lanetype_Jnn(I8_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#24)))*{ci_1#24 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#24)))*{ci_2#24 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#24)))*{ci_1#24 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#24)))*{ci_2#24 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I8_Jnn)), S_sx, ci#24)*{ci#24 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__2_lane_(I8_Jnn, iter_0#147)*{iter_0#147 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_lane__0_lane_(I8_Jnn, iter_0#147)*{iter_0#147 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__2_lane_(I8_Jnn, iter_0#148)))*{iter_0#148 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2)), mk_lane__0_lane_(I8_Jnn, iter_0#148)))*{iter_0#148 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I8_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_2), mk_vbinop__0_vbinop_(I8_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I32_lanetype, M_1),), `%`_ishape(`%X%`_shape(I16_lanetype, M_2),), mk_vextternop___0_vextternop__(I32_Jnn, M_1, I16_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I32_Jnn))), $lsizenn2($lanetype_Jnn(I16_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#26)))*{ci_1#26 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#26)))*{ci_2#26 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#26)))*{ci_1#26 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I32_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#26)))*{ci_2#26 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I16_Jnn)), S_sx, ci#26)*{ci#26 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, iter_0#149)*{iter_0#149 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, iter_0#149)*{iter_0#149 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I32_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, iter_0#150)))*{iter_0#150 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, iter_0#150)))*{iter_0#150 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I64_lanetype, M_1),), `%`_ishape(`%X%`_shape(I16_lanetype, M_2),), mk_vextternop___0_vextternop__(I64_Jnn, M_1, I16_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I64_Jnn))), $lsizenn2($lanetype_Jnn(I16_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#28)))*{ci_1#28 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#28)))*{ci_2#28 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#28)))*{ci_1#28 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I64_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#28)))*{ci_2#28 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I16_Jnn)), S_sx, ci#28)*{ci#28 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, iter_0#151)*{iter_0#151 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, iter_0#151)*{iter_0#151 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I64_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, iter_0#152)))*{iter_0#152 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, iter_0#152)))*{iter_0#152 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I8_lanetype, M_1),), `%`_ishape(`%X%`_shape(I16_lanetype, M_2),), mk_vextternop___0_vextternop__(I8_Jnn, M_1, I16_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I8_Jnn))), $lsizenn2($lanetype_Jnn(I16_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#30)))*{ci_1#30 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#30)))*{ci_2#30 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#30)))*{ci_1#30 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I8_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#30)))*{ci_2#30 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I16_Jnn)), S_sx, ci#30)*{ci#30 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, iter_0#153)*{iter_0#153 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, iter_0#153)*{iter_0#153 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I8_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, iter_0#154)))*{iter_0#154 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, iter_0#154)))*{iter_0#154 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M))
   ;; ../../../../specification/wasm-3.0/3.2-numerics.vector.spectec
   def $fun_vextternop__{M_1 : dim, M_2 : dim, c_1 : uN, c_2 : uN, c_3 : uN, c : uN}(`%`_ishape(`%X%`_shape(I16_lanetype, M_1),), `%`_ishape(`%X%`_shape(I16_lanetype, M_2),), mk_vextternop___0_vextternop__(I16_Jnn, M_1, I16_Jnn, M_2, RELAXED_DOT_ADDS_vextternop__Jnn_1_M_1_Jnn_2_M_2), c_1, c_2, c_3) = c
     -- let{v_N : N} v_N = $fun_relaxed2($R_idot_add, syntax nat, (2 * $lsizenn1($lanetype_Jnn(I16_Jnn))), $lsizenn2($lanetype_Jnn(I16_Jnn)))
     -- let{ci_1_lst : lane_*} ci_1_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_1)
     -- let{ci_2_lst : lane_*} ci_2_lst = $lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1), c_2)
-    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__2(ci_1#32)))*{ci_1#32 <- ci_1_lst}
-    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__2(ci_2#32)))*{ci_2#32 <- ci_2_lst}
+    -- let{ci'_1_lst : iN*} ci'_1_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, S_sx, !($proj_lane__0(ci_1#32)))*{ci_1#32 <- ci_1_lst}
+    -- let{ci'_2_lst : iN*} ci'_2_lst = $extend__($lsizenn1($lanetype_Jnn(I16_Jnn)), v_N, $fun_relaxed2($R_idot, syntax sx, S_sx, U_sx), !($proj_lane__0(ci_2#32)))*{ci_2#32 <- ci_2_lst}
     -- let{ci_lst : iN*} ci_lst = $ivrelaxed_dot_(v_N, ci'_1_lst, ci'_2_lst)
     -- let{ci'_lst : iN*} ci'_lst = $extend__(v_N, $lsizenn2($lanetype_Jnn(I16_Jnn)), S_sx, ci#32)*{ci#32 <- ci_lst}
-    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__2_lane_(I16_Jnn, iter_0#155)*{iter_0#155 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
+    -- let{c' : vec_} c' = $inv_lanes_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_lane__0_lane_(I16_Jnn, iter_0#155)*{iter_0#155 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)})
     -- if (c <- $fun_vbinop_(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M), c', c_3))
     -- wf_uN: `%%`(128, c)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_1),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__2_lane_(I16_Jnn, iter_0#156)))*{iter_0#156 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2)), mk_lane__0_lane_(I16_Jnn, iter_0#156)))*{iter_0#156 <- $ivadd_pairwise_($lsizenn2($lanetype_Jnn(I16_Jnn)), ci'_lst)}
     -- wf_vbinop_: `%%`(`%X%`_shape($lanetype_Jnn(I16_Jnn), M_2), mk_vbinop__0_vbinop_(I16_Jnn, M_2, ADD_vbinop_Jnn_M))
 
 ;; ../../../../specification/wasm-3.0/4.0-execution.configurations.spectec
@@ -13105,8 +12967,8 @@ relation Step_pure: `%~>%`(instr*, instr*)
     `%~>%`([VCONST_instr(V128_vectype, c_1) VTESTOP_instr(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), mk_vtestop__0_vtestop_(v_Jnn, v_M, ALL_TRUE_vtestop_Jnn_M))], [CONST_instr(I32_numtype, c)])
     -- if (i_lst = $lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c_1))
     -- if ($proj_num__0(c) =/= ?())
-    -- (if ($proj_lane__2(i) =/= ?()))*{i <- i_lst}
-    -- if ($proj_uN_0(!($proj_num__0(c))).0 = $prod($proj_uN_0($inez_($jsizenn(v_Jnn), !($proj_lane__2(i)))).0*{i <- i_lst}))
+    -- (if ($proj_lane__0(i) =/= ?()))*{i <- i_lst}
+    -- if ($proj_uN_0(!($proj_num__0(c))).0 = $prod($proj_uN_0($inez_($jsizenn(v_Jnn), !($proj_lane__0(i)))).0*{i <- i_lst}))
     -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), i))*{i <- i_lst}
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c_1),)
     -- wf_instr: `%`(VTESTOP_instr(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), mk_vtestop__0_vtestop_(v_Jnn, v_M, ALL_TRUE_vtestop_Jnn_M)),)
@@ -13153,7 +13015,8 @@ relation Step_pure: `%~>%`(instr*, instr*)
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule vshuffle{c_1 : vec_, c_2 : vec_, sh : bshape, i_lst : laneidx*, c : vec_}:
     `%~>%`([VCONST_instr(V128_vectype, c_1) VCONST_instr(V128_vectype, c_2) VSHUFFLE_instr(sh, i_lst)], [VCONST_instr(V128_vectype, c)])
-    -- if (c = $vshufflop_(sh, i_lst, c_1, c_2))
+    -- if ($vshufflop_(sh, i_lst, c_1, c_2) =/= ?())
+    -- if (c = !($vshufflop_(sh, i_lst, c_1, c_2)))
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c_1),)
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c_2),)
     -- wf_instr: `%`(VSHUFFLE_instr(sh, i_lst),)
@@ -13172,20 +13035,19 @@ relation Step_pure: `%~>%`(instr*, instr*)
   rule vextract_lane_num{c_1 : vec_, nt : numtype, v_M : M, i : laneidx, c_2 : num_}:
     `%~>%`([VCONST_instr(V128_vectype, c_1) VEXTRACT_LANE_instr(`%X%`_shape($lanetype_numtype(nt), v_M), ?(), i)], [CONST_instr(nt, c_2)])
     -- if ($proj_uN_0(i).0 < |$lanes_(`%X%`_shape($lanetype_numtype(nt), v_M), c_1)|)
-    -- if (mk_lane__0_lane_(nt, c_2) = $lanes_(`%X%`_shape($lanetype_numtype(nt), v_M), c_1)[$proj_uN_0(i).0])
+    -- if (c_2 = $lunpacknum_($lanetype_numtype(nt), $lanes_(`%X%`_shape($lanetype_numtype(nt), v_M), c_1)[$proj_uN_0(i).0]))
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c_1),)
     -- wf_instr: `%`(VEXTRACT_LANE_instr(`%X%`_shape($lanetype_numtype(nt), v_M), ?(), i),)
     -- wf_instr: `%`(CONST_instr(nt, c_2),)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_numtype(nt), v_M)), mk_lane__0_lane_(nt, c_2))
     -- wf_shape: `%`(`%X%`_shape($lanetype_numtype(nt), v_M),)
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule vextract_lane_pack{c_1 : vec_, pt : packtype, v_M : M, v_sx : sx, i : laneidx, c_2 : num_}:
     `%~>%`([VCONST_instr(V128_vectype, c_1) VEXTRACT_LANE_instr(`%X%`_shape($lanetype_packtype(pt), v_M), ?(v_sx), i)], [CONST_instr(I32_numtype, c_2)])
     -- if ($proj_num__0(c_2) =/= ?())
-    -- if ($proj_lane__1($lanes_(`%X%`_shape($lanetype_packtype(pt), v_M), c_1)[$proj_uN_0(i).0]) =/= ?())
+    -- if ($proj_lane__0($lanes_(`%X%`_shape($lanetype_packtype(pt), v_M), c_1)[$proj_uN_0(i).0]) =/= ?())
     -- if ($proj_uN_0(i).0 < |$lanes_(`%X%`_shape($lanetype_packtype(pt), v_M), c_1)|)
-    -- if (!($proj_num__0(c_2)) = $extend__($psize(pt), 32, v_sx, !($proj_lane__1($lanes_(`%X%`_shape($lanetype_packtype(pt), v_M), c_1)[$proj_uN_0(i).0]))))
+    -- if (!($proj_num__0(c_2)) = $extend__($psize(pt), 32, v_sx, !($proj_lane__0($lanes_(`%X%`_shape($lanetype_packtype(pt), v_M), c_1)[$proj_uN_0(i).0]))))
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c_1),)
     -- wf_instr: `%`(VEXTRACT_LANE_instr(`%X%`_shape($lanetype_packtype(pt), v_M), ?(v_sx), i),)
     -- wf_instr: `%`(CONST_instr(I32_numtype, c_2),)
@@ -14028,11 +13890,11 @@ relation Step_read: `%~>%`(config, instr*)
     `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) VLOAD_instr(V128_vectype, ?(`SHAPE%X%_%`_vloadop_(`%`_sz(v_K,), v_M, v_sx)), x, ao)]), [VCONST_instr(V128_vectype, c)])
     -- (if ($proj_num__0(i) =/= ?()))^(k<$proj_dim_0(v_M).0){}
     -- (if ($ibytes_(v_K, j) = $fun_mem(z, x).BYTES_meminst[(($proj_uN_0(!($proj_num__0(i))).0 + $proj_uN_0(ao.OFFSET_memarg).0) + ((((k * v_K) : nat <:> rat) / (8 : nat <:> rat)) : rat <:> nat)) : (((v_K : nat <:> rat) / (8 : nat <:> rat)) : rat <:> nat)]))^(k<$proj_dim_0(v_M).0){j <- j_lst}
-    -- if ((c = $inv_lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), mk_lane__2_lane_(v_Jnn, $extend__(v_K, $jsizenn(v_Jnn), v_sx, j))^$proj_dim_0(v_M).0{j <- j_lst})) /\ ($jsizenn(v_Jnn) = (v_K * 2)))
+    -- if ((c = $inv_lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), mk_lane__0_lane_(v_Jnn, $extend__(v_K, $jsizenn(v_Jnn), v_sx, j))^$proj_dim_0(v_M).0{j <- j_lst})) /\ ($jsizenn(v_Jnn) = (v_K * 2)))
     -- wf_config: `%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) VLOAD_instr(V128_vectype, ?(`SHAPE%X%_%`_vloadop_(`%`_sz(v_K,), v_M, v_sx)), x, ao)]),)
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M),)
-    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), mk_lane__2_lane_(v_Jnn, $extend__(v_K, $jsizenn(v_Jnn), v_sx, j))))^$proj_dim_0(v_M).0{j <- j_lst}
+    -- (wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), mk_lane__0_lane_(v_Jnn, $extend__(v_K, $jsizenn(v_Jnn), v_sx, j))))^$proj_dim_0(v_M).0{j <- j_lst}
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule vload_splat_oob{z : state, at : addrtype, i : num_, v_N : N, x : idx, ao : memarg}:
@@ -14049,11 +13911,11 @@ relation Step_read: `%~>%`(config, instr*)
     -- if ($ibytes_(v_N, j) = $fun_mem(z, x).BYTES_meminst[($proj_uN_0(!($proj_num__0(i))).0 + $proj_uN_0(ao.OFFSET_memarg).0) : (((v_N : nat <:> rat) / (8 : nat <:> rat)) : rat <:> nat)])
     -- if (v_N = $jsize(v_Jnn))
     -- if (($proj_dim_0(v_M).0 : nat <:> rat) = ((128 : nat <:> rat) / (v_N : nat <:> rat)))
-    -- if (c = $inv_lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), mk_lane__2_lane_(v_Jnn, `%`_uN($proj_uN_0(j).0,))^$proj_dim_0(v_M).0{}))
+    -- if (c = $inv_lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), mk_lane__0_lane_(v_Jnn, `%`_uN($proj_uN_0(j).0,))^$proj_dim_0(v_M).0{}))
     -- wf_config: `%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) VLOAD_instr(V128_vectype, ?(SPLAT_vloadop_(`%`_sz(v_N,))), x, ao)]),)
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M),)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), mk_lane__2_lane_(v_Jnn, `%`_uN($proj_uN_0(j).0,)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), mk_lane__0_lane_(v_Jnn, `%`_uN($proj_uN_0(j).0,)))
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule vload_zero_oob{z : state, at : addrtype, i : num_, v_N : N, x : idx, ao : memarg}:
@@ -14088,11 +13950,11 @@ relation Step_read: `%~>%`(config, instr*)
     -- if ($ibytes_(v_N, k) = $fun_mem(z, x).BYTES_meminst[($proj_uN_0(!($proj_num__0(i))).0 + $proj_uN_0(ao.OFFSET_memarg).0) : (((v_N : nat <:> rat) / (8 : nat <:> rat)) : rat <:> nat)])
     -- if (v_N = $jsize(v_Jnn))
     -- if (($proj_dim_0(v_M).0 : nat <:> rat) = (($vsize(V128_vectype) : nat <:> rat) / (v_N : nat <:> rat)))
-    -- if (c = $inv_lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), $lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c_1)[[$proj_uN_0(j).0] = mk_lane__2_lane_(v_Jnn, `%`_uN($proj_uN_0(k).0,))]))
+    -- if (c = $inv_lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), $lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c_1)[[$proj_uN_0(j).0] = mk_lane__0_lane_(v_Jnn, `%`_uN($proj_uN_0(k).0,))]))
     -- wf_config: `%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) VCONST_instr(V128_vectype, c_1) VLOAD_LANE_instr(V128_vectype, `%`_sz(v_N,), x, ao, j)]),)
     -- wf_instr: `%`(VCONST_instr(V128_vectype, c),)
     -- wf_shape: `%`(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M),)
-    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), mk_lane__2_lane_(v_Jnn, `%`_uN($proj_uN_0(k).0,)))
+    -- wf_lane_: `%%`($fun_lanetype(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M)), mk_lane__0_lane_(v_Jnn, `%`_uN($proj_uN_0(k).0,)))
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule memory_size{z : state, x : idx, at : addrtype, v_n : n, lim : limits}:
@@ -14121,14 +13983,14 @@ relation Step_read: `%~>%`(config, instr*)
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule memory_fill_succ{z : state, at : addrtype, i : num_, v_val : val, v_n : n, x : idx}:
-    `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) $instr_val(v_val) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(v_n,))) `MEMORY.FILL`_instr(x)]), [CONST_instr($numtype_addrtype(at), i) $instr_val(v_val) STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x, $memarg0) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(($proj_uN_0(!($proj_num__0(i))).0 + 1),))) $instr_val(v_val) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))) `MEMORY.FILL`_instr(x)])
+    `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) $instr_val(v_val) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(v_n,))) `MEMORY.FILL`_instr(x)]), [CONST_instr($numtype_addrtype(at), i) $instr_val(v_val) STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x, $memarg0) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, $iadd_($size($numtype_addrtype(at)), !($proj_num__0(i)), `%`_iN(1,)))) $instr_val(v_val) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))) `MEMORY.FILL`_instr(x)])
     -- if ($proj_num__0(i) =/= ?())
     -- if (v_n =/= 0)
     -- if (($proj_uN_0(!($proj_num__0(i))).0 + v_n) <= |$fun_mem(z, x).BYTES_meminst|)
     -- wf_config: `%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) $instr_val(v_val) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(v_n,))) `MEMORY.FILL`_instr(x)]),)
     -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), i),)
     -- wf_instr: `%`(STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x, $memarg0),)
-    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(($proj_uN_0(!($proj_num__0(i))).0 + 1),))),)
+    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, $iadd_($size($numtype_addrtype(at)), !($proj_num__0(i)), `%`_iN(1,)))),)
     -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))),)
     -- wf_instr: `%`(`MEMORY.FILL`_instr(x),)
 
@@ -14152,7 +14014,7 @@ relation Step_read: `%~>%`(config, instr*)
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule memory_copy_le{z : state, at_1 : addrtype, i_1 : num_, at_2 : addrtype, i_2 : num_, at' : addrtype, v_n : n, x_1 : idx, x_2 : idx}:
-    `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at_1), i_1) CONST_instr($numtype_addrtype(at_2), i_2) CONST_instr($numtype_addrtype(at'), mk_num__0_num_(at', `%`_uN(v_n,))) `MEMORY.COPY`_instr(x_1, x_2)]), [CONST_instr($numtype_addrtype(at_1), i_1) CONST_instr($numtype_addrtype(at_2), i_2) LOAD_instr(I32_numtype, ?(mk_loadop__0_loadop_(I32_Inn, `%_%`_loadop_Inn(`%`_sz(8,), U_sx))), x_2, $memarg0) STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x_1, $memarg0) CONST_instr($numtype_addrtype(at_1), mk_num__0_num_(at_1, `%`_uN(($proj_uN_0(!($proj_num__0(i_1))).0 + 1),))) CONST_instr($numtype_addrtype(at_2), mk_num__0_num_(at_2, `%`_uN(($proj_uN_0(!($proj_num__0(i_2))).0 + 1),))) CONST_instr($numtype_addrtype(at'), mk_num__0_num_(at', `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))) `MEMORY.COPY`_instr(x_1, x_2)])
+    `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at_1), i_1) CONST_instr($numtype_addrtype(at_2), i_2) CONST_instr($numtype_addrtype(at'), mk_num__0_num_(at', `%`_uN(v_n,))) `MEMORY.COPY`_instr(x_1, x_2)]), [CONST_instr($numtype_addrtype(at_1), i_1) CONST_instr($numtype_addrtype(at_2), i_2) LOAD_instr(I32_numtype, ?(mk_loadop__0_loadop_(I32_Inn, `%_%`_loadop_Inn(`%`_sz(8,), U_sx))), x_2, $memarg0) STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x_1, $memarg0) CONST_instr($numtype_addrtype(at_1), mk_num__0_num_(at_1, $iadd_($size($numtype_addrtype(at_1)), !($proj_num__0(i_1)), `%`_iN(1,)))) CONST_instr($numtype_addrtype(at_2), mk_num__0_num_(at_2, $iadd_($size($numtype_addrtype(at_2)), !($proj_num__0(i_2)), `%`_iN(1,)))) CONST_instr($numtype_addrtype(at'), mk_num__0_num_(at', `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))) `MEMORY.COPY`_instr(x_1, x_2)])
     -- if ($proj_num__0(i_1) =/= ?())
     -- if ($proj_num__0(i_2) =/= ?())
     -- if (v_n =/= 0)
@@ -14163,8 +14025,8 @@ relation Step_read: `%~>%`(config, instr*)
     -- wf_instr: `%`(CONST_instr($numtype_addrtype(at_2), i_2),)
     -- wf_instr: `%`(LOAD_instr(I32_numtype, ?(mk_loadop__0_loadop_(I32_Inn, `%_%`_loadop_Inn(`%`_sz(8,), U_sx))), x_2, $memarg0),)
     -- wf_instr: `%`(STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x_1, $memarg0),)
-    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at_1), mk_num__0_num_(at_1, `%`_uN(($proj_uN_0(!($proj_num__0(i_1))).0 + 1),))),)
-    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at_2), mk_num__0_num_(at_2, `%`_uN(($proj_uN_0(!($proj_num__0(i_2))).0 + 1),))),)
+    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at_1), mk_num__0_num_(at_1, $iadd_($size($numtype_addrtype(at_1)), !($proj_num__0(i_1)), `%`_iN(1,)))),)
+    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at_2), mk_num__0_num_(at_2, $iadd_($size($numtype_addrtype(at_2)), !($proj_num__0(i_2)), `%`_iN(1,)))),)
     -- wf_instr: `%`(CONST_instr($numtype_addrtype(at'), mk_num__0_num_(at', `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))),)
     -- wf_instr: `%`(`MEMORY.COPY`_instr(x_1, x_2),)
 
@@ -14206,7 +14068,7 @@ relation Step_read: `%~>%`(config, instr*)
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec
   rule memory_init_succ{z : state, at : addrtype, i : num_, j : num_, v_n : n, x : idx, y : idx}:
-    `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) CONST_instr(I32_numtype, j) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN(v_n,))) `MEMORY.INIT`_instr(x, y)]), [CONST_instr($numtype_addrtype(at), i) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN($proj_byte_0($fun_data(z, y).BYTES_datainst[$proj_uN_0(!($proj_num__0(j))).0]).0,))) STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x, $memarg0) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(($proj_uN_0(!($proj_num__0(i))).0 + 1),))) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN(($proj_uN_0(!($proj_num__0(j))).0 + 1),))) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))) `MEMORY.INIT`_instr(x, y)])
+    `%~>%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) CONST_instr(I32_numtype, j) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN(v_n,))) `MEMORY.INIT`_instr(x, y)]), [CONST_instr($numtype_addrtype(at), i) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN($proj_byte_0($fun_data(z, y).BYTES_datainst[$proj_uN_0(!($proj_num__0(j))).0]).0,))) STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x, $memarg0) CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, $iadd_($size($numtype_addrtype(at)), !($proj_num__0(i)), `%`_iN(1,)))) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, $iadd_(32, !($proj_num__0(j)), `%`_iN(1,)))) CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))) `MEMORY.INIT`_instr(x, y)])
     -- if ($proj_uN_0(!($proj_num__0(j))).0 < |$fun_data(z, y).BYTES_datainst|)
     -- if ($proj_num__0(j) =/= ?())
     -- if ($proj_num__0(i) =/= ?())
@@ -14216,8 +14078,8 @@ relation Step_read: `%~>%`(config, instr*)
     -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), i),)
     -- wf_instr: `%`(CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN($proj_byte_0($fun_data(z, y).BYTES_datainst[$proj_uN_0(!($proj_num__0(j))).0]).0,))),)
     -- wf_instr: `%`(STORE_instr(I32_numtype, ?(mk_storeop__0_storeop_(I32_Inn, `%`_storeop_Inn(`%`_sz(8,),))), x, $memarg0),)
-    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, `%`_uN(($proj_uN_0(!($proj_num__0(i))).0 + 1),))),)
-    -- wf_instr: `%`(CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN(($proj_uN_0(!($proj_num__0(j))).0 + 1),))),)
+    -- wf_instr: `%`(CONST_instr($numtype_addrtype(at), mk_num__0_num_(at, $iadd_($size($numtype_addrtype(at)), !($proj_num__0(i)), `%`_iN(1,)))),)
+    -- wf_instr: `%`(CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, $iadd_(32, !($proj_num__0(j)), `%`_iN(1,)))),)
     -- wf_instr: `%`(CONST_instr(I32_numtype, mk_num__0_num_(I32_Inn, `%`_uN((((v_n : nat <:> int) - (1 : nat <:> int)) : int <:> nat),))),)
     -- wf_instr: `%`(`MEMORY.INIT`_instr(x, y),)
 
@@ -14849,12 +14711,12 @@ relation Step: `%~>%`(config, config)
     -- if ($proj_num__0(i) =/= ?())
     -- if (v_N = $jsize(v_Jnn))
     -- if (($proj_dim_0(v_M).0 : nat <:> rat) = ((128 : nat <:> rat) / (v_N : nat <:> rat)))
-    -- if ($proj_lane__2($lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)[$proj_uN_0(j).0]) =/= ?())
+    -- if ($proj_lane__0($lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)[$proj_uN_0(j).0]) =/= ?())
     -- if ($proj_uN_0(j).0 < |$lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)|)
-    -- if (b_lst = $ibytes_(v_N, `%`_iN($proj_uN_0(!($proj_lane__2($lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)[$proj_uN_0(j).0]))).0,)))
+    -- if (b_lst = $ibytes_(v_N, `%`_iN($proj_uN_0(!($proj_lane__0($lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)[$proj_uN_0(j).0]))).0,)))
     -- wf_config: `%`(`%;%`_config(z, [CONST_instr($numtype_addrtype(at), i) VCONST_instr(V128_vectype, c) VSTORE_LANE_instr(V128_vectype, `%`_sz(v_N,), x, ao, j)]),)
     -- wf_config: `%`(`%;%`_config($with_mem(z, x, ($proj_uN_0(!($proj_num__0(i))).0 + $proj_uN_0(ao.OFFSET_memarg).0), (((v_N : nat <:> rat) / (8 : nat <:> rat)) : rat <:> nat), b_lst), []),)
-    -- wf_uN: `%%`(v_N, `%`_uN($proj_uN_0(!($proj_lane__2($lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)[$proj_uN_0(j).0]))).0,))
+    -- wf_uN: `%%`(v_N, `%`_uN($proj_uN_0(!($proj_lane__0($lanes_(`%X%`_shape($lanetype_Jnn(v_Jnn), v_M), c)[$proj_uN_0(j).0]))).0,))
 
   ;; ../../../../specification/wasm-3.0/4.3-execution.instructions.spectec:564.1-567.37
   rule memory_grow_succeed{z : state, at : addrtype, v_n : n, x : idx, mi : meminst}:
@@ -15725,6 +15587,7 @@ relation Datainst_ok: `%|-%:%`(store, datainst, datatype)
   ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec
   rule mk_Datainst_ok{v_s : store, b_lst : byte*}:
     `%|-%:%`(v_s, {BYTES b_lst}, OK_datatype)
+    -- if (|b_lst| < (2 ^ 32))
     -- wf_store: `%`(v_s,)
     -- wf_datainst: `%`({BYTES b_lst},)
 
@@ -15735,6 +15598,7 @@ relation Eleminst_ok: `%|-%:%`(store, eleminst, elemtype)
     `%|-%:%`(v_s, {TYPE rt, REFS ref_lst}, rt)
     -- Reftype_ok: `%|-%:OK`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []}, rt)
     -- (Ref_ok: `%|-%:%`(v_s, v_ref, rt))*{v_ref <- ref_lst}
+    -- if (|ref_lst| < (2 ^ 32))
     -- wf_store: `%`(v_s,)
     -- wf_eleminst: `%`({TYPE rt, REFS ref_lst},)
     -- wf_context: `%`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []},)
@@ -15862,21 +15726,21 @@ relation Instr_ok2: `%;%|-%:%`(store, context, instr, instrtype)
     -- wf_context: `%`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [`%`_resulttype(t'_lst,)], RETURN ?(), REFS [], RECS []},)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype([],), x_lst, `%`_resulttype(t_lst,)),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:37.1-42.35
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:37.1-41.35
   rule frame{v_s : store, C : context, v_n : n, v_f : frame, instr_lst : instr*, t_lst : valtype*, C' : context}:
     `%;%|-%:%`(v_s, C, `FRAME_%{%}%`_instr(v_n, v_f, instr_lst), `%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype(t_lst,)))
     -- Frame_ok: `%|-%:%`(v_s, v_f, C')
-    -- if (C'.RETURN_context = ?(`%`_resulttype(t_lst,)))
-    -- Expr_ok2: `%;%|-%:%`(v_s, C', instr_lst, `%`_resulttype(t_lst,))
+    -- Expr_ok2: `%;%|-%:%`(v_s, C' +++ {TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(`%`_resulttype(t_lst,)), REFS [], RECS []}, instr_lst, `%`_resulttype(t_lst,))
     -- Resulttype_ok: `%|-%:OK`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []}, `%`_resulttype(t_lst,))
     -- wf_store: `%`(v_s,)
     -- wf_context: `%`(C,)
     -- wf_context: `%`(C',)
     -- wf_instr: `%`(`FRAME_%{%}%`_instr(v_n, v_f, instr_lst),)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype(t_lst,)),)
+    -- wf_context: `%`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(`%`_resulttype(t_lst,)), REFS [], RECS []},)
     -- wf_context: `%`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []},)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:44.1-47.49
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:43.1-46.49
   rule handler{v_s : store, C : context, v_n : n, catch_lst : catch*, instr_lst : instr*, t_lst : valtype*, x_lst : idx*}:
     `%;%|-%:%`(v_s, C, `HANDLER_%{%}%`_instr(v_n, catch_lst, instr_lst), `%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype(t_lst,)))
     -- (Catch_ok: `%|-%:OK`(C, v_catch))*{v_catch <- catch_lst}
@@ -15887,7 +15751,7 @@ relation Instr_ok2: `%;%|-%:%`(store, context, instr, instrtype)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype(t_lst,)),)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype([],), x_lst, `%`_resulttype(t_lst,)),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:49.1-51.42
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:48.1-50.42
   rule trap{v_s : store, C : context, t_1_lst : valtype*, t_2_lst : valtype*}:
     `%;%|-%:%`(v_s, C, TRAP_instr, `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), [], `%`_resulttype(t_2_lst,)))
     -- Instrtype_ok: `%|-%:OK`(C, `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), [], `%`_resulttype(t_2_lst,)))
@@ -15898,14 +15762,14 @@ relation Instr_ok2: `%;%|-%:%`(store, context, instr, instrtype)
 
 ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:5.1-6.36
 relation Instrs_ok2: `%;%|-%:%`(store, context, instr*, instrtype)
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:54.1-55.27
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:53.1-54.27
   rule empty{v_s : store, C : context}:
     `%;%|-%:%`(v_s, C, [], `%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype([],)))
     -- wf_store: `%`(v_s,)
     -- wf_context: `%`(C,)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype([],)),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:57.1-59.50
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:56.1-58.50
   rule instr{v_s : store, C : context, v_instr : instr, t_1_lst : valtype*, x_lst : idx*, t_2_lst : valtype*}:
     `%;%|-%:%`(v_s, C, [v_instr], `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), x_lst, `%`_resulttype(t_2_lst,)))
     -- Instr_ok2: `%;%|-%:%`(v_s, C, v_instr, `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), x_lst, `%`_resulttype(t_2_lst,)))
@@ -15914,7 +15778,7 @@ relation Instrs_ok2: `%;%|-%:%`(store, context, instr*, instrtype)
     -- wf_instr: `%`(v_instr,)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype(t_1_lst,), x_lst, `%`_resulttype(t_2_lst,)),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:61.1-65.86
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:60.1-64.86
   rule seq{v_s : store, C : context, instr_1_lst : instr*, instr_2_lst : instr*, t_1_lst : valtype*, x_1_lst : idx*, x_2_lst : idx*, t_3_lst : valtype*, t_2_lst : valtype*, init_lst : init*, t_lst : valtype*}:
     `%;%|-%:%`(v_s, C, instr_1_lst ++ instr_2_lst, `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), x_1_lst ++ x_2_lst, `%`_resulttype(t_3_lst,)))
     -- Instrs_ok2: `%;%|-%:%`(v_s, C, instr_1_lst, `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), x_1_lst, `%`_resulttype(t_2_lst,)))
@@ -15934,7 +15798,7 @@ relation Instrs_ok2: `%;%|-%:%`(store, context, instr*, instrtype)
     -- (wf_localtype: `%`(`%%`_localtype(SET_init, t),))*{t <- t_lst}
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype(t_2_lst,), x_2_lst, `%`_resulttype(t_3_lst,)),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:67.1-71.33
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:66.1-70.33
   rule sub{v_s : store, C : context, instr_lst : instr*, it' : instrtype, it : instrtype}:
     `%;%|-%:%`(v_s, C, instr_lst, it')
     -- Instrs_ok2: `%;%|-%:%`(v_s, C, instr_lst, it)
@@ -15946,7 +15810,7 @@ relation Instrs_ok2: `%;%|-%:%`(store, context, instr*, instrtype)
     -- wf_instrtype: `%`(it',)
     -- wf_instrtype: `%`(it,)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:74.1-77.33
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:73.1-76.33
   rule frame{v_s : store, C : context, instr_lst : instr*, t_lst : valtype*, t_1_lst : valtype*, x_lst : idx*, t_2_lst : valtype*}:
     `%;%|-%:%`(v_s, C, instr_lst, `%->_%%`_instrtype(`%`_resulttype(t_lst ++ t_1_lst,), x_lst, `%`_resulttype(t_lst ++ t_2_lst,)))
     -- Instrs_ok2: `%;%|-%:%`(v_s, C, instr_lst, `%->_%%`_instrtype(`%`_resulttype(t_1_lst,), x_lst, `%`_resulttype(t_2_lst,)))
@@ -15959,7 +15823,7 @@ relation Instrs_ok2: `%;%|-%:%`(store, context, instr*, instrtype)
 
 ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:7.1-8.36
 relation Expr_ok2: `%;%|-%:%`(store, context, expr, resulttype)
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:80.1-82.44
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:79.1-81.44
   rule mk_Expr_ok2{v_s : store, C : context, instr_lst : instr*, t_lst : valtype*}:
     `%;%|-%:%`(v_s, C, instr_lst, `%`_resulttype(t_lst,))
     -- Instrs_ok2: `%;%|-%:%`(v_s, C, instr_lst, `%->_%%`_instrtype(`%`_resulttype([],), [], `%`_resulttype(t_lst,)))
@@ -16070,9 +15934,9 @@ relation Exninst_ok: `%|-%:OK`(store, exninst)
 ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:230.1-231.50
+;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:231.1-232.50
 relation ImmutReachable: `%>>_%%`(fieldval, store, fieldval)
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:244.1-247.35
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:245.1-248.35
   rule trans{fv_1 : fieldval, v_s : store, fv_2 : fieldval, fv' : fieldval}:
     `%>>_%%`(fv_1, v_s, fv_2)
     -- ImmutReachable: `%>>_%%`(fv_1, v_s, fv')
@@ -16082,7 +15946,7 @@ relation ImmutReachable: `%>>_%%`(fieldval, store, fieldval)
     -- wf_fieldval: `%`(fv_2,)
     -- wf_fieldval: `%`(fv',)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:249.1-252.20
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:250.1-253.20
   rule ref_struct{a : addr, v_s : store, i : nat, ft_lst : fieldtype*, zt : storagetype}:
     `%>>_%%`(`REF.STRUCT_ADDR`_fieldval(a), v_s, v_s.STRUCTS_store[a].FIELDS_structinst[i])
     -- if (i < |v_s.STRUCTS_store[a].FIELDS_structinst|)
@@ -16095,7 +15959,7 @@ relation ImmutReachable: `%>>_%%`(fieldval, store, fieldval)
     -- wf_comptype: `%`(STRUCT_comptype(`%`_list(ft_lst,)),)
     -- wf_fieldtype: `%`(`%%`_fieldtype(?(), zt),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:254.1-256.42
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:255.1-257.42
   rule ref_array{a : addr, v_s : store, i : nat, zt : storagetype}:
     `%>>_%%`(`REF.ARRAY_ADDR`_fieldval(a), v_s, v_s.ARRAYS_store[a].FIELDS_arrayinst[i])
     -- if (i < |v_s.ARRAYS_store[a].FIELDS_arrayinst|)
@@ -16105,7 +15969,7 @@ relation ImmutReachable: `%>>_%%`(fieldval, store, fieldval)
     -- wf_fieldval: `%`(`REF.ARRAY_ADDR`_fieldval(a),)
     -- wf_comptype: `%`(ARRAY_comptype(`%%`_fieldtype(?(), zt)),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:258.1-259.44
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:259.1-260.44
   rule ref_exn{a : addr, v_s : store, i : nat}:
     `%>>_%%`(`REF.EXN_ADDR`_fieldval(a), v_s, $fieldval_val(v_s.EXNS_store[a].FIELDS_exninst[i]))
     -- if (i < |v_s.EXNS_store[a].FIELDS_exninst|)
@@ -16113,7 +15977,7 @@ relation ImmutReachable: `%>>_%%`(fieldval, store, fieldval)
     -- wf_store: `%`(v_s,)
     -- wf_fieldval: `%`(`REF.EXN_ADDR`_fieldval(a),)
 
-  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:261.1-262.28
+  ;; ../../../../specification/wasm-3.0/7.1-soundness.configurations.spectec:262.1-263.28
   rule ref_extern{v_ref : ref, v_s : store}:
     `%>>_%%`(`REF.EXTERN`_fieldval(v_ref), v_s, $fieldval_ref(v_ref))
     -- wf_store: `%`(v_s,)
@@ -17852,29 +17716,29 @@ grammar Binstr : instr
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:795.5-795.61
   prod {{0xFD} {`%`_u32(95,):Bu32}} => VCVTOP_instr(`%X%`_shape(F64_lanetype, `%`_dim(2,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___3_vcvtop__(F32_Fnn, `%`_M(4,), F64_Fnn, `%`_M(2,), PROMOTELOW_vcvtop__Fnn_1_M_1_Fnn_2_M_2))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:796.5-796.62
-  prod {{0xFD} {`%`_u32(248,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?())))
+  prod {{0xFD} {`%`_u32(248,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?())))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:797.5-797.62
-  prod {{0xFD} {`%`_u32(249,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?())))
+  prod {{0xFD} {`%`_u32(249,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?())))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:798.5-798.60
   prod {{0xFD} {`%`_u32(250,):Bu32}} => VCVTOP_instr(`%X%`_shape(F32_lanetype, `%`_dim(4,)), `%X%`_shape(I32_lanetype, `%`_dim(4,)), mk_vcvtop___1_vcvtop__(I32_Jnn, `%`_M(4,), F32_Fnn, `%`_M(4,), CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(?(), S_sx)))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:799.5-799.60
   prod {{0xFD} {`%`_u32(251,):Bu32}} => VCVTOP_instr(`%X%`_shape(F32_lanetype, `%`_dim(4,)), `%X%`_shape(I32_lanetype, `%`_dim(4,)), mk_vcvtop___1_vcvtop__(I32_Jnn, `%`_M(4,), F32_Fnn, `%`_M(4,), CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(?(), U_sx)))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:800.5-800.67
-  prod {{0xFD} {`%`_u32(252,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?(ZERO_zero))))
+  prod {{0xFD} {`%`_u32(252,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:801.5-801.67
-  prod {{0xFD} {`%`_u32(253,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?(ZERO_zero))))
+  prod {{0xFD} {`%`_u32(253,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:802.5-802.64
   prod {{0xFD} {`%`_u32(254,):Bu32}} => VCVTOP_instr(`%X%`_shape(F64_lanetype, `%`_dim(2,)), `%X%`_shape(I32_lanetype, `%`_dim(4,)), mk_vcvtop___1_vcvtop__(I32_Jnn, `%`_M(4,), F64_Fnn, `%`_M(2,), CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(?(LOW_half), S_sx)))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:803.5-803.64
   prod {{0xFD} {`%`_u32(255,):Bu32}} => VCVTOP_instr(`%X%`_shape(F64_lanetype, `%`_dim(2,)), `%X%`_shape(I32_lanetype, `%`_dim(4,)), mk_vcvtop___1_vcvtop__(I32_Jnn, `%`_M(4,), F64_Fnn, `%`_M(2,), CONVERT_vcvtop__Jnn_1_M_1_Fnn_2_M_2(?(LOW_half), U_sx)))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:804.5-804.66
-  prod {{0xFD} {`%`_u32(257,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?())))
+  prod {{0xFD} {`%`_u32(257,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?())))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:805.5-805.66
-  prod {{0xFD} {`%`_u32(258,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?())))
+  prod {{0xFD} {`%`_u32(258,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?())))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:806.5-806.71
-  prod {{0xFD} {`%`_u32(259,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?(ZERO_zero))))
+  prod {{0xFD} {`%`_u32(259,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec:807.5-807.71
-  prod {{0xFD} {`%`_u32(260,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?(ZERO_zero))))
+  prod {{0xFD} {`%`_u32(260,):Bu32}} => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?(ZERO_zero))))
 }
 
 ;; ../../../../specification/wasm-3.0/5.3-binary.instructions.spectec
@@ -19803,21 +19667,21 @@ grammar Tplaininstr_(v_I : I) : instr
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
   prod "i32x4.extend_high_i16x8_u" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(I16_lanetype, `%`_dim(8,)), mk_vcvtop___0_vcvtop__(I16_Jnn, `%`_M(8,), I32_Jnn, `%`_M(4,), EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(HIGH_half, U_sx)))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.trunc_sat_f32x4_s" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?())))
+  prod "i32x4.trunc_sat_f32x4_s" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?())))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.trunc_sat_f32x4_u" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?())))
+  prod "i32x4.trunc_sat_f32x4_u" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?())))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.trunc_sat_f64x2_s_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?(ZERO_zero))))
+  prod "i32x4.trunc_sat_f64x2_s_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.trunc_sat_f64x2_u_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?(ZERO_zero))))
+  prod "i32x4.trunc_sat_f64x2_u_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), TRUNC_SAT_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.relaxed_trunc_f32x4_s" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?())))
+  prod "i32x4.relaxed_trunc_f32x4_s" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?())))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.relaxed_trunc_f32x4_u" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?())))
+  prod "i32x4.relaxed_trunc_f32x4_u" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F32_lanetype, `%`_dim(4,)), mk_vcvtop___2_vcvtop__(F32_Fnn, `%`_M(4,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?())))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.relaxed_trunc_f64x2_s_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(S_sx, ?(ZERO_zero))))
+  prod "i32x4.relaxed_trunc_f64x2_s_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(S_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
-  prod "i32x4.relaxed_trunc_f64x2_u_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Jnn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Jnn_2_M_2(U_sx, ?(ZERO_zero))))
+  prod "i32x4.relaxed_trunc_f64x2_u_zero" => VCVTOP_instr(`%X%`_shape(I32_lanetype, `%`_dim(4,)), `%X%`_shape(F64_lanetype, `%`_dim(2,)), mk_vcvtop___2_vcvtop__(F64_Fnn, `%`_M(2,), I32_Inn, `%`_M(4,), RELAXED_TRUNC_vcvtop__Fnn_1_M_1_Inn_2_M_2(U_sx, ?(ZERO_zero))))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
   prod "i64x2.extend_low_i32x4_s" => VCVTOP_instr(`%X%`_shape(I64_lanetype, `%`_dim(2,)), `%X%`_shape(I32_lanetype, `%`_dim(4,)), mk_vcvtop___0_vcvtop__(I32_Jnn, `%`_M(4,), I64_Jnn, `%`_M(2,), EXTEND_vcvtop__Jnn_1_M_1_Jnn_2_M_2(LOW_half, S_sx)))
   ;; ../../../../specification/wasm-3.0/6.3-text.instructions.spectec
