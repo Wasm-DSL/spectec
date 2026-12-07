@@ -811,6 +811,55 @@
 )
 
 
+;; Invalid supertype references
+
+(assert_invalid
+  (module
+    (type $t (sub 1 (func)))
+  )
+  "unknown type"
+)
+
+(assert_invalid
+  (module
+    (type $t (sub $t (func)))
+  )
+  "forward use of type"
+)
+
+(assert_invalid
+  (module
+    (rec
+      (type $s (sub $t (func)))
+      (type $t (sub (func)))
+    )
+  )
+  "forward use of type"
+)
+
+(assert_invalid
+  (module
+    (rec
+      (type $a (sub (func (result (ref null $a)))))
+      (type $c (sub $c (func)))
+      (type $b (sub $a (func (result (ref null $c)))))
+    )
+  )
+  "forward use of type"
+)
+
+(assert_invalid
+  (module
+    (rec
+      (type $a (sub (func (result (ref null $a)))))
+      (type $b (sub $a (func (result (ref null $c)))))
+      (type $c (sub $c (func)))
+    )
+  )
+  "forward use of type"
+)
+
+
 ;; Invalid subtyping definitions
 
 (assert_invalid
@@ -949,6 +998,15 @@
   "sub type"
 )
 
+;; Testing the number of allowed supertypes
+
+(assert_invalid
+  (module
+    (type $parent1 (sub (struct)))
+    (type $parent2 (sub (struct)))
+    (type $child (sub $parent1 $parent2 (struct))))
+  "multiple supertypes"
+)
 
 ;; Testing exported functions with non-flat types
 (module

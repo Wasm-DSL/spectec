@@ -177,14 +177,14 @@ and transform_typ_normal call_map env t = fst (transform_typ call_map env t)
 and transform_exp call_map env e: (exp * (id * typ * int) list) = 
   let t_func = transform_exp call_map env in
   let it, iter_ids = (match e.it with
-  | CaseE (m, e1) -> 
+  | CaseE (m, e1, ch) -> 
     let e1', iter_ids = t_func e1 in 
-    CaseE (m, e1'), iter_ids
-  | StrE fields -> 
+    CaseE (m, e1', ch), iter_ids
+  | StrE (fields, ch) -> 
     let fields', iter_ids = List.split (List.map (fun (a, e1) -> 
       let e1', iter_ids = t_func e1 in
       (a, e1'), iter_ids) fields) in
-    StrE fields', List.concat iter_ids
+    StrE (fields', ch), List.concat iter_ids
   | UnE (unop, optyp, e1) -> 
     let e1', iter_ids = t_func e1 in 
     UnE (unop, optyp, e1'), iter_ids
@@ -562,7 +562,7 @@ let generate_matching_rules env args tupt r =
   | RuleD (id, quants, mixop, exp', prems) -> 
     let (args', _) = Lib.List.split_last (get_tuple_exp exp') in
     let new_exp = TupE args' $$ exp'.at % tupt in
-    (try Eval.match_list Eval.match_exp env.il_env Subst.empty args' args with Eval.Irred -> None) |>
+    (match Eval.match_list Eval.match_exp env.il_env Subst.empty args' args with Ok s -> s | Error _ -> None) |>
     Option.map (fun _ -> 
       {r with it = RuleD (id, quants, tail_mixop mixop, new_exp, filter_return_prems prems prems)}
     )
