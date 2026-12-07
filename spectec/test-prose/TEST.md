@@ -6496,7 +6496,7 @@ The function :math:`(\mathsf{func}~x~{(\mathsf{local}~t)^\ast}~{\mathit{expr}})`
 
       * The value type :math:`t` is not of the form :math:`\mathsf{bot}`.
 
-   * Under the context :math:`C` with the field :math:`\mathsf{locals}` appended by :math:`{t_1^\ast}~{t^\ast}` and the field :math:`\mathsf{labels}` appended by :math:`{t_2^\ast}` and the field :math:`\mathsf{return}` appended by :math:`{t_2^\ast}`, the expression :math:`{\mathit{expr}}` is :ref:`valid <valid-val>` with the result type :math:`{t_2^\ast}`.
+   * Under the context :math:`C` with the field :math:`\mathsf{locals}` prepended by :math:`{t_1^\ast}~{t^\ast}` and the field :math:`\mathsf{labels}` prepended by :math:`{t_2^\ast}` and the field :math:`\mathsf{return}` prepended by :math:`{t_2^\ast}`, the expression :math:`{\mathit{expr}}` is :ref:`valid <valid-val>` with the result type :math:`{t_2^\ast}`.
 
 
 
@@ -7149,7 +7149,7 @@ The module instance :math:`\{ \mathsf{types}~{{\mathit{functype}}^\ast},\;\allow
 
 
 
-The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{module}~{\mathit{moduleinst}} \}` is :ref:`valid <valid-val>` with the context :math:`C` with the field :math:`\mathsf{locals}` appended by :math:`{t^\ast}` if:
+The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{module}~{\mathit{moduleinst}} \}` is :ref:`valid <valid-val>` with the context :math:`C` with the field :math:`\mathsf{locals}` prepended by :math:`{t^\ast}` if:
 
 
    * The module instance :math:`{\mathit{moduleinst}}` is :ref:`valid <valid-val>` with the context :math:`C`.
@@ -12924,7 +12924,7 @@ Func_ok
   - C.TYPES[x] is t_1* -> t_2*.
   - For all t in t*:
     - the value type t is not BOT.
-  - Under the context C with .LOCALS appended by t_1* :: t* and .LABELS appended by [t_2*] and .RETURN appended by ?(t_2*), the expression expr is valid with the result type t_2*.
+  - Under the context C with .LOCALS prepended by t_1* :: t* and .LABELS prepended by [t_2*] and .RETURN prepended by ?(t_2*), the expression expr is valid with the result type t_2*.
 
 Global_ok
 - the global (GLOBAL gt expr) is valid with the global type gt if:
@@ -13259,7 +13259,7 @@ Moduleinst_ok
     - exportinst.ADDR is contained in (GLOBAL globaladdr)* :: (MEM memaddr)* :: (TABLE tableaddr)* :: (FUNC funcaddr)*.
 
 Frame_ok
-- the frame { LOCALS: val*; MODULE: moduleinst } is valid with the context C with .LOCALS appended by t* if:
+- the frame { LOCALS: val*; MODULE: moduleinst } is valid with the context C with .LOCALS prepended by t* if:
   - the module instance moduleinst is valid with the context C.
   - For all t in t*, and corresponding val in val*:
     - the value val is valid with the value type t.

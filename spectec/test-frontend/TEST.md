@@ -1599,7 +1599,7 @@ def $subst_typevar(typevar : typevar, typevar*, typeuse*) : typeuse
 ;; ../../../../specification/wasm-latest/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-latest/1.2-syntax.types.spectec:401.1-401.73
+;; ../../../../specification/wasm-latest/1.2-syntax.types.spectec:401.1-401.87
 def $minus_recs(typevar*, typeuse*) : (typevar*, typeuse*)
   ;; ../../../../specification/wasm-latest/1.2-syntax.types.spectec:402.1-402.39
   def $minus_recs([], []) = ([], [])
