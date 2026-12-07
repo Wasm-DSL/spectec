@@ -112,22 +112,6 @@ spectec 0.5 generator
 == Initializing interpreter...
 == Interpreting...
 - print_i32: 83
-- Test failed at ../test-interpreter/spec-test-3/gc/array_copy.wast:165.1-165.80 (Backend_interpreter.Exception.Fail)
-Raised at Backend_interpreter__Interpreter.step_instr in file "src/backend-interpreter/interpreter.ml", line 660, characters 13-33
-Called from Backend_interpreter__Interpreter.try_with_error in file "src/backend-interpreter/interpreter.ml", line 28, characters 6-12
-Called from Backend_interpreter__Interpreter.step in file "src/backend-interpreter/interpreter.ml", line 751, characters 8-41
-Called from Backend_interpreter__Interpreter.run in file "src/backend-interpreter/interpreter.ml", line 786, characters 41-51
-Called from Backend_interpreter__Interpreter.call_func in file "src/backend-interpreter/interpreter.ml", lines 826-827, characters 5-11
-Called from Backend_interpreter__Interpreter.eval_expr in file "src/backend-interpreter/interpreter.ml", line 271, characters 11-32
-Called from Backend_interpreter__Interpreter.step_instr in file "src/backend-interpreter/interpreter.ml", line 651, characters 56-74
-Called from Backend_interpreter__Interpreter.try_with_error in file "src/backend-interpreter/interpreter.ml", line 28, characters 6-12
-Called from Backend_interpreter__Interpreter.step in file "src/backend-interpreter/interpreter.ml", line 754, characters 8-41
-Called from Backend_interpreter__Interpreter.run in file "src/backend-interpreter/interpreter.ml", line 786, characters 41-51
-Called from Backend_interpreter__Interpreter.call_func in file "src/backend-interpreter/interpreter.ml", lines 826-827, characters 5-11
-Called from Backend_interpreter__Interpreter.invoke in file "src/backend-interpreter/interpreter.ml", line 858, characters 8-31
-Called from Backend_interpreter__Runner.test_assertion in file "src/backend-interpreter/runner.ml", line 181, characters 17-34
-Called from Backend_interpreter__Runner.run_command in file "src/backend-interpreter/runner.ml", line 246, characters 6-26
-Test failed for ../test-interpreter/spec-test-3/gc/array_copy.wast
 - print_i32: 13
 - print_i32_f32: 14 42
 - print_i32: 13
