@@ -20,6 +20,11 @@ let empty_info: region * Xl.Atom.info = (no_region, {def = ""; case = ""})
 
 let env_ref: env ref = ref (new_env ())
 
+let reduce_typ env typ =
+  let Ok typ' | Error typ' = Eval.reduce_typ env typ in typ'
+let reduce_exp env exp =
+  let Ok exp' | Error exp' = Eval.reduce_exp env exp in exp'
+
 let _print_env () =
   List.iter (fun (typ_id, ss) ->
     print_endline "Entry: ";
@@ -77,22 +82,22 @@ let t_mixop typ_id (m : mixop) =
 
 let t_exp e = 
   match e.it with
-  | CaseE (m, e') ->
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env e.note) in
-    {e with it = CaseE (t_mixop name m, e')}
-  | StrE fields -> 
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env e.note) in
+  | CaseE (m, e', ch) ->
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env e.note) in
+    {e with it = CaseE (t_mixop name m, e', ch)}
+  | StrE (fields, ch) -> 
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env e.note) in
     let fields' = List.map (fun (a, e') -> (t_atom name a, e')) fields in
-    {e with it = StrE fields'}
+    {e with it = StrE (fields', ch)}
   | DotE (e', a) ->
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env e'.note) in
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env e'.note) in
     {e with it = DotE (e', t_atom name a)}
   | _ -> e
 
 let t_path p = 
   match p.it with
   | DotP (p', a) ->
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p'.note) in
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p'.note) in
     {p with it = DotP (p', t_atom name a)}
   | _ -> p
 
@@ -171,8 +176,8 @@ let rec t_def def =
 let remove_overlapping_clauses clauses = 
   Util.Lib.List.nub (fun clause clause' -> match clause.it, clause'.it with
   | DefD (_, args, exp, _), DefD (_, args', exp', _) -> 
-    let reduced_exp = Eval.reduce_exp !env_ref.il_env exp in 
-    let reduced_exp' = Eval.reduce_exp !env_ref.il_env exp' in 
+    let reduced_exp = reduce_exp !env_ref.il_env exp in 
+    let reduced_exp' = reduce_exp !env_ref.il_env exp' in 
     Eq.eq_list Eq.eq_arg args args' && Eq.eq_exp reduced_exp reduced_exp'
   ) clauses
 

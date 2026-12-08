@@ -92,18 +92,18 @@ let rec transform_exp acc exp =
   | CmpE (c, o, e1, e2) -> f (CmpE (c, o, te e1, te e2))
   | TupE es -> f (TupE (List.map te es))
   | ProjE (e, i) -> f (ProjE (te e, i))
-  | CaseE (id, e) ->
+  | CaseE (id, e, ch) ->
      begin match find_new_constructors acc exp.note with
      | Some acc ->
         let fathername, fathertypeid = MixopMap.find id acc in
         let fathertype = get_fathertype fathertypeid exp.note in
         f (CaseE (fathername,
-                  { it = CaseE (id, te e) ; at = exp.at ; note = fathertype }))
-     | None -> f (CaseE (id, te e)) end
+                  { it = CaseE (id, te e, ch) ; at = exp.at ; note = fathertype }, ch))
+     | None -> f (CaseE (id, te e, ch)) end
   | UncaseE _ -> failwith "Uncase should have been removed"
   | OptE (Some e) -> f (OptE (Some (te e)))
   | TheE e -> f (TheE (te e))
-  | StrE fields -> f (StrE (List.map (fun (field, e) -> (field, te e)) fields))
+  | StrE (fields, ch) -> f (StrE (List.map (fun (field, e) -> (field, te e)) fields, ch))
   | DotE (e, field) -> f (DotE (te e, field))
   | CompE (e1, e2) -> f (CompE (te e1, te e2))
   | ListE es -> f (ListE (List.map te es))
