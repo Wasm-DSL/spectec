@@ -4,14 +4,12 @@ open Il.Ast
 open Il.Free
 open Il.Walk
 
+
 (* Errors *)
 
-let _error at msg = Error.error at "side condition" msg
+let _error at msg = Error.error at "sideconditions" msg
 
 let on_defs_ref = ref false
-
-
-module Env = Map.Make(String)
 
 (* Smart constructor for LenE that optimizes |x^n| into n *)
 let lenE e = match e.it with
@@ -28,19 +26,21 @@ let iterPr (pr, (iter, vars)) =
   IterPr (pr, (iter, vars'))
 
 let is_null e = CmpE (`EqOp, `BoolT, e, OptE None $$ e.at % e.note) $$ e.at % (BoolT $ e.at)
-let iffE e1 e2 = IfPr (BinE (`EquivOp, `BoolT, e1, e2) $$ e1.at % (BoolT $ e1.at)) $ e1.at
+let is_non_empty e = IfPr (CmpE (`NeOp, `BoolT, e, ListE [] $$ e.at % e.note) $$ e.at % (BoolT $ e.at)) $ e.at
+let equiv e1 e2 = IfPr (BinE (`EquivOp, `BoolT, e1, e2) $$ e1.at % (BoolT $ e1.at)) $ e1.at
 let same_len e1 e2 = IfPr (CmpE (`EqOp, `BoolT, lenE e1, lenE e2) $$ e1.at % (BoolT $ e1.at)) $ e1.at
 (* let has_len ne e = IfPr (CmpE (`EqOp, None, lenE e, ne) $$ e.at % (BoolT $ e.at)) $ e.at *)
 
 (* updates the types in the environment as we go under iteras *)
 let env_under_iter env ((_, vs) : iterexp) =
-  List.fold_left (fun env (v, e) -> Env.add v.it e.note env) env vs
+  List.fold_left (fun env (v, e) -> Il.Env.bind_var env v e.note) env vs
 
 let iter_side_conditions _env ((iter, vs) : iterexp) : prem list =
   (* let iter' = if iter = Opt then Opt else List in *)
   match iter, List.map snd vs with
-  | Opt, (e::es) -> List.map (fun e' -> iffE (is_null e) (is_null e')) es
-  | (List|List1), (e::es) -> List.map (same_len e) es
+  | Opt, e::es -> List.map (fun e' -> equiv (is_null e) (is_null e')) es
+  | List, e::es -> List.map (same_len e) es
+  | List1, e::es -> List.map (same_len e) es @ [is_non_empty e]
   (* | ListN (ne, None), es -> List.map (has_len ne) es *)
   | ListN _, _ -> []
   | _ -> []
@@ -94,17 +94,15 @@ and create_collector env =
   let base_prem_collector: prem list collector = base_collector [] (@) in
   { base_prem_collector with collect_exp = t_exp env; collect_prem = t_prem env }
 
-let is_identity e =
-  try
-    let e' = (Il.Eval.reduce_exp Il.Env.empty e) in
-    match e'.it with
-    | BoolE b -> b
-    | _ -> false
-  with _ -> false
+let is_true_exp env e =
+  match Il.Eval.reduce_exp env e with
+  | Ok {it = BoolE b; _} -> b
+  | _ -> false
 
 (* Is prem always true? *)
-let is_true prem = match prem.it with
-  | IfPr e -> is_identity e
+let is_true_prem env prem =
+  match prem.it with
+  | IfPr e -> is_true_exp env e
   | _ -> false
 
 (* Does prem1 obviously imply prem2? *)
@@ -143,16 +141,16 @@ let order_by_let_binders prems =
   ) (Set.empty, [], []) prems in
   List.rev acc @ pending
 
-let reduce_prems prems = prems
+let reduce_prems env prems = prems
   |> List.map flatten_empty_iter
-  |> Util.Lib.List.filter_not is_true
+  |> Util.Lib.List.filter_not (is_true_prem env)
   |> Util.Lib.List.nub implies
   |> order_by_let_binders
 
 let t_params env =
   List.fold_left (fun env param ->
     match param.it with
-    | ExpP (v, t) -> Env.add v.it t env
+    | ExpP (v, t) -> Il.Env.bind_var env v t
     | _ -> env
   ) env
 
@@ -162,7 +160,7 @@ let t_rule' env = function
     let collector = create_collector env' in
     let prems' = List.concat_map (fun prem -> collect_prem collector prem @ [prem]) prems in
     let extra_prems = collect_exp collector exp in
-    let reduced_prems = reduce_prems (extra_prems @ prems') in
+    let reduced_prems = reduce_prems env (extra_prems @ prems') in
     RuleD (id, quants, mixop, exp, reduced_prems)
 
 let t_rule env x = { x with it = t_rule' env x.it }
@@ -175,25 +173,26 @@ let t_clause' env = function
     let collector = create_collector env' in
     let prems' = List.concat_map (fun prem -> collect_prem collector prem @ [prem]) prems in
     let extra_prems = collect_exp collector exp in
-    let reduced_prems = reduce_prems (extra_prems @ prems') in
+    let reduced_prems = reduce_prems env (extra_prems @ prems') in
     DefD (quants, args, exp, reduced_prems)
 
 let t_clause env x = { x with it = t_clause' env x.it }
 
 let t_clauses env = List.map (t_clause env)
 
-let rec t_def' = function
-  | RecD defs -> RecD (List.map t_def defs)
+let rec t_def' env = function
+  | RecD defs -> RecD (List.map (t_def env) defs)
   | RelD (id, params, mixop, typ, rules) ->
-    let env = t_params Env.empty params in
-    RelD (id, params, mixop, typ, t_rules env rules)
+    let env' = Il.Env.env_of_params env params in
+    RelD (id, params, mixop, typ, t_rules env' rules)
   | DecD (id, params, typ, clauses) when !on_defs_ref ->
-    let env = t_params Env.empty params in
-    DecD (id, params, typ, t_clauses env clauses)
+    let env' = Il.Env.env_of_params env params in
+    DecD (id, params, typ, t_clauses env' clauses)
   | def -> def
 
-and t_def x = { x with it = t_def' x.it }
+and t_def env x = { x with it = t_def' env x.it }
 
 let transform ?(on_defs = false) (defs : script) =
   on_defs_ref := on_defs;
-  List.map t_def defs
+  let env = Il.Env.env_of_script defs in
+  List.map (t_def env) defs

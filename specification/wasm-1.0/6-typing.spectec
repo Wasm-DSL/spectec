@@ -176,7 +176,7 @@ rule Instr_ok/block:
 
 rule Instr_ok/loop:
   C |- LOOP t? instr* : eps -> t?
-  -- Instrs_ok: {LABELS (eps)} ++ C |- instr* : eps -> eps
+  -- Instrs_ok: {LABELS (eps)} ++ C |- instr* : eps -> t?
 
 rule Instr_ok/if:
   C |- IF t? instr_1* ELSE instr_2* : I32 -> t?
@@ -208,6 +208,7 @@ rule Instr_ok/call:
 
 rule Instr_ok/call_indirect:
   C |- CALL_INDIRECT x : t_1* I32 -> t_2?
+  -- if C.TABLES[0] = tt
   -- if C.TYPES[x] = t_1* -> t_2?
 
 rule Instr_ok/return:
@@ -232,13 +233,7 @@ rule Instr_ok/testop:
 rule Instr_ok/relop:
   C |- RELOP t relop_t : t t -> I32
 
-
-;; TODO: move side conditions to syntax
-rule Instr_ok/cvtop-reinterpret:
-  C |- CVTOP nt_1 nt_2 REINTERPRET : nt_2 -> nt_1
-  -- if $size(nt_1) = $size(nt_2)
-
-rule Instr_ok/cvtop-convert:
+rule Instr_ok/cvtop:
   C |- CVTOP nt_1 nt_2 cvtop : nt_2 -> nt_1
 
 
@@ -385,7 +380,7 @@ rule Mem_ok:
 ;; TODO: check bounds
 rule Elem_ok:
   C |- ELEM expr x* : OK
-  -- if C.TABLES[0] = lim
+  -- if C.TABLES[0] = tt
   -- Expr_ok_const: C |- expr : I32 CONST
   -- if (C.FUNCS[x] = ft)*
 
@@ -403,7 +398,7 @@ rule Start_ok:
 ;; Module im/exports
 
 relation Import_ok: context |- import : externtype        hint(show "T-import")
-relation Export_ok: context |- export : externtype        hint(show "T-export")
+relation Export_ok: context |- export : name externtype   hint(show "T-export")
 relation Externidx_ok: context |- externidx : externtype  hint(show "T-externidx")
 
 rule Import_ok:
@@ -411,7 +406,7 @@ rule Import_ok:
   -- Externtype_ok: |- xt : OK
 
 rule Export_ok:
-  C |- EXPORT name externidx : xt
+  C |- EXPORT name externidx : name xt
   -- Externidx_ok: C |- externidx : xt
 
 
@@ -434,10 +429,10 @@ rule Externidx_ok/mem:
 
 ;; Modules proper
 
-relation Module_ok: |- module : OK      hint(show "T-module")
+relation Module_ok: |- module : moduletype  hint(show "T-module")
 
 rule Module_ok:
-  |- MODULE type* import* func* global* table* mem* elem* data* start? export* : OK
+  |- MODULE type* import* func* global* table* mem* elem* data* start? export* : ixt* -> xt*
   -- (Type_ok: |- type : ft')*
   -- (Import_ok: {TYPES ft'*} |- import : ixt)*
   ----
@@ -449,11 +444,11 @@ rule Module_ok:
   -- (Elem_ok: C |- elem : OK)*
   -- (Data_ok: C |- data : OK)*
   -- (Start_ok: C |- start : OK)?
-  -- (Export_ok: C |- export : xt)*
+  -- (Export_ok: C |- export : nm xt)*
   ----
   -- if |tt*| <= 1
   -- if |mt*| <= 1
-  ;; -- TODO: disjoint export names
+  -- if $disjoint_(name, nm*)
   ----
   -- if C = {TYPES ft'*, FUNCS ift* ft*, GLOBALS igt* gt*, TABLES itt* tt*, MEMS imt* mt*}
   ----

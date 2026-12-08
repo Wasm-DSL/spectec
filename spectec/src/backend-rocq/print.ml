@@ -30,6 +30,9 @@ let error at msg = Util.Error.error at "Rocq translation" msg
 
 let env_ref = ref (new_env ())
 
+let reduce_typ env typ =
+  let Ok typ' | Error typ' = Il.Eval.reduce_typ env typ in typ'
+
 let is_let p =
   match p.it with
   | LetPr _ -> true
@@ -347,18 +350,18 @@ and render_exp exp_type exp =
     | [_] -> r_func e
     | _ -> make_proj_chain i (List.length typs - 1) e 
     end
-  | CaseE (m, e) when exp_type = LHS -> 
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env exp.note) |> render_id in
+  | CaseE (m, e, _) when exp_type = LHS -> 
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env exp.note) |> render_id in
     let exps = transform_case_tup e in
     begin match exps with
     | [] -> render_mixop name m
     | _ -> parens (render_mixop name m ^ " " ^ String.concat " " (List.map r_func exps))
     end
-  | CaseE (m, e) -> 
+  | CaseE (m, e, _) -> 
     let exps = transform_case_tup e in
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env exp.note) |> render_id  in
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env exp.note) |> render_id  in
     (* Reduce here to remove type aliasing *)
-    let args = get_type_args (Il.Eval.reduce_typ !env_ref.il_env exp.note) in
+    let args = get_type_args (reduce_typ !env_ref.il_env exp.note) in
     let implicit_args = if args = [] then "" else " " ^ String.concat " " (List.init (List.length args) (fun _ -> "_")) in
     begin match exps with
     | [] -> render_mixop name m
@@ -368,11 +371,11 @@ and render_exp exp_type exp =
   | OptE (Some e) -> parens ("Some " ^ r_func e)
   | OptE None -> "None"
   | TheE e -> parens ("!" ^ parens (r_func e))
-  | StrE fields -> "{| " ^ (String.concat "; " (List.map (fun (a, e) -> 
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env exp.note) |> render_id in *)
+  | StrE (fields, _) -> "{| " ^ (String.concat "; " (List.map (fun (a, e) -> 
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env exp.note) |> render_id in *)
     render_atom a ^ " := " ^ r_func e) fields)) ^ " |}"
   | DotE (e, a) -> 
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env e.note) |> render_id in *)
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env e.note) |> render_id in *)
     parens (render_atom a ^ " " ^ r_func e)
   | CompE (e1, e2) -> parens (r_func e1 ^ " @@ " ^ r_func e2)
   | ListE [] -> "[:: ]"
@@ -466,7 +469,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let quant = render_quant RHS (ExpP (new_name $ no_region, new_name_typ) $ no_region) in
     parens ("list_update_func " ^ r_func_e (list_name n) ^ " " ^ r_func_e e ^ render_lambda [quant] extend_term)
   | [{it = DotP (_p, a); _}] when is_extend -> 
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p.note) |> render_id in *)
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p.note) |> render_id in *)
     let projection_term = parens (render_atom a ^ " " ^ r_func_e (list_name n)) in
     let extend_term = parens (projection_term ^ " ++ " ^ r_func_e end_exp) in
     render_record_update (r_func_e (list_name n)) (render_atom a) extend_term
@@ -479,7 +482,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let quant = render_quant RHS (ExpP ("_" $ no_region, new_name_typ) $ no_region) in
     parens ("list_update_func " ^ r_func_e (list_name n) ^ " " ^ r_func_e e ^ " " ^ render_lambda [quant] (r_func_e end_exp))
   | [{it = DotP (_p, a); _}] ->
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p.note) |> render_id in *)
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p.note) |> render_id in *)
     render_record_update (r_func_e (list_name n)) (render_atom a) (r_func_e end_exp)
   | [{it = SliceP (_, e1, e2); _}] -> 
     parens ("list_slice_update " ^ r_func_e (list_name n) ^ " " ^ r_func_e e1 ^ " " ^ r_func_e e2 ^ " " ^ r_func_e end_exp)
@@ -493,7 +496,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let (dot_paths, ps') = list_split is_dot (p :: ps) in
     let (end_name, end_atom, dot_paths') = match List.rev dot_paths with
       | {it = DotP (_p, a'); _} :: ds -> 
-        (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p.note) |> render_id in *)
+        (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p.note) |> render_id in *)
         (render_atom a', a', ds)
       | _ -> assert false (* Impossible since it has p *)
     in
@@ -506,7 +509,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let update_fields = String.concat ";" (List.map (fun p -> 
       match p.it with
       | DotP (_p', a) -> 
-        (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p'.note) |> render_id in *)
+        (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p'.note) |> render_id in *)
         render_atom a
       | _ -> error at "Should be a record access" 
     ) dot_paths) in
@@ -1019,6 +1022,7 @@ let exported_string =
   "Global Instance Inh_rat : Inhabited Q := { default_val := 0%Q }.\n\n" ^
   "Global Instance Inh_prod {T1 T2: Type} {_: Inhabited T1} {_: Inhabited T2} : Inhabited (prod T1 T2) := { default_val := (default_val, default_val) }.\n\n" ^
   "Global Instance Inh_type : Inhabited Type := { default_val := nat }.\n\n" ^
+  "Global Instance Inh_string : Inhabited string := { default_val := EmptyString }.\n\n" ^
 
   "Definition N_geb (x y : N) : bool := N.leb y x.\n\n" ^
   "Definition N_gtb (x y : N) : bool := N.ltb y x.\n\n" ^
