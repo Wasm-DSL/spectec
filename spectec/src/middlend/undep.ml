@@ -713,7 +713,7 @@ let create_hints env (d : def) =
   | HintD {it = DecH (id, hints); _} when List.exists has_wfopt_hint hints ->
   env.wfopt_set <- StringSet.add id.it env.wfopt_set
   | _ -> ()
-
+  
 let transform (il : script): script =
   let env = empty () in 
   env.il_env <- Il.Env.env_of_script il;
