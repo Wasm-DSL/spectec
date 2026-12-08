@@ -121,7 +121,7 @@ Lemma ext_func_inv s a ft :
   (a < N.of_nat (size (S.store_FUNCS s)))%num /\ S.funcinst_TYPE (S.lookup_total (S.store_FUNCS s) a) = ft.
 Proof.
   move Ex: (S.externaddr_FUNC a) => x. move Et: (S.FUNC ft) => xt H.
-  elim: H a ft Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH Hsub _ _ _] a0 t0 Ex Et; try discriminate.
+  elim: H a ft Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH _ Hsub _ _ _] a0 t0 Ex Et; try discriminate.
   - case: Ex => ?; case: Et => ?; subst. move/N.ltb_spec0: Hlt => Hlt. split => //. by move/eqP: Hg => ->.
   - subst. inversion Hsub as [ft1 ft2 Hf _ _ | | |]; subst. inversion Hf; subst. exact: IH.
 Qed.
@@ -133,7 +133,7 @@ Lemma ext_table_inv s a tt :
   tt_elem_type (tr_tabletype tt).
 Proof.
   move Ex: (S.externaddr_TABLE a) => x. move Et: (S.TABLE tt) => xt H.
-  elim: H a tt Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH Hsub _ _ _] a0 t0 Ex Et; try discriminate.
+  elim: H a tt Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH _ Hsub _ _ _] a0 t0 Ex Et; try discriminate.
   - case: Ex => ?; case: Et => ?; subst. move/N.ltb_spec0: Hlt => Hlt. split => //. by move/eqP: Hg => ->.
   - subst. inversion Hsub as [| | tt1 tt2 Ht _ _ |]; subst. inversion Ht; subst.
     by case: (IH _ _ erefl erefl) => Hlt' ->.
@@ -143,7 +143,7 @@ Lemma ext_mem_inv s a mt :
   S.Externaddr_ok s (S.externaddr_MEM a) (S.MEM mt) -> (a < N.of_nat (size (S.store_MEMS s)))%num.
 Proof.
   move Ex: (S.externaddr_MEM a) => x. move Et: (S.MEM mt) => xt H.
-  elim: H a mt Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH Hsub _ _ _] a0 t0 Ex Et; try discriminate.
+  elim: H a mt Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH _ Hsub _ _ _] a0 t0 Ex Et; try discriminate.
   - case: Ex => ?; subst. exact/N.ltb_spec0.
   - subst. inversion Hsub as [| | | mt1 mt2 Hm _ _]; subst. exact: IH.
 Qed.
@@ -154,7 +154,7 @@ Lemma ext_global_inv s a gt :
   S.globalinst_TYPE (S.lookup_total (S.store_GLOBALS s) a) = gt.
 Proof.
   move Ex: (S.externaddr_GLOBAL a) => x. move Et: (S.GLOBAL gt) => xt H.
-  elim: H a gt Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH Hsub _ _ _] a0 t0 Ex Et; try discriminate.
+  elim: H a gt Ex Et => {s x xt} [s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s a' g Hlt Hg _ _ | s x xt xt' _ IH _ Hsub _ _ _] a0 t0 Ex Et; try discriminate.
   - case: Ex => ?; case: Et => ?; subst. move/N.ltb_spec0: Hlt => Hlt. split => //. by move/eqP: Hg => ->.
   - subst. inversion Hsub as [| gt1 gt2 Hg' _ _ | |]; subst. inversion Hg'; subst. exact: IH.
 Qed.
@@ -324,13 +324,14 @@ Proof. rewrite T.tr_context_label. exact: ctx_equiv_label. Qed.
 Lemma ctx_equiv_return_tr CW C rt :
   ctx_equiv CW (tr_context C) -> S.context_RETURN C = None ->
   ctx_equiv (upd_return CW (Some (tr_resulttype rt)))
-    (tr_context (S._append
+    (tr_context (S._append C
       {| S.context_TYPES := [::]; S.context_FUNCS := [::]; S.context_GLOBALS := [::];
          S.context_TABLES := [::]; S.context_MEMS := [::]; S.context_ELEMS := [::];
          S.context_DATAS := [::]; S.context_LOCALS := [::]; S.LABELS := [::];
-         S.context_RETURN := Some rt |} C)).
+         S.context_RETURN := Some rt |})).
 Proof.
   case: C => ty fu gl ta me el da lo la re [HT HF HTa HM HG HE HD HL HLab HR HRf] /= Hre. subst re.
+  rewrite /S._append /S.Append_context /S._append_context /S._append /S.Append_List_ /S.Append_Option /= !cats0.
   by constructor => /=.
 Qed.
 

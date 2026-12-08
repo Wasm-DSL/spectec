@@ -158,10 +158,10 @@ Axiom s33_to_u32_is_wf : forall (v_s33 : s33) (ret_val : u32),
 	(wf_uN 32%N ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:56.6-56.15 *)
-Axiom extend___is_wf : forall (v_M : M) (v_N : res_N) (v_sx : sx) (v_iN : iN) (ret_val : iN),
-	(wf_uN v_M v_iN) ->
-	(ret_val == (extend__ v_M v_N v_sx v_iN)) ->
-	(wf_uN v_N ret_val).
+Axiom extend___is_wf : forall (v_N : res_N) (N' : res_N) (v_sx : sx) (v_iN : iN) (ret_val : iN),
+	(wf_uN v_N v_iN) ->
+	(ret_val == (extend__ v_N N' v_sx v_iN)) ->
+	(wf_uN N' ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:224.6-224.12 *)
 Axiom fabs__is_wf : forall (v_N : res_N) (v_fN : fN) (ret_val_lst : (seq fN)),
@@ -224,10 +224,10 @@ Axiom ipopcnt__is_wf : forall (v_N : res_N) (v_iN : iN) (ret_val : iN),
 	(wf_uN v_N ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:55.6-55.13 *)
-Axiom wrap___is_wf : forall (v_M : M) (v_N : res_N) (v_iN : iN) (ret_val : iN),
-	(wf_uN v_M v_iN) ->
-	(ret_val == (wrap__ v_M v_N v_iN)) ->
-	(wf_uN v_N ret_val).
+Axiom wrap___is_wf : forall (v_N : res_N) (N' : res_N) (v_iN : iN) (ret_val : iN),
+	(wf_uN v_N v_iN) ->
+	(ret_val == (wrap__ v_N N' v_iN)) ->
+	(wf_uN N' ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:44.6-44.12 *)
 Lemma unop__is_wf : forall (v_numtype : numtype) (v_unop_ : unop_) (v_num_ : num_) (ret_val_lst : (seq num_)) (var_0 : (option (seq num_))),
@@ -659,22 +659,22 @@ Proof.
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:61.6-61.16 *)
-Axiom convert___is_wf : forall (v_M : M) (v_N : res_N) (v_sx : sx) (v_iN : iN) (ret_val : fN),
-	(wf_uN v_M v_iN) ->
-	(ret_val == (convert__ v_M v_N v_sx v_iN)) ->
-	(wf_fN v_N ret_val).
+Axiom convert___is_wf : forall (v_N : res_N) (N' : res_N) (v_sx : sx) (v_iN : iN) (ret_val : fN),
+	(wf_uN v_N v_iN) ->
+	(ret_val == (convert__ v_N N' v_sx v_iN)) ->
+	(wf_fN N' ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:59.6-59.15 *)
-Axiom demote___is_wf : forall (v_M : M) (v_N : res_N) (v_fN : fN) (ret_val_lst : (seq fN)),
-	(wf_fN v_M v_fN) ->
-	(ret_val_lst == (demote__ v_M v_N v_fN)) ->
-	List.Forall (fun (ret_val : fN) => (wf_fN v_N ret_val)) ret_val_lst.
+Axiom demote___is_wf : forall (v_N : res_N) (N' : res_N) (v_fN : fN) (ret_val_lst : (seq fN)),
+	(wf_fN v_N v_fN) ->
+	(ret_val_lst == (demote__ v_N N' v_fN)) ->
+	List.Forall (fun (ret_val : fN) => (wf_fN N' ret_val)) ret_val_lst.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:60.6-60.16 *)
-Axiom promote___is_wf : forall (v_M : M) (v_N : res_N) (v_fN : fN) (ret_val_lst : (seq fN)),
-	(wf_fN v_M v_fN) ->
-	(ret_val_lst == (promote__ v_M v_N v_fN)) ->
-	List.Forall (fun (ret_val : fN) => (wf_fN v_N ret_val)) ret_val_lst.
+Axiom promote___is_wf : forall (v_N : res_N) (N' : res_N) (v_fN : fN) (ret_val_lst : (seq fN)),
+	(wf_fN v_N v_fN) ->
+	(ret_val_lst == (promote__ v_N N' v_fN)) ->
+	List.Forall (fun (ret_val : fN) => (wf_fN N' ret_val)) ret_val_lst.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:63.6-63.20 *)
 Axiom reinterpret___is_wf : forall (numtype_1 : numtype) (numtype_2 : numtype) (v_num_ : num_) (ret_val : num_),
@@ -683,16 +683,16 @@ Axiom reinterpret___is_wf : forall (numtype_1 : numtype) (numtype_2 : numtype) (
 	(wf_num_ numtype_2 ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:57.6-57.14 *)
-Axiom trunc___is_wf : forall (v_M : M) (v_N : res_N) (v_sx : sx) (v_fN : fN) (ret_val_opt : (option iN)),
-	(wf_fN v_M v_fN) ->
-	(ret_val_opt == (trunc__ v_M v_N v_sx v_fN)) ->
-	List.Forall (fun (ret_val : iN) => (wf_uN v_N ret_val)) (option_to_list ret_val_opt).
+Axiom trunc___is_wf : forall (v_N : res_N) (N' : res_N) (v_sx : sx) (v_fN : fN) (ret_val_opt : (option iN)),
+	(wf_fN v_N v_fN) ->
+	(ret_val_opt == (trunc__ v_N N' v_sx v_fN)) ->
+	List.Forall (fun (ret_val : iN) => (wf_uN N' ret_val)) (option_to_list ret_val_opt).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:58.6-58.18 *)
-Axiom trunc_sat___is_wf : forall (v_M : M) (v_N : res_N) (v_sx : sx) (v_fN : fN) (ret_val_opt : (option iN)),
-	(wf_fN v_M v_fN) ->
-	(ret_val_opt == (trunc_sat__ v_M v_N v_sx v_fN)) ->
-	List.Forall (fun (ret_val : iN) => (wf_uN v_N ret_val)) (option_to_list ret_val_opt).
+Axiom trunc_sat___is_wf : forall (v_N : res_N) (N' : res_N) (v_sx : sx) (v_fN : fN) (ret_val_opt : (option iN)),
+	(wf_fN v_N v_fN) ->
+	(ret_val_opt == (trunc_sat__ v_N N' v_sx v_fN)) ->
+	List.Forall (fun (ret_val : iN) => (wf_uN N' ret_val)) (option_to_list ret_val_opt).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:52.6-52.14 *)
 Lemma cvtop___is_wf : forall (numtype_1 : numtype) (numtype_2 : numtype) (v_cvtop__ : cvtop__) (v_num_ : num_) (ret_val_lst : (seq num_)) (var_0 : (option (seq num_))),
@@ -745,10 +745,10 @@ Proof.
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:62.6-62.15 *)
-Axiom narrow___is_wf : forall (v_M : M) (v_N : res_N) (v_sx : sx) (v_iN : iN) (ret_val : iN),
-	(wf_uN v_M v_iN) ->
-	(ret_val == (narrow__ v_M v_N v_sx v_iN)) ->
-	(wf_uN v_N ret_val).
+Axiom narrow___is_wf : forall (v_N : res_N) (N' : res_N) (v_sx : sx) (v_iN : iN) (ret_val : iN),
+	(wf_uN v_N v_iN) ->
+	(ret_val == (narrow__ v_N N' v_sx v_iN)) ->
+	(wf_uN N' ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:76.6-76.13 *)
 Axiom ibits__is_wf : forall (v_N : res_N) (v_iN : iN) (ret_val_lst : (seq bit)),
@@ -782,7 +782,6 @@ Axiom nbytes__is_wf : forall (v_numtype : numtype) (v_num_ : num_) (ret_val_lst 
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:81.6-81.14 *)
 Axiom vbytes__is_wf : forall (v_vectype : vectype) (v_vec_ : vec_) (ret_val_lst : (seq byte)),
-	((res_size (valtype_vectype v_vectype)) != None) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) v_vec_) ->
 	(ret_val_lst == (vbytes_ v_vectype v_vec_)) ->
 	List.Forall (fun (ret_val : byte) => (wf_byte ret_val)) ret_val_lst.
@@ -821,7 +820,6 @@ Axiom inv_nbytes__is_wf : forall (v_numtype : numtype) (var_0_lst : (seq byte)) 
 Axiom inv_vbytes__is_wf : forall (v_vectype : vectype) (var_0_lst : (seq byte)) (ret_val : vec_),
 	List.Forall (fun (var_0 : byte) => (wf_byte var_0)) var_0_lst ->
 	(ret_val == (inv_vbytes_ v_vectype var_0_lst)) ->
-	((res_size (valtype_vectype v_vectype)) != None) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) ret_val).
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:110.6-110.12 *)
@@ -1102,15 +1100,12 @@ Proof.
 	by (eapply inot__is_wf; only 2: by apply: eqxx); eassumption.
 Qed.
 
-Lemma vvunop__is_wf : forall (v_vectype : vectype) (v_vvunop : vvunop) (v_vec_ : vec_) (ret_val : vec_) (var_0 : vec_),
-	(fun_vvunop_ v_vectype v_vvunop v_vec_ var_0) ->
-	((res_size (valtype_vectype v_vectype)) != None) ->
+Lemma vvunop__is_wf : forall (v_vectype : vectype) (v_vvunop : vvunop) (v_vec_ : vec_) (ret_val : vec_),
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) v_vec_) ->
-	(ret_val == var_0) ->
+	(ret_val == (vvunop_ v_vectype v_vvunop v_vec_)) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) ret_val).
 Proof.
-	intros; inv_state; inv_sizes.
-	by eapply vvunop__is_wf_f; last eassumption; eauto.
+	intros; eapply vvunop__is_wf_f; last eassumption; [by destruct v_vectype | eassumption ..].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:366.6-366.15 *)
@@ -1129,16 +1124,13 @@ Proof.
 		| ((eapply ixor__is_wf; only 3: by apply: eqxx); eassumption) ].
 Qed.
 
-Lemma vvbinop__is_wf : forall (v_vectype : vectype) (v_vvbinop : vvbinop) (v_vec_ : vec_) (vec__0 : vec_) (ret_val : vec_) (var_0 : vec_),
-	(fun_vvbinop_ v_vectype v_vvbinop v_vec_ vec__0 var_0) ->
-	((res_size (valtype_vectype v_vectype)) != None) ->
+Lemma vvbinop__is_wf : forall (v_vectype : vectype) (v_vvbinop : vvbinop) (v_vec_ : vec_) (vec__0 : vec_) (ret_val : vec_),
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) v_vec_) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) vec__0) ->
-	(ret_val == var_0) ->
+	(ret_val == (vvbinop_ v_vectype v_vvbinop v_vec_ vec__0)) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) ret_val).
 Proof.
-	intros; inv_state; inv_sizes.
-	by eapply vvbinop__is_wf_f; last eassumption; eauto.
+	intros; eapply vvbinop__is_wf_f; last eassumption; [by destruct v_vectype | eassumption ..].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:368.6-368.16 *)
@@ -1155,17 +1147,14 @@ Proof.
 	by (eapply ibitselect__is_wf; only 4: by apply: eqxx); eassumption.
 Qed.
 
-Lemma vvternop__is_wf : forall (v_vectype : vectype) (v_vvternop : vvternop) (v_vec_ : vec_) (vec__0 : vec_) (vec__1 : vec_) (ret_val : vec_) (var_0 : vec_),
-	(fun_vvternop_ v_vectype v_vvternop v_vec_ vec__0 vec__1 var_0) ->
-	((res_size (valtype_vectype v_vectype)) != None) ->
+Lemma vvternop__is_wf : forall (v_vectype : vectype) (v_vvternop : vvternop) (v_vec_ : vec_) (vec__0 : vec_) (vec__1 : vec_) (ret_val : vec_),
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) v_vec_) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) vec__0) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) vec__1) ->
-	(ret_val == var_0) ->
+	(ret_val == (vvternop_ v_vectype v_vvternop v_vec_ vec__0 vec__1)) ->
 	(wf_uN (!((res_size (valtype_vectype v_vectype)))) ret_val).
 Proof.
-	intros; inv_state; inv_sizes.
-	by eapply vvternop__is_wf_f; last eassumption; eauto.
+	intros; eapply vvternop__is_wf_f; last eassumption; [by destruct v_vectype | eassumption ..].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:379.6-379.13 *)
@@ -1187,29 +1176,6 @@ Proof.
 		List.Forall (fun x => P (f x)) l -> List.Forall P (seq.map f l).
 	{ move => T U P f. elim => [ |x l IH] //= /List.Forall_cons_iff [Hx Hl].
 		by apply: List.Forall_cons; [ | apply: IH ]. }
-	have Hsp2 : forall (X : eqType) (P : X -> Prop) (w : X) (lls : seq (seq X)),
-		P w -> List.Forall (fun l => List.Forall P l) lls ->
-		List.Forall (fun l => List.Forall P l) (setproduct2_ X w lls).
-	{ move => X P w. elim => [ |l lls IH] //= Hw /List.Forall_cons_iff [Hl Hlls].
-		by apply: List.Forall_cons; [ apply: List.Forall_cons | apply: IH ]. }
-	have Hsp1 : forall (X : eqType) (P : X -> Prop) (l : seq X) (lls : seq (seq X)),
-		List.Forall P l -> List.Forall (fun l => List.Forall P l) lls ->
-		List.Forall (fun l => List.Forall P l) (setproduct1_ X l lls).
-	{ move => X P. elim => [ |w l IH] lls //= /List.Forall_cons_iff [Hw Hl] Hlls.
-		by apply/List.Forall_app; split; [ apply: Hsp2 | apply: IH ]. }
-	have Hsp : forall (X : eqType) (P : X -> Prop) (lls : seq (seq X)),
-		List.Forall (fun l => List.Forall P l) lls ->
-		List.Forall (fun l => List.Forall P l) (setproduct_ X lls).
-	{ move => X P. elim => [ |l lls IH] /=.
-		- by move => _; apply: List.Forall_cons; apply: List.Forall_nil.
-		- move => /List.Forall_cons_iff [Hl Hlls]. by apply: Hsp1; [ | apply: IH ]. }
-	have Hfin : forall (sh : shape) (lls : seq (seq lane_)),
-		wf_shape sh ->
-		List.Forall (fun l => List.Forall (fun x => wf_lane_ (fun_lanetype sh) x) l) lls ->
-		List.Forall (fun v => wf_uN 128%N v) (seq.map (fun l => inv_lanes_ sh l) lls).
-	{ move => sh lls Hsh0. elim: lls => [ |l lls IH] //= /List.Forall_cons_iff [Hl Hlls].
-		apply: List.Forall_cons; last by apply: IH.
-		by apply: (inv_lanes__is_wf sh l). }
 	have Hf2 : forall (T U : Type) (R : T -> U -> Prop) (ll : seq U) (l1 l2 : seq T),
 		List.Forall2 R l1 ll -> List.Forall2 R l2 ll ->
 		(forall a b u, R a u -> R b u -> a = b) -> l1 = l2.
@@ -1260,13 +1226,13 @@ Proof.
 			[ ((eapply inv_lanes__is_wf; only 3: by apply: eqxx);
 				[ eassumption | (apply Hfmap; eassumption) ])
 			| by apply: List.Forall_nil ])
-		| (apply Hfin;
-			[ eassumption
-			| (apply Hsp; apply Hfmap;
-				match goal with
-				| [ Hh : List.Forall _ _ |- _ ] =>
-					(eapply Hmono; [ exact: Hh | move => x Hx; apply Hfmap; exact: Hx ])
-				end) ]) ].
+		| (apply Hfmap;
+			match goal with
+			| [ Hh : List.Forall _ _ |- _ ] =>
+				(eapply Hmono; [ exact: Hh | move => x Hx ])
+			end;
+			(eapply inv_lanes__is_wf; only 3: by apply: eqxx);
+			[ eassumption | (apply Hfmap; exact: Hx) ]) ].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:381.6-381.14 *)
@@ -1289,29 +1255,6 @@ Proof.
 		List.Forall (fun x => P (f x)) l -> List.Forall P (seq.map f l).
 	{ move => T U P f. elim => [ |x l IH] //= /List.Forall_cons_iff [Hx Hl].
 		by apply: List.Forall_cons; [ | apply: IH ]. }
-	have Hsp2 : forall (X : eqType) (P : X -> Prop) (w : X) (lls : seq (seq X)),
-		P w -> List.Forall (fun l => List.Forall P l) lls ->
-		List.Forall (fun l => List.Forall P l) (setproduct2_ X w lls).
-	{ move => X P w. elim => [ |l lls IH] //= Hw /List.Forall_cons_iff [Hl Hlls].
-		by apply: List.Forall_cons; [ apply: List.Forall_cons | apply: IH ]. }
-	have Hsp1 : forall (X : eqType) (P : X -> Prop) (l : seq X) (lls : seq (seq X)),
-		List.Forall P l -> List.Forall (fun l => List.Forall P l) lls ->
-		List.Forall (fun l => List.Forall P l) (setproduct1_ X l lls).
-	{ move => X P. elim => [ |w l IH] lls //= /List.Forall_cons_iff [Hw Hl] Hlls.
-		by apply/List.Forall_app; split; [ apply: Hsp2 | apply: IH ]. }
-	have Hsp : forall (X : eqType) (P : X -> Prop) (lls : seq (seq X)),
-		List.Forall (fun l => List.Forall P l) lls ->
-		List.Forall (fun l => List.Forall P l) (setproduct_ X lls).
-	{ move => X P. elim => [ |l lls IH] /=.
-		- by move => _; apply: List.Forall_cons; apply: List.Forall_nil.
-		- move => /List.Forall_cons_iff [Hl Hlls]. by apply: Hsp1; [ | apply: IH ]. }
-	have Hfin : forall (sh : shape) (lls : seq (seq lane_)),
-		wf_shape sh ->
-		List.Forall (fun l => List.Forall (fun x => wf_lane_ (fun_lanetype sh) x) l) lls ->
-		List.Forall (fun v => wf_uN 128%N v) (seq.map (fun l => inv_lanes_ sh l) lls).
-	{ move => sh lls Hsh0. elim: lls => [ |l lls IH] //= /List.Forall_cons_iff [Hl Hlls].
-		apply: List.Forall_cons; last by apply: IH.
-		by apply: (inv_lanes__is_wf sh l). }
 	have Hf2 : forall (T U : Type) (R : T -> U -> Prop) (ll : seq U) (l1 l2 : seq T),
 		List.Forall2 R l1 ll -> List.Forall2 R l2 ll ->
 		(forall a b u, R a u -> R b u -> a = b) -> l1 = l2.
@@ -1344,11 +1287,6 @@ Proof.
 		List.Forall2 (fun a b => P (f a b)) l1 l2 -> List.Forall P (list_zipWith f l1 l2).
 	{ move => T U V P f l1 l2 Hz. rewrite /list_zipWith.
 		elim: Hz => [ |x y l l' Hxy Hz IH] //=. by apply: List.Forall_cons. }
-	have Hmono2 : forall (T U : Type) (P Q : T -> U -> Prop) (l1 : seq T) (l2 : seq U),
-		List.Forall2 P l1 l2 -> (forall x y, P x y -> Q x y) -> List.Forall2 Q l1 l2.
-	{ move => T U P Q l1 l2 Hz Hpq. elim: Hz => [ |x y l l' Hxy Hz IH].
-		- by apply: List.Forall2_nil.
-		- by apply: List.Forall2_cons; [ apply: Hpq | ]. }
 	have Hf3 : forall (T U V : Type) (R : T -> U -> V -> Prop) (lu : seq U) (lv : seq V)
 		(l1 l2 : seq T),
 		List_Forall3 R l1 lu lv -> List_Forall3 R l2 lu lv ->
@@ -1432,13 +1370,13 @@ Proof.
 				[ eassumption
 				| first [ (apply Hfmap; eassumption) | (apply Hzip; eassumption) ] ])
 			| by apply: List.Forall_nil ])
-		| (apply Hfin;
-			[ eassumption
-			| (apply Hsp; apply Hzip;
-				match goal with
-				| [ Hh : List.Forall2 _ _ _ |- _ ] =>
-					(eapply Hmono2; [ exact: Hh | move => x y Hxy; apply Hfmap; exact: Hxy ])
-				end) ]) ].
+		| (apply Hfmap;
+			match goal with
+			| [ Hh : List.Forall _ _ |- _ ] =>
+				(eapply Hmono; [ exact: Hh | move => x Hx ])
+			end;
+			(eapply inv_lanes__is_wf; only 3: by apply: eqxx);
+			[ eassumption | (apply Hfmap; exact: Hx) ]) ].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:383.6-383.14 *)
@@ -1640,6 +1578,9 @@ Proof.
 	all: repeat match goal with | [ H : is_true (?x == _) |- _ ] => is_var x; move/eqP: H => H; subst x end.
 	all: repeat match goal with | [ Hx : wf_lane_ _ _ |- _ ] => inversion Hx; subst; clear Hx end.
 	all: inv_sizes.
+	(* [fun_lanetype] of a shape only reduces once its [dim] is a constructor. *)
+	all: repeat match goal with | [ m : dim |- _ ] => destruct m end.
+	all: repeat match goal with | [ Hz : fun_sizenn _ _ |- _ ] => inversion Hz; subst; clear Hz end.
 	all: first
 		[ (apply: List.Forall_cons;
 			[ first [ (apply: lane__case_0';
@@ -1647,12 +1588,19 @@ Proof.
 				| (apply: lane__case_1';
 					[ ((eapply convert___is_wf; only 2: by apply: eqxx); eassumption) | by [] ]) ]
 			| by apply: List.Forall_nil ])
-		| (apply: Hmapo; [ by []
-			| first [ ((eapply trunc_sat___is_wf; only 2: by apply: eqxx); eassumption)
-				| ((eapply trunc___is_wf; only 2: by apply: eqxx); eassumption) ] ])
+		| (apply: Hmapo; [ by [] | ((eapply trunc___is_wf; only 2: by apply: eqxx); eassumption) ])
 		| (apply: Hmap; [ by []
 			| first [ ((eapply demote___is_wf; only 2: by apply: eqxx); eassumption)
-				| ((eapply promote___is_wf; only 2: by apply: eqxx); eassumption) ] ]) ].
+				| ((eapply promote___is_wf; only 2: by apply: eqxx); eassumption) ] ])
+		(* TRUNC_SAT re-wraps the projected lanes, so case on the [trunc_sat__] result. *)
+		| (match goal with |- context [trunc_sat__ ?n ?n' ?s ?f] =>
+				match goal with Hw : wf_fN _ f |- _ =>
+					generalize (trunc_sat___is_wf n n' s f _ Hw (eqxx _));
+					destruct (trunc_sat__ n n' s f) as [x | ]; intro Hts; simpl
+				end end;
+			[ inversion Hts; subst; apply: List.Forall_cons;
+				[ by apply: lane__case_0' | by apply: List.Forall_nil ]
+			| by apply: List.Forall_nil ]) ].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/3-numerics.spectec:387.6-387.15 *)
@@ -1726,7 +1674,7 @@ Proof.
 		apply/List.Forall_app; split.
 		+ apply: (Hlc _ _ _ _ cs W1 W2 Wo Hf _ Hvs).
 			rewrite Hcs. by apply: (lanes__is_wf _ v128_1).
-		+ rewrite /list_repeat. elim: (N.to_nat M1) => [ |n IH] /=; first by apply: List.Forall_nil.
+		+ destruct M2. rewrite /list_repeat. elim: (N.to_nat (proj_dim_0 M1)) => [ |n IH] /=; first by apply: List.Forall_nil.
 			apply: List.Forall_cons => //. apply: List.Forall_cons; last by apply: List.Forall_nil.
 			apply: (packnum__is_wf _ zv) => //.
 			by apply: (zero_is_wf (unpack L2) zv zv Hzv).
@@ -2653,7 +2601,7 @@ Lemma growtable_is_wf : forall (v_tableinst : tableinst) (res_nat : N) (v_ref : 
 	(wf_tableinst ret_val).
 Proof.
 	move => v_tableinst res_nat v_ref ret_val var_0 H Hwf Hne /eqP ->.
-	by case: H Hne => [ti v_n r ti' i j_opt rt r'_lst i' _ _ _ /eqP -> _ Hwf2 _ | x0 x1 x2 _ ].
+	by case: H Hne => [ti v_n r ti' i j_opt rt r'_lst i' _ _ _ _ /eqP -> _ Hwf2 _ | x0 x1 x2 _ ].
 Qed.
 
 (* Well-Formedness Lemma Definition at: ../specification/wasm-2.0/5-runtime-aux.spectec:117.6-117.17 *)
@@ -3146,7 +3094,7 @@ Proof.
 	   whose well-formedness is a premise (or, for vload_lane, follows from
 	   lanes__is_wf on the input vector). *)
 	all: try (apply: List.Forall_cons; last (by apply: List.Forall_nil);
-		apply: admininstr_case_19; first (by []);
+		apply: admininstr_case_19;
 		match goal with | [ Hc : is_true (?c == inv_lanes_ ?sh ?l) |- _ ] =>
 			apply: (inv_lanes__is_wf sh l); [ assumption | | exact Hc ] end;
 		first [ assumption
@@ -3155,7 +3103,7 @@ Proof.
 				| (move => _ _; apply: Hl2; eassumption) ]) ]).
 	(* vload zero: the result is (extend__ N 128 U j) with (wf_uN N j) a premise. *)
 	all: try (apply: List.Forall_cons; last (by apply: List.Forall_nil);
-		apply: admininstr_case_19; first (by []);
+		apply: admininstr_case_19;
 		match goal with | [ Hc : is_true (?c == extend__ ?m ?n ?sx ?j) |- _ ] =>
 			apply: (extend___is_wf m n sx j); [ assumption | exact Hc ] end).
 	(* With Store_ok: Tabletype_ok bounds every table by 2^32 - 1 entries,

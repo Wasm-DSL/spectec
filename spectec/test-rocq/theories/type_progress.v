@@ -27,11 +27,16 @@ From mathcomp Require Import ssreflect ssrfun ssrnat ssrbool seq eqtype.
 Ltac solve_size :=
   first [ (apply/fun_sizenn_eq; reflexivity) | (apply/fun_sizenn1_eq; reflexivity)
         | (apply/fun_sizenn2_eq; reflexivity) | (apply/fun_isize_eq; reflexivity)
-        | (apply/fun_fsize_eq; reflexivity) | (apply/fun_lsize_eq; reflexivity)
-        | (apply/fun_jsize_eq; reflexivity) | (apply/fun_lsizenn_eq; reflexivity)
-        | (apply/fun_lsizenn1_eq; reflexivity) | (apply/fun_lsizenn2_eq; reflexivity)
-        | (apply/fun_shsize_eq; reflexivity) | (apply/fun_zero_intro)
+        | (apply/fun_fsize_eq; reflexivity) | (apply/fun_zero_intro)
         | (apply/fun_default__intro) ].
+
+(* Exposes the lane count of every dim, so that functions matching on it
+   (such as fun_lanetype) reduce. *)
+Ltac destruct_dims :=
+  repeat match goal with
+  | [ d : M |- _ ] => destruct d
+  | [ d : dim |- _ ] => destruct d
+  end.
 
 Lemma cat_nil : forall T (s1 s2 : seq T),
   (s1 ++ s2) = [] <-> s1 = [] /\ s2 = [].
@@ -1964,6 +1969,36 @@ Proof.
   by apply: lane__case_1'; [ exact Hr | apply: eqxx ].
 Qed.
 
+Lemma setproduct2_Forall : forall (X : eqType) (P : X -> Prop) (w : X) (S : seq (seq X)),
+  P w -> List.Forall (List.Forall P) S -> List.Forall (List.Forall P) (setproduct2_ X w S).
+Proof. move => X P w S Hw. elim => [ |s S' Hs _ IH] //=. by constructor; [ constructor | ]. Qed.
+
+Lemma setproduct1_Forall : forall (X : eqType) (P : X -> Prop) (l : seq X) (S : seq (seq X)),
+  List.Forall P l -> List.Forall (List.Forall P) S -> List.Forall (List.Forall P) (setproduct1_ X l S).
+Proof.
+  move => X P l S Hl HS. elim: Hl => [ |w l' Hw _ IH] //=.
+  apply List.Forall_app. split; [ exact: setproduct2_Forall | exact IH ].
+Qed.
+
+Lemma setproduct_Forall : forall (X : eqType) (P : X -> Prop) (ls : seq (seq X)),
+  List.Forall (List.Forall P) ls -> List.Forall (List.Forall P) (setproduct_ X ls).
+Proof.
+  move => X P ls. elim => [ |l ls' Hl _ IH] /=; first by constructor; constructor.
+  exact: setproduct1_Forall.
+Qed.
+
+(* The lane lists of a set-valued float operation over Fnn lanes: every
+   element of their product is built from [mk_lane__1], so a property of all
+   such lanes holds of every lane of every element. *)
+Lemma Forall_setproduct_lanes : forall (F : Fnn) (f : lane_ -> seq fN) (P : lane_ -> Prop) (ls : seq lane_),
+  List.Forall (fun l => List.Forall (fun it => P (mk_lane__1 F it)) (f l)) ls ->
+  List.Forall (List.Forall P) (setproduct_ lane_ [seq [seq mk_lane__1 F it | it <- f l] | l <- ls]).
+Proof.
+  move => F f P ls H. apply: setproduct_Forall.
+  elim: H => [ |l ls' Hl _ IH] /=; constructor => //.
+  elim: Hl => [ |it its Hit _ IH'] /=; by constructor.
+Qed.
+
 Lemma iabs_lane_total : forall (J : Jnn) (x : iN),
   wf_uN (lsize (lanetype_Jnn J)) x ->
   exists v, fun_iabs_ (lsizenn (lanetype_Jnn J)) x v /\
@@ -1991,6 +2026,18 @@ Qed.
 
 (* Discharges the premises of one real case of fun_vunop_ (or of its `before`
    predicate) from the lane facts established in vunop_real below. *)
+Ltac vunop_fop_wf Hl :=
+  apply: Forall_lane_fop_wf;
+  [ let x := fresh in let Hx := fresh in intros x Hx;
+    first [ (eapply fabs__is_wf; [ exact Hx | apply: eqxx ])
+          | (eapply fneg__is_wf; [ exact Hx | apply: eqxx ])
+          | (eapply fsqrt__is_wf; [ exact Hx | apply: eqxx ])
+          | (eapply fceil__is_wf; [ exact Hx | apply: eqxx ])
+          | (eapply ffloor__is_wf; [ exact Hx | apply: eqxx ])
+          | (eapply ftrunc__is_wf; [ exact Hx | apply: eqxx ])
+          | (eapply fnearest__is_wf; [ exact Hx | apply: eqxx ]) ]
+  | exact Hl ].
+
 Ltac vunop_case Hsh Hl Hlx Hsome H2 Hvw :=
   do 2 (try (by apply: eqxx)); try (exact H2); try (exact Hsome); try (exact Hsh); try (exact Hvw);
   try (by apply/eqP; exact: (Forall2_size_eq _ _ _ _ _ H2));
@@ -1999,16 +2046,11 @@ Ltac vunop_case Hsh Hl Hlx Hsome H2 Hvw :=
           first [ (eapply ineg__is_wf; [ exact Hx | apply: eqxx ])
                 | (eapply ipopcnt__is_wf; [ exact Hx | apply: eqxx ]) ]
         | exact Hlx ]);
-  try (by apply: Forall_lane_fop_wf;
-        [ let x := fresh in let Hx := fresh in intros x Hx;
-          first [ (eapply fabs__is_wf; [ exact Hx | apply: eqxx ])
-                | (eapply fneg__is_wf; [ exact Hx | apply: eqxx ])
-                | (eapply fsqrt__is_wf; [ exact Hx | apply: eqxx ])
-                | (eapply fceil__is_wf; [ exact Hx | apply: eqxx ])
-                | (eapply ffloor__is_wf; [ exact Hx | apply: eqxx ])
-                | (eapply ftrunc__is_wf; [ exact Hx | apply: eqxx ])
-                | (eapply fnearest__is_wf; [ exact Hx | apply: eqxx ]) ]
-        | exact Hl ]).
+  try (by vunop_fop_wf Hl);
+  (* The lanes of the result vectors are all float lanes. *)
+  try (by apply: Forall_setproduct_lanes;
+        apply/List.Forall_forall => ? _; apply/List.Forall_forall);
+  try (by apply: Forall_setproduct_lanes; vunop_fop_wf Hl).
 
 (* On well-formed arguments a real case of fun_vunop_ applies - and hence its
    `before` predicate holds - provided the lanes of an integer shape project
@@ -2026,7 +2068,7 @@ Lemma vunop_real : forall sh vunop val,
 Proof.
   move => sh op v Hop Hv Hsh Hall.
   have Hl := lanes__is_wf _ _ _ Hsh Hv (eqxx _).
-  inversion Hop as [sh' J M o Ho Hs | sh' F M o Hs]; subst; move/eqP: Hs => Hs; subst.
+  inversion Hop as [sh' J M o Hd Ho Hs | sh' F M o Hd Hs]; subst; move/eqP: Hs => Hs; subst; destruct M as [M].
   { have Hsome : List.Forall (fun l => proj_lane__0 l != None)
                    (lanes_ (X (lanetype_Jnn J) (mk_dim M)) v)
       by apply: all_Forall; apply: (Hall J M).
@@ -2052,7 +2094,7 @@ Lemma vunop_total : forall sh vunop val,
     (exists ret, fun_vunop_ sh vunop val ret).
 Proof.
   move => sh op v Hop Hv Hsh.
-  inversion Hop as [sh' J M o Ho Hs | sh' F M o Hs]; move/eqP: Hs => Hs; subst.
+  inversion Hop as [sh' J M o Hd Ho Hs | sh' F M o Hd Hs]; move/eqP: Hs => Hs; subst; destruct M as [M].
   { case E: (all (fun l : lane_ => proj_lane__0 l != None)
                  (lanes_ (X (lanetype_Jnn J) (mk_dim M)) v)).
     { have [[vs Hvs] _] := vunop_real _ _ _ Hop Hv Hsh (fun _ _ _ => E).
@@ -2080,7 +2122,7 @@ Lemma vunop_not_none : forall sh vunop val ret,
     ret <> None.
 Proof.
   move => sh op v ret Hop Hv Hsh Hf Hn. subst ret.
-  inversion Hop as [sh' J M o Ho Hs | sh' F M o Hs]; move/eqP: Hs => Hs; subst.
+  inversion Hop as [sh' J M o Hd Ho Hs | sh' F M o Hd Hs]; move/eqP: Hs => Hs; subst; destruct M as [M].
   { (* Integer shapes: every well-formed lane is in the Jnn injection, so a
        real case applies and the catch-all cannot. *)
     have Hl := lanes__is_wf _ _ _ Hsh Hv (eqxx _).
@@ -2265,6 +2307,26 @@ Qed.
 (* Discharges the premises of one real case of a lane-wise vector relation,
    given the lane facts HL1 / HL2 (jlane / flane), HS1 / HS2 (projections),
    Hsz (equal sizes), and optionally relational witnesses H3 / Hw / Hsv. *)
+(* The binary counterparts of [Forall_setproduct_lanes]. *)
+Lemma Forall_setproduct_zip_lanes : forall (F : Fnn) (f : lane_ -> lane_ -> seq fN) (P : lane_ -> Prop) (L1 L2 : seq lane_),
+  List.Forall2 (fun a b => List.Forall (fun it => P (mk_lane__1 F it)) (f a b)) L1 L2 ->
+  List.Forall (List.Forall P)
+    (setproduct_ lane_ (list_zipWith (fun a b => [seq mk_lane__1 F it | it <- f a b]) L1 L2)).
+Proof.
+  move => F f P L1 L2 H. apply: setproduct_Forall. rewrite /list_zipWith.
+  elim: H => [ |a b L1' L2' Hab _ IH] /=; constructor => //.
+  elim: Hab => [ |it its Hit _ IH'] /=; by constructor.
+Qed.
+
+Lemma Forall_setproduct_zip_proj : forall (F : Fnn) (f : lane_ -> lane_ -> seq fN) (L1 L2 : seq lane_),
+  List.Forall (List.Forall (fun l => proj_lane__1 l != None))
+    (setproduct_ lane_ (list_zipWith (fun a b => [seq mk_lane__1 F it | it <- f a b]) L1 L2)).
+Proof.
+  move => F f L1 L2. apply: setproduct_Forall. rewrite /list_zipWith.
+  elim: L1 L2 => [ |a L1' IH] [ |b L2'] /=; constructor => //.
+  by elim: (f a b) => [ |it its IH'] /=; constructor.
+Qed.
+
 Ltac vlane_close :=
   first
   [ by apply: eqxx
@@ -2292,7 +2354,10 @@ Ltac vlane_close :=
              | (eapply fpmax__is_wf; [ exact Ha | exact Hb | apply: eqxx ]) ]
      | assumption | assumption | assumption ])
   | (match goal with | [ Hw : List.Forall _ ?vs |- List.Forall _ ?vs ] =>
-       apply: (List.Forall_impl _ _ Hw) => ? ?; by apply: lane__case_0'; [ assumption | apply: eqxx ] end) ].
+       apply: (List.Forall_impl _ _ Hw) => ? ?; by apply: lane__case_0'; [ assumption | apply: eqxx ] end)
+  (* The lanes of the result vectors are all float lanes. *)
+  | exact: Forall_setproduct_zip_proj
+  | (apply: Forall_setproduct_zip_lanes; vlane_close) ].
 
 (* On well-formed arguments some real case of fun_vbinop_ applies. *)
 Lemma vbinop_some : forall sh op c1 c2,
@@ -2300,7 +2365,7 @@ Lemma vbinop_some : forall sh op c1 c2,
   exists r, fun_vbinop_ sh op c1 c2 (Some r).
 Proof.
   move => sh op c1 c2 Hsh Hop H1 H2.
-  inversion Hop as [sh' J M o Ho Hs | sh' F M o Hs]; subst; move/eqP: Hs => Hs; subst.
+  inversion Hop as [sh' J M o Hd Ho Hs | sh' F M o Hd Hs]; subst; move/eqP: Hs => Hs; subst; destruct M as [M].
   { have HL1 := lanes_Jnn_form J M c1 Hsh H1.
     have HL2 := lanes_Jnn_form J M c2 Hsh H2.
     have HS1 := jlane_some _ _ HL1.
@@ -2314,10 +2379,10 @@ Proof.
       | [ |- context [ SUB_SAT ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_isub_sat_ (lsizenn (lanetype_Jnn J)) sx a b r)
             _ _ _ (fun a b => isub_sat_total_wf _ sx a b) HL1 HL2 Hsz
-      | [ |- context [ vbinop_Jnn_N_MIN ?sx ] ] =>
+      | [ |- context [ vbinop_Jnn_M_MIN ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_imin_ (lsizenn (lanetype_Jnn J)) sx a b r)
             _ _ _ (fun a b => imin_total_wf _ sx a b) HL1 HL2 Hsz
-      | [ |- context [ vbinop_Jnn_N_MAX ?sx ] ] =>
+      | [ |- context [ vbinop_Jnn_M_MAX ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_imax_ (lsizenn (lanetype_Jnn J)) sx a b r)
             _ _ _ (fun a b => imax_total_wf _ sx a b) HL1 HL2 Hsz
       end).
@@ -2421,7 +2486,7 @@ Lemma vrelop_some : forall sh op c1 c2,
   exists r, fun_vrelop_ sh op c1 c2 (Some r).
 Proof.
   move => sh op c1 c2 Hsh Hop H1 H2.
-  inversion Hop as [sh' J M o Ho Hs | sh' F M o Hs]; subst; move/eqP: Hs => Hs; subst.
+  inversion Hop as [sh' J M o Hd Ho Hs | sh' F M o Hd Hs]; subst; move/eqP: Hs => Hs; subst; destruct M as [M].
   { have HL1 := lanes_Jnn_form J M c1 Hsh H1.
     have HL2 := lanes_Jnn_form J M c2 Hsh H2.
     have HS1 := jlane_some _ _ HL1.
@@ -2429,16 +2494,16 @@ Proof.
     have Hsz := lanes_size_eq (lanetype_Jnn J) M c1 c2.
     destruct o as [ | | sx | sx | sx | sx ].
     all: try (match goal with
-      | [ |- context [ vrelop_Jnn_N_LT ?sx ] ] =>
+      | [ |- context [ vrelop_Jnn_M_LT ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_ilt_ (lsizenn (lanetype_Jnn J)) sx a b r) _
             _ _ (fun a b Ha Hb => proj1 (icmp_total_bit _ sx a b Ha Hb)) HL1 HL2 Hsz
-      | [ |- context [ vrelop_Jnn_N_GT ?sx ] ] =>
+      | [ |- context [ vrelop_Jnn_M_GT ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_igt_ (lsizenn (lanetype_Jnn J)) sx a b r) _
             _ _ (fun a b Ha Hb => proj1 (proj2 (icmp_total_bit _ sx a b Ha Hb))) HL1 HL2 Hsz
-      | [ |- context [ vrelop_Jnn_N_LE ?sx ] ] =>
+      | [ |- context [ vrelop_Jnn_M_LE ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_ile_ (lsizenn (lanetype_Jnn J)) sx a b r) _
             _ _ (fun a b Ha Hb => proj1 (proj2 (proj2 (icmp_total_bit _ sx a b Ha Hb)))) HL1 HL2 Hsz
-      | [ |- context [ vrelop_Jnn_N_GE ?sx ] ] =>
+      | [ |- context [ vrelop_Jnn_M_GE ?sx ] ] =>
           have [vs [H3 [Hw Hsv]]] := zip_lane_rel J (fun a b r => fun_ige_ (lsizenn (lanetype_Jnn J)) sx a b r) _
             _ _ (fun a b Ha Hb => proj2 (proj2 (proj2 (icmp_total_bit _ sx a b Ha Hb)))) HL1 HL2 Hsz
       end).
@@ -2630,6 +2695,16 @@ Lemma modinst_types : forall s m C,
   Moduleinst_ok s m C -> TYPES m = context_TYPES C.
 Proof. move => s m C Hm. by inversion Hm. Qed.
 
+(* The shift amount of a lane shift is a well-formed lane value. *)
+Lemma shift_amount_wf : forall (J : Jnn) (k : N),
+  wf_uN (lsize (lanetype_Jnn J)) (mk_uN (k mod lsizenn (lanetype_Jnn J))%BN).
+Proof.
+  move => J k. apply: uN_case_0. apply/andP; split; first by apply/N.leb_spec0; apply: N.le_0_l.
+  apply/N.leb_spec0.
+  case: J => /=.
+  all: apply: N.le_trans; [ apply: N.lt_le_incl; apply: N.mod_lt; discriminate | by vm_compute ].
+Qed.
+
 (* VSTORE_LANE on a lane type J with M lanes: the stored lane is well-formed
    (lanes_nth_wf), hence in the Jnn injection now that lane_ is disjoint. *)
 Lemma vstore_lane_progress : forall s f n1 memarg laneidx c1 (J : Jnn) (M : N),
@@ -2647,8 +2722,7 @@ Proof.
   have Hl := lanes_nth_wf _ _ _ _ Hsh Hc Hk.
   have [x [Hx Hwx]] := wf_lane_Jnn_inv J _ Hl (wf_lane_Jnn_some J _ Hl).
   do 3 eexists.
-  eapply (vstore_lane_val (mk_state s f) _ _ _ _ _ _ J M).
-  - solve_size.
+  eapply (vstore_lane_val (mk_state s f) _ _ _ _ _ _ J (mk_dim M)).
   - by apply: fun_with_mem_intro.
   - by [].
   - by apply: eqxx.
@@ -2897,8 +2971,8 @@ Lemma vcvtop_lane_total : forall sh_1 sh_2 op ci,
   exists r, fun_lcvtop__ sh_1 sh_2 op ci (Some r) /\ r != [::].
 Proof.
   move => sh_1 sh_2 op ci Hop Hl.
-  inversion Hop as [? ? J1 M1 J2 M2 o Ho E1 E2 | ? ? J1 M1 F2 M2 o Ho E1 E2
-                   | ? ? F1 M1 J2 M2 o Ho E1 E2 | ? ? F1 M1 F2 M2 o Ho E1 E2]; subst;
+  inversion Hop as [? ? J1 M1 J2 M2 o ? ? Ho E1 E2 | ? ? J1 M1 F2 M2 o ? ? Ho E1 E2
+                   | ? ? F1 M1 J2 M2 o ? ? Ho E1 E2 | ? ? F1 M1 F2 M2 o ? ? Ho E1 E2]; subst; destruct M1 as [M1], M2 as [M2];
     move/eqP: E1 => E1; move/eqP: E2 => E2; subst sh_1 sh_2; move: Hl => /= Hl.
   all: inversion Ho; subst.
   all: case: ci Hl => [J c | F c] Hl; [move/wf_lane_0_inv: Hl => [Hc /eqP Heq] | move/wf_lane_1_inv: Hl => [Hc /eqP Heq]].
@@ -2917,6 +2991,9 @@ Proof.
   all: inv_sizes.
   all: try (match goal with H : is_true ?b |- _ =>
         let b' := eval vm_compute in b in change (is_true b') in H; discriminate H end).
+  (* TRUNC_SAT's lanes are built with mk_lane__0, so they project. *)
+  all: try (match goal with |- List.Forall _ (list_ _ (option_map _ ?o)) =>
+        by destruct o; simpl; repeat constructor end).
   all: match goal with
   | [ |- context [trunc_sat__ ?a ?b ?c ?d] ] =>
       move: (trunc_sat_total a b c d); by case: (trunc_sat__ a b c d)
@@ -2948,24 +3025,6 @@ Proof.
   split; first by apply: (List.Forall_impl _ _ HP) => v [? _].
   split; [ apply: (Forall_map_P _ _ _ _ _ _ _ HP) => v [_ [? _]] //
          | apply: (Forall_map_P _ _ _ _ _ _ _ HP) => v [_ [_ ?]] // ].
-Qed.
-
-Lemma setproduct2_Forall : forall (X : eqType) (P : X -> Prop) (w : X) (S : seq (seq X)),
-  P w -> List.Forall (List.Forall P) S -> List.Forall (List.Forall P) (setproduct2_ X w S).
-Proof. move => X P w S Hw. elim => [ |s S' Hs _ IH] //=. by constructor; [ constructor | ]. Qed.
-
-Lemma setproduct1_Forall : forall (X : eqType) (P : X -> Prop) (l : seq X) (S : seq (seq X)),
-  List.Forall P l -> List.Forall (List.Forall P) S -> List.Forall (List.Forall P) (setproduct1_ X l S).
-Proof.
-  move => X P l S Hl HS. elim: Hl => [ |w l' Hw _ IH] //=.
-  apply List.Forall_app. split; [ exact: setproduct2_Forall | exact IH ].
-Qed.
-
-Lemma setproduct_Forall : forall (X : eqType) (P : X -> Prop) (ls : seq (seq X)),
-  List.Forall (List.Forall P) ls -> List.Forall (List.Forall P) (setproduct_ X ls).
-Proof.
-  move => X P ls. elim => [ |l ls' Hl _ IH] /=; first by constructor; constructor.
-  exact: setproduct1_Forall.
 Qed.
 
 Lemma setproduct_nonempty : forall (X : eqType) (ls : seq (seq X)),
@@ -3010,8 +3069,8 @@ Definition zeroop_of (op : vcvtop__) : option wasm.zero :=
   end.
 
 Ltac vcvtop_cases Hop :=
-  inversion Hop as [? ? J1 M1 J2 M2 o Ho E1 E2 | ? ? J1 M1 F2 M2 o Ho E1 E2
-                   | ? ? F1 M1 J2 M2 o Ho E1 E2 | ? ? F1 M1 F2 M2 o Ho E1 E2]; subst;
+  inversion Hop as [? ? J1 M1 J2 M2 o ? ? Ho E1 E2 | ? ? J1 M1 F2 M2 o ? ? Ho E1 E2
+                   | ? ? F1 M1 J2 M2 o ? ? Ho E1 E2 | ? ? F1 M1 F2 M2 o ? ? Ho E1 E2]; subst; destruct M1 as [M1], M2 as [M2];
     move/eqP: E1 => ->; move/eqP: E2 => ->;
   inversion Ho; subst;
   repeat match goal with | [ J : Jnn |- _ ] => destruct J | [ I : Inn |- _ ] => destruct I | [ F : Fnn |- _ ] => destruct F end;
@@ -3062,7 +3121,7 @@ Proof.
   have Hhalf := halfop_total _ _ _ Hop. have Hzero := zeroop_total _ _ _ Hop.
   rewrite Hh in Hhalf. rewrite Hz in Hzero.
   exists c. apply: (Step_pure__vcvtop c1 _ _ op c (Some c)); last by [].
-  eapply (fun_vcvtop____fun_vcvtop___case_0 L1 M L2 op c1 c M _ _ vs (Some None) (Some None)).
+  eapply (fun_vcvtop____fun_vcvtop___case_0 L1 (mk_dim M) L2 op c1 c (mk_dim M) _ _ vs (Some None) (Some None)).
   all: first
     [ exact: H2 | exact: Hzero | exact: Hhalf | by [] | by apply: eqxx | exact: Hn
     | exact: Hgt | exact: Hin | exact: Hl | exact: Hsw | exact: Hs1 | exact: Hs2
@@ -3083,7 +3142,7 @@ Proof.
   have [c [Hgt [Hin Hsw]]] := setproduct_pick L2 M2 _ Hne Hw.
   have Hhalf := halfop_total _ _ _ Hop. rewrite Hh in Hhalf.
   exists c. apply: (Step_pure__vcvtop c1 _ _ op c (Some c)); last by [].
-  eapply (fun_vcvtop____fun_vcvtop___case_1 L1 M1 L2 M2 op c1 c h _ _ vs (Some (Some h))).
+  eapply (fun_vcvtop____fun_vcvtop___case_1 L1 (mk_dim M1) L2 (mk_dim M2) op c1 c h _ _ vs (Some (Some h))).
   all: first
     [ exact: H2 | exact: Hhalf | by [] | by apply: eqxx | exact: Hn
     | exact: Hgt | exact: Hin | exact: Hl | exact: Hsw | exact: Hs1 | exact: Hs2
@@ -3116,7 +3175,7 @@ Proof.
   have Hu : forall nt, unpack (lanetype_numtype nt) = nt by case.
   rewrite /zs in Hgt Hin.
   exists c. apply: (Step_pure__vcvtop c1 _ _ op c (Some c)); last by [].
-  eapply (fun_vcvtop____fun_vcvtop___case_2 (lanetype_numtype nt1) M1 (lanetype_numtype nt2) M2 op c1 c _ _ (fun_zero_f nt2) vs (Some (Some ZERO))).
+  eapply (fun_vcvtop____fun_vcvtop___case_2 (lanetype_numtype nt1) (mk_dim M1) (lanetype_numtype nt2) (mk_dim M2) op c1 c _ _ (fun_zero_f nt2) vs (Some (Some ZERO))).
   all: rewrite ?Hu.
   all: first
     [ exact: H2 | exact: Hzero | by [] | by apply: eqxx | exact: Hn | exact: Hpz | exact: fun_zero_intro
@@ -3125,8 +3184,8 @@ Proof.
 Qed.
 
 Ltac vcvtop_cases_full Hop :=
-  inversion Hop as [? ? ? ? ? ? ? Ho E1 E2 | ? ? ? ? ? ? ? Ho E1 E2
-                   | ? ? ? ? ? ? ? Ho E1 E2 | ? ? ? ? ? ? ? Ho E1 E2]; subst;
+  inversion Hop as [? ? ? ? ? ? ? ? ? Ho E1 E2 | ? ? ? ? ? ? ? ? ? Ho E1 E2
+                   | ? ? ? ? ? ? ? ? ? Ho E1 E2 | ? ? ? ? ? ? ? ? ? Ho E1 E2]; subst; destruct_dims;
   inversion Ho; subst;
   repeat match goal with
   | [ J : Jnn |- _ ] => destruct J | [ I : Inn |- _ ] => destruct I | [ F : Fnn |- _ ] => destruct F
@@ -3932,7 +3991,7 @@ Proof.
     rewrite Heqv1.
     exists s, f, [admininstr_VCONST V128 (vvunop_ V128 v_vvunop c1)].
     apply: pure.
-    apply: Step_pure__vvunop; [by apply/fun_vvunop__eq | by []].
+    apply: Step_pure__vvunop; by apply/eqP.
   }
   { (* Instr_ok__vvbinop *)
     move => C v_vvbinop HWfC HWfinstr.
@@ -3945,7 +4004,7 @@ Proof.
     rewrite Heqv1 Heqv2.
     exists s, f, [admininstr_VCONST V128 (vvbinop_ V128 v_vvbinop c1 c2)].
     apply: pure.
-    apply: Step_pure__vvbinop; [by apply/fun_vvbinop__eq | by []].
+    apply: Step_pure__vvbinop; by apply/eqP.
   }
   { (* Instr_ok__vvternop *)
     move => C v_vvternop HWfC HWfinstr.
@@ -3959,7 +4018,7 @@ Proof.
     rewrite Heqv1 Heqv2 Heqv3.
     exists s, f, [admininstr_VCONST V128 (vvternop_ V128 v_vvternop c1 c2 c3)].
     apply: pure.
-    apply: Step_pure__vvternop; [by apply/fun_vvternop__eq | by []].
+    apply: Step_pure__vvternop; by apply/eqP.
   }
   { (* Instr_ok__vvtestop *)
     move => C v_vvtestop HWfC HWfinstr.
@@ -4036,7 +4095,7 @@ Proof.
     have Hwfsh : wf_shape sh by inversion HWfinstr.
     have Hwfop : wf_vtestop_ sh vtestop_sh by inversion HWfinstr.
     inversion Hwfop; subst; eq_to_prop; subst.
-    destruct var_x.
+    destruct var_x, v_M as [v_N].
     have Hlall := lanes__is_wf _ _ _ Hwfsh Hwf1 (eqxx _).
     case E: (all (fun ci : lane_ => (proj_lane__0 ci != None) &&
                           (((!(proj_lane__0 ci)) :> N) != 0%num))
@@ -4080,7 +4139,7 @@ Proof.
     rewrite Heqv1 Heqv2.
     have Hwish : wf_ishape sh by inversion HWfinstr.
     have Hwop : wf_vshiftop_ sh op by inversion HWfinstr.
-    inversion Hwop as [sh' J M o Hsh]; subst; move/eqP: Hsh => Hsh; subst.
+    inversion Hwop as [sh' J M o Hd Hsh]; subst; move/eqP: Hsh => Hsh; subst; destruct M as [M].
     have [J' [M' [HJ [Hwsh _]]]] := wf_ishape_inv _ Hwish.
     case: HJ => HJ HM; have {}HJ : J' = J by destruct J, J'.
     subst J' M'.
@@ -4099,9 +4158,14 @@ Proof.
       1: (apply: Forall2_map_l; apply: (List.Forall_impl _ _ Hlx) => l [x [-> _]] /=;
            by destruct J; econstructor; try solve_size; apply: eqxx).
       1: by apply: eqxx.
-      1: (elim: (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1) => [ |l ls IH] /=; by constructor).
+      1,2: (elim: (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1) => [ |l ls IH] /=; by constructor).
+      1: (apply: (List.Forall_impl _ _ Hlx) => l [x [-> _]] //).
       1: (rewrite -map_comp; by apply: eqxx).
-      all: first [ exact: Hl | exact: Hwsh | exact: Hwish | exact: Hwfk ]. }
+      1: exact: Hwsh.
+      (* the shifted lanes are well-formed *)
+      elim: Hlx => [ |l ls [x [-> Hx]] _ IH] /=; constructor => //.
+      apply: lane__case_0'; last by apply: eqxx.
+      eapply ishl__is_wf; [ exact Hx | exact: shift_amount_wf | apply: eqxx ]. }
     { exists s, f, [admininstr_VCONST V128 (inv_lanes_ (X (lanetype_Jnn J) (mk_dim M))
         (seq.map (fun l => mk_lane__0 J (ishr_ (lsizenn (lanetype_Jnn J)) sx (!(proj_lane__0 l)) (mk_uN (N.modulo k (lsizenn (lanetype_Jnn J))))))
           (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1)))].
@@ -4112,9 +4176,14 @@ Proof.
       1: (apply: Forall2_map_l; apply: (List.Forall_impl _ _ Hlx) => l [x [-> _]] /=;
            by destruct J; econstructor; try solve_size; apply: eqxx).
       1: by apply: eqxx.
-      1: (elim: (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1) => [ |l ls IH] /=; by constructor).
+      1,2: (elim: (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1) => [ |l ls IH] /=; by constructor).
+      1: (apply: (List.Forall_impl _ _ Hlx) => l [x [-> _]] //).
       1: (rewrite -map_comp; by apply: eqxx).
-      all: first [ exact: Hl | exact: Hwsh | exact: Hwish | exact: Hwfk ]. }
+      1: exact: Hwsh.
+      (* the shifted lanes are well-formed *)
+      elim: Hlx => [ |l ls [x [-> Hx]] _ IH] /=; constructor => //.
+      apply: lane__case_0'; last by apply: eqxx.
+      eapply ishr__is_wf; [ exact Hx | exact: shift_amount_wf | apply: eqxx ]. }
   }
   { (* Instr_ok__vbitmask: the lane signs are computed with fun_ilt_; the mask is
        inv_ibits_ of the resulting bits, which ibits_inv turns back into them. *)
@@ -4151,8 +4220,7 @@ Proof.
     { rewrite /bits size_cat size_map Nnat.Nat2N.inj_add size_list_repeat Hsvs lanes_len. lia. }
     exists s, f, [admininstr_CONST I32 (mk_num__0 Inn_I32 (irev_ 32 (inv_ibits_ 32 bits)))].
     apply: pure.
-    eapply (Step_pure__vbitmask c1 J M (inv_ibits_ 32 bits) (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1) (lsize (lanetype_Jnn J)) vs).
-    { solve_size. }
+    eapply (Step_pure__vbitmask c1 J M (inv_ibits_ 32 bits) (lanes_ (X (lanetype_Jnn J) (mk_dim M)) c1) vs).
     { exact: H2. }
     { by apply: eqxx. }
     { exact: jlane_some HL. }
@@ -4194,7 +4262,7 @@ Proof.
       (mkseqN (fun k => mk_lane__0 (Jnn_packtype I8)
         (cs [| ((!(proj_lane__0 ((lanes_ (X (lanetype_Jnn Jnn_I8) (mk_dim 16)) c2) [| k |]))) :> N) |])) 16))].
     apply: pure.
-    eapply (Step_pure__vswizzle c1 c2 I8 16 _ (lanes_ (X (lanetype_Jnn Jnn_I8) (mk_dim 16)) c2) cs 0%num).
+    eapply (Step_pure__vswizzle c1 c2 I8 (mk_dim 16) _ (lanes_ (X (lanetype_Jnn Jnn_I8) (mk_dim 16)) c2) cs 0%num).
     { by apply: eqxx. }
     { exact: (jlane_some _ _ HL1). }
     { by apply: eqxx. }
@@ -4343,12 +4411,12 @@ Proof.
     have Hw1 : wf_ishape sh_1 by inversion HWfinstr.
     have Hw2 : wf_ishape sh_2 by inversion HWfinstr.
     have Hop : wf_vextunop__ sh_2 sh_1 op by inversion HWfinstr.
-    inversion Hop as [? ? J1 M1 J2 M2 o Ho E1 E2]; subst.
+    inversion Hop as [? ? J1 M1 J2 M2 o ? ? Ho E1 E2]; subst; destruct M1 as [M1], M2 as [M2].
     move/eqP: E1 => E1; move/eqP: E2 => E2; subst sh_1 sh_2.
     have Hs1 : wf_shape (X (lanetype_Jnn J1) (mk_dim M1)) by inversion Hw2.
     have Hs2 : wf_shape (X (lanetype_Jnn J2) (mk_dim M2)) by inversion Hw1.
     have H128 : ((lsize (lanetype_Jnn J1)) * M1 = 128)%num by case/wf_shape_inv: (Hs1) => _ /eqP.
-    inversion Ho as [? ? ? ? sx ? ? ? ? Hsz]; subst; inv_sizes.
+    inversion Ho as [? ? ? ? sx Hsz]; subst; inv_sizes.
     have HL := lanes_Jnn_form J1 M1 c1 Hs1 Hwf1.
     pose E : seq iN := seq.map (fun l => extend__ (lsizenn1 (lanetype_Jnn J1)) (lsizenn2 (lanetype_Jnn J2)) sx
       (@the iN Inhabited__uN (proj_lane__0 l))) (lanes_ (X (lanetype_Jnn J1) (mk_dim M1)) c1).
@@ -4393,7 +4461,7 @@ Proof.
     have Hw1 : wf_ishape sh_1 by inversion HWfinstr.
     have Hw2 : wf_ishape sh_2 by inversion HWfinstr.
     have Hop : wf_vextbinop__ sh_2 sh_1 op by inversion HWfinstr.
-    inversion Hop as [? ? J1 M1 J2 M2 o Ho E1 E2]; subst.
+    inversion Hop as [? ? J1 M1 J2 M2 o ? ? Ho E1 E2]; subst; destruct M1 as [M1], M2 as [M2].
     move/eqP: E1 => E1; move/eqP: E2 => E2; subst sh_1 sh_2.
     have Hs1 : wf_shape (X (lanetype_Jnn J1) (mk_dim M1)) by inversion Hw2.
     have Hs2 : wf_shape (X (lanetype_Jnn J2) (mk_dim M2)) by inversion Hw1.
@@ -4405,7 +4473,7 @@ Proof.
       (@the iN Inhabited__uN (proj_lane__0 l)).
     have Hext : forall sx l, jlane J1 l -> wf_uN (lsize (lanetype_Jnn J2)) (ext sx l).
     { move => sx l [x [-> Hx]]. by eapply extend___is_wf; [ exact Hx | apply: eqxx ]. }
-    inversion Ho as [? ? ? ? hf sx ? ? ? ? Hsz | ? ? ? ? ? ? ? ? Hsz]; subst; inv_sizes.
+    inversion Ho as [? ? ? ? hf sx Hsz | ? ? ? ? Hsz]; subst; inv_sizes.
     { (* EXTMUL: the extended lanes of one half of each operand are multiplied. *)
       pose S1 := list_slice (lanes_ (X (lanetype_Jnn J1) (mk_dim M1)) c1) (fun_half hf 0 M2) M2.
       pose S2 := list_slice (lanes_ (X (lanetype_Jnn J1) (mk_dim M1)) c2) (fun_half hf 0 M2) M2.
@@ -5245,7 +5313,7 @@ Proof.
     apply Inh_nat.  
   }
   { (* Instr_ok__load INN *)
-    move => C v_Inn M sx memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
+    move => C v_Inn [M] sx memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
     move => s f C' vcs ts1 ts2 lab ret HWfConfig HWfVals Htf Hcontext Hmod Hts Hstore Hnotbr Hnotret.
     state_facts Hcontext Hmod.
     right.
@@ -5294,7 +5362,7 @@ Proof.
     apply Inh_nat.  
   }
   { (* Instr_ok__store INN *)
-    move => C Inn M memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
+    move => C Inn [M] memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
     move => s f C' vcs ts1 ts2 lab ret HWfConfig HWfVals Htf Hcontext Hmod Hts Hstore Hnotbr Hnotret.
     state_facts Hcontext Hmod.
     right.
@@ -5346,7 +5414,7 @@ Proof.
     (* SIMD *)
 
   { (* Instr_ok__vload None *)
-    move => C memarg mt Hlen Hlookup Hfunsize HLim HWfC HWfMemType HWfinstr.
+    move => C memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
     move => s f C' vcs ts1 ts2 lab ret HWfConfig HWfVals Htf Hcontext Hmod Hts Hstore Hnotbr Hnotret.
     state_facts Hcontext Hmod.
     right.
@@ -5367,7 +5435,7 @@ Proof.
       apply: list_slice_size.
       rewrite /N_gtb in Hs. move/N.ltb_ge in Hs. by apply: Hs.
       (* the loaded value is well-formed, since memory bytes are *)
-      eapply (inv_vbytes__is_wf V128); [ | by apply: eqxx | by [] ].
+      eapply (inv_vbytes__is_wf V128); last by apply: eqxx.
       apply: Forall_list_slice.
       by apply: (wf_config_mem_bytes _ _ _ _ HWfConfig).
     Unshelve.
@@ -5377,7 +5445,7 @@ Proof.
 
   { (* Instr_ok__vload SHAPE: wf_vloadop_ gives sz in {8, 16, 32, 64} and
        sz * N = 64; the rule loads N lanes of sz bits into lanes of 2 * sz bits. *)
-    move => C v_M v_N v_sx memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
+    move => C [v_M] v_N v_sx memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
     move => s f C' vcs ts1 ts2 lab ret HWfConfig HWfVals Htf Hcontext Hmod Hts Hstore Hnotbr Hnotret.
     state_facts Hcontext Hmod.
     right.
@@ -5389,22 +5457,22 @@ Proof.
       >? (|(BYTES (fun_mem_f (mk_state s f) (mk_uN 0)))|))%BN.
     + exists s, f, [admininstr_TRAP].
       eapply read.
-      eapply vload_shape_oob; eauto.
+      eapply (vload_shape_oob _ _ (mk_dim v_M)); eauto.
       econstructor; eauto.
     + have Hbnd : (((n1 + (proj_uN_0 (OFFSET memarg)))%BN + ((((v_M * v_N)%BN : Q) / (8%num : Q))%Q : N))%BN
         <= (|(BYTES (fun_mem_f (mk_state s f) (mk_uN 0)))|))%BN.
       { rewrite /N_gtb in Hs. by move/N.ltb_ge in Hs. }
       have Hsl : forall (base a b t l : N), (a + b <= t)%BN -> (base + t <= l)%BN -> ((base + a) + b <= l)%BN.
       { move => *. lia. }
-      have Hwv : wf_vloadop_ V128 (SHAPEX_ (mk_sz v_M) v_N v_sx).
+      have Hwv : wf_vloadop_ V128 (SHAPEX_ (mk_sz v_M) (mk_dim v_N) v_sx).
       { inversion HWfinstr; subst.
         match goal with
         | [ Hv : List.Forall _ (option_to_list (Some _)) |- _ ] => by inversion Hv end. }
-      inversion Hwv as [? ? ? ? Hsz HMN | | ]; subst.
+      inversion Hwv as [? ? ? ? Hsz _ HMN | | ]; subst.
       move/andP: HMN => [HMN HM1].
       have HMN' : (v_M * v_N)%BN = 64%num.
       { move: HMN => /Qeq_bool_toN. rewrite /inject_Z Qround.Qfloor_Z Znat.N2Z.id => H.
-        change ((mk_sz v_M :> N) * v_N)%num with (v_M * v_N)%num in H.
+        change ((mk_sz v_M :> N) * (mk_dim v_N :> N))%num with (v_M * v_N)%num in H.
         rewrite H. by vm_compute. }
       have Hcases : v_M = 8%num \/ v_M = 16%num \/ v_M = 32%num \/ v_M = 64%num.
       { inversion Hsz; subst.
@@ -5429,9 +5497,9 @@ Proof.
       all: subst v_N; do 3 eexists; eapply read.
       (* in reverse order, so that the premises of one rule do not shift the
          indices of the remaining goals *)
-      3: eapply (vload_shape_val (mk_state s f) _ _ _ _ _ _ (mkseqN J 2) Jnn_I64).
-      2: eapply (vload_shape_val (mk_state s f) _ _ _ _ _ _ (mkseqN J 4) Jnn_I32).
-      1: eapply (vload_shape_val (mk_state s f) _ _ _ _ _ _ (mkseqN J 8) Jnn_I16).
+      3: eapply (vload_shape_val (mk_state s f) _ (mk_dim 32) _ _ _ _ (mkseqN J 2) Jnn_I64).
+      2: eapply (vload_shape_val (mk_state s f) _ (mk_dim 16) _ _ _ _ (mkseqN J 4) Jnn_I32).
+      1: eapply (vload_shape_val (mk_state s f) _ (mk_dim 8) _ _ _ _ (mkseqN J 8) Jnn_I16).
       all: rewrite /mkseqN /mkseq /holds_upto /iotaN /=.
       all: repeat first [ apply: List.Forall_nil | apply: List.Forall_cons | apply: Foralli_nil | apply: Foralli_cons ].
       all: first
@@ -5483,10 +5551,10 @@ Proof.
           move/orP: H => [/orP [/orP [H|H]|H]|H]; move/eqP in H; auto
         end. }
       case: Hcases => [E | [E | [E | E]]]; subst v_n; do 3 eexists; eapply read;
-        [ eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I8 16)
-        | eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I16 8)
-        | eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I32 4)
-        | eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I64 2) ].
+        [ eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I8 (mk_dim 16))
+        | eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I16 (mk_dim 8))
+        | eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I32 (mk_dim 4))
+        | eapply (vload_splat_val (mk_state s f) _ _ _ _ _ Jnn_I64 (mk_dim 2)) ].
       all: first
         [ solve_size
         | (match goal with |- fun_mem _ _ _ => eassumption end)
@@ -5559,10 +5627,10 @@ Proof.
           move/orP: H => [/orP [/orP [H|H]|H]|H]; move/eqP in H; auto
         end. }
       case: Hcases => [E | [E | [E | E]]]; subst v_n; do 3 eexists; eapply read;
-        [ eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I8 16)
-        | eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I16 8)
-        | eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I32 4)
-        | eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I64 2) ].
+        [ eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I8 (mk_dim 16))
+        | eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I16 (mk_dim 8))
+        | eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I32 (mk_dim 4))
+        | eapply (vload_lane_val (mk_state s f) _ _ _ _ _ _ _ Jnn_I64 (mk_dim 2)) ].
       all: first
         [ solve_size
         | (match goal with |- fun_mem _ _ _ => eassumption end)
@@ -5575,7 +5643,7 @@ Proof.
         | (apply: shape_case_0'; [by econstructor; vm_compute | by vm_compute]) ].
   }
   { (* Instr_ok__vstore *)
-    move => C memarg mt Hlen Hlookup Hfunsize HLim HWfC HWfMemType HWfinstr.
+    move => C memarg mt Hlen Hlookup HLim HWfC HWfMemType HWfinstr.
     move => s f C' vcs ts1 ts2 lab ret HWfConfig HWfVals Htf Hcontext Hmod Hts Hstore Hnotbr Hnotret.
     state_facts Hcontext Hmod.
     right.
@@ -5600,7 +5668,7 @@ Proof.
     eapply invert_typeof_I32 in Ht1 as [n1 Heqv1]; eauto.
     have [c1 [Heqv2 Hwf2]] := invert_typeof_V128 _ Ht2 HP0.
     rewrite Heqv1 Heqv2.
-    case Hs: (((n1 + (proj_uN_0 (OFFSET memarg)))%BN + v_n)%BN
+    case Hs: (((n1 + (proj_uN_0 (OFFSET memarg)))%BN + (((v_n : Q) / (8%num : Q))%Q : N))%BN
       >? (|(BYTES (fun_mem_f (mk_state s f) (mk_uN 0)))|))%BN.
     + exists s, f, [admininstr_TRAP].
       eapply vstore_lane_oob; eauto.
@@ -5931,7 +5999,7 @@ Proof.
       have Hexists : exists vcs es', es = map admininstr_val vcs ++ [admininstr_RETURN] ++ es'.
       { by exists vcs', es'. }
       inversion HExprOk as [? ? ? ? Hadmin HWfSExpr HWfCExpr HWfAdminI]; subst; clear HWfSExpr HWfCExpr. 
-      have Hlookup : context_RETURN (_append {|
+      have Hlookup : context_RETURN (_append C' {|
         context_TYPES := [];
         context_FUNCS := [];
         context_GLOBALS := [];
@@ -5942,7 +6010,7 @@ Proof.
         context_LOCALS := [];
         LABELS := [];
         context_RETURN := Some (mk_list _ t)
-        |} C') = Some (mk_list _ t).
+        |}) = Some (mk_list _ t).
       { move => {Hadmin IH} /=.
         move/frame_t_context_return_empty: HFrameOk => Hret.
         by rewrite Hret. }
@@ -5958,10 +6026,12 @@ Proof.
     + inversion HExprOk; subst.
       move/not_return_reduce_not_lf_return: Hnotretred => Hnotret'.
       have HFrameOk' := HFrameOk. 
+      rewrite -/(append_return C' t) (frame_context_return _ _ _ _ HFrameOk) in H0.
       move/s_typing_not_lf_br: HFrameOk => Hnotbr'.
       apply wf_config_frame in HWfConfig; destruct HWfConfig as [HWfFrame1 HWfFrame2].
       apply (Hnotbr' (mk_list _ t) es [] t) in H0 as Hnotbr''.
-      assert (prepend_return C' t = upd_return C' (Some (mk_list _ t))). {
+      assert (append_return C' t = upd_return C' (Some (mk_list _ t))). {
+        rewrite (frame_context_return _ _ _ _ HFrameOk').
         unfold prepend_return; unfold upd_return.
         unfold set. destruct C'. simpl. reflexivity.
       }

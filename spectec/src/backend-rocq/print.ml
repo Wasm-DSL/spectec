@@ -292,9 +292,15 @@ let transform_case_typ t =
   | TupT typs -> List.map snd typs
   | _ -> [t]
 
+(* A non-tuple case argument has no name in the IL. Name it after its type
+   (as variables of that type are named), so that proofs destructing the
+   constructor get stable hypothesis names. *)
 let transform_case_args t =
   match t.it with
   | TupT typs -> typs
+  | VarT (id, _) -> [("v_" ^ id.it $ t.at, t)]
+  | IterT ({it = VarT (id, _); _}, Opt) -> [(id.it ^ "_opt" $ t.at, t)]
+  | IterT ({it = VarT (id, _); _}, (List | List1)) -> [(id.it ^ "_lst" $ t.at, t)]
   | _ -> [("_" $ t.at, t)]
 
 let get_type_args t = 

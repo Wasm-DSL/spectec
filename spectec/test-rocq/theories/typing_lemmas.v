@@ -755,6 +755,7 @@ Proof.
 	{ (* frame *)
 	  eexists _, _.
 		eq_to_prop.
+		rewrite -/(append_return C' t2s) (frame_context_return _ _ _ _ H) in H0.
 	  split.
 	  - unfold ai_principal_typing.
 		eexists.
@@ -993,7 +994,7 @@ Proof.
 	- exists (valtype_numtype v_numtype). split; auto. econstructor; eauto. econstructor; eauto.
 	- exists (valtype_vectype v_vectype). 
 		destruct Hai as [Hwf Hai]; subst. rewrite Hai in HSub. 
-		split; auto. econstructor; eauto. econstructor; eauto. destruct v_vectype; eauto.
+		split; auto. econstructor; eauto. econstructor; eauto.
 	- exists (valtype_reftype v_reftype). split; auto.
 		rewrite val_ref_null_is_ref.
 	  eapply Val_ok__reftype; eauto.
@@ -1900,8 +1901,6 @@ Proof.
 				- destruct r; discriminate.
 				- inversion H9; subst; eauto.
 				- destruct r; discriminate.
-				- inversion H9; subst; eauto.
-				  destruct r; discriminate.
 			}
 			eapply (IHv_vals _ t2s ts); auto.
 			eexists ts0, ts0_sub, [], (drop (size ts0) t2s).

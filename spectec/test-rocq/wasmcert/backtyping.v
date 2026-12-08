@@ -471,7 +471,7 @@ Proof.
     { match goal with H : of_pack _ _ = Some _ |- _ => case/of_pack_sound: H => Et [Hlt' Hsz] end.
       rewrite Et in Hwi *. move: Hb => /andP [/andP [/N.leb_spec0 Ha _] _].
       case: i Et Hlt' Hwi Hsz => Et Hlt' Hwi Hsz;
-        (apply: S.load_pack => //; apply: Qle_N_rev => //; align_lia Ha tp). }
+        (apply: (S.load_pack _ _ (S.mk_dim (of_packtype tp))) => //; apply: Qle_N_rev => //; align_lia Ha tp). }
     { move/N.leb_spec0: Hb => Ha.
       case: t Ha Hwi => /= Ha Hwi; (apply: S.load_val => //; apply: Qle_N_rev => //;
         cbn [S.coerce S.proj_uN_0_coercion S.the S.res_size S.valtype_numtype of_numtype];
@@ -482,8 +482,8 @@ Proof.
     case: (mem_lookup HC Hm) => mt [Hlt [Hl Hw]]; subst mt.
     case: lv E Hb Hwi => [[n k] sx|w|w|] /= E Hb Hwi; odestr E; move/N.leb_spec0: Hb => Ha.
     + match goal with H : _ = true |- _ => move: H => /andP [/andP [Hn _] _] end.
-      apply: S.vload_pack => //.
-      apply: Qle_N2_rev => //. cbn [S.coerce S.proj_uN_0_coercion]. rewrite /tr_u32 in Ha.
+      apply: (S.vload_pack _ (S.mk_dim n)) => //.
+      apply: Qle_N2_rev => //. cbn [S.coerce S.proj_uN_0_coercion S.proj_dim_0_coercion S.proj_dim_0]. rewrite /tr_u32 in Ha.
       case/sz_ok_cases: Hn Ha => [->|[->|[->|->]]] Ha; cbn -[N.pow N.mul] in Ha |- *; nia.
     + match goal with H : _ = true |- _ => move: H => /andP [Hw' _] end.
       apply: S.vload_zero => //.
@@ -512,7 +512,7 @@ Proof.
     { match goal with H : of_pack _ _ = Some _ |- _ => case/of_pack_sound: H => Et [Hlt' Hsz] end.
       rewrite Et in Hwi *. move: Hb => /andP [/andP [/N.leb_spec0 Ha _] _].
       case: i Et Hlt' Hwi Hsz => Et Hlt' Hwi Hsz;
-        (apply: S.store_pack => //; apply: Qle_N_rev => //; align_lia Ha tp). }
+        (apply: (S.store_pack _ _ (S.mk_dim (of_packtype tp))) => //; apply: Qle_N_rev => //; align_lia Ha tp). }
     { move/N.leb_spec0: Hb => Ha.
       case: t Ha Hwi => /= Ha Hwi; (apply: S.store_val => //; apply: Qle_N_rev => //;
         cbn [S.coerce S.proj_uN_0_coercion S.the S.res_size S.valtype_numtype of_numtype];

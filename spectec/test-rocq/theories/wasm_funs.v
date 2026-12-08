@@ -31,26 +31,6 @@ Definition sizenn2 (v_numtype : numtype) : N := !((res_size (valtype_numtype v_n
 Definition isize (v_Inn : Inn) : N := !((res_size (valtype_Inn v_Inn))).
 Definition fsize (v_Fnn : Fnn) : N := !((res_size (valtype_Fnn v_Fnn))).
 
-Definition lsize (v_lanetype : lanetype) : N :=
-	match v_lanetype return N with
-		| lanetype_I32 => (!((res_size (valtype_numtype I32))))
-		| lanetype_I64 => (!((res_size (valtype_numtype I64))))
-		| lanetype_F32 => (!((res_size (valtype_numtype F32))))
-		| lanetype_F64 => (!((res_size (valtype_numtype F64))))
-		| lanetype_I8 => (psize I8)
-		| lanetype_I16 => (psize I16)
-	end.
-
-Definition jsize (v_Jnn : Jnn) : N := lsize (lanetype_Jnn v_Jnn).
-Definition lsizenn (v_lanetype : lanetype) : N := lsize v_lanetype.
-Definition lsizenn1 (v_lanetype : lanetype) : N := lsize v_lanetype.
-Definition lsizenn2 (v_lanetype : lanetype) : N := lsize v_lanetype.
-
-Definition shsize (v_shape : shape) : N :=
-	match v_shape return N with
-		| (X v_Lnn (mk_dim v_N)) => ((lsize v_Lnn) * v_N)%BN
-	end.
-
 Lemma res_size_numtype nt : res_size (valtype_numtype nt) != None.
 Proof. by case: nt. Qed.
 
@@ -74,35 +54,6 @@ Proof. split; [by case | move ->; constructor; exact: res_size_Inn]. Qed.
 
 Lemma fun_fsize_eq t n : fun_fsize t n <-> n = fsize t.
 Proof. split; [by case | move ->; constructor; exact: res_size_Fnn]. Qed.
-
-Lemma fun_lsize_eq lt n : fun_lsize lt n <-> n = lsize lt.
-Proof. split; [by case | move ->; case: lt; by constructor]. Qed.
-
-Lemma fun_jsize_eq t n : fun_jsize t n <-> n = jsize t.
-Proof.
-	split; [by case => ? ? /fun_lsize_eq | move ->; constructor; exact/fun_lsize_eq].
-Qed.
-
-Lemma fun_lsizenn_eq lt n : fun_lsizenn lt n <-> n = lsizenn lt.
-Proof.
-	split; [by case => ? ? /fun_lsize_eq | move ->; constructor; exact/fun_lsize_eq].
-Qed.
-
-Lemma fun_lsizenn1_eq lt n : fun_lsizenn1 lt n <-> n = lsizenn1 lt.
-Proof.
-	split; [by case => ? ? /fun_lsize_eq | move ->; constructor; exact/fun_lsize_eq].
-Qed.
-
-Lemma fun_lsizenn2_eq lt n : fun_lsizenn2 lt n <-> n = lsizenn2 lt.
-Proof.
-	split; [by case => ? ? /fun_lsize_eq | move ->; constructor; exact/fun_lsize_eq].
-Qed.
-
-Lemma fun_shsize_eq sh n : fun_shsize sh n <-> n = shsize sh.
-Proof.
-	split; first by case => ? ? ? /fun_lsize_eq ->.
-	case: sh => L [d] ->. constructor. exact/fun_lsize_eq.
-Qed.
 
 (** * Floating-point parameters *)
 
@@ -194,36 +145,6 @@ Proof.
 	all: exfalso; apply: Hn; first [ exact: (fun_default__case_2 (fzero 32%N))
 		| exact: (fun_default__case_3 (fzero 64%N)) | constructor ].
 Qed.
-
-(** * Bitwise vector operations *)
-
-Definition vvunop_ (v_vectype : vectype) (v_vvunop : vvunop) (v_vec_ : vec_) : vec_ :=
-	match v_vectype, v_vvunop, v_vec_ return vec_ with
-		| V128, NOT, v128 => (inot_ (!((res_size valtype_V128))) v128)
-	end.
-
-Definition vvbinop_ (v_vectype : vectype) (v_vvbinop : vvbinop) (v_vec_ : vec_) (vec__0 : vec_) : vec_ :=
-	match v_vectype, v_vvbinop, v_vec_, vec__0 return vec_ with
-		| V128, vvbinop_AND, v128_1, v128_2 => (iand_ (!((res_size valtype_V128))) v128_1 v128_2)
-		| V128, ANDNOT, v128_1, v128_2 => (iandnot_ (!((res_size valtype_V128))) v128_1 v128_2)
-		| V128, vvbinop_OR, v128_1, v128_2 => (ior_ (!((res_size valtype_V128))) v128_1 v128_2)
-		| V128, vvbinop_XOR, v128_1, v128_2 => (ixor_ (!((res_size valtype_V128))) v128_1 v128_2)
-	end.
-
-Definition vvternop_ (v_vectype : vectype) (v_vvternop : vvternop) (v_vec_ : vec_) (vec__0 : vec_) (vec__1 : vec_) : vec_ :=
-	match v_vectype, v_vvternop, v_vec_, vec__0, vec__1 return vec_ with
-		| V128, BITSELECT, v128_1, v128_2, v128_3 => (ibitselect_ (!((res_size valtype_V128))) v128_1 v128_2 v128_3)
-	end.
-
-Lemma fun_vvunop__eq vt op v r : fun_vvunop_ vt op v r <-> r = vvunop_ vt op v.
-Proof. split; [by case | case: vt; case: op => ->; by constructor]. Qed.
-
-Lemma fun_vvbinop__eq vt op v1 v2 r : fun_vvbinop_ vt op v1 v2 r <-> r = vvbinop_ vt op v1 v2.
-Proof. split; [by case | case: vt; case: op => ->; by constructor]. Qed.
-
-Lemma fun_vvternop__eq vt op v1 v2 v3 r :
-	fun_vvternop_ vt op v1 v2 v3 r <-> r = vvternop_ vt op v1 v2 v3.
-Proof. split; [by case | case: vt; case: op => ->; by constructor]. Qed.
 
 (** * State accessors *)
 
@@ -499,10 +420,10 @@ Proof. by case. Qed.
    and their inversions. *)
 
 Lemma shape_case_0' L d : wf_dim d -> ((lsize L * (d :> N))%BN == 128%N) -> wf_shape (X L d).
-Proof. move=> Hd H. apply: (shape_case_0 _ _ (lsize L)) => //. exact/fun_lsize_eq. Qed.
+Proof. exact: shape_case_0. Qed.
 
 Lemma wf_shape_inv L d : wf_shape (X L d) -> wf_dim d /\ ((lsize L * (d :> N))%BN == 128%N).
-Proof. inversion 1; subst. match goal with H : fun_lsize _ _ |- _ => move/fun_lsize_eq: H => <- end. by split. Qed.
+Proof. by inversion 1. Qed.
 
 Lemma num__case_1' nt F x :
 	wf_fN (sizenn (numtype_Fnn F)) x -> nt == numtype_Fnn F -> wf_num_ nt (mk_num__1 F x).
@@ -514,11 +435,11 @@ Proof. inversion 1; subst. match goal with H : fun_sizenn _ _ |- _ => move/fun_s
 
 Lemma lane__case_0' L J x :
 	wf_uN (lsize (lanetype_Jnn J)) x -> L == lanetype_Jnn J -> wf_lane_ L (mk_lane__0 J x).
-Proof. move=> H1 H2. apply: (lane__case_0 _ _ _ (lsize (lanetype_Jnn J))) => //. exact/fun_lsize_eq. Qed.
+Proof. exact: lane__case_0. Qed.
 
 Lemma wf_lane_0_inv L J x :
 	wf_lane_ L (mk_lane__0 J x) -> wf_uN (lsize (lanetype_Jnn J)) x /\ L == lanetype_Jnn J.
-Proof. inversion 1; subst. match goal with H : fun_lsize _ _ |- _ => move/fun_lsize_eq: H => <- end. by split. Qed.
+Proof. by inversion 1. Qed.
 
 Lemma lane__case_1' L F x :
 	wf_fN (sizenn (numtype_Fnn F)) x -> L == lanetype_Fnn F -> wf_lane_ L (mk_lane__1 F x).
@@ -568,12 +489,6 @@ Ltac inv_size_rels :=
 	| H : fun_sizenn2 _ _ |- _ => apply fun_sizenn2_eq in H; subst
 	| H : fun_isize _ _ |- _ => apply fun_isize_eq in H; subst
 	| H : fun_fsize _ _ |- _ => apply fun_fsize_eq in H; subst
-	| H : fun_lsize _ _ |- _ => apply fun_lsize_eq in H; subst
-	| H : fun_jsize _ _ |- _ => apply fun_jsize_eq in H; subst
-	| H : fun_lsizenn _ _ |- _ => apply fun_lsizenn_eq in H; subst
-	| H : fun_lsizenn1 _ _ |- _ => apply fun_lsizenn1_eq in H; subst
-	| H : fun_lsizenn2 _ _ |- _ => apply fun_lsizenn2_eq in H; subst
-	| H : fun_shsize _ _ |- _ => apply fun_shsize_eq in H; subst
 	end.
 
 (* The same for the float parameters, zero and default values and the
@@ -586,9 +501,6 @@ Ltac inv_other_rels :=
 	| H : fun_fzero _ _ |- _ => case/fun_fzero_inv: H => H ?; subst
 	| H : fun_zero _ _ |- _ => move/fun_zero_inv: H => H; subst
 	| H : fun_default_ _ _ |- _ => move/fun_default__inv: H => H; subst
-	| H : fun_vvunop_ _ _ _ _ |- _ => move/fun_vvunop__eq: H => H; subst
-	| H : fun_vvbinop_ _ _ _ _ _ |- _ => move/fun_vvbinop__eq: H => H; subst
-	| H : fun_vvternop_ _ _ _ _ _ _ |- _ => move/fun_vvternop__eq: H => H; subst
 	end.
 
 Ltac inv_sizes := repeat (progress inv_size_rels || inv_other_rels).
@@ -658,12 +570,12 @@ Lemma instr_case_37' sh1 sh2 sx :
 	((lsize (fun_lanetype (sh2 :> shape))) == (2%N * (lsize (fun_lanetype (sh1 :> shape))))%BN) &&
 		((2%N * (lsize (fun_lanetype (sh1 :> shape))))%BN <=? 32%N)%BN ->
 	wf_instr (VNARROW sh1 sh2 sx).
-Proof. move=> H1 H2 H3. apply: (instr_case_37 _ _ _ _ _ _ _ H1 H2 H3); exact/fun_lsize_eq. Qed.
+Proof. exact: instr_case_37. Qed.
 
 Lemma admininstr_case_37' sh1 sh2 sx :
 	wf_ishape sh1 -> wf_ishape sh2 ->
 	((lsize (fun_lanetype (sh2 :> shape))) == (2%N * (lsize (fun_lanetype (sh1 :> shape))))%BN) &&
 		((2%N * (lsize (fun_lanetype (sh1 :> shape))))%BN <=? 32%N)%BN ->
 	wf_admininstr (admininstr_VNARROW sh1 sh2 sx).
-Proof. move=> H1 H2 H3. apply: (admininstr_case_37 _ _ _ _ _ _ _ H1 H2 H3); exact/fun_lsize_eq. Qed.
+Proof. exact: admininstr_case_37. Qed.
 

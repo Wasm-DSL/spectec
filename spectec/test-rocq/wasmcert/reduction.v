@@ -2277,7 +2277,7 @@ Ltac mem_rel Hm :=
 
 (* A premise of a rule: a relation, or a hypothesis. *)
 Ltac rel_prem Hm :=
-  first [ mem_rel Hm | (apply/F.fun_jsize_eq; reflexivity) | (apply/F.fun_lsize_eq; reflexivity)
+  first [ mem_rel Hm
         | (apply/F.fun_sizenn_eq; reflexivity) | eassumption ].
 
 Ltac vload_tac Htyp :=
@@ -3824,7 +3824,7 @@ Proof.
     + leaf_exc Hst Hinv.
   all: try (excl_leaf; fail).
   - (* vstore_oob: both trap *)
-    move=> [s f] i c ao _ _ _ _ Hst Hwf C C' Hinv.
+    move=> [s f] i c ao _ _ _ Hst Hwf C C' Hinv.
     have Hr := @vstore_redex s f C C' [ :: S.val_CONST S.I32 i; S.val_VCONST S.V128 c]
                  (S.VSTORE S.V128 ao) SF_store Hinv Hwf erefl.
     case Hok: (ok_redex (S.mk_state s f)
@@ -3834,7 +3834,7 @@ Proof.
       by move=> Hd; inversion Hd.
     + leaf_exc Hst Hinv.
   - (* vstore_val *)
-    move=> [s f] i c ao b _ _ _ Hst Hwf C C' Hinv.
+    move=> [s f] i c ao b _ _ Hst Hwf C C' Hinv.
     have Hr := @vstore_redex s f C C' [ :: S.val_CONST S.I32 i; S.val_VCONST S.V128 c]
                  (S.VSTORE S.V128 ao) SF_store Hinv Hwf erefl.
     case Hok: (ok_redex (S.mk_state s f)

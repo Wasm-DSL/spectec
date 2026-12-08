@@ -505,7 +505,29 @@ Definition append_return (v_C : context) (v_t : resulttype) :=
 	  context_GLOBALS := []; context_TABLES := []; context_MEMS := []; 
 		context_ELEMS := []; context_DATAS := []; 
 		context_LOCALS := []; LABELS := []; context_RETURN := Some v_t|}).
-		
+
+(* [@@] keeps the left return type when present, so appending a return type
+   to a context without one is the same as prepending it. *)
+Lemma append_return_none : forall C (t : resulttype),
+	context_RETURN C = None ->
+	append_return C t = prepend_return C t.
+Proof.
+	move => C t; case: C => ? ? ? ? ? ? ? ? ? ? /= ->.
+	rewrite /append_return /prepend_return /_append /Append_context /_append_context /_append /Append_List_ /Append_Option /=.
+	by rewrite !cats0.
+Qed.
+
+(* The frame rule appends the return type to the frame's context, which has
+   none. *)
+Lemma frame_context_return : forall s f C' (t : resulttype),
+	Frame_ok s f C' ->
+	append_return C' t = prepend_return C' t.
+Proof.
+	move => ? ? ? t [] s vs mi ts C HM *.
+	apply: append_return_none.
+	by case: HM.
+Qed.
+
 Lemma lookup_label_0: forall v_C (t: resulttype),
 lookup_total (LABELS (prepend_label v_C t)) 0 = t.
 Proof.

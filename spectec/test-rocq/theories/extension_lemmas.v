@@ -446,6 +446,7 @@ Proof.
 		repeat eexists; eauto.
 		apply externtype_sub_refl; eauto.
 	- 
+		rename H0 into Hxok, H1 into H0.
 		inversion H0; subst.
 		specialize (IHExternaddr_ok _ _ erefl erefl) as [minst [v_func [ft' [? [? ?]]]]].
 		exists minst, v_func, ft'.
@@ -481,6 +482,7 @@ Proof.
 		repeat split; eauto.
 		+ apply externtype_sub_refl; eauto.
 	- 
+		rename H0 into Hxok, H1 into H0.
 		inversion H0; subst.
 		specialize (IHExternaddr_ok _ _ erefl erefl) as [tbr [tbt' IH]].
 		destruct IH as [? [? ?]].
@@ -519,6 +521,7 @@ Proof.
 		repeat split; eauto.
 		apply externtype_sub_refl; eauto.
 	-
+		rename H0 into Hxok, H1 into H0.
 		inversion H0; subst.
 		specialize (IHExternaddr_ok _ _ erefl erefl) as [gt' [v_val [? [? ?]]]].
 		exists gt', v_val.
@@ -554,6 +557,7 @@ Proof.
 		repeat split; eauto.
 		by apply externtype_sub_refl.
 	-
+		rename H0 into Hxok, H1 into H0.
 		inversion H0; subst.
 		specialize (IHExternaddr_ok _ _ erefl erefl) as [v_mt [b_lst [? [? ?]]]].
 		exists v_mt, b_lst.
@@ -1079,6 +1083,7 @@ Proof.
 		repeat split; eauto.
 		apply externtype_sub_refl; eauto.
 	-
+		rename H into Hxok, H0 into H.
 		inversion H; subst.
 		specialize (IHHExt _ _ erefl erefl) as [xt [v_funcinst [? [? [? [? ?]]]]]].
 		exists xt, v_funcinst.
@@ -1103,6 +1108,7 @@ Proof.
 		repeat split; eauto.
 		apply externtype_sub_refl; eauto.
 	-
+		rename H into Hxok, H0 into H.
 		inversion H; subst.
 		specialize (IHHExt _ _ erefl erefl) as [xt [v_funcinst [? [? [? [? ?]]]]]].
 		exists xt, v_funcinst.
@@ -1127,6 +1133,7 @@ Proof.
 		repeat split; eauto.
 		apply externtype_sub_refl; eauto.
 	-
+		rename H into Hxok, H0 into H.
 		inversion H; subst.
 		specialize (IHHExt _ _ erefl erefl) as [xt [v_funcinst [? [? [? [? ?]]]]]].
 		exists xt, v_funcinst.
@@ -1151,6 +1158,7 @@ Proof.
 		repeat split; eauto.
 		apply externtype_sub_refl; eauto.
 	-
+		rename H into Hxok, H0 into H.
 		inversion H; subst.
 		specialize (IHHExt _ _ erefl erefl) as [xt [v_funcinst [? [? [? [? ?]]]]]].
 		exists xt, v_funcinst.
@@ -2039,6 +2047,40 @@ Proof.
 	by erewrite <- list_update_length_func.
 Qed.
 
+(* Externaddr_ok__sub requires the target type to be valid. A table or memory
+   typed by its own instance has a valid type because the store is valid. *)
+Lemma Externaddr_ok_table_ok: forall s a tt,
+	Store_ok s ->
+	Externaddr_ok s (externaddr_TABLE a) (TABLE tt) ->
+	Externtype_ok (TABLE tt).
+Proof.
+	move => s a tt HS H.
+	dependent induction H; last by [].
+	invert_storeok HS; simpl in *.
+	ineq_to_propH H.
+	have HT := @Forall2_size _ _ _ _ _ _ _ HTable a H.
+	specialize (HT ltac:(typeclasses eauto) ltac:(typeclasses eauto)).
+	inversion HT; subst.
+	constructor => //=.
+	match goal with Hl : _ = tableinst_lst [|a|] |- _ => by move: H2; rewrite -Hl end.
+Qed.
+
+Lemma Externaddr_ok_mem_ok: forall s a mt,
+	Store_ok s ->
+	Externaddr_ok s (externaddr_MEM a) (MEM mt) ->
+	Externtype_ok (MEM mt).
+Proof.
+	move => s a mt HS H.
+	dependent induction H; last by [].
+	invert_storeok HS; simpl in *.
+	ineq_to_propH H.
+	have HM := @Forall2_size _ _ _ _ _ _ _ HMem a H.
+	specialize (HM ltac:(typeclasses eauto) ltac:(typeclasses eauto)).
+	inversion HM; subst.
+	constructor => //=.
+	match goal with Hl : _ = meminst_lst [|a|] |- _ => by move: H2; rewrite -Hl end.
+Qed.
+
 Lemma addrs_store_funcs_extension: forall v_S v_S' v_funcaddr v_ft,
 	wf_store v_S' ->
 	Externaddr_ok v_S (externaddr_FUNC v_funcaddr) (FUNC v_ft) ->
@@ -2065,12 +2107,14 @@ Qed.
 (* TODO improve this lemma proof later*)
 Lemma addrs_tables_extension: forall v_S v_S' v_tableaddr tabletype,
 	wf_store v_S' ->
+	Store_ok v_S ->
   Externaddr_ok v_S (externaddr_TABLE v_tableaddr) (TABLE tabletype) ->
 	holds_upto (fun v => (v < | store_TABLES v_S' |)%BN) (|(store_TABLES v_S)|) ->
   holds_upto (fun v => Extend_tableinst ((store_TABLES v_S) [|v|]) ((store_TABLES v_S') [|v|])) (|(store_TABLES v_S)|) ->
   Externaddr_ok v_S' (externaddr_TABLE v_tableaddr) (TABLE tabletype).
 Proof.
-	move => v_S v_S' v_tableaddr tabletype HWfStore HOk HHoldsBound HHolds.
+	move => v_S v_S' v_tableaddr tabletype HWfStore HSt HOk HHoldsBound HHolds.
+	have Hxok := Externaddr_ok_table_ok _ _ _ HSt HOk.
 
 	eapply Externaddr_invert_tables in HOk as [xt [v_tableinst [HLength [HLookup [Hxt [HWfxt HSub]]]]]].
 	
@@ -2124,33 +2168,30 @@ Proof.
 	inversion HSub; subst.
 	clear H0 H1 H2 H3.
 	eapply externtype_global_eq in HSub; subst.
-
-	eapply Externaddr_ok__sub with (xt' := GLOBAL (globalinst_TYPE ((store_GLOBALS v_S') [|v_globaladdr|]))); eauto.
-	- eq_to_prop; subst.
-		eapply holds_upto_lt in HHoldsBound.
-		econstructor; eauto.
-		- ineq_to_prop; eapply N.lt_le_trans; eauto.
-		- eapply holds_upto_lookup in HHolds; eauto.
-			inversion HHolds; subst.
-			inversion H3; subst.
-			econstructor; eauto.
-	- eapply holds_upto_lookup in HHolds; eauto.
-		inversion HHolds.
-		eq_to_prop; subst.
-		rewrite -H.
-		simpl.
-		econstructor; econstructor; eauto.
-	- econstructor; eauto. 
+	eq_to_prop; subst.
+	eapply holds_upto_lookup in HHolds; eauto.
+	eapply holds_upto_lt in HHoldsBound.
+	(* Extension keeps the global's type, so the base rule types the address in
+	   the new store; subsumption would need Externtype_ok of the type. *)
+	inversion HHolds as [? ? ? ? _ _ _ Hold Hnew].
+	have -> : globalinst_TYPE {| globalinst_TYPE := mk_globaltype v_mut t; VALUE := v_val |} =
+		globalinst_TYPE ((store_GLOBALS v_S') [|v_globaladdr|]) by rewrite -Hnew.
+	econstructor; eauto.
+	- ineq_to_prop; eapply N.lt_le_trans; eauto.
+	- rewrite -Hnew /=. move: HWfxt => /=.
+		by inversion 1; subst; repeat constructor; eauto.
 Qed.
 
 Lemma addrs_mems_extension: forall v_S v_S' v_memaddr memtype,
 	wf_store v_S' ->
+	Store_ok v_S ->
   Externaddr_ok v_S (externaddr_MEM v_memaddr) (MEM memtype) ->
 	holds_upto (fun v => (v < | store_MEMS v_S' |)%BN) (|(store_MEMS v_S)|) ->
   holds_upto (fun v => Extend_meminst ((store_MEMS v_S) [|v|]) ((store_MEMS v_S') [|v|])) (|(store_MEMS v_S)|) ->
   Externaddr_ok v_S' (externaddr_MEM v_memaddr) (MEM memtype).
 Proof.
-	move => v_S v_S' v_memaddr memtype HWfStore HOk HHoldsBound HHolds.
+	move => v_S v_S' v_memaddr memtype HWfStore HSt HOk HHoldsBound HHolds.
+	have Hxok := Externaddr_ok_mem_ok _ _ _ HSt HOk.
 
 	eapply Externaddr_invert_mems in HOk as [xt [v_meminst [HLength [HLookup [Hxt [HWfxt HSub]]]]]].
 	
@@ -2211,6 +2252,7 @@ Qed.
 
 Lemma addrss_tables_extension: forall v_S v_S' v_tableaddrs tcf,
 	wf_store v_S' ->
+	Store_ok v_S ->
   Forall2 (fun v s => Externaddr_ok v_S (externaddr_TABLE v) (TABLE s)) v_tableaddrs tcf ->
 	holds_upto (fun v => (v < | store_TABLES v_S' |)%BN) (|(store_TABLES v_S)|) ->
   holds_upto (fun v => Extend_tableinst ((store_TABLES v_S) [|v|]) ((store_TABLES v_S') [|v|])) (|(store_TABLES v_S)|) ->
@@ -2219,7 +2261,7 @@ Proof.
 	move => v_S v_S' v_tableaddrs.
 	move: v_S v_S'.
 	induction v_tableaddrs;
-	move => v_S v_S' tcf HWfStore HOk HHoldsBound HHolds => //=; destruct tcf => //=; simpl in HOk;
+	move => v_S v_S' tcf HWfStore HSt HOk HHoldsBound HHolds => //=; destruct tcf => //=; simpl in HOk;
 	try (apply Forall2_length in HOk; discriminate).
 	apply Forall2_cons_iff. split.
 	- inversion HOk; subst. apply (addrs_tables_extension v_S) => //.
@@ -2247,6 +2289,7 @@ Qed.
 
 Lemma addrss_mems_extension: forall v_S v_S' v_memaddrs tcf,
 	wf_store v_S' ->
+	Store_ok v_S ->
 	Forall2 (fun v s => Externaddr_ok v_S (externaddr_MEM v) (MEM s)) v_memaddrs tcf ->
 	holds_upto (fun v => (v < | store_MEMS v_S' |)%BN) (|(store_MEMS v_S)|) ->
   holds_upto (fun v => Extend_meminst ((store_MEMS v_S) [|v|]) ((store_MEMS v_S') [|v|])) (|(store_MEMS v_S)|) ->
@@ -2255,7 +2298,7 @@ Proof.
 	move => v_S v_S' v_memaddrs.
 	move: v_S v_S'.
 	induction v_memaddrs;
-	move => v_S v_S' tcf HWfStore HOk HHoldsBound HHolds => //=; destruct tcf => //=; simpl in HOk;
+	move => v_S v_S' tcf HWfStore HSt HOk HHoldsBound HHolds => //=; destruct tcf => //=; simpl in HOk;
 	try (apply Forall2_length in HOk; discriminate).
 	apply Forall2_cons_iff. split.
 	- inversion HOk; subst.
@@ -2265,13 +2308,14 @@ Qed.
 
 Lemma Extend_store_exts: forall v_S v_S' v_exportinst,
 	Extend_store v_S v_S' ->
+	Store_ok v_S ->
 	Forall (Exportinst_ok v_S) v_exportinst -> 
 	Forall (Exportinst_ok v_S') v_exportinst.
 Proof.
 	move => v_S v_S' v_exportinst.
 	move: v_S v_S'.
 	induction v_exportinst;
-	move => v_S v_S' Hext HOk => //=.
+	move => v_S v_S' Hext HSt HOk => //=.
 	subst. inversion HOk. 
 	apply Forall_cons_iff. split.
 	-	inversion H1.
@@ -2421,10 +2465,11 @@ Qed.
 
 Lemma Extend_store_moduleinst: forall v_S v_S' v_i v_C,
     Extend_store v_S v_S' ->
+    Store_ok v_S ->
     Moduleinst_ok v_S v_i v_C ->
     Moduleinst_ok v_S' v_i v_C.
 Proof.
-	move => v_S v_S' v_i v_C HStoreExtension HMIT.
+	move => v_S v_S' v_i v_C HStoreExtension HSt HMIT.
 	invert_extend_store HStoreExtension.
 	invert_moduleinstok HMIT. eq_to_prop; subst.
 	assert (
@@ -2454,10 +2499,11 @@ Qed.
 
 Lemma Extend_store_funcinst: forall s s' v t,
 	Extend_store s s' ->
+	Store_ok s ->
 	Funcinst_ok s v t ->
 	Funcinst_ok s' v t.
 Proof.
-	move => s s' v t HS H.
+	move => s s' v t HS HSt H.
 	inversion H; subst.
 	invert_extend_store HS.
 	econstructor; eauto.
@@ -2466,10 +2512,11 @@ Qed.
 
 Lemma Extend_store_funcinsts: forall s s' vs ts,
 	Extend_store s s' ->
+	Store_ok s ->
 	Forall2 (λ v t, Funcinst_ok s v t) vs ts ->
 	Forall2 (λ v t, Funcinst_ok s' v t) vs ts.
 Proof.
-	move => s s' vs ts HS H.
+	move => s s' vs ts HS HSt H.
 	eapply List.Forall2_impl.
 	2: eauto.
 	move => t v.

@@ -274,7 +274,7 @@ Definition tr_loadop (lo : option S.loadop_) : option (packed_type * sx) :=
 Definition tr_vloadop (lo : option S.vloadop_) : load_vec_arg :=
   match lo with
   | None => LVA_none
-  | Some (S.SHAPEX_ s m x) => LVA_extend (tr_sz s, m) (tr_sx x)
+  | Some (S.SHAPEX_ s m x) => LVA_extend (tr_sz s, S.proj_dim_0 m) (tr_sx x)
   | Some (S.SPLAT s) => LVA_splat (tr_sz s)
   | Some (S.vloadop__ZERO s) => LVA_zero (tr_sz s)
   end.

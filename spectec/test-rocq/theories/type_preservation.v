@@ -734,7 +734,7 @@ Proof.
 		}
 		subst. clear Hsub Hsubi Hnonbot Hsubv.
 		rewrite /fun_table_f in HGrow.
-		inversion HGrow as [????????? Heq Hadd Hlt HRes HWf1 HWf2| ]; eq_to_prop; subst.
+		inversion HGrow as [????????? Heq Hadd Hlt HMax HRes HWf1 HWf2| ]; eq_to_prop; subst.
 		2: 
 		{
 			destruct HNotNone. reflexivity.
@@ -1194,7 +1194,6 @@ Proof.
 	}
 
 	{ (* VSTORE *)
-		rename H0 into H; rename H1 into H0.
 		match goal with
 		| [ H : Instrs_ok2 _ _ [_; _; _] _ |- _ ] => pose proof H as HT3
 		end.
@@ -1208,7 +1207,6 @@ Proof.
 		all: by eauto.
 	}
 	{ (* VSTORE_LANE *)
-		rename H1 into H; rename H3 into H1; rename H4 into H2; rename H5 into H3; rename H7 into H5.
 		match goal with
 		| [ H : Instrs_ok2 _ _ [_; _; _] _ |- _ ] => pose proof H as HT3
 		end.
@@ -1943,6 +1941,12 @@ Proof.
 			apply H15.
 		}
 		
+
+		(* The callee's context comes from its module instance, so it has no
+		   return type, and the frame rule's appended one is the prepended one. *)
+		have HRet : context_RETURN (prepend_local C (extr ++ t_lst)) = None.
+		{ rewrite /prepend_local /_append /Append_context /_append_context /= /_append /Append_Option /=. by case: H11. }
+		rewrite -/(append_return (prepend_local C (extr ++ t_lst)) extr0) (append_return_none _ _ HRet).
 
 		(* Expr_ok2 *)
 		eapply mk_Expr_ok2 with (C := prepend_return (prepend_local C (extr ++ t_lst)) extr0); eauto.
@@ -2791,7 +2795,7 @@ Proof.
 				STORE I32 (Some (mk_sz 8)) memarg0); eauto.
 			assert (I32 = numtype_Inn (Inn_I32)) as Hnti. { auto. } 
 			rewrite Hnti.
-			eapply store_pack; eauto.
+			apply: (store_pack _ _ (mk_dim 8)); eauto.
 			- ineq_to_prop. apply wf_context_mem; eauto.
 			- inversion HP1; subst; econstructor; eauto.
 		}
@@ -2897,7 +2901,7 @@ Proof.
 					(mk_loadop_Inn (mk_sz 8) U))) memarg0); eauto.
 			assert (I32 = numtype_Inn (Inn_I32)) as Hnti. { auto. }
 			rewrite Hnti.
-			econstructor; eauto.
+			apply: (load_pack _ _ (mk_dim 8)); eauto.
 			- ineq_to_prop. eapply wf_context_mem; eauto.
 			- inversion HP1; subst; econstructor; eauto.
 
@@ -2914,7 +2918,7 @@ Proof.
 				STORE I32 (Some (mk_sz 8)) memarg0); eauto.
 			assert (I32 = numtype_Inn (Inn_I32)) as Hnti. { auto. }
 			rewrite Hnti.
-			econstructor; eauto.
+			apply: (store_pack _ _ (mk_dim 8)); eauto.
 			- ineq_to_prop. eapply wf_context_mem; eauto.
 			- inversion HP2; subst; econstructor; eauto.
 		}
@@ -2991,7 +2995,7 @@ Proof.
 				(mk_loadop_Inn (mk_sz 8) U))) memarg0); eauto.
 			assert (I32 = numtype_Inn (Inn_I32)) as Hnti. { auto. }
 			rewrite Hnti.
-			econstructor; eauto.
+			apply: (load_pack _ _ (mk_dim 8)); eauto.
 			- ineq_to_prop; apply wf_context_mem; eauto.
 			- inversion HP1; subst; econstructor; eauto.
 			instantiate (1 := [valtype_I32; valtype_I32]).
@@ -3007,7 +3011,7 @@ Proof.
 				STORE I32 (Some (mk_sz 8)) memarg0); eauto.
 			assert (I32 = numtype_Inn (Inn_I32)) as Hnti. { auto. }
 			rewrite Hnti.
-			econstructor; eauto.
+			apply: (store_pack _ _ (mk_dim 8)); eauto.
 			- ineq_to_prop; apply wf_context_mem; eauto.
 			- inversion HP2; subst; econstructor; eauto.
 		}
@@ -3112,7 +3116,7 @@ Proof.
 				STORE I32 (Some (mk_sz 8)) memarg0); eauto.
 			assert (I32 = numtype_Inn (Inn_I32)) as Hnti. { auto. }
 			rewrite Hnti.
-			econstructor; eauto.
+			apply: (store_pack _ _ (mk_dim 8)); eauto.
 			- ineq_to_prop; eapply wf_context_mem; eauto.
 			- inversion HP1; subst; econstructor; eauto.
 		}
@@ -3304,6 +3308,8 @@ Proof.
 		- destruct f''. econstructor; eq_to_prop; eauto.
 			+ apply Forall2_seq_size in H10; eauto.
 		-
+		(* The frame's context has no return type, so appending one is prepending it. *)
+		rewrite -/(append_return (prepend_local C t_lst) extr) (frame_context_return _ _ (prepend_local C t_lst) extr H1).
 		eapply mk_Expr_ok2.
 		eapply IHHReduce; eauto; simpl; try by subst.
 		{
@@ -3370,19 +3376,13 @@ Proof.
 		
 		inversion H; eq_to_prop; subst; clear H; try (by case: H0).
 		rewrite -H6; simpl.
-		inversion H11; subst; clear H11.
-		inversion H7; inversion H9; subst.
-		inversion H14; subst.
-		econstructor; eauto. 
+		econstructor; eauto.
 		econstructor.
 		eq_to_prop.
-		destruct H12.
 		split; ineq_to_prop.
 		- apply N.le_0_l.
-		- eapply N.le_le_add_le.
-			+ instantiate (1 := v_n).
-				apply N.le_0_l.
-			+ eauto.
+		(* fun_growtable bounds the grown size (H9) below 2^32, so the old size fits in an i32. *)
+		- simpl. apply N.lt_succ_r. eapply N.le_lt_trans; [ apply N.le_add_r | exact H9 ].
 	}
 	{ (* Table grow fail *)
 		invert_ais_typing.

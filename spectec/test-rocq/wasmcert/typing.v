@@ -198,7 +198,7 @@ Proof. by case: sh => [[] []]. Qed.
 
 Lemma shape_dim_tr sh : S.wf_shape sh -> shape_dim (tr_shape sh) = S.proj_dim_0 (S.fun_dim sh).
 Proof.
-  case=> lt d v /F.fun_lsize_eq -> Hd /eqP; case: d Hd => n Hd; inversion Hd; subst.
+  case=> lt d Hd /eqP; case: d Hd => n Hd; inversion Hd; subst.
   move: H0 => /orP [/orP [/orP [/orP [/eqP -> | /eqP ->] | /eqP ->] | /eqP ->] | /eqP ->];
   by case: lt.
 Qed.
@@ -228,7 +228,8 @@ Ltac sz_cases :=
   | H : S.wf_sz (S.mk_sz _) |- _ =>
       let K := fresh in have K := wf_sz_cases H; clear H; case: K => [?|[?|[?|?]]]; subst
   | H : S.fun_sizenn _ _ |- _ => move/F.fun_sizenn_eq: H => H; subst
-  | H : S.fun_lsize _ _ |- _ => move/F.fun_lsize_eq: H => H; subst
+  (* pack widths are dims, so a width case fixes the dim *)
+  | H : S.proj_dim_0 ?d = _ |- _ => destruct d; cbn [S.proj_dim_0] in H; subst
   end.
 
 Theorem Instr_ok_tr : forall C i ft,
@@ -378,6 +379,7 @@ Proof.
       try (vm_compute in Hlt; discriminate);
       rewrite /load_store_t_bounds /tr_memarg /tr_u32 /= ?andbT; apply N.leb_le; lia.
   - (* vload_val *)
+    rename i1 into i2.
     eapply bet_load_vec; first by lk; reflexivity.
     apply Qle_N in i2 => //. rewrite /load_vec_bounds /tr_memarg /tr_u32 /v128_size /=.
     cbn in i2. apply/N.leb_spec0. lia.
@@ -410,6 +412,7 @@ Proof.
     case: Hsz => [?|[?|[?|?]]]; subst v_n; (cbn in i1, i2 |- *;
       apply/andP; split; [apply/N.leb_spec0|apply/N.ltb_spec0]; lia).
   - (* vstore *)
+    rename i1 into i2.
     eapply bet_store_vec; first by lk; reflexivity.
     apply Qle_N in i2 => //. rewrite /store_vec_bounds /tr_memarg /tr_u32 /v128_size /=.
     cbn in i2. apply/N.leb_spec0. lia.

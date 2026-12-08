@@ -389,7 +389,7 @@ Qed.
 
 Lemma of_val_complete v : S.wf_val v -> of_val (tr_val v) = Some v.
 Proof.
-  case=> [nt c Hc | vt c _ Hc | rt | a | a] /=.
+  case=> [nt c Hc | vt c Hc | rt | a | a] /=.
   - by case: (of_tr_num Hc) => -> ->.
   - case: vt Hc => Hc. by rewrite /= of_tr_v128.
   - by case: rt.
@@ -542,6 +542,10 @@ Proof.
   case: lv => [[n m] s|w|w|] /= H; odestr H => //=.
   - move: E => /andP [/andP [/sz_okP Hsz /N.eqb_spec Hnm] /N.ltb_spec0 Hm].
     rewrite tr_of_sx. split => //. constructor => //. constructor => //.
+    { (* a pack width times the lane count is 64, so the count is a dim *)
+      constructor. inversion Hsz; subst.
+      move: H0 => /orP [/orP [/orP [/eqP E | /eqP E] | /eqP E] | /eqP E]; subst;
+        [ have -> : m = 8%num by lia | have -> : m = 4%num by lia | have -> : m = 2%num by lia | lia ]; done. }
     apply/andP; split; last by apply/N.ltb_spec0.
     apply/Qeq_bool_iff. rewrite /Qeq /=. lia.
   - move: E => /andP [/sz_okP Hsz /N.leb_spec0 Hw].
@@ -553,7 +557,7 @@ Lemma of_vloadop_complete lv :
   List.Forall (S.wf_vloadop_ S.V128) (S.option_to_list lv) -> of_vloadop (tr_vloadop lv) = Some lv.
 Proof.
   case: lv => [lv|] //= H. inversion H as [|? ? Hlv]; subst. clear H.
-  inversion Hlv as [? [n] m s Hsz Hb | ? [w] Hsz | ? [w] Hsz Hw]; subst; rewrite /= /guard.
+  inversion Hlv as [? [n] [m] s Hsz _ Hb | ? [w] Hsz | ? [w] Hsz Hw]; subst; rewrite /= /guard.
   - move: Hb => /andP [/Qeq_bool_iff Hq /N.ltb_spec0 Hm]. rewrite /Qeq /= in Hq.
     have -> : sz_ok n by apply/sz_okP.
     have -> : (n * m =? 64)%num by apply/N.eqb_spec; lia.
@@ -585,7 +589,7 @@ Proof. case: sh => [[]|[]]; apply: F.shape_case_0'; closed. Qed.
 
 Lemma of_tr_shape sh : S.wf_shape sh -> of_shape (tr_shape sh) = sh.
 Proof.
-  case=> lt [n] v /F.fun_lsize_eq -> Hd /eqP Hsz. inversion Hd; subst.
+  case=> lt [n] Hd /eqP Hsz. inversion Hd; subst.
   move: H0 => /orP [/orP [/orP [/orP [/eqP E | /eqP E] | /eqP E] | /eqP E] | /eqP E]; subst;
   by case: lt Hsz.
 Qed.
@@ -729,7 +733,7 @@ Proof.
   all: try (constructor; first [exact: of_num_wf | exact: of_shape_wf]).
   all: try (constructor; [exact: of_shape_wf | done]).
   - (* extract_lane: packed lanes and only them have a signedness *)
-    apply: S.instr_case_33; [exact: of_shape_wf | done | closed | by case: v o E => [[]|[]] [s|]].
+    apply: S.instr_case_33; [exact: of_shape_wf | done | by case: v o E => [[]|[]] [s|]].
   - (* store *) by eauto.
 Qed.
 
@@ -795,6 +799,7 @@ Proof.
   all: clear Hwf.
   - (* vconst *) by rewrite of_tr_v128.
   - (* extract_lane *)
+    rename H4 into H5.
     rewrite /guard packed_shape_tr. case: sx_opt H5 => [s|] /= [H5a H5b].
     + have -> : (S.fun_lanetype v_shape \in [:: S.lanetype_I32; S.lanetype_I64; S.lanetype_F32;
                                                S.lanetype_F64]) = false by apply/negP => /H5a.
@@ -840,7 +845,7 @@ Proof. by rewrite size_map. Qed.
 (* [lia] with [N.div] and [N.modulo] by constants. *)
 Ltac nlia := zify; Z.to_euclidean_division_equations; lia.
 
-Lemma char_ok_bound c : char_ok c -> (c < 69632)%num.
+Lemma char_ok_bound c : char_ok c -> (c < 1114112)%num.
 Proof. by rewrite /char_ok => /orP [/N.ltb_spec0 | /andP [_ /N.ltb_spec0]]; lia. Qed.
 
 Lemma utf8_decode_char c rest :
@@ -866,13 +871,13 @@ Proof.
     by do 3 (case: N.ltb_spec0 => ?; try lia). }
   set x := (240 + c / 262144)%num. set y := (128 + (c / 4096) mod 64)%num.
   set z := (128 + (c / 64) mod 64)%num. set w := (128 + c mod 64)%num.
-  have Hx : x = 240%num by subst x; nlia.
+  have Hx : (240 <= x < 248)%num by subst x; nlia.
   have Hy : (128 <= y < 192)%num by subst y; nlia.
   have Hz : (128 <= z < 192)%num by subst z; nlia.
   have Hw : (128 <= w < 192)%num by subst w; nlia.
   have -> : c = ((x - 240) * 262144 + (y - 128) * 4096 + (z - 128) * 64 + (w - 128))%num
     by subst x y z w; nlia.
-  clearbody x y z w. subst x. cbn [map cat utf8_decode]. rewrite !byte_of_N_to; try lia.
+  clearbody x y z w. cbn [map cat utf8_decode]. rewrite !byte_of_N_to; try lia.
   by do 3 (case: N.ltb_spec0 => ?; try lia).
 Qed.
 

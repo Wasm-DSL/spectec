@@ -353,7 +353,7 @@ Definition of_vloadop (lv : load_vec_arg) : option (option S.vloadop_) :=
   match lv with
   | LVA_none => Some None
   | LVA_extend (n, m) s =>
-      guard (sz_ok n && (n * m =? 64)%num && (1 <? m)%num) (Some (Some (S.SHAPEX_ (S.mk_sz n) m (of_sx s))))
+      guard (sz_ok n && (n * m =? 64)%num && (1 <? m)%num) (Some (Some (S.SHAPEX_ (S.mk_sz n) (S.mk_dim m) (of_sx s))))
   | LVA_splat w => guard (sz_ok w) (Some (Some (S.SPLAT (S.mk_sz w))))
   | LVA_zero w => guard (sz_ok w && (32 <=? w)%num) (Some (Some (S.vloadop__ZERO (S.mk_sz w))))
   end.
@@ -478,8 +478,7 @@ Definition of_func (f : module_func) : option S.func :=
   Some (S.func_FUNC x (map of_local (modfunc_locals f)) body).
 
 (* UTF-8 decoding, checked against the encoding [utf8_encode] of the forward
-   translation.  SpecTec only encodes code points below 0x11000 in four bytes
-   (see [S.fun_utf8]), so names with larger code points are rejected. *)
+   translation. *)
 Fixpoint utf8_decode (bs : seq Byte.byte) : option (seq N) :=
   match bs with
   | [::] => Some [::]
@@ -509,8 +508,9 @@ Fixpoint utf8_decode (bs : seq Byte.byte) : option (seq N) :=
         end
   end.
 
+(* The Unicode scalar values, as in [S.wf_char]. *)
 Definition char_ok (c : N) : bool :=
-  (c <? 55296)%num || ((57344 <=? c)%num && (c <? 69632)%num).
+  (c <? 55296)%num || ((57344 <=? c)%num && (c <? 1114112)%num).
 
 Definition of_name (nm : name) : option S.name :=
   let? cs := utf8_decode nm in
