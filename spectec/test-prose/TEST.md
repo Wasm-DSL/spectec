@@ -15,8 +15,7 @@ spectec 0.5 generator
 == IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
-Untranslated relation Module_ok: `|-%:%->%`(module, externtype*, externtype*)
-../../../../specification/wasm-1.0/B-soundness.spectec:139.8-139.45: prem_to_instrs: Yet `Externaddr_ok: `%|-%:%`(s, FUNC_externaddr(fa), FUNC_externtype(ft))`
+../../../../specification/wasm-1.0/B-soundness.spectec:121.8-121.45: prem_to_instrs: Yet `Externaddr_ok: `%|-%:%`(s, FUNC_externaddr(fa), FUNC_externtype(ft))`
 
 
 
@@ -397,16 +396,7 @@ The instruction :math:`(t {.} {\mathit{relop}}_t)` is :ref:`valid <valid-val>` w
 
 
 
-The instruction :math:`({\mathit{nt}}_1 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1` if:
-
-
-   * Either:
-
-      * :math:`{\mathit{cvtop}}` is of the form :math:`\mathsf{reinterpret}`.
-
-      * :math:`{|{\mathit{nt}}_1|}` is of the form :math:`{|{\mathit{nt}}_2|}`.
-
-   * Or:
+The instruction :math:`({\mathit{nt}}_1 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1`.
 
 
 
@@ -515,19 +505,6 @@ The instruction :math:`({t{.}\mathsf{store}}{{{\mathit{sz}}^?}}~{\mathit{memarg}
       * The number type :math:`{t'}` is of the form :math:`{\mathsf{i}}{n}`.
 
       * :math:`{2^{{\mathit{memarg}}{.}\mathsf{align}}}` is less than or equal to :math:`M / 8`.
-
-
-
-
-The instruction :math:`({\mathit{nt}}_1 {.} {\mathsf{reinterpret}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1` if:
-
-
-   * :math:`{|{\mathit{nt}}_1|}` is of the form :math:`{|{\mathit{nt}}_2|}`.
-
-
-
-
-The instruction :math:`({\mathit{nt}}_1 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1`.
 
 
 
@@ -856,10 +833,187 @@ The external index :math:`(\mathsf{mem}~x)` is :ref:`valid <valid-val>` with the
 
 
 
-The export :math:`(\mathsf{export}~{\mathit{name}}~{\mathit{externidx}})` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}}` if:
+The export :math:`(\mathsf{export}~{\mathit{name}}~{\mathit{externidx}})` is :ref:`valid <valid-val>` with the name :math:`{\mathit{name}}` and the external type :math:`{\mathit{xt}}` if:
 
 
    * The external index :math:`{\mathit{externidx}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}}`.
+
+
+
+
+The module :math:`(\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast})` is :ref:`valid <valid-val>` with the module type :math:`{{\mathit{ixt}}^\ast}~\rightarrow~{{\mathit{xt}}^\ast}` if:
+
+
+   * For all :math:`{\mathit{type}}` in :math:`{{\mathit{type}}^\ast}`:
+
+      * The type :math:`{\mathit{type}}` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{ft}'}`.
+
+   * :math:`{{\mathit{ft}'}^\ast}` is the concatenation of all such :math:`{\mathit{ft}'}`.
+
+   * For all :math:`{\mathit{import}}` in :math:`{{\mathit{import}}^\ast}`, and corresponding :math:`{\mathit{ixt}}` in :math:`{{\mathit{ixt}}^\ast}`:
+
+      * Under the context :math:`\{ \mathsf{types}~{{\mathit{ft}'}^\ast},\;\allowbreak \mathsf{return}~\epsilon \}`, the import :math:`{\mathit{import}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{ixt}}`.
+
+   * For all :math:`{\mathit{global}}` in :math:`{{\mathit{global}}^\ast}`:
+
+      * Under the context :math:`{C'}`, the global :math:`{\mathit{global}}` is :ref:`valid <valid-val>` with the global type :math:`{\mathit{gt}}`.
+
+   * :math:`{{\mathit{gt}}^\ast}` is the concatenation of all such :math:`{\mathit{gt}}`.
+
+   * For all :math:`{\mathit{func}}` in :math:`{{\mathit{func}}^\ast}`:
+
+      * The function :math:`{\mathit{func}}` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{ft}}`.
+
+   * :math:`{{\mathit{ft}}^\ast}` is the concatenation of all such :math:`{\mathit{ft}}`.
+
+   * For all :math:`{\mathit{table}}` in :math:`{{\mathit{table}}^\ast}`:
+
+      * The table :math:`{\mathit{table}}` is :ref:`valid <valid-val>` with the table type :math:`{\mathit{tt}}`.
+
+   * :math:`{{\mathit{tt}}^\ast}` is the concatenation of all such :math:`{\mathit{tt}}`.
+
+   * For all :math:`{\mathit{mem}}` in :math:`{{\mathit{mem}}^\ast}`:
+
+      * The memory :math:`{\mathit{mem}}` is :ref:`valid <valid-val>` with the memory type :math:`{\mathit{mt}}`.
+
+   * :math:`{{\mathit{mt}}^\ast}` is the concatenation of all such :math:`{\mathit{mt}}`.
+
+   * For all :math:`{\mathit{elem}}` in :math:`{{\mathit{elem}}^\ast}`:
+
+      * The table segment :math:`{\mathit{elem}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{data}}` in :math:`{{\mathit{data}}^\ast}`:
+
+      * The memory segment :math:`{\mathit{data}}` is :ref:`valid <valid-val>`.
+
+   * If :math:`{\mathit{start}}` is defined, then:
+
+      * The start function :math:`{\mathit{start}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{export}}` in :math:`{{\mathit{export}}^\ast}`, and corresponding :math:`{\mathit{xt}}` in :math:`{{\mathit{xt}}^\ast}`:
+
+      * The export :math:`{\mathit{export}}` is :ref:`valid <valid-val>` with the name :math:`{\mathit{nm}}` and the external type :math:`{\mathit{xt}}`.
+
+   * :math:`{{\mathit{nm}}^\ast}` is the concatenation of all such :math:`{\mathit{nm}}`.
+
+   * The length of :math:`{{\mathit{tt}}^\ast}` is less than or equal to :math:`1`.
+
+   * The length of :math:`{{\mathit{mt}}^\ast}` is less than or equal to :math:`1`.
+
+   * :math:`{{\mathit{nm}}^\ast}~{\mathrm{disjoint}}` is true.
+
+   * The context :math:`{C'}` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}'}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ift}}^\ast}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{igt}}^\ast},\;\allowbreak \mathsf{return}~\epsilon \}`.
+
+   * The function type sequence :math:`{{\mathit{ift}}^\ast}` is of the form :math:`{\mathrm{funcs}}({{\mathit{ixt}}^\ast})`.
+
+   * The global type sequence :math:`{{\mathit{igt}}^\ast}` is of the form :math:`{\mathrm{globals}}({{\mathit{ixt}}^\ast})`.
+
+   * The table type sequence :math:`{{\mathit{itt}}^\ast}` is of the form :math:`{\mathrm{tables}}({{\mathit{ixt}}^\ast})`.
+
+   * The memory type sequence :math:`{{\mathit{imt}}^\ast}` is of the form :math:`{\mathrm{mems}}({{\mathit{ixt}}^\ast})`.
+
+
+
+
+The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{externtype}}` if:
+
+
+   * Either:
+
+      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{global}~a)`.
+
+      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{global}~{\mathit{globalinst}}{.}\mathsf{type})`.
+
+      * The global instance :math:`s{.}\mathsf{globals}{}[a]` exists.
+
+      * The global instance :math:`s{.}\mathsf{globals}{}[a]` is of the form :math:`{\mathit{globalinst}}`.
+
+   * Or:
+
+      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{mem}~a)`.
+
+      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{mem}~{\mathit{meminst}}{.}\mathsf{type})`.
+
+      * The memory instance :math:`s{.}\mathsf{mems}{}[a]` exists.
+
+      * The memory instance :math:`s{.}\mathsf{mems}{}[a]` is of the form :math:`{\mathit{meminst}}`.
+   * Or:
+
+      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{table}~a)`.
+
+      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{table}~{\mathit{tableinst}}{.}\mathsf{type})`.
+
+      * The table instance :math:`s{.}\mathsf{tables}{}[a]` exists.
+
+      * The table instance :math:`s{.}\mathsf{tables}{}[a]` is of the form :math:`{\mathit{tableinst}}`.
+   * Or:
+
+      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{func}~a)`.
+
+      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{func}~{\mathit{funcinst}}{.}\mathsf{type})`.
+
+      * The function instance :math:`s{.}\mathsf{funcs}{}[a]` exists.
+
+      * The function instance :math:`s{.}\mathsf{funcs}{}[a]` is of the form :math:`{\mathit{funcinst}}`.
+   * Or:
+
+      * The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}'}`.
+
+      * The external type :math:`{\mathit{externtype}}` is :ref:`valid <valid-val>`.
+
+      * The external type :math:`{\mathit{xt}'}` :ref:`matches <match>` the external type :math:`{\mathit{externtype}}`.
+
+
+
+
+The external value :math:`(\mathsf{global}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{global}~{\mathit{globalinst}}{.}\mathsf{type})` if:
+
+
+   * The global instance :math:`s{.}\mathsf{globals}{}[a]` exists.
+
+   * The global instance :math:`s{.}\mathsf{globals}{}[a]` is of the form :math:`{\mathit{globalinst}}`.
+
+
+
+
+The external value :math:`(\mathsf{mem}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{mem}~{\mathit{meminst}}{.}\mathsf{type})` if:
+
+
+   * The memory instance :math:`s{.}\mathsf{mems}{}[a]` exists.
+
+   * The memory instance :math:`s{.}\mathsf{mems}{}[a]` is of the form :math:`{\mathit{meminst}}`.
+
+
+
+
+The external value :math:`(\mathsf{table}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{table}~{\mathit{tableinst}}{.}\mathsf{type})` if:
+
+
+   * The table instance :math:`s{.}\mathsf{tables}{}[a]` exists.
+
+   * The table instance :math:`s{.}\mathsf{tables}{}[a]` is of the form :math:`{\mathit{tableinst}}`.
+
+
+
+
+The external value :math:`(\mathsf{func}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{func}~{\mathit{funcinst}}{.}\mathsf{type})` if:
+
+
+   * The function instance :math:`s{.}\mathsf{funcs}{}[a]` exists.
+
+   * The function instance :math:`s{.}\mathsf{funcs}{}[a]` is of the form :math:`{\mathit{funcinst}}`.
+
+
+
+
+The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}}` if:
+
+
+   * The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}'}`.
+
+   * The external type :math:`{\mathit{xt}}` is :ref:`valid <valid-val>`.
+
+   * The external type :math:`{\mathit{xt}'}` :ref:`matches <match>` the external type :math:`{\mathit{xt}}`.
 
 
 
@@ -926,105 +1080,6 @@ The result :math:`{v^\ast}` is :ref:`valid <valid-val>` with the number type seq
 
 
 The result :math:`\mathsf{trap}` is :ref:`valid <valid-val>` with the number type sequence :math:`{t^\ast}`.
-
-
-
-
-The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{externtype}}` if:
-
-
-   * Either:
-
-      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{global}~a)`.
-
-      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{global}~{\mathit{globalinst}}{.}\mathsf{type})`.
-
-      * The global instance :math:`s{.}\mathsf{globals}{}[a]` exists.
-
-      * The global instance :math:`s{.}\mathsf{globals}{}[a]` is of the form :math:`{\mathit{globalinst}}`.
-
-   * Or:
-
-      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{mem}~a)`.
-
-      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{mem}~{\mathit{meminst}}{.}\mathsf{type})`.
-
-      * The memory instance :math:`s{.}\mathsf{mems}{}[a]` exists.
-
-      * The memory instance :math:`s{.}\mathsf{mems}{}[a]` is of the form :math:`{\mathit{meminst}}`.
-   * Or:
-
-      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{table}~a)`.
-
-      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{table}~{\mathit{tableinst}}{.}\mathsf{type})`.
-
-      * The table instance :math:`s{.}\mathsf{tables}{}[a]` exists.
-
-      * The table instance :math:`s{.}\mathsf{tables}{}[a]` is of the form :math:`{\mathit{tableinst}}`.
-   * Or:
-
-      * The external value :math:`{\mathit{externaddr}}` is of the form :math:`(\mathsf{func}~a)`.
-
-      * The external type :math:`{\mathit{externtype}}` is of the form :math:`(\mathsf{func}~{\mathit{funcinst}}{.}\mathsf{type})`.
-
-      * The function instance :math:`s{.}\mathsf{funcs}{}[a]` exists.
-
-      * The function instance :math:`s{.}\mathsf{funcs}{}[a]` is of the form :math:`{\mathit{funcinst}}`.
-   * Or:
-
-      * The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}'}`.
-
-      * The external type :math:`{\mathit{xt}'}` :ref:`matches <match>` the external type :math:`{\mathit{externtype}}`.
-
-
-
-
-The external value :math:`(\mathsf{global}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{global}~{\mathit{globalinst}}{.}\mathsf{type})` if:
-
-
-   * The global instance :math:`s{.}\mathsf{globals}{}[a]` exists.
-
-   * The global instance :math:`s{.}\mathsf{globals}{}[a]` is of the form :math:`{\mathit{globalinst}}`.
-
-
-
-
-The external value :math:`(\mathsf{mem}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{mem}~{\mathit{meminst}}{.}\mathsf{type})` if:
-
-
-   * The memory instance :math:`s{.}\mathsf{mems}{}[a]` exists.
-
-   * The memory instance :math:`s{.}\mathsf{mems}{}[a]` is of the form :math:`{\mathit{meminst}}`.
-
-
-
-
-The external value :math:`(\mathsf{table}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{table}~{\mathit{tableinst}}{.}\mathsf{type})` if:
-
-
-   * The table instance :math:`s{.}\mathsf{tables}{}[a]` exists.
-
-   * The table instance :math:`s{.}\mathsf{tables}{}[a]` is of the form :math:`{\mathit{tableinst}}`.
-
-
-
-
-The external value :math:`(\mathsf{func}~a)` is :ref:`valid <valid-val>` with the external type :math:`(\mathsf{func}~{\mathit{funcinst}}{.}\mathsf{type})` if:
-
-
-   * The function instance :math:`s{.}\mathsf{funcs}{}[a]` exists.
-
-   * The function instance :math:`s{.}\mathsf{funcs}{}[a]` is of the form :math:`{\mathit{funcinst}}`.
-
-
-
-
-The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}}` if:
-
-
-   * The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}'}`.
-
-   * The external type :math:`{\mathit{xt}'}` :ref:`matches <match>` the external type :math:`{\mathit{xt}}`.
 
 
 
@@ -1192,9 +1247,14 @@ The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{
 
    * Or:
 
-      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{\mathit{instr}}}_1~{{{\mathit{instr}}}_2^\ast}`.
+      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{\mathit{instr}}'}`.
 
-      * :math:`{{\mathit{instr}}}_1` is valid with :math:`{{\mathit{valtype}}^\ast}~\rightarrow~{t_2^\ast}`.
+      * :math:`{{\mathit{instr}}'}` is valid with :math:`{{\mathit{valtype}}^\ast}~\rightarrow~{{\mathit{valtype}'}^\ast}`.
+   * Or:
+
+      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{{\mathit{instr}}}_1^\ast}~{{{\mathit{instr}}}_2^\ast}`.
+
+      * :math:`{{{\mathit{instr}}}_1^\ast}` is valid with :math:`{{\mathit{valtype}}^\ast}~\rightarrow~{t_2^\ast}`.
 
       * :math:`{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_2^\ast}~\rightarrow~{{\mathit{valtype}'}^\ast}`.
    * Or:
@@ -1213,10 +1273,18 @@ The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{
 
 
 
-:math:`{{\mathit{instr}}}_1~{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_3^\ast}` if:
+:math:`{\mathit{instr}}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}` if:
 
 
-   * :math:`{{\mathit{instr}}}_1` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
+   * :math:`{\mathit{instr}}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
+
+
+
+
+:math:`{{{\mathit{instr}}}_1^\ast}~{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_3^\ast}` if:
+
+
+   * :math:`{{{\mathit{instr}}}_1^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
 
    * :math:`{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_2^\ast}~\rightarrow~{t_3^\ast}`.
 
@@ -1249,20 +1317,20 @@ The global instance :math:`\{ \mathsf{type}~({\mathit{mut}}~t),\;\allowbreak \ma
 
 
 
-The memory instance :math:`\{ \mathsf{type}~{}[ n .. m ],\;\allowbreak \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the memory type :math:`{}[ n .. m ]` if:
+The memory instance :math:`\{ \mathsf{type}~{}[ n .. {m^?} ],\;\allowbreak \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the memory type :math:`{}[ n .. {m^?} ]` if:
 
 
-   * The memory type :math:`{}[ n .. m ]` is :ref:`valid <valid-val>`.
+   * The memory type :math:`{}[ n .. {m^?} ]` is :ref:`valid <valid-val>`.
 
    * The length of :math:`{b^\ast}` is equal to :math:`n \cdot 64 \, {\mathrm{Ki}}`.
 
 
 
 
-The table instance :math:`\{ \mathsf{type}~{}[ n .. m ],\;\allowbreak \mathsf{refs}~{({{\mathit{fa}}^?})^\ast} \}` is :ref:`valid <valid-val>` with the table type :math:`{}[ n .. m ]` if:
+The table instance :math:`\{ \mathsf{type}~{}[ n .. {m^?} ],\;\allowbreak \mathsf{refs}~{({{\mathit{fa}}^?})^\ast} \}` is :ref:`valid <valid-val>` with the table type :math:`{}[ n .. {m^?} ]` if:
 
 
-   * The table type :math:`{}[ n .. m ]` is :ref:`valid <valid-val>`.
+   * The table type :math:`{}[ n .. {m^?} ]` is :ref:`valid <valid-val>`.
 
    * For all :math:`{\mathit{fa?}}` in :math:`{{\mathit{fa?}}^\ast}`:
 
@@ -1511,7 +1579,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 #. Let :math:`L` be the topmost :math:`\mathsf{label}`.
 
-#. Let :math:`n` be the arity of :math:`L`
+#. Let :math:`n` be the arity of :math:`L`.
 
 #. If :math:`{n'} = 0`, then:
 
@@ -1580,7 +1648,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 1. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
 
-#. Let :math:`n` be the arity of :math:`f`
+#. Let :math:`n` be the arity of :math:`f`.
 
 #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
@@ -1603,7 +1671,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    a. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
 
-   #. Let :math:`n` be the arity of :math:`f`
+   #. Let :math:`n` be the arity of :math:`f`.
 
    #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
@@ -3363,7 +3431,23 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 ..................................................................................
 
 
-1. Let :math:`(\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast})` be the destructuring of :math:`{\mathit{module}}`.
+1. If :math:`{\mathit{module}}` is not :ref:`valid <valid-val>`, then:
+
+   a. Fail.
+
+#. Let :math:`{{\mathit{xt}}_{\mathsf{i}}^\ast}~\rightarrow~{{\mathit{xt}}_{\mathsf{e}}^\ast}` be the destructuring of the type of :math:`{\mathit{module}}`.
+
+#. Let :math:`(\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast})` be the destructuring of :math:`{\mathit{module}}`.
+
+#. If :math:`{|{{\mathit{externaddr}}^\ast}|} \neq {|{{\mathit{xt}}_{\mathsf{i}}^\ast}|}`, then:
+
+   a. Fail.
+
+#. For all :math:`{\mathit{externaddr}}` in :math:`{{\mathit{externaddr}}^\ast}`, and corresponding :math:`{\mathit{xt}}_{\mathsf{i}}` in :math:`{{\mathit{xt}}_{\mathsf{i}}^\ast}`:
+
+   a. If :math:`{\mathit{externaddr}}` is not :ref:`valid <valid-val>` with type :math:`{\mathit{xt}}_{\mathsf{i}}`, then:
+
+      1) Fail.
 
 #. Let :math:`{{\mathit{functype}}^\ast}` be the function type sequence :math:`\epsilon`.
 
@@ -3519,8 +3603,7 @@ spectec 0.5 generator
 == IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
-Untranslated relation Module_ok: `|-%:%->%`(module, externtype*, externtype*)
-../../../../specification/wasm-1.0/B-soundness.spectec:139.8-139.45: prem_to_instrs: Yet `Externaddr_ok: `%|-%:%`(s, FUNC_externaddr(fa), FUNC_externtype(ft))`
+../../../../specification/wasm-1.0/B-soundness.spectec:121.8-121.45: prem_to_instrs: Yet `Externaddr_ok: `%|-%:%`(s, FUNC_externaddr(fa), FUNC_externtype(ft))`
 Limits_ok
 - the limits ([ n .. m? ]) is valid with k if:
   - n is less than or equal to k.
@@ -3719,12 +3802,7 @@ Instr_ok/relop
 - the instruction (RELOP t relop_t) is valid with the function type [t, t] -> [I32].
 
 Instr_ok/cvtop
-- the instruction (CVTOP nt_1 nt_2 cvtop) is valid with the function type [nt_2] -> [nt_1] if:
-  - Either:
-    - cvtop is REINTERPRET.
-    - $size(nt_1) is $size(nt_2).
-  - Or:
-
+- the instruction (CVTOP nt_1 nt_2 cvtop) is valid with the function type [nt_2] -> [nt_1].
 
 Instr_ok/local.get
 - the instruction (LOCAL.GET x) is valid with the function type [] -> [t] if:
@@ -3780,13 +3858,6 @@ Instr_ok/store
     - sz? is ?(M).
     - t' is Inn.
     - (2 ^ memarg.ALIGN) is less than or equal to (M / 8).
-
-Instr_ok/cvtop-reinterpret
-- the instruction (CVTOP nt_1 nt_2 REINTERPRET) is valid with the function type [nt_2] -> [nt_1] if:
-  - $size(nt_1) is $size(nt_2).
-
-Instr_ok/cvtop-convert
-- the instruction (CVTOP nt_1 nt_2 cvtop) is valid with [nt_2] -> [nt_1].
 
 Instr_ok/load-val
 - the instruction (LOAD t ?() memarg) is valid with the function type [I32] -> [t] if:
@@ -3954,8 +4025,98 @@ Externidx_ok/mem
   - C.MEMS[x] is mt.
 
 Export_ok
-- the export (EXPORT name externidx) is valid with the external type xt if:
+- the export (EXPORT name externidx) is valid with the name name and the external type xt if:
   - the external index externidx is valid with xt.
+
+Module_ok
+- the module (MODULE type* import* func* global* table* mem* elem* data* start? export*) is valid with the module type ixt* -> xt* if:
+  - For all type in type*:
+    - the type type is valid with the function type ft'.
+  - ft'* is the concatenation of all such ft'.
+  - For all import in import*, and corresponding ixt in ixt*:
+    - Under the context { TYPES: ft'*; RETURN: ?() }, the import import is valid with the external type ixt.
+  - For all global in global*:
+    - Under the context C', the global global is valid with the global type gt.
+  - gt* is the concatenation of all such gt.
+  - For all func in func*:
+    - the function func is valid with the function type ft.
+  - ft* is the concatenation of all such ft.
+  - For all table in table*:
+    - the table table is valid with the table type tt.
+  - tt* is the concatenation of all such tt.
+  - For all mem in mem*:
+    - the memory mem is valid with the memory type mt.
+  - mt* is the concatenation of all such mt.
+  - For all elem in elem*:
+    - the table segment elem is valid.
+  - For all data in data*:
+    - the memory segment data is valid.
+  - If start is defined, then:
+    - the start function start is valid.
+  - For all export in export*, and corresponding xt in xt*:
+    - the export export is valid with the name nm and the external type xt.
+  - nm* is the concatenation of all such nm.
+  - |tt*| is less than or equal to 1.
+  - |mt*| is less than or equal to 1.
+  - $disjoint_(`name, nm*) is true.
+  - the context C' is { TYPES: ft'*; FUNCS: ift* :: ft*; GLOBALS: igt*; RETURN: ?() }.
+  - the function type sequence ift* is $funcsxt(ixt*).
+  - the global type sequence igt* is $globalsxt(ixt*).
+  - the table type sequence itt* is $tablesxt(ixt*).
+  - the memory type sequence imt* is $memsxt(ixt*).
+
+Externaddr_ok
+- the external value externaddr is valid with the external type externtype if:
+  - Either:
+    - externaddr is (GLOBAL a).
+    - externtype is (GLOBAL globalinst.TYPE).
+    - the global instance s.GLOBALS[a] exists.
+    - s.GLOBALS[a] is globalinst.
+  - Or:
+    - externaddr is (MEM a).
+    - externtype is (MEM meminst.TYPE).
+    - the memory instance s.MEMS[a] exists.
+    - s.MEMS[a] is meminst.
+  - Or:
+    - externaddr is (TABLE a).
+    - externtype is (TABLE tableinst.TYPE).
+    - the table instance s.TABLES[a] exists.
+    - s.TABLES[a] is tableinst.
+  - Or:
+    - externaddr is (FUNC a).
+    - externtype is (FUNC funcinst.TYPE).
+    - the function instance s.FUNCS[a] exists.
+    - s.FUNCS[a] is funcinst.
+  - Or:
+    - externaddr is valid with the external type xt'.
+    - externtype is valid.
+    - xt' matches externtype.
+
+Externaddr_ok/global
+- the external value (GLOBAL a) is valid with the external type (GLOBAL globalinst.TYPE) if:
+  - the global instance s.GLOBALS[a] exists.
+  - s.GLOBALS[a] is globalinst.
+
+Externaddr_ok/mem
+- the external value (MEM a) is valid with the external type (MEM meminst.TYPE) if:
+  - the memory instance s.MEMS[a] exists.
+  - s.MEMS[a] is meminst.
+
+Externaddr_ok/table
+- the external value (TABLE a) is valid with the external type (TABLE tableinst.TYPE) if:
+  - the table instance s.TABLES[a] exists.
+  - s.TABLES[a] is tableinst.
+
+Externaddr_ok/func
+- the external value (FUNC a) is valid with the external type (FUNC funcinst.TYPE) if:
+  - the function instance s.FUNCS[a] exists.
+  - s.FUNCS[a] is funcinst.
+
+Externaddr_ok/sub
+- the external value externaddr is valid with the external type xt if:
+  - externaddr is valid with the external type xt'.
+  - xt is valid.
+  - xt' matches xt.
 
 Context_ok
 - the context C is valid if:
@@ -3990,57 +4151,6 @@ Result_ok/result
 
 Result_ok/trap
 - the result TRAP is valid with t*.
-
-Externaddr_ok
-- the external value externaddr is valid with the external type externtype if:
-  - Either:
-    - externaddr is (GLOBAL a).
-    - externtype is (GLOBAL globalinst.TYPE).
-    - the global instance s.GLOBALS[a] exists.
-    - s.GLOBALS[a] is globalinst.
-  - Or:
-    - externaddr is (MEM a).
-    - externtype is (MEM meminst.TYPE).
-    - the memory instance s.MEMS[a] exists.
-    - s.MEMS[a] is meminst.
-  - Or:
-    - externaddr is (TABLE a).
-    - externtype is (TABLE tableinst.TYPE).
-    - the table instance s.TABLES[a] exists.
-    - s.TABLES[a] is tableinst.
-  - Or:
-    - externaddr is (FUNC a).
-    - externtype is (FUNC funcinst.TYPE).
-    - the function instance s.FUNCS[a] exists.
-    - s.FUNCS[a] is funcinst.
-  - Or:
-    - externaddr is valid with the external type xt'.
-    - xt' matches externtype.
-
-Externaddr_ok/global
-- the external value (GLOBAL a) is valid with the external type (GLOBAL globalinst.TYPE) if:
-  - the global instance s.GLOBALS[a] exists.
-  - s.GLOBALS[a] is globalinst.
-
-Externaddr_ok/mem
-- the external value (MEM a) is valid with the external type (MEM meminst.TYPE) if:
-  - the memory instance s.MEMS[a] exists.
-  - s.MEMS[a] is meminst.
-
-Externaddr_ok/table
-- the external value (TABLE a) is valid with the external type (TABLE tableinst.TYPE) if:
-  - the table instance s.TABLES[a] exists.
-  - s.TABLES[a] is tableinst.
-
-Externaddr_ok/func
-- the external value (FUNC a) is valid with the external type (FUNC funcinst.TYPE) if:
-  - the function instance s.FUNCS[a] exists.
-  - s.FUNCS[a] is funcinst.
-
-Externaddr_ok/sub
-- the external value externaddr is valid with the external type xt if:
-  - externaddr is valid with the external type xt'.
-  - xt' matches xt.
 
 Exportinst_ok
 - the export instance { NAME: nm; ADDR: xa } is valid if:
@@ -4126,8 +4236,11 @@ Instrs_ok2
     - the number type sequence valtype* is [].
     - the number type sequence valtype'* is [].
   - Or:
-    - admininstr* is [admininstr_1] :: admininstr_2*.
-    - admininstr_1 is valid with valtype* -> t_2*.
+    - admininstr* is [admininstr'].
+    - admininstr' is valid with valtype* -> valtype'*.
+  - Or:
+    - admininstr* is admininstr_1* :: admininstr_2*.
+    - admininstr_1* is valid with valtype* -> t_2*.
     - admininstr_2* is valid with t_2* -> valtype'*.
   - Or:
     - valtype* is t* :: t_1*.
@@ -4137,9 +4250,13 @@ Instrs_ok2
 Instrs_ok2/empty
 - [] is valid with [] -> [].
 
+Instrs_ok2/instr
+- [admininstr] is valid with t_1* -> t_2* if:
+  - admininstr is valid with t_1* -> t_2*.
+
 Instrs_ok2/seq
-- [admininstr_1] :: admininstr_2* is valid with t_1* -> t_3* if:
-  - admininstr_1 is valid with t_1* -> t_2*.
+- admininstr_1* :: admininstr_2* is valid with t_1* -> t_3* if:
+  - admininstr_1* is valid with t_1* -> t_2*.
   - admininstr_2* is valid with t_2* -> t_3*.
 
 Instrs_ok2/frame
@@ -4156,13 +4273,13 @@ Globalinst_ok
   - the value val is valid with the number type t.
 
 Meminst_ok
-- the memory instance { TYPE: ([ n .. ?(m) ]); BYTES: b* } is valid with the memory type ([ n .. ?(m) ]) if:
-  - ([ n .. ?(m) ]) is valid.
+- the memory instance { TYPE: ([ n .. m? ]); BYTES: b* } is valid with the memory type ([ n .. m? ]) if:
+  - ([ n .. m? ]) is valid.
   - |b*| is (n * (64 * $Ki())).
 
 Tableinst_ok
-- the table instance { TYPE: ([ n .. ?(m) ]); REFS: fa?* } is valid with the table type ([ n .. ?(m) ]) if:
-  - ([ n .. ?(m) ]) is valid.
+- the table instance { TYPE: ([ n .. m? ]); REFS: fa?* } is valid with the table type ([ n .. m? ]) if:
+  - ([ n .. m? ]) is valid.
   - For all fa? in fa?*:
     - the function address fa? is ?() if and only if the function type ft? is ?().
   - ft?* is the concatenation of all such ft?.
@@ -4198,7 +4315,7 @@ State_ok
   - the frame f is valid with C.
 
 Config_ok
-- the configuration (s, f) ; instr* is valid with the result type t? if:
+- the configuration (s, f) ; admininstr* is valid with the result type t? if:
   - the state (s, f) is valid with the context C.
   - admininstr* is valid with t?.
 
@@ -4814,29 +4931,29 @@ relop_ valtype relop_ iN_1 iN_2
 8. Assert: Due to validation, (relop_ = GE).
 9. Return $fge_($size(valtype), iN_1, iN_2).
 
-cvtop__ valtype valtype' cvtop iN
-1. If cvtop is some EXTEND, then:
-  a. Let (EXTEND sx) be cvtop.
+cvtop__ valtype valtype' cvtop__ iN
+1. If cvtop__ is some EXTEND, then:
+  a. Let (EXTEND sx) be cvtop__.
   b. If ((valtype = I32) /\ (valtype' = I64)), then:
     1) Return [$extend__(32, 64, sx, iN)].
-2. If ((valtype = I64) /\ ((valtype' = I32) /\ (cvtop = WRAP))), then:
+2. If ((valtype = I64) /\ ((valtype' = I32) /\ (cvtop__ = WRAP))), then:
   a. Return [$wrap__(64, 32, iN)].
-3. If (valtype is Fnn /\ (valtype' is Inn /\ cvtop is some TRUNC)), then:
-  a. Let (TRUNC sx) be cvtop.
+3. If (valtype is Fnn /\ (valtype' is Inn /\ cvtop__ is some TRUNC)), then:
+  a. Let (TRUNC sx) be cvtop__.
   b. Return $list_(`val_((Inn : Inn <: valtype)), $trunc__($size(valtype), $size(valtype'), sx, iN)).
-4. If ((valtype = F32) /\ ((valtype' = F64) /\ (cvtop = PROMOTE))), then:
+4. If ((valtype = F32) /\ ((valtype' = F64) /\ (cvtop__ = PROMOTE))), then:
   a. Return $promote__(32, 64, iN).
-5. If ((valtype = F64) /\ ((valtype' = F32) /\ (cvtop = DEMOTE))), then:
+5. If ((valtype = F64) /\ ((valtype' = F32) /\ (cvtop__ = DEMOTE))), then:
   a. Return $demote__(64, 32, iN).
 6. If (valtype is Inn /\ valtype' is Fnn), then:
-  a. If cvtop is some CONVERT, then:
-    1) Let (CONVERT sx) be cvtop.
+  a. If cvtop__ is some CONVERT, then:
+    1) Let (CONVERT sx) be cvtop__.
     2) Return [$convert__($size(valtype), $size(valtype'), sx, iN)].
-  b. If ((cvtop = REINTERPRET) /\ ($size(valtype) = $size(valtype'))), then:
+  b. If ((cvtop__ = REINTERPRET) /\ ($size(valtype) = $size(valtype'))), then:
     1) Return [$reinterpret__(valtype, valtype', iN)].
 7. Assert: Due to validation, valtype is Fnn.
 8. Assert: Due to validation, valtype' is Inn.
-9. Assert: Due to validation, (cvtop = REINTERPRET).
+9. Assert: Due to validation, (cvtop__ = REINTERPRET).
 10. Assert: Due to validation, ($size(valtype') = $size(valtype)).
 11. Return [$reinterpret__(valtype, valtype', iN)].
 
@@ -5145,56 +5262,59 @@ initdata s moduleinst u32* byte*
   f. Return.
 
 instantiate s module externaddr*
-1. Let (MODULE type* import* func* global* table* mem* elem* data* start? export*) be module.
-2. Let functype* be [].
-3. For each type in type*, do:
+1. Let xt_I* -> xt_E* be $Module_ok(module).
+2. Let (MODULE type* import* func* global* table* mem* elem* data* start? export*) be module.
+3. If not $Externaddr_ok(externaddr, xt_I)*, then:
+  a. Fail.
+4. Let functype* be [].
+5. For each type in type*, do:
   a. Let (TYPE functype) be type.
   b. Append functype to the functype*.
-4. Let n_F be |func*|.
-5. Let b** be [].
-6. Let expr_D* be [].
-7. For each data in data*, do:
+6. Let n_F be |func*|.
+7. Let b** be [].
+8. Let expr_D* be [].
+9. For each data in data*, do:
   a. Let (DATA expr_D b*) be data.
   b. Append b* to the b**.
   c. Append expr_D to the expr_D*.
-8. Let expr_E* be [].
-9. Let x** be [].
-10. For each elem in elem*, do:
+10. Let expr_E* be [].
+11. Let x** be [].
+12. For each elem in elem*, do:
   a. Let (ELEM expr_E x*) be elem.
   b. Append expr_E to the expr_E*.
   c. Append x* to the x**.
-11. Let expr_G* be [].
-12. For each global in global*, do:
+13. Let expr_G* be [].
+14. For each global in global*, do:
   a. Let (GLOBAL globaltype expr_G) be global.
   b. Append expr_G to the expr_G*.
-13. Let moduleinst_init be { TYPES: functype*; FUNCS: $funcs(externaddr*) :: (|s.FUNCS| + i_F)^(i_F<n_F); GLOBALS: $globals(externaddr*) }.
-14. Let f_init be { MODULE: moduleinst_init }.
-15. Let z be (s, f_init).
-16. Push the frame (FRAME_ 0 { $frame(z) }) to the stack.
-17. Let i_D* be [].
-18. For each expr_D in expr_D*, do:
+15. Let moduleinst_init be { TYPES: functype*; FUNCS: $funcs(externaddr*) :: (|s.FUNCS| + i_F)^(i_F<n_F); GLOBALS: $globals(externaddr*) }.
+16. Let f_init be { MODULE: moduleinst_init }.
+17. Let z be (s, f_init).
+18. Push the frame (FRAME_ 0 { $frame(z) }) to the stack.
+19. Let i_D* be [].
+20. For each expr_D in expr_D*, do:
   a. Let [(I32.CONST i_D)] be $Eval_expr(z, expr_D).
   b. Append i_D to the i_D*.
-19. Let i_E* be [].
-20. For each expr_E in expr_E*, do:
+21. Let i_E* be [].
+22. For each expr_E in expr_E*, do:
   a. Let [(I32.CONST i_E)] be $Eval_expr(z, expr_E).
   b. Append i_E to the i_E*.
-21. Let val* be [].
-22. For each expr_G in expr_G*, do:
+23. Let val* be [].
+24. For each expr_G in expr_G*, do:
   a. Let [val] be $Eval_expr(z, expr_G).
   b. Append val to the val*.
-23. Pop the frame (FRAME_ 0 { $frame(z) }) from the stack.
-24. Let moduleinst be $allocmodule(s, module, externaddr*, val*).
-25. Let f be { MODULE: moduleinst }.
-26. Perform $initelem(s, moduleinst, i_E*, moduleinst.FUNCS[x]**).
-27. Perform $initdata(s, moduleinst, i_D*, b**).
-28. Push the frame (FRAME_ 0 { f }) to the stack.
-29. If start? is defined, then:
+25. Pop the frame (FRAME_ 0 { $frame(z) }) from the stack.
+26. Let moduleinst be $allocmodule(s, module, externaddr*, val*).
+27. Let f be { MODULE: moduleinst }.
+28. Perform $initelem(s, moduleinst, i_E*, moduleinst.FUNCS[x]**).
+29. Perform $initdata(s, moduleinst, i_D*, b**).
+30. Push the frame (FRAME_ 0 { f }) to the stack.
+31. If start? is defined, then:
   a. Let ?((START x')) be start?.
   b. Let instr_0 be (CALL x').
   c. Execute the instruction instr_0.
-30. Pop the frame (FRAME_ 0 { f }) from the stack.
-31. Return f.MODULE.
+32. Pop the frame (FRAME_ 0 { f }) from the stack.
+33. Return f.MODULE.
 
 invoke s fa val^n
 1. Let f be { MODULE: {} }.
@@ -5224,7 +5344,6 @@ spectec 0.5 generator
 == IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
-Untranslated relation Module_ok: `|-%:%->%`(module, externtype*, externtype*)
 
 
 
@@ -5699,16 +5818,7 @@ The instruction :math:`({\mathit{nt}} {.} {\mathit{relop}}_{\mathit{nt}})` is :r
 
 
 
-The instruction :math:`({\mathit{nt}}_1 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1` if:
-
-
-   * Either:
-
-      * :math:`{\mathit{cvtop}}` is of the form :math:`\mathsf{reinterpret}`.
-
-      * :math:`{|{\mathit{nt}}_1|}` is of the form :math:`{|{\mathit{nt}}_2|}`.
-
-   * Or:
+The instruction :math:`({\mathit{nt}}_1 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1`.
 
 
 
@@ -6144,19 +6254,6 @@ The instruction :math:`(\mathsf{select})` is :ref:`valid <valid-val>` with the f
 
 
 
-The instruction :math:`({\mathit{nt}}_1 {.} {\mathsf{reinterpret}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1` if:
-
-
-   * :math:`{|{\mathit{nt}}_1|}` is of the form :math:`{|{\mathit{nt}}_2|}`.
-
-
-
-
-The instruction :math:`({\mathit{nt}}_1 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{{\mathit{nt}}_2})` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{nt}}_2~\rightarrow~{\mathit{nt}}_1`.
-
-
-
-
 The instruction :math:`({\mathit{nt}}{.}\mathsf{load}~{\mathit{memarg}})` is :ref:`valid <valid-val>` with the function type :math:`\mathsf{i{\scriptstyle 32}}~\rightarrow~{\mathit{nt}}` if:
 
 
@@ -6399,7 +6496,7 @@ The function :math:`(\mathsf{func}~x~{(\mathsf{local}~t)^\ast}~{\mathit{expr}})`
 
       * The value type :math:`t` is not of the form :math:`\mathsf{bot}`.
 
-   * Under the context :math:`C` with the field :math:`\mathsf{locals}` appended by :math:`{t_1^\ast}~{t^\ast}` and the field :math:`\mathsf{labels}` appended by :math:`{t_2^\ast}` and the field :math:`\mathsf{return}` appended by :math:`{t_2^\ast}`, the expression :math:`{\mathit{expr}}` is :ref:`valid <valid-val>` with the result type :math:`{t_2^\ast}`.
+   * Under the context :math:`C` with the field :math:`\mathsf{locals}` prepended by :math:`{t_1^\ast}~{t^\ast}` and the field :math:`\mathsf{labels}` prepended by :math:`{t_2^\ast}` and the field :math:`\mathsf{return}` prepended by :math:`{t_2^\ast}`, the expression :math:`{\mathit{expr}}` is :ref:`valid <valid-val>` with the result type :math:`{t_2^\ast}`.
 
 
 
@@ -6640,7 +6737,7 @@ The external index :math:`(\mathsf{mem}~x)` is :ref:`valid <valid-val>` with the
 
 
 
-The export :math:`(\mathsf{export}~{\mathit{name}}~{\mathit{externidx}})` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}}` if:
+The export :math:`(\mathsf{export}~{\mathit{name}}~{\mathit{externidx}})` is :ref:`valid <valid-val>` with the name :math:`{\mathit{name}}` and the external type :math:`{\mathit{xt}}` if:
 
 
    * The external index :math:`{\mathit{externidx}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}}`.
@@ -6648,30 +6745,76 @@ The export :math:`(\mathsf{export}~{\mathit{name}}~{\mathit{externidx}})` is :re
 
 
 
-The context :math:`C` is :ref:`valid <valid-val>` if:
+The module :math:`(\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^{n}}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast})` is :ref:`valid <valid-val>` with the module type :math:`{{\mathit{ixt}}^\ast}~\rightarrow~{{\mathit{xt}}^\ast}` if:
 
 
-   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{elems}~{{\mathit{et}}^\ast},\;\allowbreak \mathsf{datas}~{{\mathit{ok}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{\mathit{rt}}^\ast},\;\allowbreak \mathsf{return}~{{\mathit{rt}'}^?} \}`.
+   * For all :math:`{\mathit{type}}` in :math:`{{\mathit{type}}^\ast}`:
 
-   * For all :math:`{\mathit{ft}}` in :math:`{{\mathit{ft}}^\ast}`:
+      * The type :math:`{\mathit{type}}` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{ft}'}`.
 
-      * The function type :math:`{\mathit{ft}}` is :ref:`valid <valid-val>`.
+   * :math:`{{\mathit{ft}'}^\ast}` is the concatenation of all such :math:`{\mathit{ft}'}`.
 
-   * For all :math:`{\mathit{gt}}` in :math:`{{\mathit{gt}}^\ast}`:
+   * For all :math:`{\mathit{import}}` in :math:`{{\mathit{import}}^\ast}`, and corresponding :math:`{\mathit{ixt}}` in :math:`{{\mathit{ixt}}^\ast}`:
 
-      * The global type :math:`{\mathit{gt}}` is :ref:`valid <valid-val>`.
+      * Under the context :math:`\{ \mathsf{types}~{{\mathit{ft}'}^\ast},\;\allowbreak \mathsf{return}~\epsilon \}`, the import :math:`{\mathit{import}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{ixt}}`.
 
-   * For all :math:`{\mathit{mt}}` in :math:`{{\mathit{mt}}^\ast}`:
+   * For all :math:`{\mathit{global}}` in :math:`{{\mathit{global}}^\ast}`:
 
-      * The memory type :math:`{\mathit{mt}}` is :ref:`valid <valid-val>`.
+      * Under the context :math:`{C'}`, the global :math:`{\mathit{global}}` is :ref:`valid <valid-val>` with the global type :math:`{\mathit{gt}}`.
 
-   * For all :math:`{\mathit{tt}}` in :math:`{{\mathit{tt}}^\ast}`:
+   * :math:`{{\mathit{gt}}^\ast}` is the concatenation of all such :math:`{\mathit{gt}}`.
 
-      * The table type :math:`{\mathit{tt}}` is :ref:`valid <valid-val>`.
+   * For all :math:`{\mathit{table}}` in :math:`{{\mathit{table}}^\ast}`:
 
-   * For all :math:`{\mathit{ft}}_2` in :math:`{{\mathit{ft}}_2^\ast}`:
+      * Under the context :math:`{C'}`, the table :math:`{\mathit{table}}` is :ref:`valid <valid-val>` with the table type :math:`{\mathit{tt}}`.
 
-      * The function type :math:`{\mathit{ft}}_2` is :ref:`valid <valid-val>`.
+   * :math:`{{\mathit{tt}}^\ast}` is the concatenation of all such :math:`{\mathit{tt}}`.
+
+   * For all :math:`{\mathit{mem}}` in :math:`{{\mathit{mem}}^\ast}`:
+
+      * Under the context :math:`{C'}`, the memory :math:`{\mathit{mem}}` is :ref:`valid <valid-val>` with the memory type :math:`{\mathit{mt}}`.
+
+   * :math:`{{\mathit{mt}}^\ast}` is the concatenation of all such :math:`{\mathit{mt}}`.
+
+   * For all :math:`{\mathit{elem}}` in :math:`{{\mathit{elem}}^\ast}`:
+
+      * Under the context :math:`{C'}`, the table segment :math:`{\mathit{elem}}` is :ref:`valid <valid-val>` with the reference type :math:`{\mathit{rt}}`.
+
+   * :math:`{{\mathit{rt}}^\ast}` is the concatenation of all such :math:`{\mathit{rt}}`.
+
+   * For all :math:`{\mathit{data}}` in :math:`{{\mathit{data}}^\ast}`:
+
+      * Under the context :math:`{C'}`, the memory segment :math:`{\mathit{data}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{func}}` in :math:`{{\mathit{func}}^\ast}`:
+
+      * The function :math:`{\mathit{func}}` is :ref:`valid <valid-val>` with the function type :math:`{\mathit{ft}}`.
+
+   * :math:`{{\mathit{ft}}^\ast}` is the concatenation of all such :math:`{\mathit{ft}}`.
+
+   * If :math:`{\mathit{start}}` is defined, then:
+
+      * The start function :math:`{\mathit{start}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{export}}` in :math:`{{\mathit{export}}^\ast}`, and corresponding :math:`{\mathit{xt}}` in :math:`{{\mathit{xt}}^\ast}`:
+
+      * The export :math:`{\mathit{export}}` is :ref:`valid <valid-val>` with the name :math:`{\mathit{nm}}` and the external type :math:`{\mathit{xt}}`.
+
+   * :math:`{{\mathit{nm}}^\ast}` is the concatenation of all such :math:`{\mathit{nm}}`.
+
+   * The length of :math:`{{\mathit{mt}}^\ast}` is less than or equal to :math:`1`.
+
+   * :math:`{{\mathit{nm}}^\ast}~{\mathrm{disjoint}}` is true.
+
+   * The context :math:`{C'}` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}'}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ift}}^\ast}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{igt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{itt}}^\ast}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{imt}}^\ast}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{return}~\epsilon \}`.
+
+   * The function type sequence :math:`{{\mathit{ift}}^\ast}` is of the form :math:`{\mathrm{funcs}}({{\mathit{ixt}}^\ast})`.
+
+   * The global type sequence :math:`{{\mathit{igt}}^\ast}` is of the form :math:`{\mathrm{globals}}({{\mathit{ixt}}^\ast})`.
+
+   * The table type sequence :math:`{{\mathit{itt}}^\ast}` is of the form :math:`{\mathrm{tables}}({{\mathit{ixt}}^\ast})`.
+
+   * The memory type sequence :math:`{{\mathit{imt}}^\ast}` is of the form :math:`{\mathrm{mems}}({{\mathit{ixt}}^\ast})`.
 
 
 
@@ -6719,6 +6862,8 @@ The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` wit
    * Or:
 
       * The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}'}`.
+
+      * The external type :math:`{\mathit{externtype}}` is :ref:`valid <valid-val>`.
 
       * The external type :math:`{\mathit{xt}'}` :ref:`matches <match>` the external type :math:`{\mathit{externtype}}`.
 
@@ -6770,7 +6915,37 @@ The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` wit
 
    * The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` with the external type :math:`{\mathit{xt}'}`.
 
+   * The external type :math:`{\mathit{xt}}` is :ref:`valid <valid-val>`.
+
    * The external type :math:`{\mathit{xt}'}` :ref:`matches <match>` the external type :math:`{\mathit{xt}}`.
+
+
+
+
+The context :math:`C` is :ref:`valid <valid-val>` if:
+
+
+   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{elems}~{{\mathit{et}}^\ast},\;\allowbreak \mathsf{datas}~{{\mathit{ok}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{\mathit{rt}}^\ast},\;\allowbreak \mathsf{return}~{{\mathit{rt}'}^?} \}`.
+
+   * For all :math:`{\mathit{ft}}` in :math:`{{\mathit{ft}}^\ast}`:
+
+      * The function type :math:`{\mathit{ft}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{gt}}` in :math:`{{\mathit{gt}}^\ast}`:
+
+      * The global type :math:`{\mathit{gt}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{mt}}` in :math:`{{\mathit{mt}}^\ast}`:
+
+      * The memory type :math:`{\mathit{mt}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{tt}}` in :math:`{{\mathit{tt}}^\ast}`:
+
+      * The table type :math:`{\mathit{tt}}` is :ref:`valid <valid-val>`.
+
+   * For all :math:`{\mathit{ft}}_2` in :math:`{{\mathit{ft}}_2^\ast}`:
+
+      * The function type :math:`{\mathit{ft}}_2` is :ref:`valid <valid-val>`.
 
 
 
@@ -6892,7 +7067,10 @@ The result :math:`\mathsf{trap}` is :ref:`valid <valid-val>` with the value type
 
 
 
-The data instance :math:`\{ \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the data type :math:`\mathsf{ok}`.
+The data instance :math:`\{ \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the data type :math:`\mathsf{ok}` if:
+
+
+   * The length of :math:`{b^\ast}` is less than :math:`{2^{32}}`.
 
 
 
@@ -6903,6 +7081,8 @@ The element instance :math:`\{ \mathsf{type}~{\mathit{rt}},\;\allowbreak \mathsf
    * For all :math:`{\mathit{ref}}` in :math:`{{\mathit{ref}}^\ast}`:
 
       * The reference :math:`{\mathit{ref}}` is :ref:`valid <valid-val>` with the reference type :math:`{\mathit{rt}}`.
+
+   * The length of :math:`{{\mathit{ref}}^\ast}` is less than :math:`{2^{32}}`.
 
 
 
@@ -6969,7 +7149,7 @@ The module instance :math:`\{ \mathsf{types}~{{\mathit{functype}}^\ast},\;\allow
 
 
 
-The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{module}~{\mathit{moduleinst}} \}` is :ref:`valid <valid-val>` with the context :math:`C` with the field :math:`\mathsf{locals}` appended by :math:`{t^\ast}` if:
+The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{module}~{\mathit{moduleinst}} \}` is :ref:`valid <valid-val>` with the context :math:`C` with the field :math:`\mathsf{locals}` prepended by :math:`{t^\ast}` if:
 
 
    * The module instance :math:`{\mathit{moduleinst}}` is :ref:`valid <valid-val>` with the context :math:`C`.
@@ -7091,16 +7271,19 @@ The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{
 
    * Or:
 
-      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{\mathit{instr}}}_1~{{{\mathit{instr}}}_2^\ast}`.
+      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{\mathit{instr}}'}`.
 
-      * :math:`{{\mathit{instr}}}_1` is valid with :math:`{{\mathit{valtype}}^\ast}~\rightarrow~{t_2^\ast}`.
+      * :math:`{{\mathit{instr}}'}` is valid with :math:`{{\mathit{valtype}}^\ast}~\rightarrow~{{\mathit{valtype}'}^\ast}`.
+   * Or:
+
+      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{{\mathit{instr}}}_1^\ast}~{{{\mathit{instr}}}_2^\ast}`.
+
+      * :math:`{{{\mathit{instr}}}_1^\ast}` is valid with :math:`{{\mathit{valtype}}^\ast}~\rightarrow~{t_2^\ast}`.
 
       * :math:`{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_2^\ast}~\rightarrow~{{\mathit{valtype}'}^\ast}`.
    * Or:
 
-      * The administrative instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{\mathit{instr}}^\ast}`.
-
-      * :math:`{{{\mathit{instr}}'}^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
+      * :math:`{{\mathit{instr}}^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
 
       * The result type :math:`{{\mathit{valtype}}^\ast}` :ref:`matches <match>` the result type :math:`{t_1^\ast}`.
 
@@ -7121,10 +7304,18 @@ The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{
 
 
 
-:math:`{{\mathit{instr}}}_1~{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_3^\ast}` if:
+:math:`{\mathit{instr}}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}` if:
 
 
-   * :math:`{{\mathit{instr}}}_1` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
+   * :math:`{\mathit{instr}}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
+
+
+
+
+:math:`{{{\mathit{instr}}}_1^\ast}~{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_3^\ast}` if:
+
+
+   * :math:`{{{\mathit{instr}}}_1^\ast}` is valid with :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}`.
 
    * :math:`{{{\mathit{instr}}}_2^\ast}` is valid with :math:`{t_2^\ast}~\rightarrow~{t_3^\ast}`.
 
@@ -7169,20 +7360,20 @@ The global instance :math:`\{ \mathsf{type}~({\mathit{mut}}~t),\;\allowbreak \ma
 
 
 
-The memory instance :math:`\{ \mathsf{type}~{}[ n .. m ]~\mathsf{page},\;\allowbreak \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the memory type :math:`{}[ n .. m ]~\mathsf{page}` if:
+The memory instance :math:`\{ \mathsf{type}~{}[ n .. {m^?} ]~\mathsf{page},\;\allowbreak \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the memory type :math:`{}[ n .. {m^?} ]~\mathsf{page}` if:
 
 
-   * The memory type :math:`{}[ n .. m ]~\mathsf{page}` is :ref:`valid <valid-val>`.
+   * The memory type :math:`{}[ n .. {m^?} ]~\mathsf{page}` is :ref:`valid <valid-val>`.
 
    * The length of :math:`{b^\ast}` is equal to :math:`n \cdot 64 \, {\mathrm{Ki}}`.
 
 
 
 
-The table instance :math:`\{ \mathsf{type}~({}[ n .. m ]~{\mathit{rt}}),\;\allowbreak \mathsf{refs}~{{\mathit{ref}}^\ast} \}` is :ref:`valid <valid-val>` with the table type :math:`({}[ n .. m ]~{\mathit{rt}})` if:
+The table instance :math:`\{ \mathsf{type}~({}[ n .. {m^?} ]~{\mathit{rt}}),\;\allowbreak \mathsf{refs}~{{\mathit{ref}}^\ast} \}` is :ref:`valid <valid-val>` with the table type :math:`({}[ n .. {m^?} ]~{\mathit{rt}})` if:
 
 
-   * The table type :math:`({}[ n .. m ]~{\mathit{rt}})` is :ref:`valid <valid-val>`.
+   * The table type :math:`({}[ n .. {m^?} ]~{\mathit{rt}})` is :ref:`valid <valid-val>`.
 
    * For all :math:`{\mathit{ref}}` in :math:`{{\mathit{ref}}^\ast}`:
 
@@ -7614,7 +7805,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 #. Let :math:`L` be the topmost :math:`\mathsf{label}`.
 
-#. Let :math:`n` be the arity of :math:`L`
+#. Let :math:`n` be the arity of :math:`L`.
 
 #. If :math:`{n'} = 0`, then:
 
@@ -7683,7 +7874,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 1. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
 
-#. Let :math:`n` be the arity of :math:`f`
+#. Let :math:`n` be the arity of :math:`f`.
 
 #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
@@ -7706,7 +7897,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    a. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
 
-   #. Let :math:`n` be the arity of :math:`f`
+   #. Let :math:`n` be the arity of :math:`f`.
 
    #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
@@ -8082,7 +8273,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    #. Assert: Due to validation, :math:`i < {|{{\mathrm{lanes}}}_{{{\mathit{lanetype}}}{\mathsf{x}}{N}}(c_1)|}`.
 
-   #. Let :math:`c_2` be :math:`{{\mathrm{lanes}}}_{{{\mathit{lanetype}}}{\mathsf{x}}{N}}(c_1){}[i]`.
+   #. Let :math:`c_2` be :math:`{{\mathrm{unpack}}}_{{\mathit{lanetype}}}({{\mathrm{lanes}}}_{{{\mathit{lanetype}}}{\mathsf{x}}{N}}(c_1){}[i])`.
 
    #. Push the value :math:`({\mathit{lanetype}}{.}\mathsf{const}~c_2)` to the stack.
 
@@ -8118,7 +8309,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
 
-:math:`\mathsf{vextunop}~{\mathit{sh}}_1~{\mathit{sh}}_2~{\mathit{vextunop}}`
+:math:`\mathsf{vextunop}~{\mathit{sh}}_2~{\mathit{sh}}_1~{\mathit{vextunop}}`
 .............................................................................
 
 
@@ -8131,7 +8322,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
 
-:math:`\mathsf{vextbinop}~{\mathit{sh}}_1~{\mathit{sh}}_2~{\mathit{vextbinop}}`
+:math:`\mathsf{vextbinop}~{\mathit{sh}}_2~{\mathit{sh}}_1~{\mathit{vextbinop}}`
 ...............................................................................
 
 
@@ -8185,51 +8376,17 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
 
-:math:`{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M} {.} {{\mathit{vcvtop}}}{\mathsf{\_}}{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}}`
-..........................................................................................................................
+:math:`{\mathit{sh}}_2 {.} {{\mathit{vcvtop}}}{\mathsf{\_}}{{\mathit{sh}}_1}`
+.............................................................................
 
 
 1. Assert: Due to validation, a value of vector type :math:`\mathsf{v{\scriptstyle 128}}` is on the top of the stack.
 
 #. Pop the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c_1)` from the stack.
 
-#. If :math:`{\mathrm{halfop}}({\mathit{vcvtop}})` is defined, then:
+#. Let :math:`c` be :math:`{{\mathrm{vcvtop}}}_{{\mathit{sh}}_1, {\mathit{sh}}_2}({\mathit{vcvtop}}, c_1)`.
 
-   a. Let :math:`{\mathit{half}}` be :math:`{\mathrm{halfop}}({\mathit{vcvtop}})`.
-
-   #. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}}(c_1){}[{\mathrm{half}}({\mathit{half}}, 0, M) : M]`.
-
-   #. Let :math:`{{{\mathit{cj}}^\ast}^\ast}` be :math:`{\Large\times}~{{{\mathrm{vcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M}}({\mathit{vcvtop}}, {\mathit{ci}})^\ast}`.
-
-   #. If :math:`{|{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M}}({{\mathit{cj}}^\ast})^\ast}|} > 0`, then:
-
-      1) Let :math:`c` be an element of :math:`{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M}}({{\mathit{cj}}^\ast})^\ast}`.
-
-      #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
-
-#. Else if :math:`{\mathrm{zeroop}}({\mathit{vcvtop}})` is not defined and :math:`M = {M'}`, then:
-
-   a. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}}(c_1)`.
-
-   #. Let :math:`{{{\mathit{cj}}^\ast}^\ast}` be :math:`{\Large\times}~{{{\mathrm{vcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({\mathit{vcvtop}}, {\mathit{ci}})^\ast}`.
-
-   #. If :math:`{|{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({{\mathit{cj}}^\ast})^\ast}|} > 0`, then:
-
-      1) Let :math:`c` be an element of :math:`{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({{\mathit{cj}}^\ast})^\ast}`.
-
-      #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
-
-#. If :math:`{\mathrm{zeroop}}({\mathit{vcvtop}}) = \mathsf{zero}` and :math:`{{\mathsf{i}}{n}}_1` is number type and :math:`{{\mathsf{i}}{n}}_2` is number type, then:
-
-   a. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}}(c_1)`.
-
-   #. Let :math:`{{{\mathit{cj}}^\ast}^\ast}` be :math:`{\Large\times}~{{{\mathrm{vcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M}}({\mathit{vcvtop}}, {\mathit{ci}})^\ast}~{{\mathrm{zero}}({{\mathsf{i}}{n}}_2)^{{M'}}}`.
-
-   #. If :math:`{|{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M}}({{\mathit{cj}}^\ast})^\ast}|} > 0`, then:
-
-      1) Let :math:`c` be an element of :math:`{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M}}({{\mathit{cj}}^\ast})^\ast}`.
-
-      #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
+#. Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
 
 :math:`\mathsf{local{.}tee}~x`
@@ -8633,7 +8790,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    a. Let :math:`{\mathit{vloadop}}_0` be :math:`{{\mathit{vloadop}}^?}`.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{\mathbb{N}}{\mathsf{x}}{\mathbb{N}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
+   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{x}}{M}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
       1) Let :math:`({M}{\mathsf{x}}{N}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
@@ -8649,7 +8806,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
       #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{\mathbb{N}}{\mathsf{\_}}{\mathsf{splat}}`, then:
+   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{splat}}`, then:
 
       1) Let :math:`({N}{\mathsf{\_}}{\mathsf{splat}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
@@ -8667,7 +8824,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
       #) Push the value :math:`(\mathsf{v{\scriptstyle 128}}{.}\mathsf{const}~c)` to the stack.
 
-   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{\mathbb{N}}{\mathsf{\_}}{\mathsf{zero}}`, then:
+   #. If :math:`{\mathit{vloadop}}_0` is some :math:`{{\mathit{sz}}}{\mathsf{\_}}{\mathsf{zero}}`, then:
 
       1) Let :math:`({N}{\mathsf{\_}}{\mathsf{zero}})` be the destructuring of :math:`{\mathit{vloadop}}_0`.
 
@@ -8756,7 +8913,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    #. Execute the instruction :math:`({\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8})`.
 
-   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i + 1)` to the stack.
+   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{32}(i, 1))` to the stack.
 
    #. Push the value :math:`{\mathit{val}}` to the stack.
 
@@ -8807,9 +8964,9 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
       #) Execute the instruction :math:`({\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8})`.
 
-      #) Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~j + 1)` to the stack.
+      #) Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{32}(j, 1))` to the stack.
 
-      #) Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i + 1)` to the stack.
+      #) Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{32}(i, 1))` to the stack.
 
    #. Else:
 
@@ -8870,9 +9027,9 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    #. Execute the instruction :math:`({\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8})`.
 
-   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~j + 1)` to the stack.
+   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{32}(j, 1))` to the stack.
 
-   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i + 1)` to the stack.
+   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{32}(i, 1))` to the stack.
 
    #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n - 1)` to the stack.
 
@@ -9161,6 +9318,19 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Return :math:`{w^\ast}~{\mathrm{concat}}({{{w'}^\ast}^\ast})`.
 
 
+:math:`{X^\ast}~{\mathrm{disjoint}}`
+....................................
+
+
+1. If :math:`{X^\ast} = \epsilon`, then:
+
+   a. Return true.
+
+#. Let :math:`w~{{w'}^\ast}` be :math:`{X^\ast}`.
+
+#. Return :math:`w` is not contained in :math:`{{w'}^\ast}` and :math:`{{w'}^\ast}~{\mathrm{disjoint}}`.
+
+
 :math:`{{\mathrm{setproduct{\kern-0.1em\scriptstyle 2}}}}_{X}(w_1, {X^\ast})`
 .............................................................................
 
@@ -9198,19 +9368,6 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Let :math:`{w_1^\ast}~{{w^\ast}^\ast}` be :math:`{X^\ast}`.
 
 #. Return :math:`{{\mathrm{setproduct{\kern-0.1em\scriptstyle 1}}}}_{X}({w_1^\ast}, {\Large\times}~{{w^\ast}^\ast})`.
-
-
-:math:`{X^\ast}~{\mathrm{disjoint}}`
-....................................
-
-
-1. If :math:`{X^\ast} = \epsilon`, then:
-
-   a. Return true.
-
-#. Let :math:`w~{{w'}^\ast}` be :math:`{X^\ast}`.
-
-#. Return :math:`w` is not contained in :math:`{{w'}^\ast}` and :math:`{{w'}^\ast}~{\mathrm{disjoint}}`.
 
 
 :math:`{\mathrm{signif}}(N)`
@@ -9278,11 +9435,17 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 1. Return :math:`{2^{{\mathrm{signif}}(N) - 1}}`.
 
 
-:math:`{\mathrm{lanetype}}({{\mathsf{i}}{n}}{\mathsf{x}}{N})`
-.............................................................
+:math:`{|{\mathit{packtype}}|}`
+...............................
 
 
-1. Return :math:`{\mathsf{i}}{n}`.
+1. If :math:`{\mathit{packtype}} = \mathsf{i{\scriptstyle 8}}`, then:
+
+   a. Return :math:`8`.
+
+#. Assert: Due to validation, :math:`{\mathit{packtype}} = \mathsf{i{\scriptstyle 16}}`.
+
+#. Return :math:`16`.
 
 
 :math:`{|{\mathit{valtype}}|}`
@@ -9312,19 +9475,6 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Fail.
 
 
-:math:`{|{\mathit{packtype}}|}`
-...............................
-
-
-1. If :math:`{\mathit{packtype}} = \mathsf{i{\scriptstyle 8}}`, then:
-
-   a. Return :math:`8`.
-
-#. Assert: Due to validation, :math:`{\mathit{packtype}} = \mathsf{i{\scriptstyle 16}}`.
-
-#. Return :math:`16`.
-
-
 :math:`{|{\mathit{lanetype}}|}`
 ...............................
 
@@ -9336,6 +9486,33 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Assert: Due to validation, :math:`{\mathit{lanetype}}` is packed type.
 
 #. Return :math:`{|{\mathit{lanetype}}|}`.
+
+
+:math:`{\mathrm{lanetype}}({{\mathsf{i}}{n}}{\mathsf{x}}{N})`
+.............................................................
+
+
+1. Return :math:`{\mathsf{i}}{n}`.
+
+
+:math:`{\mathrm{unpack}}({\mathit{lanetype}})`
+..............................................
+
+
+1. If :math:`{\mathit{lanetype}}` is number type, then:
+
+   a. Return :math:`{\mathit{lanetype}}`.
+
+#. Assert: Due to validation, :math:`{\mathit{lanetype}}` is packed type.
+
+#. Return :math:`\mathsf{i{\scriptstyle 32}}`.
+
+
+:math:`{|\mathsf{v{\scriptstyle 128}}|}`
+........................................
+
+
+1. Return :math:`128`.
 
 
 :math:`{|{\mathsf{i}}{n}|}`
@@ -9492,19 +9669,6 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Let :math:`{b^\ast}~{{{b'}^\ast}^\ast}` be :math:`{{\mathit{byte}}^\ast}`.
 
 #. Return :math:`{b^\ast}~{\mathrm{concat}}({{{b'}^\ast}^\ast})`.
-
-
-:math:`{\mathrm{unpack}}({\mathit{lanetype}})`
-..............................................
-
-
-1. If :math:`{\mathit{lanetype}}` is number type, then:
-
-   a. Return :math:`{\mathit{lanetype}}`.
-
-#. Assert: Due to validation, :math:`{\mathit{lanetype}}` is packed type.
-
-#. Return :math:`\mathsf{i{\scriptstyle 32}}`.
 
 
 :math:`{\mathrm{unpack}}({{\mathsf{i}}{n}}{\mathsf{x}}{N})`
@@ -10257,7 +10421,11 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 ..................................................
 
 
-1. If :math:`{\mathit{lanetype}}` is number type, then:
+1. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}`, then:
+
+   a. Return :math:`c`.
+
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}`, then:
 
    a. Return :math:`c`.
 
@@ -10270,7 +10438,11 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 ....................................................
 
 
-1. If :math:`{\mathit{lanetype}}` is number type, then:
+1. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}`, then:
+
+   a. Return :math:`c`.
+
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}`, then:
 
    a. Return :math:`c`.
 
@@ -10279,27 +10451,33 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Return :math:`{{{{\mathrm{extend}}}_{{|{\mathit{lanetype}}|}, {|{\mathrm{unpack}}({\mathit{lanetype}})|}}^{\mathsf{u}}}}{(c)}`.
 
 
-:math:`{\mathrm{zeroop}}({\mathit{vcvtop}})`
-............................................
+:math:`{\mathrm{zeroop}}({{\mathit{lanetype}'}}{\mathsf{x}}{M_1}, {{\mathit{lanetype}}}{\mathsf{x}}{M_2}, {\mathit{vcvtop}})`
+.............................................................................................................................
 
 
-1. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{extend}~{\mathit{half}}~{\mathit{sx}}`, then:
+1. If :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{i}}{n}`, then:
 
-   a. Return :math:`\epsilon`.
+   a. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{extend}}{\mathsf{\_}}{{\mathit{half}}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
-#. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{convert}~{{\mathit{half}}^?}~{\mathit{sx}}`, then:
+      1) Return :math:`\epsilon`.
 
-   a. Return :math:`\epsilon`.
+   #. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{convert}}{\mathsf{\_}}{{{\mathit{half}}^?}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
-#. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{trunc\_sat}~{\mathit{sx}}~{{\mathit{zero}}^?}`, then:
+      1) Return :math:`\epsilon`.
 
-   a. Let :math:`(\mathsf{trunc\_sat}~{\mathit{sx}}~{{\mathit{zero}}^?})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+#. Assert: Due to validation, :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{f}}{n}`.
+
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}}`, then:
+
+   a. Let :math:`({\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
    #. Return :math:`{{\mathit{zero}}^?}`.
 
-#. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{demote}~{\mathit{zero}}`, then:
+#. Assert: Due to validation, :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}`.
 
-   a. Let :math:`(\mathsf{demote}~{\mathit{zero}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+#. If :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{demote}}{\mathsf{\_}}{\mathsf{zero}}`, then:
+
+   a. Let :math:`({\mathsf{demote}}{\mathsf{\_}}{\mathsf{zero}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
    #. Return :math:`{\mathit{zero}}`.
 
@@ -10308,27 +10486,33 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Return :math:`\epsilon`.
 
 
-:math:`{\mathrm{halfop}}({\mathit{vcvtop}})`
-............................................
+:math:`{\mathrm{halfop}}({{\mathit{lanetype}'}}{\mathsf{x}}{M_1}, {{\mathit{lanetype}}}{\mathsf{x}}{M_2}, {\mathit{vcvtop}})`
+.............................................................................................................................
 
 
-1. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{extend}~{\mathit{half}}~{\mathit{sx}}`, then:
+1. If :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{i}}{n}`, then:
 
-   a. Let :math:`(\mathsf{extend}~{\mathit{half}}~{\mathit{sx}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+   a. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{extend}}{\mathsf{\_}}{{\mathit{half}}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
-   #. Return :math:`{\mathit{half}}`.
+      1) Let :math:`({\mathsf{extend}}{\mathsf{\_}}{{\mathit{half}}}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
-#. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{convert}~{{\mathit{half}}^?}~{\mathit{sx}}`, then:
+      #) Return :math:`{\mathit{half}}`.
 
-   a. Let :math:`(\mathsf{convert}~{{\mathit{half}}^?}~{\mathit{sx}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+   #. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{convert}}{\mathsf{\_}}{{{\mathit{half}}^?}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
-   #. Return :math:`{{\mathit{half}}^?}`.
+      1) Let :math:`({\mathsf{convert}}{\mathsf{\_}}{{{\mathit{half}}^?}}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
-#. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{trunc\_sat}~{\mathit{sx}}~{{\mathit{zero}}^?}`, then:
+      #) Return :math:`{{\mathit{half}}^?}`.
+
+#. Assert: Due to validation, :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{f}}{n}`.
+
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}}`, then:
 
    a. Return :math:`\epsilon`.
 
-#. If :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{demote}~{\mathit{zero}}`, then:
+#. Assert: Due to validation, :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}`.
+
+#. If :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{demote}}{\mathsf{\_}}{\mathsf{zero}}`, then:
 
    a. Return :math:`\epsilon`.
 
@@ -11026,23 +11210,23 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Return :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}`.
 
 
-:math:`{{\mathrm{vcvtop}}}_{{{\mathit{lanetype}'}}{\mathsf{x}}{M_1}, {{\mathit{lanetype}}}{\mathsf{x}}{M_2}}({\mathit{vcvtop}}, {\mathit{iN}}_1)`
+:math:`{{\mathrm{lcvtop}}}_{{{\mathit{lanetype}'}}{\mathsf{x}}{M_1}, {{\mathit{lanetype}}}{\mathsf{x}}{M_2}}({\mathit{vcvtop}}, {\mathit{iN}}_1)`
 .................................................................................................................................................
 
 
 1. If :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{i}}{n}`, then:
 
-   a. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{extend}~{\mathit{half}}~{\mathit{sx}}`, then:
+   a. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{extend}}{\mathsf{\_}}{{\mathit{half}}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
-      1) Let :math:`(\mathsf{extend}~{\mathit{half}}~{\mathit{sx}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+      1) Let :math:`({\mathsf{extend}}{\mathsf{\_}}{{\mathit{half}}}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
       #) Let :math:`{\mathit{iN}}_2` be :math:`{{{{\mathrm{extend}}}_{N_1, N_2}^{{\mathit{sx}}}}}{({\mathit{iN}}_1)}`.
 
       #) Return :math:`{\mathit{iN}}_2`.
 
-   #. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{convert}~{{\mathit{half}}^?}~{\mathit{sx}}`, then:
+   #. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{convert}}{\mathsf{\_}}{{{\mathit{half}}^?}}{\mathsf{\_}}{{\mathit{sx}}}`, then:
 
-      1) Let :math:`(\mathsf{convert}~{{\mathit{half}}^?}~{\mathit{sx}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+      1) Let :math:`({\mathsf{convert}}{\mathsf{\_}}{{{\mathit{half}}^?}}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
       #) Let :math:`{\mathit{fN}}_2` be :math:`{{{{\mathrm{convert}}}_{N_1, N_2}^{{\mathit{sx}}}}}{({\mathit{iN}}_1)}`.
 
@@ -11050,9 +11234,9 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 #. Assert: Due to validation, :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{f}}{n}`.
 
-#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`\mathsf{trunc\_sat}~{\mathit{sx}}~{{\mathit{zero}}^?}`, then:
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{n}` and :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}}`, then:
 
-   a. Let :math:`(\mathsf{trunc\_sat}~{\mathit{sx}}~{{\mathit{zero}}^?})` be the destructuring of :math:`{\mathit{vcvtop}}`.
+   a. Let :math:`({\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}})` be the destructuring of :math:`{\mathit{vcvtop}}`.
 
    #. Let :math:`{{\mathit{iN}}_2^?}` be :math:`{{{{\mathrm{trunc\_sat}}}_{N_1, N_2}^{{\mathit{sx}}}}}{({\mathit{iN}}_1)}`.
 
@@ -11060,7 +11244,7 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 #. Assert: Due to validation, :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{n}`.
 
-#. If :math:`{\mathit{vcvtop}} = (\mathsf{demote}~\mathsf{zero})`, then:
+#. If :math:`{\mathit{vcvtop}} = ({\mathsf{demote}}{\mathsf{\_}}{\mathsf{zero}})`, then:
 
    a. Let :math:`{{\mathit{fN}}_2^\ast}` be :math:`{{\mathrm{demote}}}_{N_1, N_2}({\mathit{iN}}_1)`.
 
@@ -11073,15 +11257,52 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 #. Return :math:`{{\mathit{fN}}_2^\ast}`.
 
 
-:math:`{{\mathrm{vextunop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}(\mathsf{extadd\_pairwise}~{\mathit{sx}}, c_1)`
-............................................................................................................................................................
+:math:`{{\mathrm{vcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({\mathit{vcvtop}}, {\mathit{v{\kern-0.1em\scriptstyle 128}}}_1)`
+...........................................................................................................................................................................
 
 
-1. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}(c_1)`.
+1. If :math:`M = {M'}` and :math:`{\mathrm{halfop}}({{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}, {\mathit{vcvtop}})` is not defined and :math:`{\mathrm{zeroop}}({{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}, {\mathit{vcvtop}})` is not defined, then:
 
-#. Let :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` be the result for which the :ref:`concatenation <notation-concat>` of :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` is :math:`{{{{{\mathrm{extend}}}_{N_2, N_1}^{{\mathit{sx}}}}}{({\mathit{ci}})}^\ast}`.
+   a. Let :math:`{c_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}}({\mathit{v{\kern-0.1em\scriptstyle 128}}}_1)`.
 
-#. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}({{{\mathrm{iadd}}}_{N_1}({\mathit{cj}}_1, {\mathit{cj}}_2)^\ast})`.
+   #. Let :math:`{{c^\ast}^\ast}` be :math:`{\Large\times}~{{{\mathrm{lcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{{M'}}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({\mathit{vcvtop}}, c_1)^\ast}`.
+
+   #. Let :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}` be an element of :math:`{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({c^\ast})^\ast}`.
+
+   #. Return :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}`.
+
+#. If :math:`{\mathrm{halfop}}({{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}, {\mathit{vcvtop}})` is defined, then:
+
+   a. Let :math:`{\mathit{half}}` be :math:`{\mathrm{halfop}}({{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}, {\mathit{vcvtop}})`.
+
+   #. Let :math:`{c_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}}({\mathit{v{\kern-0.1em\scriptstyle 128}}}_1){}[{\mathrm{half}}({\mathit{half}}, 0, {M'}) : {M'}]`.
+
+   #. Let :math:`{{c^\ast}^\ast}` be :math:`{\Large\times}~{{{\mathrm{lcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({\mathit{vcvtop}}, c_1)^\ast}`.
+
+   #. Let :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}` be an element of :math:`{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({c^\ast})^\ast}`.
+
+   #. Return :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}`.
+
+#. Assert: Due to validation, :math:`{\mathrm{zeroop}}({{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}, {\mathit{vcvtop}}) = \mathsf{zero}`.
+
+#. Let :math:`{c_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}}({\mathit{v{\kern-0.1em\scriptstyle 128}}}_1)`.
+
+#. Let :math:`{{c^\ast}^\ast}` be :math:`{\Large\times}~{{{\mathrm{lcvtop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({\mathit{vcvtop}}, c_1)^\ast}~{{{\mathrm{pack}}}_{{{\mathsf{i}}{n}}_2}({\mathrm{zero}}({\mathrm{unpack}}({{\mathsf{i}}{n}}_2)))^{M}}`.
+
+#. Let :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}` be an element of :math:`{{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{{M'}}}({c^\ast})^\ast}`.
+
+#. Return :math:`{\mathit{v{\kern-0.1em\scriptstyle 128}}}`.
+
+
+:math:`{{\mathrm{vextunop}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}, {{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}({\mathsf{extadd\_pairwise}}{\mathsf{\_}}{{\mathit{sx}}}, c_1)`
+............................................................................................................................................................................
+
+
+1. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}(c_1)`.
+
+#. Let :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` be the result for which the :ref:`concatenation <notation-concat>` of :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` is :math:`{{{{{\mathrm{extend}}}_{N_1, N_2}^{{\mathit{sx}}}}}{({\mathit{ci}})}^\ast}`.
+
+#. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}({{{\mathrm{iadd}}}_{N_2}({\mathit{cj}}_1, {\mathit{cj}}_2)^\ast})`.
 
 #. Return :math:`c`.
 
@@ -11094,23 +11315,23 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    a. Let :math:`({\mathsf{extmul}}{\mathsf{\_}}{{\mathit{half}}}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vextbinop}}`.
 
-   #. Let :math:`{{\mathit{ci}}_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}(c_1){}[{\mathrm{half}}({\mathit{half}}, 0, M_1) : M_1]`.
+   #. Let :math:`{{\mathit{ci}}_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}(c_1){}[{\mathrm{half}}({\mathit{half}}, 0, M_2) : M_2]`.
 
-   #. Let :math:`{{\mathit{ci}}_2^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}(c_2){}[{\mathrm{half}}({\mathit{half}}, 0, M_1) : M_1]`.
+   #. Let :math:`{{\mathit{ci}}_2^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}(c_2){}[{\mathrm{half}}({\mathit{half}}, 0, M_2) : M_2]`.
 
-   #. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}({{{\mathrm{imul}}}_{N_1}({{{{\mathrm{extend}}}_{N_2, N_1}^{{\mathit{sx}}}}}{({\mathit{ci}}_1)}, {{{{\mathrm{extend}}}_{N_2, N_1}^{{\mathit{sx}}}}}{({\mathit{ci}}_2)})^\ast})`.
+   #. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}({{{\mathrm{imul}}}_{N_2}({{{{\mathrm{extend}}}_{N_1, N_2}^{{\mathit{sx}}}}}{({\mathit{ci}}_1)}, {{{{\mathrm{extend}}}_{N_1, N_2}^{{\mathit{sx}}}}}{({\mathit{ci}}_2)})^\ast})`.
 
    #. Return :math:`c`.
 
 #. Assert: Due to validation, :math:`{\mathit{vextbinop}} = `.
 
-#. Let :math:`{{\mathit{ci}}_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}(c_1)`.
+#. Let :math:`{{\mathit{ci}}_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}(c_1)`.
 
-#. Let :math:`{{\mathit{ci}}_2^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}(c_2)`.
+#. Let :math:`{{\mathit{ci}}_2^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}(c_2)`.
 
-#. Let :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` be the result for which the :ref:`concatenation <notation-concat>` of :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` is :math:`{{{\mathrm{imul}}}_{N_1}({{{{\mathrm{extend}}}_{N_2, N_1}^{\mathsf{s}}}}{({\mathit{ci}}_1)}, {{{{\mathrm{extend}}}_{N_2, N_1}^{\mathsf{s}}}}{({\mathit{ci}}_2)})^\ast}`.
+#. Let :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` be the result for which the :ref:`concatenation <notation-concat>` of :math:`{{\mathit{cj}}_1~{\mathit{cj}}_2^\ast}` is :math:`{{{\mathrm{imul}}}_{N_2}({{{{\mathrm{extend}}}_{N_1, N_2}^{\mathsf{s}}}}{({\mathit{ci}}_1)}, {{{{\mathrm{extend}}}_{N_1, N_2}^{\mathsf{s}}}}{({\mathit{ci}}_2)})^\ast}`.
 
-#. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_1}{\mathsf{x}}{M_1}}({{{\mathrm{iadd}}}_{N_1}({\mathit{cj}}_1, {\mathit{cj}}_2)^\ast})`.
+#. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{{\mathsf{i}}{n}}_2}{\mathsf{x}}{M_2}}({{{\mathrm{iadd}}}_{N_2}({\mathit{cj}}_1, {\mathit{cj}}_2)^\ast})`.
 
 #. Return :math:`c`.
 
@@ -11121,13 +11342,13 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 1. If :math:`{\mathit{vshiftop}} = \mathsf{shl}`, then:
 
-   a. Return :math:`{{\mathrm{ishl}}}_{N}({\mathit{lane}}, n)`.
+   a. Return :math:`{{\mathrm{ishl}}}_{N}({\mathit{lane}}, n \mathbin{\mathrm{mod}} N)`.
 
 #. Assert: Due to validation, :math:`{\mathit{vshiftop}}` is some :math:`\mathsf{shr}~{\mathit{sx}}`.
 
 #. Let :math:`(\mathsf{shr}~{\mathit{sx}})` be the destructuring of :math:`{\mathit{vshiftop}}`.
 
-#. Return :math:`{{{{\mathrm{ishr}}}_{N}^{{\mathit{sx}}}}}{({\mathit{lane}}, n)}`.
+#. Return :math:`{{{{\mathrm{ishr}}}_{N}^{{\mathit{sx}}}}}{({\mathit{lane}}, n \mathbin{\mathrm{mod}} N)}`.
 
 
 :math:`{{\mathrm{default}}}_{{\mathit{valtype}}}`
@@ -11919,22 +12140,42 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
    a. Return :math:`\epsilon`.
 
-#. Assert: :math:`{\mathit{datamode}}` is some :math:`\mathsf{active}~{\mathit{memidx}}~{\mathit{expr}}`.
+#. If :math:`{\mathit{datamode}}` is not some :math:`\mathsf{active}~{\mathit{memidx}}~{\mathit{expr}}`, then:
+
+   a. Fail.
 
 #. Let :math:`(\mathsf{active}~{\mathit{memidx}}_0~{{\mathit{instr}}^\ast})` be the destructuring of :math:`{\mathit{datamode}}`.
 
-#. Assert: Due to validation, :math:`{\mathit{memidx}}_0 = 0`.
+#. If :math:`{\mathit{memidx}}_0 = 0`, then:
 
-#. Let :math:`n` be the length of :math:`{{\mathit{byte}}^\ast}`.
+   a. Let :math:`n` be the length of :math:`{{\mathit{byte}}^\ast}`.
 
-#. Return :math:`{{\mathit{instr}}^\ast}~(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~0)~(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n)~(\mathsf{memory{.}init}~i)~(\mathsf{data{.}drop}~i)`.
+   #. Return :math:`{{\mathit{instr}}^\ast}~(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~0)~(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n)~(\mathsf{memory{.}init}~i)~(\mathsf{data{.}drop}~i)`.
+
+#. Fail.
 
 
 :math:`{\mathrm{instantiate}}(s, {\mathit{module}}, {{\mathit{externaddr}}^\ast})`
 ..................................................................................
 
 
-1. Let :math:`(\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast})` be the destructuring of :math:`{\mathit{module}}`.
+1. If :math:`{\mathit{module}}` is not :ref:`valid <valid-val>`, then:
+
+   a. Fail.
+
+#. Let :math:`{{\mathit{xt}}_{\mathsf{i}}^\ast}~\rightarrow~{{\mathit{xt}}_{\mathsf{e}}^\ast}` be the destructuring of the type of :math:`{\mathit{module}}`.
+
+#. Let :math:`(\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast})` be the destructuring of :math:`{\mathit{module}}`.
+
+#. If :math:`{|{{\mathit{externaddr}}^\ast}|} \neq {|{{\mathit{xt}}_{\mathsf{i}}^\ast}|}`, then:
+
+   a. Fail.
+
+#. For all :math:`{\mathit{externaddr}}` in :math:`{{\mathit{externaddr}}^\ast}`, and corresponding :math:`{\mathit{xt}}_{\mathsf{i}}` in :math:`{{\mathit{xt}}_{\mathsf{i}}^\ast}`:
+
+   a. If :math:`{\mathit{externaddr}}` is not :ref:`valid <valid-val>` with type :math:`{\mathit{xt}}_{\mathsf{i}}`, then:
+
+      1) Fail.
 
 #. Let :math:`{{\mathit{functype}}^\ast}` be the function type sequence :math:`\epsilon`.
 
@@ -12080,7 +12321,6 @@ spectec 0.5 generator
 == IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
-Untranslated relation Module_ok: `|-%:%->%`(module, externtype*, externtype*)
 Limits_ok
 - the limits ([ n .. m? ]) is valid with k if:
   - n is less than or equal to k.
@@ -12327,12 +12567,7 @@ Instr_ok/relop
 - the instruction (RELOP nt relop_nt) is valid with the function type [nt, nt] -> [I32].
 
 Instr_ok/cvtop
-- the instruction (CVTOP nt_1 nt_2 cvtop) is valid with the function type [nt_2] -> [nt_1] if:
-  - Either:
-    - cvtop is REINTERPRET.
-    - $size(nt_1) is $size(nt_2).
-  - Or:
-
+- the instruction (CVTOP nt_1 nt_2 cvtop) is valid with the function type [nt_2] -> [nt_1].
 
 Instr_ok/ref.null
 - the instruction (REF.NULL rt) is valid with the function type [] -> [rt].
@@ -12526,18 +12761,18 @@ Instr_ok/store
     - (2 ^ memarg.ALIGN) is less than or equal to (M / 8).
 
 Instr_ok/vload
-- the instruction (VLOAD V128 vloadop? memarg) is valid with the function type [I32] -> [V128] if:
+- the instruction (VLOAD V128 vloadop_? memarg) is valid with the function type [I32] -> [V128] if:
   - Either:
-    - vloadop? is ?().
+    - vloadop_? is ?().
     - (2 ^ memarg.ALIGN) is less than or equal to ($size(V128) / 8).
   - Or:
-    - vloadop? is ?((SHAPE M X N _ sx)).
+    - vloadop_? is ?((SHAPE M X N _ sx)).
     - (2 ^ memarg.ALIGN) is less than or equal to ((M / 8) * N).
   - Or:
-    - vloadop? is ?((SPLAT n)).
+    - vloadop_? is ?((SPLAT n)).
     - (2 ^ memarg.ALIGN) is less than or equal to (n / 8).
   - Or:
-    - vloadop? is ?((ZERO n)).
+    - vloadop_? is ?((ZERO n)).
     - (2 ^ memarg.ALIGN) is less than or equal to (n / 8).
 
 Instr_ok/vload_lane
@@ -12561,13 +12796,6 @@ Instr_ok/select-impl
 - the instruction (SELECT ?()) is valid with the function type [t, t, I32] -> [t] if:
   - the value type t matches the value type t'.
   - t' is numtype or t' is vectype.
-
-Instr_ok/cvtop-reinterpret
-- the instruction (CVTOP nt_1 nt_2 REINTERPRET) is valid with the function type [nt_2] -> [nt_1] if:
-  - $size(nt_1) is $size(nt_2).
-
-Instr_ok/cvtop-convert
-- the instruction (CVTOP nt_1 nt_2 cvtop) is valid with [nt_2] -> [nt_1].
 
 Instr_ok/load-val
 - the instruction (LOAD nt ?() memarg) is valid with the function type [I32] -> [nt] if:
@@ -12696,7 +12924,7 @@ Func_ok
   - C.TYPES[x] is t_1* -> t_2*.
   - For all t in t*:
     - the value type t is not BOT.
-  - Under the context C with .LOCALS appended by t_1* :: t* and .LABELS appended by [t_2*] and .RETURN appended by ?(t_2*), the expression expr is valid with the result type t_2*.
+  - Under the context C with .LOCALS prepended by t_1* :: t* and .LABELS prepended by [t_2*] and .RETURN prepended by ?(t_2*), the expression expr is valid with the result type t_2*.
 
 Global_ok
 - the global (GLOBAL gt expr) is valid with the global type gt if:
@@ -12820,22 +13048,45 @@ Externidx_ok/mem
   - C.MEMS[x] is mt.
 
 Export_ok
-- the export (EXPORT name externidx) is valid with the external type xt if:
+- the export (EXPORT name externidx) is valid with the name name and the external type xt if:
   - the external index externidx is valid with xt.
 
-Context_ok
-- the context C is valid if:
-  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; ELEMS: et*; DATAS: ok*; LOCALS: lct*; LABELS: [rt*]; RETURN: ?(rt'?) }.
-  - For all ft in ft*:
-    - the function type ft is valid.
-  - For all gt in gt*:
-    - the global type gt is valid.
-  - For all mt in mt*:
-    - the memory type mt is valid.
-  - For all tt in tt*:
-    - the table type tt is valid.
-  - For all ft_2 in ft_2*:
-    - the function type ft_2 is valid.
+Module_ok
+- the module (MODULE type* import* func* global* table* mem* elem* data^n start? export*) is valid with the module type ixt* -> xt* if:
+  - For all type in type*:
+    - the type type is valid with the function type ft'.
+  - ft'* is the concatenation of all such ft'.
+  - For all import in import*, and corresponding ixt in ixt*:
+    - Under the context { TYPES: ft'*; RETURN: ?() }, the import import is valid with the external type ixt.
+  - For all global in global*:
+    - Under the context C', the global global is valid with the global type gt.
+  - gt* is the concatenation of all such gt.
+  - For all table in table*:
+    - Under the context C', the table table is valid with the table type tt.
+  - tt* is the concatenation of all such tt.
+  - For all mem in mem*:
+    - Under the context C', the memory mem is valid with the memory type mt.
+  - mt* is the concatenation of all such mt.
+  - For all elem in elem*:
+    - Under the context C', the table segment elem is valid with the reference type rt.
+  - rt* is the concatenation of all such rt.
+  - For all data in data*:
+    - Under the context C', the memory segment data is valid.
+  - For all func in func*:
+    - the function func is valid with the function type ft.
+  - ft* is the concatenation of all such ft.
+  - If start is defined, then:
+    - the start function start is valid.
+  - For all export in export*, and corresponding xt in xt*:
+    - the export export is valid with the name nm and the external type xt.
+  - nm* is the concatenation of all such nm.
+  - |mt*| is less than or equal to 1.
+  - $disjoint_(`name, nm*) is true.
+  - the context C' is { TYPES: ft'*; FUNCS: ift* :: ft*; GLOBALS: igt*; TABLES: itt* :: tt*; MEMS: imt* :: mt*; RETURN: ?() }.
+  - the function type sequence ift* is $funcsxt(ixt*).
+  - the global type sequence igt* is $globalsxt(ixt*).
+  - the table type sequence itt* is $tablesxt(ixt*).
+  - the memory type sequence imt* is $memsxt(ixt*).
 
 Externaddr_ok
 - the external value externaddr is valid with the external type externtype if:
@@ -12861,6 +13112,7 @@ Externaddr_ok
     - s.FUNCS[a] is funcinst.
   - Or:
     - externaddr is valid with the external type xt'.
+    - externtype is valid.
     - xt' matches externtype.
 
 Externaddr_ok/global
@@ -12886,7 +13138,22 @@ Externaddr_ok/func
 Externaddr_ok/sub
 - the external value externaddr is valid with the external type xt if:
   - externaddr is valid with the external type xt'.
+  - xt is valid.
   - xt' matches xt.
+
+Context_ok
+- the context C is valid if:
+  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; ELEMS: et*; DATAS: ok*; LOCALS: lct*; LABELS: [rt*]; RETURN: ?(rt'?) }.
+  - For all ft in ft*:
+    - the function type ft is valid.
+  - For all gt in gt*:
+    - the global type gt is valid.
+  - For all mt in mt*:
+    - the memory type mt is valid.
+  - For all tt in tt*:
+    - the table type tt is valid.
+  - For all ft_2 in ft_2*:
+    - the function type ft_2 is valid.
 
 Ref_ok
 - the reference ref is valid with the reference type rt if:
@@ -12951,12 +13218,14 @@ Result_ok/trap
 - the result TRAP is valid with t*.
 
 Datainst_ok
-- the data instance { BYTES: b* } is valid with the data type OK.
+- the data instance { BYTES: b* } is valid with the data type OK if:
+  - |b*| is less than (2 ^ 32).
 
 Eleminst_ok
 - the element instance { TYPE: rt; REFS: ref* } is valid with the element type rt if:
   - For all ref in ref*:
     - the reference ref is valid with rt.
+  - |ref*| is less than (2 ^ 32).
 
 Exportinst_ok
 - the export instance { NAME: nm; ADDR: xa } is valid if:
@@ -12990,7 +13259,7 @@ Moduleinst_ok
     - exportinst.ADDR is contained in (GLOBAL globaladdr)* :: (MEM memaddr)* :: (TABLE tableaddr)* :: (FUNC funcaddr)*.
 
 Frame_ok
-- the frame { LOCALS: val*; MODULE: moduleinst } is valid with the context C with .LOCALS appended by t* if:
+- the frame { LOCALS: val*; MODULE: moduleinst } is valid with the context C with .LOCALS prepended by t* if:
   - the module instance moduleinst is valid with the context C.
   - For all t in t*, and corresponding val in val*:
     - the value val is valid with the value type t.
@@ -13053,12 +13322,14 @@ Instrs_ok2
     - the value type sequence valtype* is [].
     - the value type sequence valtype'* is [].
   - Or:
-    - admininstr* is [admininstr_1] :: admininstr_2*.
-    - admininstr_1 is valid with valtype* -> t_2*.
+    - admininstr* is [admininstr'].
+    - admininstr' is valid with valtype* -> valtype'*.
+  - Or:
+    - admininstr* is admininstr_1* :: admininstr_2*.
+    - admininstr_1* is valid with valtype* -> t_2*.
     - admininstr_2* is valid with t_2* -> valtype'*.
   - Or:
-    - admininstr* is instr*.
-    - admininstr'* is valid with t_1* -> t_2*.
+    - admininstr* is valid with t_1* -> t_2*.
     - valtype* matches the result type t_1*.
     - the result type t_2* matches valtype'*.
   - Or:
@@ -13069,13 +13340,17 @@ Instrs_ok2
 Instrs_ok2/empty
 - [] is valid with [] -> [].
 
+Instrs_ok2/instr
+- [admininstr] is valid with t_1* -> t_2* if:
+  - admininstr is valid with t_1* -> t_2*.
+
 Instrs_ok2/seq
-- [admininstr_1] :: admininstr_2* is valid with t_1* -> t_3* if:
-  - admininstr_1 is valid with t_1* -> t_2*.
+- admininstr_1* :: admininstr_2* is valid with t_1* -> t_3* if:
+  - admininstr_1* is valid with t_1* -> t_2*.
   - admininstr_2* is valid with t_2* -> t_3*.
 
 Instrs_ok2/sub
-- instr* is valid with t'_1* -> t'_2* if:
+- admininstr* is valid with t'_1* -> t'_2* if:
   - admininstr* is valid with t_1* -> t_2*.
   - the result type t'_1* matches the result type t_1*.
   - the result type t_2* matches the result type t'_2*.
@@ -13094,13 +13369,13 @@ Globalinst_ok
   - the value val is valid with the value type t.
 
 Meminst_ok
-- the memory instance { TYPE: ([ n .. ?(m) ]) PAGE; BYTES: b* } is valid with the memory type ([ n .. ?(m) ]) PAGE if:
-  - ([ n .. ?(m) ]) PAGE is valid.
+- the memory instance { TYPE: ([ n .. m? ]) PAGE; BYTES: b* } is valid with the memory type ([ n .. m? ]) PAGE if:
+  - ([ n .. m? ]) PAGE is valid.
   - |b*| is (n * (64 * $Ki())).
 
 Tableinst_ok
-- the table instance { TYPE: (([ n .. ?(m) ]) rt); REFS: ref* } is valid with the table type (([ n .. ?(m) ]) rt) if:
-  - (([ n .. ?(m) ]) rt) is valid.
+- the table instance { TYPE: (([ n .. m? ]) rt); REFS: ref* } is valid with the table type (([ n .. m? ]) rt) if:
+  - (([ n .. m? ]) rt) is valid.
   - For all ref in ref*:
     - the reference ref is valid with the reference type rt.
   - |ref*| is n.
@@ -13139,7 +13414,7 @@ State_ok
   - the frame f is valid with C.
 
 Config_ok
-- the configuration (s, f) ; instr* is valid with the result type t* if:
+- the configuration (s, f) ; admininstr* is valid with the result type t* if:
   - the state (s, f) is valid with the context C.
   - admininstr* is valid with t*.
 
@@ -13526,7 +13801,7 @@ Step_pure/vextract_lane lanetype X N sx'? i
 3. If sx'? is not defined, then:
   a. Assert: Due to validation, lanetype is numtype.
   b. Assert: Due to validation, (i < |$lanes_(lanetype X N, c_1)|).
-  c. Let c_2 be $lanes_(lanetype X N, c_1)[i].
+  c. Let c_2 be $unpacknum_(lanetype, $lanes_(lanetype X N, c_1)[i]).
   d. Push the value (lanetype.CONST c_2) to the stack.
 4. Else:
   a. Assert: Due to validation, lanetype is packtype.
@@ -13544,13 +13819,13 @@ Step_pure/vreplace_lane Lnn X N i
 6. Let c be $inv_lanes_(Lnn X N, $lanes_(Lnn X N, c_1) with [i] replaced by $packnum_(Lnn, c_2)).
 7. Push the value (V128.CONST c) to the stack.
 
-Step_pure/vextunop sh_1 sh_2 vextunop
+Step_pure/vextunop sh_2 sh_1 vextunop
 1. Assert: Due to validation, a value of value type V128 is on the top of the stack.
 2. Pop the value (V128.CONST c_1) from the stack.
 3. Let c be $vextunop__(sh_1, sh_2, vextunop, c_1).
 4. Push the value (V128.CONST c) to the stack.
 
-Step_pure/vextbinop sh_1 sh_2 vextbinop
+Step_pure/vextbinop sh_2 sh_1 vextbinop
 1. Assert: Due to validation, a value of value type V128 is on the top of the stack.
 2. Pop the value (V128.CONST c_2) from the stack.
 3. Assert: Due to validation, a value of value type V128 is on the top of the stack.
@@ -13576,28 +13851,11 @@ Step_pure/vnarrow Jnn_2 X N_2 Jnn_1 X N_1 sx
 11. Let c be $inv_lanes_(Jnn_2 X N_2, cj_1* :: cj_2*).
 12. Push the value (V128.CONST c) to the stack.
 
-Step_pure/vcvtop Lnn_2 X M Lnn_1 X M' vcvtop
+Step_pure/vcvtop sh_2 sh_1 vcvtop
 1. Assert: Due to validation, a value of value type V128 is on the top of the stack.
 2. Pop the value (V128.CONST c_1) from the stack.
-3. If $halfop(vcvtop) is defined, then:
-  a. Let ?(half) be $halfop(vcvtop).
-  b. Let ci* be $lanes_(Lnn_1 X M', c_1)[$half(half, 0, M) : M].
-  c. Let cj** be $setproduct_(`lane_(Lnn_2), $vcvtop__(Lnn_1 X M', Lnn_2 X M, vcvtop, ci)*).
-  d. If (|$inv_lanes_(Lnn_2 X M, cj*)*| > 0), then:
-    1) Let c be an element of $inv_lanes_(Lnn_2 X M, cj*)*.
-    2) Push the value (V128.CONST c) to the stack.
-4. Else if ($zeroop(vcvtop) is not defined /\ (M = M')), then:
-  a. Let ci* be $lanes_(Lnn_1 X M', c_1).
-  b. Let cj** be $setproduct_(`lane_(Lnn_2), $vcvtop__(Lnn_1 X M', Lnn_2 X M', vcvtop, ci)*).
-  c. If (|$inv_lanes_(Lnn_2 X M', cj*)*| > 0), then:
-    1) Let c be an element of $inv_lanes_(Lnn_2 X M', cj*)*.
-    2) Push the value (V128.CONST c) to the stack.
-5. If (($zeroop(vcvtop) = ?(ZERO)) /\ (Lnn_1 is numtype /\ Lnn_2 is numtype)), then:
-  a. Let ci* be $lanes_(Lnn_1 X M', c_1).
-  b. Let cj** be $setproduct_(`lane_((nt_2 : numtype <: lanetype)), $vcvtop__(Lnn_1 X M', Lnn_2 X M, vcvtop, ci)* :: [$zero(Lnn_2)]^M').
-  c. If (|$inv_lanes_(Lnn_2 X M, cj*)*| > 0), then:
-    1) Let c be an element of $inv_lanes_(Lnn_2 X M, cj*)*.
-    2) Push the value (V128.CONST c) to the stack.
+3. Let c be $vcvtop__(sh_1, sh_2, vcvtop, c_1).
+4. Push the value (V128.CONST c) to the stack.
 
 Step_pure/local.tee x
 1. Assert: Due to validation, a value is on the top of the stack.
@@ -13776,17 +14034,17 @@ Step_read/load nt loadop_? ao
   e. Let c be $ibytes__1^-1(n, $mem(z, 0).BYTES[(i + ao.OFFSET) : (n / 8)]).
   f. Push the value (nt.CONST $extend__(n, $size(nt), sx, c)) to the stack.
 
-Step_read/vload V128 vloadop? ao
+Step_read/vload V128 vloadop_? ao
 1. Let z be the current state.
 2. Assert: Due to validation, a value of value type I32 is on the top of the stack.
 3. Pop the value (I32.CONST i) from the stack.
-4. If vloadop? is not defined, then:
+4. If vloadop_? is not defined, then:
   a. If (((i + ao.OFFSET) + ($size(V128) / 8)) > |$mem(z, 0).BYTES|), then:
     1) Trap.
   b. Let c be $vbytes__1^-1(V128, $mem(z, 0).BYTES[(i + ao.OFFSET) : ($size(V128) / 8)]).
   c. Push the value (V128.CONST c) to the stack.
 5. Else:
-  a. Let ?(vloadop_0) be vloadop?.
+  a. Let ?(vloadop_0) be vloadop_?.
   b. If vloadop_0 is some SHAPE, then:
     1) Let (SHAPE M X N _ sx) be vloadop_0.
     2) If (((i + ao.OFFSET) + ((M * N) / 8)) > |$mem(z, 0).BYTES|), then:
@@ -13847,7 +14105,7 @@ Step_read/memory.fill
   a. Push the value (I32.CONST i) to the stack.
   b. Push the value val to the stack.
   c. Execute the instruction (STORE I32 ?(8) $memarg0()).
-  d. Push the value (I32.CONST (i + 1)) to the stack.
+  d. Push the value (I32.CONST $iadd_(32, i, 1)) to the stack.
   e. Push the value val to the stack.
   f. Push the value (I32.CONST (n - 1)) to the stack.
   g. Execute the instruction MEMORY.FILL.
@@ -13872,8 +14130,8 @@ Step_read/memory.copy
     2) Push the value (I32.CONST i) to the stack.
     3) Execute the instruction (LOAD I32 ?(8 _ U) $memarg0()).
     4) Execute the instruction (STORE I32 ?(8) $memarg0()).
-    5) Push the value (I32.CONST (j + 1)) to the stack.
-    6) Push the value (I32.CONST (i + 1)) to the stack.
+    5) Push the value (I32.CONST $iadd_(32, j, 1)) to the stack.
+    6) Push the value (I32.CONST $iadd_(32, i, 1)) to the stack.
   b. Else:
     1) Push the value (I32.CONST ((j + n) - 1)) to the stack.
     2) Push the value (I32.CONST ((i + n) - 1)) to the stack.
@@ -13903,8 +14161,8 @@ Step_read/memory.init x
   b. Push the value (I32.CONST j) to the stack.
   c. Push the value (I32.CONST $data(z, x).BYTES[i]) to the stack.
   d. Execute the instruction (STORE I32 ?(8) $memarg0()).
-  e. Push the value (I32.CONST (j + 1)) to the stack.
-  f. Push the value (I32.CONST (i + 1)) to the stack.
+  e. Push the value (I32.CONST $iadd_(32, j, 1)) to the stack.
+  f. Push the value (I32.CONST $iadd_(32, i, 1)) to the stack.
   g. Push the value (I32.CONST (n - 1)) to the stack.
   h. Execute the instruction (MEMORY.INIT x).
 
@@ -14041,6 +14299,12 @@ concat_ `X X*
 2. Let [w*] :: w'** be X*.
 3. Return w* :: $concat_(`X, w'**).
 
+disjoint_ `X X*
+1. If (X* = []), then:
+  a. Return true.
+2. Let [w] :: w'* be X*.
+3. Return (w is not contained in w'* /\ $disjoint_(`X, w'*)).
+
 setproduct2_ `X w_1 X*
 1. If (X* = []), then:
   a. Return [].
@@ -14058,12 +14322,6 @@ setproduct_ `X X*
   a. Return [[]].
 2. Let [w_1*] :: w** be X*.
 3. Return $setproduct1_(`X, w_1*, $setproduct_(`X, w**)).
-
-disjoint_ `X X*
-1. If (X* = []), then:
-  a. Return true.
-2. Let [w] :: w'* be X*.
-3. Return (w is not contained in w'* /\ $disjoint_(`X, w'*)).
 
 signif N
 1. If (N = 32), then:
@@ -14094,8 +14352,11 @@ fone N
 canon_ N
 1. Return (2 ^ ($signif(N) - 1)).
 
-lanetype Lnn X N
-1. Return Lnn.
+psize packtype
+1. If (packtype = I8), then:
+  a. Return 8.
+2. Assert: Due to validation, (packtype = I16).
+3. Return 16.
 
 size valtype
 1. If (valtype = I32), then:
@@ -14110,17 +14371,23 @@ size valtype
   a. Return 128.
 6. Fail.
 
-psize packtype
-1. If (packtype = I8), then:
-  a. Return 8.
-2. Assert: Due to validation, (packtype = I16).
-3. Return 16.
-
 lsize lanetype
 1. If lanetype is numtype, then:
   a. Return $size(lanetype).
 2. Assert: Due to validation, lanetype is packtype.
 3. Return $psize(lanetype).
+
+lanetype Lnn X N
+1. Return Lnn.
+
+unpack lanetype
+1. If lanetype is numtype, then:
+  a. Return lanetype.
+2. Assert: Due to validation, lanetype is packtype.
+3. Return I32.
+
+vsize V128
+1. Return 128.
 
 isize Inn
 1. Return $size(Inn).
@@ -14191,12 +14458,6 @@ concat_bytes byte*
   a. Return [].
 2. Let [b*] :: b'** be byte*.
 3. Return b* :: $concat_bytes(b'**).
-
-unpack lanetype
-1. If lanetype is numtype, then:
-  a. Return lanetype.
-2. Assert: Due to validation, lanetype is packtype.
-3. Return I32.
 
 shunpack Lnn X N
 1. Return $unpack(Lnn).
@@ -14478,33 +14739,33 @@ relop_ numtype relop_ iN_1 iN_2
 8. Assert: Due to validation, (relop_ = GE).
 9. Return $fge_($sizenn(numtype), iN_1, iN_2).
 
-cvtop__ numtype numtype' cvtop iN_1
+cvtop__ numtype numtype' cvtop__ iN_1
 1. If (numtype is Inn /\ numtype' is Inn), then:
-  a. If cvtop is some EXTEND, then:
-    1) Let (EXTEND sx) be cvtop.
+  a. If cvtop__ is some EXTEND, then:
+    1) Let (EXTEND sx) be cvtop__.
     2) Return [$extend__($sizenn1(numtype), $sizenn2(numtype'), sx, iN_1)].
-  b. If (cvtop = WRAP), then:
+  b. If (cvtop__ = WRAP), then:
     1) Return [$wrap__($sizenn1(numtype), $sizenn2(numtype'), iN_1)].
 2. If (numtype is Fnn /\ numtype' is Inn), then:
-  a. If cvtop is some TRUNC, then:
-    1) Let (TRUNC sx) be cvtop.
+  a. If cvtop__ is some TRUNC, then:
+    1) Let (TRUNC sx) be cvtop__.
     2) Return $list_(`num_((Inn_2 : Inn <: numtype)), $trunc__($sizenn1(numtype), $sizenn2(numtype'), sx, iN_1)).
-  b. If cvtop is some TRUNC_SAT, then:
-    1) Let (TRUNC_SAT sx) be cvtop.
+  b. If cvtop__ is some TRUNC_SAT, then:
+    1) Let (TRUNC_SAT sx) be cvtop__.
     2) Return $list_(`num_((Inn_2 : Inn <: numtype)), $trunc_sat__($sizenn1(numtype), $sizenn2(numtype'), sx, iN_1)).
-3. If (numtype is Inn /\ (numtype' is Fnn /\ cvtop is some CONVERT)), then:
-  a. Let (CONVERT sx) be cvtop.
+3. If (numtype is Inn /\ (numtype' is Fnn /\ cvtop__ is some CONVERT)), then:
+  a. Let (CONVERT sx) be cvtop__.
   b. Return [$convert__($sizenn1(numtype), $sizenn2(numtype'), sx, iN_1)].
 4. If (numtype is Fnn /\ numtype' is Fnn), then:
-  a. If (cvtop = PROMOTE), then:
+  a. If (cvtop__ = PROMOTE), then:
     1) Return $promote__($sizenn1(numtype), $sizenn2(numtype'), iN_1).
-  b. If (cvtop = DEMOTE), then:
+  b. If (cvtop__ = DEMOTE), then:
     1) Return $demote__($sizenn1(numtype), $sizenn2(numtype'), iN_1).
-5. If (numtype is Inn /\ (numtype' is Fnn /\ ((cvtop = REINTERPRET) /\ ($size(numtype) = $size(numtype'))))), then:
+5. If (numtype is Inn /\ (numtype' is Fnn /\ ((cvtop__ = REINTERPRET) /\ ($size(numtype) = $size(numtype'))))), then:
   a. Return [$reinterpret__(numtype, numtype', iN_1)].
 6. Assert: Due to validation, numtype is Fnn.
 7. Assert: Due to validation, numtype' is Inn.
-8. Assert: Due to validation, (cvtop = REINTERPRET).
+8. Assert: Due to validation, (cvtop__ = REINTERPRET).
 9. Assert: Due to validation, ($size(numtype) = $size(numtype')).
 10. Return [$reinterpret__(numtype, numtype', iN_1)].
 
@@ -14552,44 +14813,54 @@ isub_sat_ N sx i_1 i_2
 3. Return $inv_signed_(N, $sat_s_(N, ($signed_(N, i_1) - $signed_(N, i_2)))).
 
 packnum_ lanetype c
-1. If lanetype is numtype, then:
+1. If lanetype is Inn, then:
   a. Return c.
-2. Assert: Due to validation, lanetype is packtype.
-3. Return $wrap__($size($unpack(lanetype)), $psize(lanetype), c).
+2. If lanetype is Fnn, then:
+  a. Return c.
+3. Assert: Due to validation, lanetype is packtype.
+4. Return $wrap__($size($unpack(lanetype)), $psize(lanetype), c).
 
 unpacknum_ lanetype c
-1. If lanetype is numtype, then:
+1. If lanetype is Inn, then:
   a. Return c.
-2. Assert: Due to validation, lanetype is packtype.
-3. Return $extend__($psize(lanetype), $size($unpack(lanetype)), U, c).
+2. If lanetype is Fnn, then:
+  a. Return c.
+3. Assert: Due to validation, lanetype is packtype.
+4. Return $extend__($psize(lanetype), $size($unpack(lanetype)), U, c).
 
-zeroop vcvtop
-1. If vcvtop is some EXTEND, then:
-  a. Return ?().
-2. If vcvtop is some CONVERT, then:
-  a. Return ?().
-3. If vcvtop is some TRUNC_SAT, then:
-  a. Let (TRUNC_SAT sx zero?) be vcvtop.
+zeroop lanetype' X M_1 lanetype X M_2 vcvtop__
+1. If lanetype' is Jnn, then:
+  a. If (lanetype is Jnn /\ vcvtop__ is some EXTEND), then:
+    1) Return ?().
+  b. If (lanetype is Fnn /\ vcvtop__ is some CONVERT), then:
+    1) Return ?().
+2. Assert: Due to validation, lanetype' is Fnn.
+3. If (lanetype is Inn /\ vcvtop__ is some TRUNC_SAT), then:
+  a. Let (TRUNC_SAT sx zero?) be vcvtop__.
   b. Return zero?.
-4. If vcvtop is some DEMOTE, then:
-  a. Let (DEMOTE zero) be vcvtop.
+4. Assert: Due to validation, lanetype is Fnn.
+5. If vcvtop__ is some DEMOTE, then:
+  a. Let (DEMOTE zero) be vcvtop__.
   b. Return ?(zero).
-5. Assert: Due to validation, (vcvtop = PROMOTELOW).
-6. Return ?().
+6. Assert: Due to validation, (vcvtop__ = PROMOTELOW).
+7. Return ?().
 
-halfop vcvtop
-1. If vcvtop is some EXTEND, then:
-  a. Let (EXTEND half sx) be vcvtop.
-  b. Return ?(half).
-2. If vcvtop is some CONVERT, then:
-  a. Let (CONVERT half? sx) be vcvtop.
-  b. Return half?.
-3. If vcvtop is some TRUNC_SAT, then:
+halfop lanetype' X M_1 lanetype X M_2 vcvtop__
+1. If lanetype' is Jnn, then:
+  a. If (lanetype is Jnn /\ vcvtop__ is some EXTEND), then:
+    1) Let (EXTEND half sx) be vcvtop__.
+    2) Return ?(half).
+  b. If (lanetype is Fnn /\ vcvtop__ is some CONVERT), then:
+    1) Let (CONVERT half? sx) be vcvtop__.
+    2) Return half?.
+2. Assert: Due to validation, lanetype' is Fnn.
+3. If (lanetype is Inn /\ vcvtop__ is some TRUNC_SAT), then:
   a. Return ?().
-4. If vcvtop is some DEMOTE, then:
+4. Assert: Due to validation, lanetype is Fnn.
+5. If vcvtop__ is some DEMOTE, then:
   a. Return ?().
-5. Assert: Due to validation, (vcvtop = PROMOTELOW).
-6. Return ?(LOW).
+6. Assert: Due to validation, (vcvtop__ = PROMOTELOW).
+7. Return ?(LOW).
 
 half half i j
 1. If (half = LOW), then:
@@ -14932,55 +15203,73 @@ vrelop_ lanetype X M vrelop_ v128_1 v128_2
 14. Let v128 be $inv_lanes_(Inn X M, lane_3*).
 15. Return v128.
 
-vcvtop__ lanetype' X M_1 lanetype X M_2 vcvtop iN_1
+lcvtop__ lanetype' X M_1 lanetype X M_2 vcvtop__ iN_1
 1. If lanetype' is Jnn, then:
-  a. If (lanetype is Jnn /\ vcvtop is some EXTEND), then:
-    1) Let (EXTEND half sx) be vcvtop.
+  a. If (lanetype is Jnn /\ vcvtop__ is some EXTEND), then:
+    1) Let (EXTEND half sx) be vcvtop__.
     2) Let iN_2 be $extend__($lsizenn1(lanetype'), $lsizenn2(lanetype), sx, iN_1).
     3) Return [iN_2].
-  b. If (lanetype is Fnn /\ vcvtop is some CONVERT), then:
-    1) Let (CONVERT half? sx) be vcvtop.
+  b. If (lanetype is Fnn /\ vcvtop__ is some CONVERT), then:
+    1) Let (CONVERT half? sx) be vcvtop__.
     2) Let fN_2 be $convert__($lsizenn1(lanetype'), $lsizenn2(lanetype), sx, iN_1).
     3) Return [fN_2].
 2. Assert: Due to validation, lanetype' is Fnn.
-3. If (lanetype is Inn /\ vcvtop is some TRUNC_SAT), then:
-  a. Let (TRUNC_SAT sx zero?) be vcvtop.
+3. If (lanetype is Inn /\ vcvtop__ is some TRUNC_SAT), then:
+  a. Let (TRUNC_SAT sx zero?) be vcvtop__.
   b. Let iN_2? be $trunc_sat__($lsizenn1(lanetype'), $lsizenn2(lanetype), sx, iN_1).
   c. Return $list_(`lane_((Inn_2 : Inn <: lanetype)), iN_2?).
 4. Assert: Due to validation, lanetype is Fnn.
-5. If (vcvtop = (DEMOTE ZERO)), then:
+5. If (vcvtop__ = (DEMOTE ZERO)), then:
   a. Let fN_2* be $demote__($lsizenn1(lanetype'), $lsizenn2(lanetype), iN_1).
   b. Return fN_2*.
-6. Assert: Due to validation, (vcvtop = PROMOTELOW).
+6. Assert: Due to validation, (vcvtop__ = PROMOTELOW).
 7. Let fN_2* be $promote__($lsizenn1(lanetype'), $lsizenn2(lanetype), iN_1).
 8. Return fN_2*.
 
-vextunop__ Inn_1 X M_1 Inn_2 X M_2 (EXTADD_PAIRWISE sx) c_1
-1. Let ci* be $lanes_(Inn_2 X M_2, c_1).
-2. Let [cj_1, cj_2]* be $concat__1^-1(`iN($lsizenn1((Inn_1 : Inn <: lanetype))), $extend__($lsizenn2(Inn_2), $lsizenn1(Inn_1), sx, ci)*).
-3. Let c be $inv_lanes_(Inn_1 X M_1, $iadd_($lsizenn1(Inn_1), cj_1, cj_2)*).
+vcvtop__ Lnn_1 X M Lnn_2 X M' vcvtop v128_1
+1. If ((M = M') /\ ($halfop(Lnn_1 X M', Lnn_2 X M', vcvtop) is not defined /\ $zeroop(Lnn_1 X M', Lnn_2 X M', vcvtop) is not defined)), then:
+  a. Let c_1* be $lanes_(Lnn_1 X M', v128_1).
+  b. Let c** be $setproduct_(`lane_(Lnn_2), $lcvtop__(Lnn_1 X M', Lnn_2 X M', vcvtop, c_1)*).
+  c. Let v128 be an element of $inv_lanes_(Lnn_2 X M', c*)*.
+  d. Return v128.
+2. If $halfop(Lnn_1 X M, Lnn_2 X M', vcvtop) is defined, then:
+  a. Let ?(half) be $halfop(Lnn_1 X M, Lnn_2 X M', vcvtop).
+  b. Let c_1* be $lanes_(Lnn_1 X M, v128_1)[$half(half, 0, M') : M'].
+  c. Let c** be $setproduct_(`lane_(Lnn_2), $lcvtop__(Lnn_1 X M, Lnn_2 X M', vcvtop, c_1)*).
+  d. Let v128 be an element of $inv_lanes_(Lnn_2 X M', c*)*.
+  e. Return v128.
+3. Assert: Due to validation, ($zeroop(Lnn_1 X M, Lnn_2 X M', vcvtop) = ?(ZERO)).
+4. Let c_1* be $lanes_(Lnn_1 X M, v128_1).
+5. Let c** be $setproduct_(`lane_(Lnn_2), $lcvtop__(Lnn_1 X M, Lnn_2 X M', vcvtop, c_1)* :: [$packnum_(Lnn_2, $zero($unpack(Lnn_2)))]^M).
+6. Let v128 be an element of $inv_lanes_(Lnn_2 X M', c*)*.
+7. Return v128.
+
+vextunop__ Jnn_1 X M_1 Jnn_2 X M_2 (EXTADD_PAIRWISE sx) c_1
+1. Let ci* be $lanes_(Jnn_1 X M_1, c_1).
+2. Let [cj_1, cj_2]* be $concat__1^-1(`iN($lsizenn1((Jnn_2 : Jnn <: lanetype))), $extend__($lsizenn1(Jnn_1), $lsizenn2(Jnn_2), sx, ci)*).
+3. Let c be $inv_lanes_(Jnn_2 X M_2, $iadd_($lsizenn2(Jnn_2), cj_1, cj_2)*).
 4. Return c.
 
-vextbinop__ Inn_1 X M_1 Inn_2 X M_2 vextbinop_ c_1 c_2
-1. If vextbinop_ is some EXTMUL, then:
-  a. Let (EXTMUL half sx) be vextbinop_.
-  b. Let ci_1* be $lanes_(Inn_2 X M_2, c_1)[$half(half, 0, M_1) : M_1].
-  c. Let ci_2* be $lanes_(Inn_2 X M_2, c_2)[$half(half, 0, M_1) : M_1].
-  d. Let c be $inv_lanes_(Inn_1 X M_1, $imul_($lsizenn1(Inn_1), $extend__($lsizenn2(Inn_2), $lsizenn1(Inn_1), sx, ci_1), $extend__($lsizenn2(Inn_2), $lsizenn1(Inn_1), sx, ci_2))*).
+vextbinop__ Jnn_1 X M_1 Jnn_2 X M_2 vextbinop__ c_1 c_2
+1. If vextbinop__ is some EXTMUL, then:
+  a. Let (EXTMUL half sx) be vextbinop__.
+  b. Let ci_1* be $lanes_(Jnn_1 X M_1, c_1)[$half(half, 0, M_2) : M_2].
+  c. Let ci_2* be $lanes_(Jnn_1 X M_1, c_2)[$half(half, 0, M_2) : M_2].
+  d. Let c be $inv_lanes_(Jnn_2 X M_2, $imul_($lsizenn2(Jnn_2), $extend__($lsizenn1(Jnn_1), $lsizenn2(Jnn_2), sx, ci_1), $extend__($lsizenn1(Jnn_1), $lsizenn2(Jnn_2), sx, ci_2))*).
   e. Return c.
-2. Assert: Due to validation, (vextbinop_ = DOTS).
-3. Let ci_1* be $lanes_(Inn_2 X M_2, c_1).
-4. Let ci_2* be $lanes_(Inn_2 X M_2, c_2).
-5. Let [cj_1, cj_2]* be $concat__1^-1(`iN($lsizenn1((Inn_1 : Inn <: lanetype))), $imul_($lsizenn1(Inn_1), $extend__($lsizenn2(Inn_2), $lsizenn1(Inn_1), S, ci_1), $extend__($lsizenn2(Inn_2), $lsizenn1(Inn_1), S, ci_2))*).
-6. Let c be $inv_lanes_(Inn_1 X M_1, $iadd_($lsizenn1(Inn_1), cj_1, cj_2)*).
+2. Assert: Due to validation, (vextbinop__ = DOTS).
+3. Let ci_1* be $lanes_(Jnn_1 X M_1, c_1).
+4. Let ci_2* be $lanes_(Jnn_1 X M_1, c_2).
+5. Let [cj_1, cj_2]* be $concat__1^-1(`iN($lsizenn2((Jnn_2 : Jnn <: lanetype))), $imul_($lsizenn2(Jnn_2), $extend__($lsizenn1(Jnn_1), $lsizenn2(Jnn_2), S, ci_1), $extend__($lsizenn1(Jnn_1), $lsizenn2(Jnn_2), S, ci_2))*).
+6. Let c be $inv_lanes_(Jnn_2 X M_2, $iadd_($lsizenn2(Jnn_2), cj_1, cj_2)*).
 7. Return c.
 
 vshiftop_ Jnn X M vshiftop_ lane n
 1. If (vshiftop_ = SHL), then:
-  a. Return $ishl_($lsizenn(Jnn), lane, n).
+  a. Return $ishl_($lsizenn(Jnn), lane, (n \ $lsizenn(Jnn))).
 2. Assert: Due to validation, vshiftop_ is some SHR.
 3. Let (SHR sx) be vshiftop_.
-4. Return $ishr_($lsizenn(Jnn), sx, lane, n).
+4. Return $ishr_($lsizenn(Jnn), sx, lane, (n \ $lsizenn(Jnn))).
 
 default_ valtype
 1. If (valtype = I32), then:
@@ -15349,58 +15638,63 @@ runelem (ELEM reftype expr* elemmode) i
 rundata (DATA byte* datamode) i
 1. If (datamode = PASSIVE), then:
   a. Return [].
-2. Assert: Due to validation, datamode is some ACTIVE.
+2. If datamode is not ACTIVE, then:
+  a. Fail.
 3. Let (ACTIVE memidx_0 instr*) be datamode.
-4. Assert: Due to validation, (memidx_0 = 0).
-5. Let n be |byte*|.
-6. Return instr* :: [(I32.CONST 0), (I32.CONST n), (MEMORY.INIT i), (DATA.DROP i)].
+4. If (memidx_0 = 0), then:
+  a. Let n be |byte*|.
+  b. Return instr* :: [(I32.CONST 0), (I32.CONST n), (MEMORY.INIT i), (DATA.DROP i)].
+5. Fail.
 
 instantiate s module externaddr*
-1. Let (MODULE type* import* func* global* table* mem* elem* data* start? export*) be module.
-2. Let functype* be [].
-3. For each type in type*, do:
+1. Let xt_I* -> xt_E* be $Module_ok(module).
+2. Let (MODULE type* import* func* global* table* mem* elem* data* start? export*) be module.
+3. If not $Externaddr_ok(externaddr, xt_I)*, then:
+  a. Fail.
+4. Let functype* be [].
+5. For each type in type*, do:
   a. Let (TYPE functype) be type.
   b. Append functype to the functype*.
-4. Let n_D be |data*|.
-5. Let n_E be |elem*|.
-6. Let n_F be |func*|.
-7. Let expr_G* be [].
-8. For each global in global*, do:
+6. Let n_D be |data*|.
+7. Let n_E be |elem*|.
+8. Let n_F be |func*|.
+9. Let expr_G* be [].
+10. For each global in global*, do:
   a. Let (GLOBAL globaltype expr_G) be global.
   b. Append expr_G to the expr_G*.
-9. Let expr_E** be [].
-10. For each elem in elem*, do:
+11. Let expr_E** be [].
+12. For each elem in elem*, do:
   a. Let (ELEM reftype expr_E* elemmode) be elem.
   b. Append expr_E* to the expr_E**.
-11. Let instr_D* be $concat_(`instr, $rundata(data*[j], j)^(j<n_D)).
-12. Let instr_E* be $concat_(`instr, $runelem(elem*[i], i)^(i<n_E)).
-13. Let moduleinst_init be { TYPES: functype*; FUNCS: $funcs(externaddr*) :: (|s.FUNCS| + i_F)^(i_F<n_F); GLOBALS: $globals(externaddr*) }.
-14. Let f_init be { MODULE: moduleinst_init }.
-15. Let z be (s, f_init).
-16. Push the frame (FRAME_ 0 { $frame(z) }) to the stack.
-17. Let val* be [].
-18. For each expr_G in expr_G*, do:
+13. Let instr_D* be $concat_(`instr, $rundata(data*[j], j)^(j<n_D)).
+14. Let instr_E* be $concat_(`instr, $runelem(elem*[i], i)^(i<n_E)).
+15. Let moduleinst_init be { TYPES: functype*; FUNCS: $funcs(externaddr*) :: (|s.FUNCS| + i_F)^(i_F<n_F); GLOBALS: $globals(externaddr*) }.
+16. Let f_init be { MODULE: moduleinst_init }.
+17. Let z be (s, f_init).
+18. Push the frame (FRAME_ 0 { $frame(z) }) to the stack.
+19. Let val* be [].
+20. For each expr_G in expr_G*, do:
   a. Let [val] be $Eval_expr(z, expr_G).
   b. Append val to the val*.
-19. Let ref** be [].
-20. For each expr_E* in expr_E**, do:
+21. Let ref** be [].
+22. For each expr_E* in expr_E**, do:
   a. Let ref* be [].
   b. For each expr_E in expr_E*, do:
     1) Let [ref] be $Eval_expr(z, expr_E).
     2) Append ref to the ref*.
   c. Append ref* to the ref**.
-21. Pop the frame (FRAME_ 0 { $frame(z) }) from the stack.
-22. Let moduleinst be $allocmodule(s, module, externaddr*, val*, ref**).
-23. Let f be { MODULE: moduleinst }.
-24. Push the frame (FRAME_ 0 { f }) to the stack.
-25. Execute the sequence instr_E*.
-26. Execute the sequence instr_D*.
-27. If start? is defined, then:
+23. Pop the frame (FRAME_ 0 { $frame(z) }) from the stack.
+24. Let moduleinst be $allocmodule(s, module, externaddr*, val*, ref**).
+25. Let f be { MODULE: moduleinst }.
+26. Push the frame (FRAME_ 0 { f }) to the stack.
+27. Execute the sequence instr_E*.
+28. Execute the sequence instr_D*.
+29. If start? is defined, then:
   a. Let ?((START x)) be start?.
   b. Let instr_0 be (CALL x).
   c. Execute the instruction instr_0.
-28. Pop the frame (FRAME_ 0 { f }) from the stack.
-29. Return f.MODULE.
+30. Pop the frame (FRAME_ 0 { f }) from the stack.
+31. Return f.MODULE.
 
 invoke s fa val^n
 1. Let f be { MODULE: {} }.
@@ -19557,7 +19851,10 @@ The value :math:`\epsilon` is :ref:`valid <valid-val>` with the local type :math
 
 
 
-The data instance :math:`\{ \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the data type :math:`\mathsf{ok}`.
+The data instance :math:`\{ \mathsf{bytes}~{b^\ast} \}` is :ref:`valid <valid-val>` with the data type :math:`\mathsf{ok}` if:
+
+
+   * The length of :math:`{b^\ast}` is less than :math:`{2^{32}}`.
 
 
 
@@ -19570,6 +19867,8 @@ The element instance :math:`\{ \mathsf{type}~{\mathit{rt}},\;\allowbreak \mathsf
    * For all :math:`{\mathit{ref}}` in :math:`{{\mathit{ref}}^\ast}`:
 
       * The reference value :math:`{\mathit{ref}}` is :ref:`valid <valid-val>` with the reference type :math:`{\mathit{rt}}`.
+
+   * The length of :math:`{{\mathit{ref}}^\ast}` is less than :math:`{2^{32}}`.
 
 
 
@@ -19721,8 +20020,6 @@ The frame :math:`\{ \mathsf{locals}~{({{\mathit{val}}^?})^\ast},\;\allowbreak \m
 
       * The frame :math:`f` is :ref:`valid <valid-val>` with the context :math:`{C'}`.
 
-      * The result type :math:`{C'}{.}\mathsf{return}` is of the form :math:`{{\mathit{valtype}'}^{n}}`.
-
       * :math:`{{\mathit{instr}''}^\ast}` is valid with :math:`{{\mathit{valtype}'}^{n}}`.
 
       * Under the context :math:`\{ \mathsf{return}~\epsilon \}`, the result type :math:`{{\mathit{valtype}'}^{n}}` is :ref:`valid <valid-val>`.
@@ -19807,8 +20104,6 @@ The frame :math:`\{ \mathsf{locals}~{({{\mathit{val}}^?})^\ast},\;\allowbreak \m
 
    * The frame :math:`f` is :ref:`valid <valid-val>` with the context :math:`{C'}`.
 
-   * The result type :math:`{C'}{.}\mathsf{return}` is of the form :math:`{t^{n}}`.
-
    * :math:`{{\mathit{instr}}^\ast}` is valid with :math:`{t^{n}}`.
 
    * Under the context :math:`\{ \mathsf{return}~\epsilon \}`, the result type :math:`{t^{n}}` is :ref:`valid <valid-val>`.
@@ -19847,11 +20142,18 @@ The frame :math:`\{ \mathsf{locals}~{({{\mathit{val}}^?})^\ast},\;\allowbreak \m
 
    * Or:
 
-      * The instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{\mathit{instr}}_1~{{\mathit{instr}}_2^\ast}`.
+      * The instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{\mathit{instr}'}`.
+
+      * The instruction type :math:`{\mathit{it}}` is of the form :math:`{t_1^\ast}~{\rightarrow}_{{x^\ast}}\,{t_2^\ast}`.
+
+      * :math:`{\mathit{instr}'}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x^\ast}}\,{t_2^\ast}`.
+   * Or:
+
+      * The instruction sequence :math:`{{\mathit{instr}}^\ast}` is of the form :math:`{{\mathit{instr}}_1^\ast}~{{\mathit{instr}}_2^\ast}`.
 
       * The instruction type :math:`{\mathit{it}}` is of the form :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}~{x_2^\ast}}\,{t_3^\ast}`.
 
-      * :math:`{\mathit{instr}}_1` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}}\,{t_2^\ast}`.
+      * :math:`{{\mathit{instr}}_1^\ast}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}}\,{t_2^\ast}`.
 
       * For all :math:`x_1` in :math:`{x_1^\ast}`:
 
@@ -19883,10 +20185,18 @@ The frame :math:`\{ \mathsf{locals}~{({{\mathit{val}}^?})^\ast},\;\allowbreak \m
 
 
 
-:math:`{\mathit{instr}}_1~{{\mathit{instr}}_2^\ast}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}~{x_2^\ast}}\,{t_3^\ast}` if:
+:math:`{\mathit{instr}}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x^\ast}}\,{t_2^\ast}` if:
 
 
-   * :math:`{\mathit{instr}}_1` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}}\,{t_2^\ast}`.
+   * :math:`{\mathit{instr}}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x^\ast}}\,{t_2^\ast}`.
+
+
+
+
+:math:`{{\mathit{instr}}_1^\ast}~{{\mathit{instr}}_2^\ast}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}~{x_2^\ast}}\,{t_3^\ast}` if:
+
+
+   * :math:`{{\mathit{instr}}_1^\ast}` is valid with :math:`{t_1^\ast}~{\rightarrow}_{{x_1^\ast}}\,{t_2^\ast}`.
 
    * For all :math:`x_1` in :math:`{x_1^\ast}`:
 
@@ -20185,7 +20495,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Let :math:`L` be the topmost :math:`\mathsf{label}`.
 
-#. Let :math:`n` be the arity of :math:`L`
+#. Let :math:`n` be the arity of :math:`L`.
 
 #. If :math:`l = 0`, then:
 
@@ -20284,9 +20594,9 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Let :math:`H` be the topmost :math:`\mathsf{handler}`.
 
-#. Let :math:`n` be the arity of :math:`H`
+#. Let :math:`n` be the arity of :math:`H`.
 
-#. Let :math:`{{\mathit{catch}''}^\ast}` be the catch handler of :math:`H`
+#. Let :math:`{{\mathit{catch}''}^\ast}` be the catch handler of :math:`H`.
 
 #. If :math:`{{\mathit{catch}''}^\ast} = \epsilon`, then:
 
@@ -20665,15 +20975,13 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 ............................
 
 
-1. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
-
-#. Assert: Due to validation, a value is on the top of the stack.
+1. Assert: Due to validation, a value is on the top of the stack.
 
 #. Pop the value :math:`(\mathsf{ref{.}func}~a)` from the stack.
 
-#. Assert: Due to validation, :math:`a < {|(s, f){.}\mathsf{funcs}|}`.
+#. Assert: Due to validation, :math:`a < {|s{.}\mathsf{funcs}|}`.
 
-#. Let :math:`{\mathit{fi}}` be the function instance :math:`(s, f){.}\mathsf{funcs}{}[a]`.
+#. Let :math:`{\mathit{fi}}` be the function instance :math:`s{.}\mathsf{funcs}{}[a]`.
 
 #. Assert: Due to validation, :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathbb{T}`.
 
@@ -20836,7 +21144,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    a. Let :math:`L` be the topmost :math:`\mathsf{label}`.
 
-   #. Let :math:`n` be the arity of :math:`L`
+   #. Let :math:`n` be the arity of :math:`L`.
 
    #. If :math:`l = 0`, then:
 
@@ -20973,7 +21281,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 1. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
 
-#. Let :math:`n` be the arity of :math:`f`
+#. Let :math:`n` be the arity of :math:`f`.
 
 #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
@@ -20996,7 +21304,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    a. Let :math:`f` be the topmost :math:`\mathsf{frame}`.
 
-   #. Let :math:`n` be the arity of :math:`f`
+   #. Let :math:`n` be the arity of :math:`f`.
 
    #. Assert: Due to validation, there are at least :math:`n` values on the top of the stack.
 
@@ -21114,11 +21422,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Pop the value :math:`{\mathit{ref}}_1` from the stack.
 
-#. If :math:`{\mathit{ref}}_1 = \mathsf{ref{.}null}` and :math:`{\mathit{ref}}_2 = \mathsf{ref{.}null}`, then:
-
-   a. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~1)` to the stack.
-
-#. Else if :math:`{\mathit{ref}}_1 = {\mathit{ref}}_2`, then:
+#. If :math:`{\mathit{ref}}_1 = {\mathit{ref}}_2`, then:
 
    a. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~1)` to the stack.
 
@@ -21542,7 +21846,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    #. Assert: Due to validation, :math:`i < {|{{\mathrm{lanes}}}_{{{\mathit{lanetype}}}{\mathsf{x}}{M}}(c_1)|}`.
 
-   #. Let :math:`c_2` be :math:`{{\mathrm{lanes}}}_{{{\mathit{lanetype}}}{\mathsf{x}}{M}}(c_1){}[i]`.
+   #. Let :math:`c_2` be :math:`{{\mathrm{unpack}}}_{{\mathit{lanetype}}}({{\mathrm{lanes}}}_{{{\mathit{lanetype}}}{\mathsf{x}}{M}}(c_1){}[i])`.
 
    #. Push the value :math:`({\mathit{lanetype}}{.}\mathsf{const}~c_2)` to the stack.
 
@@ -21888,9 +22192,9 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
          a) Let :math:`H` be the topmost :math:`\mathsf{handler}`.
 
-         #) Let :math:`n` be the arity of :math:`H`
+         #) Let :math:`n` be the arity of :math:`H`.
 
-         #) Let :math:`{{\mathit{catch}''}^\ast}` be the catch handler of :math:`H`
+         #) Let :math:`{{\mathit{catch}''}^\ast}` be the catch handler of :math:`H`.
 
          #) If :math:`{{\mathit{catch}''}^\ast} = \epsilon`, then:
 
@@ -22461,7 +22765,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    #. Execute the instruction :math:`({\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8}~x)`.
 
-   #. Push the value :math:`({\mathit{at}}{.}\mathsf{const}~i + 1)` to the stack.
+   #. Push the value :math:`({\mathit{at}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{{|{\mathit{at}}|}}(i, 1))` to the stack.
 
    #. Push the value :math:`{\mathit{val}}` to the stack.
 
@@ -22512,9 +22816,9 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
       #) Execute the instruction :math:`({\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8}~x_1)`.
 
-      #) Push the value :math:`({\mathit{at}}_1{.}\mathsf{const}~i_1 + 1)` to the stack.
+      #) Push the value :math:`({\mathit{at}}_1{.}\mathsf{const}~{{\mathrm{iadd}}}_{{|{\mathit{at}}_1|}}(i_1, 1))` to the stack.
 
-      #) Push the value :math:`({\mathit{at}}_2{.}\mathsf{const}~i_2 + 1)` to the stack.
+      #) Push the value :math:`({\mathit{at}}_2{.}\mathsf{const}~{{\mathrm{iadd}}}_{{|{\mathit{at}}_2|}}(i_2, 1))` to the stack.
 
    #. Else:
 
@@ -22575,9 +22879,9 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    #. Execute the instruction :math:`({\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8}~x)`.
 
-   #. Push the value :math:`({\mathit{at}}{.}\mathsf{const}~i + 1)` to the stack.
+   #. Push the value :math:`({\mathit{at}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{{|{\mathit{at}}|}}(i, 1))` to the stack.
 
-   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~j + 1)` to the stack.
+   #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{\mathrm{iadd}}}_{32}(j, 1))` to the stack.
 
    #. Push the value :math:`(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n - 1)` to the stack.
 
@@ -23213,9 +23517,9 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
       #) Enter the block :math:`{{\mathit{instr}}^\ast}` with the :math:`\mathsf{label}` :math:`L`.
 
-#. If :math:`a < {|(s, f){.}\mathsf{funcs}|}`, then:
+#. If :math:`a < {|s{.}\mathsf{funcs}|}`, then:
 
-   a. Let :math:`{\mathit{fi}}` be the function instance :math:`(s, f){.}\mathsf{funcs}{}[a]`.
+   a. Let :math:`{\mathit{fi}}` be the function instance :math:`s{.}\mathsf{funcs}{}[a]`.
 
    #. If :math:`{\mathit{fi}}{.}\mathsf{code}` is some :math:`\mathbb{T}`, then:
 
@@ -23268,7 +23572,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Let :math:`{\mathit{exn}}` be the exception instance :math:`\{ \mathsf{tag}~z{.}\mathsf{module}{.}\mathsf{tags}{}[x],\;\allowbreak \mathsf{fields}~{{\mathit{val}}^{n}} \}`.
 
-#. Append :math:`{\mathit{exn}}` to :math:`z{.}\mathsf{exns}`.
+#. Append :math:`{\mathit{exn}}` to :math:`s{.}\mathsf{exns}`.
 
 #. Push the value :math:`(\mathsf{ref{.}exn}~a)` to the stack.
 
@@ -23467,7 +23771,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    #. Push the value :math:`({\mathit{at}}{.}\mathsf{const}~{|z{.}\mathsf{mems}{}[x]{.}\mathsf{bytes}|} / (64 \, {\mathrm{Ki}}))` to the stack.
 
-   #. Replace :math:`z{.}\mathsf{mems}{}[x]` with :math:`{\mathit{mi}}`.
+   #. Replace :math:`s{.}\mathsf{mems}{}[x]` with :math:`{\mathit{mi}}`.
 
 #. Or:
 
@@ -23505,7 +23809,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Push the value :math:`(\mathsf{ref{.}struct}~a)` to the stack.
 
-#. Append :math:`{\mathit{si}}` to :math:`z{.}\mathsf{structs}`.
+#. Append :math:`{\mathit{si}}` to :math:`s{.}\mathsf{structs}`.
 
 
 :math:`\mathsf{struct{.}set}~x~i`
@@ -23538,7 +23842,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Assert: Due to validation, :math:`i < {|{{\mathit{zt}}^\ast}|}`.
 
-#. Replace :math:`z{.}\mathsf{structs}{}[a]{.}\mathsf{fields}{}[i]` with :math:`{{\mathrm{pack}}}_{{{\mathit{zt}}^\ast}{}[i]}({\mathit{val}})`.
+#. Replace :math:`s{.}\mathsf{structs}{}[a]{.}\mathsf{fields}{}[i]` with :math:`{{\mathrm{pack}}}_{{{\mathit{zt}}^\ast}{}[i]}({\mathit{val}})`.
 
 
 :math:`\mathsf{array{.}new\_fixed}~x~n`
@@ -23563,7 +23867,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Push the value :math:`(\mathsf{ref{.}array}~a)` to the stack.
 
-#. Append :math:`{\mathit{ai}}` to :math:`z{.}\mathsf{arrays}`.
+#. Append :math:`{\mathit{ai}}` to :math:`s{.}\mathsf{arrays}`.
 
 
 :math:`\mathsf{array{.}set}~x`
@@ -23602,7 +23906,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Let :math:`({\mathsf{mut}^?}~{\mathit{zt}})` be the destructuring of :math:`{\mathit{fieldtype}}_0`.
 
-#. Replace :math:`z{.}\mathsf{arrays}{}[a]{.}\mathsf{fields}{}[i]` with :math:`{{\mathrm{pack}}}_{{\mathit{zt}}}({\mathit{val}})`.
+#. Replace :math:`s{.}\mathsf{arrays}{}[a]{.}\mathsf{fields}{}[i]` with :math:`{{\mathrm{pack}}}_{{\mathit{zt}}}({\mathit{val}})`.
 
 
 :math:`{\mathrm{min}}(i, j)`
@@ -23856,11 +24160,48 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 ..........................
 
 
-1. Assert: Due to validation, :math:`128 < b`.
+1. Assert: Due to validation, :math:`128 \leq b`.
 
 #. Assert: Due to validation, :math:`b < 192`.
 
 #. Return :math:`b - 128`.
+
+
+:math:`{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{ch}})`
+................................................................
+
+
+1. If :math:`{\mathit{ch}} < 128`, then:
+
+   a. Return :math:`{\mathit{ch}}`.
+
+#. If :math:`128 \leq {\mathit{ch}}` and :math:`{\mathit{ch}} < 2048` and :math:`{\mathit{ch}} \geq {\mathrm{cont}}(b_2)`, then:
+
+   a. Let :math:`{2^{6}} \cdot (b_1 - 192)` be :math:`{\mathit{ch}} - {\mathrm{cont}}(b_2)`.
+
+   #. Return :math:`b_1~b_2`.
+
+#. If :math:`2048 \leq {\mathit{ch}}` and :math:`{\mathit{ch}} < 55296` and :math:`{\mathit{ch}} \geq {\mathrm{cont}}(b_3)`, then:
+
+   a. Let :math:`{2^{12}} \cdot (b_1 - 224) + {2^{6}} \cdot {\mathrm{cont}}(b_2)` be :math:`{\mathit{ch}} - {\mathrm{cont}}(b_3)`.
+
+   #. Return :math:`b_1~b_2~b_3`.
+
+#. If :math:`57344 \leq {\mathit{ch}}` and :math:`{\mathit{ch}} < 65536` and :math:`{\mathit{ch}} \geq {\mathrm{cont}}(b_3)`, then:
+
+   a. Let :math:`{2^{12}} \cdot (b_1 - 224) + {2^{6}} \cdot {\mathrm{cont}}(b_2)` be :math:`{\mathit{ch}} - {\mathrm{cont}}(b_3)`.
+
+   #. Return :math:`b_1~b_2~b_3`.
+
+#. Assert: Due to validation, :math:`65536 \leq {\mathit{ch}}`.
+
+#. Assert: Due to validation, :math:`{\mathit{ch}} < 1114112`.
+
+#. Assert: Due to validation, :math:`{\mathit{ch}} \geq {\mathrm{cont}}(b_4)`.
+
+#. Let :math:`{2^{18}} \cdot (b_1 - 240) + {2^{12}} \cdot {\mathrm{cont}}(b_2) + {2^{6}} \cdot {\mathrm{cont}}(b_3)` be :math:`{\mathit{ch}} - {\mathrm{cont}}(b_4)`.
+
+#. Return :math:`b_1~b_2~b_3~b_4`.
 
 
 :math:`{\mathrm{funcs}}({{\mathit{externidx}'}^\ast})`
@@ -25255,11 +25596,11 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 1. Return :math:`{\mathrm{free}}_{\mathit{rectype}}({\mathit{rectype}})`.
 
 
-:math:`{\mathrm{free}}_{\mathit{tagtype}}({\mathit{deftype}})`
+:math:`{\mathrm{free}}_{\mathit{tagtype}}({\mathit{typeuse}})`
 ..............................................................
 
 
-1. Return :math:`{\mathrm{free}}_{\mathit{deftype}}({\mathit{deftype}})`.
+1. Return :math:`{\mathrm{free}}_{\mathit{typeuse}}({\mathit{typeuse}})`.
 
 
 :math:`{\mathrm{free}}_{\mathit{globaltype}}({\mathsf{mut}^?}~{\mathit{valtype}})`
@@ -25588,7 +25929,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
    a. Let :math:`(\mathsf{try\_table}~{\mathit{blocktype}}~{{\mathit{catch}}^\ast}~{{\mathit{instr}}^\ast})` be the destructuring of :math:`{\mathit{instr}'}`.
 
-   #. Return `$free_blocktype(blocktype) ++ $free_list($free_catch(catch)*{catch <- catch*}) ++ $free_list($free_instr(instr)*{instr <- instr*})`.
+   #. Return `$free_blocktype(blocktype) ++ $free_list($free_catch(catch)*{catch <- catch*}) ++ $free_block(instr*{instr <- instr*})`.
 
 #. If :math:`{\mathit{instr}'}` is some :math:`{\mathit{numtype}}{.}\mathsf{const}~{{\mathit{num}}}_{{\mathit{numtype}}}`, then:
 
@@ -26430,15 +26771,13 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 .............................................
 
 
-1. If :math:`{\mathit{storagetype}}` is constant type, then:
+1. If :math:`{\mathit{storagetype}}` is value type, then:
 
    a. Return :math:`\epsilon`.
 
-#. If :math:`{\mathit{storagetype}}` is packed type, then:
+#. Assert: Due to validation, :math:`{\mathit{storagetype}}` is packed type.
 
-   a. Return :math:`\mathsf{s}`.
-
-#. Fail.
+#. Return :math:`\mathsf{s}`.
 
 
 :math:`0`
@@ -26751,7 +27090,11 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 ..................................................
 
 
-1. If :math:`{\mathit{lanetype}}` is number type, then:
+1. If :math:`{\mathit{lanetype}}` is address type, then:
+
+   a. Return :math:`c`.
+
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{N}`, then:
 
    a. Return :math:`c`.
 
@@ -26777,7 +27120,11 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 ....................................................
 
 
-1. If :math:`{\mathit{lanetype}}` is number type, then:
+1. If :math:`{\mathit{lanetype}}` is address type, then:
+
+   a. Return :math:`c`.
+
+#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{f}}{N}`, then:
 
    a. Return :math:`c`.
 
@@ -27094,7 +27441,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Assert: Due to validation, :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{f}}{N}`.
 
-#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{N}`, then:
+#. If :math:`{\mathit{lanetype}}` is address type, then:
 
    a. If :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}}`, then:
 
@@ -27141,7 +27488,7 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 #. Assert: Due to validation, :math:`{\mathit{lanetype}'}` is :math:`{\mathsf{f}}{N}`.
 
-#. If :math:`{\mathit{lanetype}}` is :math:`{\mathsf{i}}{N}`, then:
+#. If :math:`{\mathit{lanetype}}` is address type, then:
 
    a. If :math:`{\mathit{vcvtop}}` is some :math:`{\mathsf{trunc\_sat}}{\mathsf{\_}}{{\mathit{sx}}}{\mathsf{\_}}{{{\mathit{zero}}^?}}`, then:
 
@@ -27830,13 +28177,13 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 
 1. If :math:`{\mathit{vshiftop}} = \mathsf{shl}`, then:
 
-   a. Return :math:`{{\mathrm{ivshiftop}}}_{{{\mathsf{i}}{N}}{\mathsf{x}}{M}}({\mathrm{ishl}}, v, i)`.
+   a. Return :math:`{{\mathrm{ivshiftop}}}_{{{\mathsf{i}}{N}}{\mathsf{x}}{M}}({\mathrm{ishl}}, v, i \mathbin{\mathrm{mod}} N)`.
 
 #. Assert: Due to validation, :math:`{\mathit{vshiftop}}` is some :math:`{\mathsf{shr}}{\mathsf{\_}}{{\mathit{sx}}}`.
 
 #. Let :math:`({\mathsf{shr}}{\mathsf{\_}}{{\mathit{sx}}})` be the destructuring of :math:`{\mathit{vshiftop}}`.
 
-#. Return :math:`{{\mathrm{ivshiftopsx}}}_{{{\mathsf{i}}{N}}{\mathsf{x}}{M}}({\mathrm{ishr}}, {\mathit{sx}}, v, i)`.
+#. Return :math:`{{\mathrm{ivshiftopsx}}}_{{{\mathsf{i}}{N}}{\mathsf{x}}{M}}({\mathrm{ishr}}, {\mathit{sx}}, v, i \mathbin{\mathrm{mod}} N)`.
 
 
 :math:`{\mathsf{vbitmask}}{{}_{{{\mathsf{i}}{N}}{\mathsf{x}}{M}}(v)}`
@@ -28014,15 +28361,41 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 ..............................................................................................................
 
 
-1. Let :math:`M` be :math:`2 \, M_2`.
+1. Let :math:`N` be :math:`{{\mathrm{relaxed}}({{\mathrm{R}}}_{{\mathit{idot\_add}}})}{{}[ 2 \cdot N_1, N_2 ]}`.
 
-#. Let :math:`{\mathsf{i}}{N}` be the result for which :math:`N` :math:`=` :math:`2 \cdot N_1`.
+#. Let :math:`{{\mathit{ci}}_1^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{N}}_1}{\mathsf{x}}{M_1}}(c_1)`.
 
-#. Let :math:`{c'}` be :math:`{}{{}_{{{{\mathsf{i}}{N}}_1}{\mathsf{x}}{M_1}, {{\mathsf{i}}{N}}{\mathsf{x}}{M}}(c_1, c_2)}`.
+#. Let :math:`{{\mathit{ci}}_2^\ast}` be :math:`{{\mathrm{lanes}}}_{{{{\mathsf{i}}{N}}_1}{\mathsf{x}}{M_1}}(c_2)`.
 
-#. Let :math:`{c''}` be :math:`{{\mathsf{extadd\_pairwise}}{\mathsf{\_}}{\mathsf{s}}}{{}_{{{\mathsf{i}}{N}}{\mathsf{x}}{M}, {{{\mathsf{i}}{N}}_2}{\mathsf{x}}{M_2}}({c'})}`.
+#. Let :math:`{{\mathit{ci}'}_1^\ast}` be :math:`\epsilon`.
 
-#. Let :math:`c` be an element of :math:`{\mathsf{add}}{{}_{{{{\mathsf{i}}{N}}_2}{\mathsf{x}}{M_2}}({c''}, c_3)}`.
+#. For each :math:`{\mathit{ci}}_1` in :math:`{{\mathit{ci}}_1^\ast}`, do:
+
+   a. Let :math:`{\mathit{ci}'}_1` be :math:`{{{{\mathrm{extend}}}_{N_1, N}^{\mathsf{s}}}}{({\mathit{ci}}_1)}`.
+
+   #. Append :math:`{\mathit{ci}'}_1` to :math:`{{\mathit{ci}'}_1^\ast}`.
+
+#. Let :math:`{{\mathit{ci}'}_2^\ast}` be :math:`\epsilon`.
+
+#. For each :math:`{\mathit{ci}}_2` in :math:`{{\mathit{ci}}_2^\ast}`, do:
+
+   a. Let :math:`{\mathit{ci}'}_2` be :math:`{{{{\mathrm{extend}}}_{N_1, N}^{{{\mathrm{relaxed}}({\mathrm{R}}_{\mathit{idot}})}{{}[ \mathsf{s}, \mathsf{u} ]}}}}{({\mathit{ci}}_2)}`.
+
+   #. Append :math:`{\mathit{ci}'}_2` to :math:`{{\mathit{ci}'}_2^\ast}`.
+
+#. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{ivrelaxed\_dot}}}_{N}({{\mathit{ci}'}_1^\ast}, {{\mathit{ci}'}_2^\ast})`.
+
+#. Let :math:`{{\mathit{ci}'}^\ast}` be :math:`\epsilon`.
+
+#. For each :math:`{\mathit{ci}}` in :math:`{{\mathit{ci}}^\ast}`, do:
+
+   a. Let :math:`{\mathit{ci}'}` be :math:`{{{{\mathrm{extend}}}_{N, N_2}^{\mathsf{s}}}}{({\mathit{ci}})}`.
+
+   #. Append :math:`{\mathit{ci}'}` to :math:`{{\mathit{ci}'}^\ast}`.
+
+#. Let :math:`{c'}` be :math:`{{{{\mathrm{lanes}}}_{{{{\mathsf{i}}{N}}_2}{\mathsf{x}}{M_2}}^{{-1}}}}{({{\mathrm{ivadd\_pairwise}}}_{N_2}({{\mathit{ci}'}^\ast}))}`.
+
+#. Let :math:`c` be an element of :math:`{\mathsf{add}}{{}_{{{{\mathsf{i}}{N}}_2}{\mathsf{x}}{M_2}}({c'}, c_3)}`.
 
 #. Return :math:`c`.
 
@@ -28205,88 +28578,25 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 1. Return :math:`f`.
 
 
-:math:`(s, f){.}\mathsf{module}{.}\mathsf{tags}`
-................................................
+:math:`z`
+.........
 
 
-1. Return :math:`f{.}\mathsf{module}{.}\mathsf{tags}`.
+1. Return :math:`z{.}\mathsf{store}`.
 
 
-:math:`(s, f){.}\mathsf{module}`
-................................
+:math:`z`
+.........
 
 
-1. Return :math:`f{.}\mathsf{module}`.
+1. Return :math:`z{.}\mathsf{frame}`.
 
 
-:math:`(s, f){.}\mathsf{tags}`
-..............................
+:math:`s`
+.........
 
 
-1. Return :math:`s{.}\mathsf{tags}`.
-
-
-:math:`(s, f){.}\mathsf{globals}`
-.................................
-
-
-1. Return :math:`s{.}\mathsf{globals}`.
-
-
-:math:`(s, f){.}\mathsf{mems}`
-..............................
-
-
-1. Return :math:`s{.}\mathsf{mems}`.
-
-
-:math:`(s, f){.}\mathsf{tables}`
-................................
-
-
-1. Return :math:`s{.}\mathsf{tables}`.
-
-
-:math:`(s, f){.}\mathsf{funcs}`
-...............................
-
-
-1. Return :math:`s{.}\mathsf{funcs}`.
-
-
-:math:`(s, f){.}\mathsf{datas}`
-...............................
-
-
-1. Return :math:`s{.}\mathsf{datas}`.
-
-
-:math:`(s, f){.}\mathsf{elems}`
-...............................
-
-
-1. Return :math:`s{.}\mathsf{elems}`.
-
-
-:math:`(s, f){.}\mathsf{structs}`
-.................................
-
-
-1. Return :math:`s{.}\mathsf{structs}`.
-
-
-:math:`(s, f){.}\mathsf{arrays}`
-................................
-
-
-1. Return :math:`s{.}\mathsf{arrays}`.
-
-
-:math:`(s, f){.}\mathsf{exns}`
-..............................
-
-
-1. Return :math:`s{.}\mathsf{exns}`.
+1. Return :math:`z{.}\mathsf{store}`.
 
 
 :math:`f`
@@ -28296,18 +28606,46 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 1. Return :math:`z{.}\mathsf{frame}`.
 
 
+:math:`z{.}\mathsf{module}`
+...........................
+
+
+1. Return :math:`f{.}\mathsf{module}`.
+
+
+:math:`z{.}\mathsf{funcs}{}[a]`
+...............................
+
+
+1. Return :math:`s{.}\mathsf{funcs}{}[a]`.
+
+
+:math:`z{.}\mathsf{structs}{}[a]`
+.................................
+
+
+1. Return :math:`s{.}\mathsf{structs}{}[a]`.
+
+
+:math:`z{.}\mathsf{arrays}{}[a]`
+................................
+
+
+1. Return :math:`s{.}\mathsf{arrays}{}[a]`.
+
+
+:math:`z{.}\mathsf{exns}{}[a]`
+..............................
+
+
+1. Return :math:`s{.}\mathsf{exns}{}[a]`.
+
+
 :math:`z{.}\mathsf{types}{}[x]`
 ...............................
 
 
 1. Return :math:`f{.}\mathsf{module}{.}\mathsf{types}{}[x]`.
-
-
-:math:`s`
-.........
-
-
-1. Return :math:`z{.}\mathsf{store}`.
 
 
 :math:`z{.}\mathsf{tags}{}[x]`
@@ -28436,25 +28774,37 @@ The instruction sequence :math:`(\mathsf{block}~{\mathit{blocktype}}~{{\mathit{i
 1. Replace :math:`s{.}\mathsf{arrays}{}[a]{.}\mathsf{fields}{}[i]` with :math:`{\mathit{fv}}`.
 
 
-:math:`z{}[{.}\mathsf{structs} \mathrel{{=}{\oplus}} {{\mathit{si}}^\ast}]`
-...........................................................................
+:math:`z{}[{.}\mathsf{structs} \mathrel{{=}{\oplus}} {\mathit{si}}]`
+....................................................................
 
 
-1. Append :math:`{{\mathit{si}}^\ast}` to :math:`s{.}\mathsf{structs}`.
+1. Let :math:`a` be the frame :math:`f`.
+
+#. Append :math:`{\mathit{si}}` to :math:`s{.}\mathsf{structs}`.
+
+#. Return :math:`a`.
 
 
-:math:`z{}[{.}\mathsf{arrays} \mathrel{{=}{\oplus}} {{\mathit{ai}}^\ast}]`
-..........................................................................
+:math:`z{}[{.}\mathsf{arrays} \mathrel{{=}{\oplus}} {\mathit{ai}}]`
+...................................................................
 
 
-1. Append :math:`{{\mathit{ai}}^\ast}` to :math:`s{.}\mathsf{arrays}`.
+1. Let :math:`a` be the frame :math:`f`.
+
+#. Append :math:`{\mathit{ai}}` to :math:`s{.}\mathsf{arrays}`.
+
+#. Return :math:`a`.
 
 
-:math:`z{}[{.}\mathsf{exns} \mathrel{{=}{\oplus}} {{\mathit{exn}}^\ast}]`
-.........................................................................
+:math:`z{}[{.}\mathsf{exns} \mathrel{{=}{\oplus}} {\mathit{exn}}]`
+..................................................................
 
 
-1. Append :math:`{{\mathit{exn}}^\ast}` to :math:`s{.}\mathsf{exns}`.
+1. Let :math:`a` be the frame :math:`f`.
+
+#. Append :math:`{\mathit{exn}}` to :math:`s{.}\mathsf{exns}`.
+
+#. Return :math:`a`.
 
 
 :math:`{\mathrm{growtable}}({\mathit{tableinst}}, n, r)`
@@ -31648,13 +31998,15 @@ Localval_ok/unset
   - Under the context { RETURN: ?() }, the value type t is valid.
 
 Datainst_ok
-- the data instance { BYTES: b* } is valid with the data type OK.
+- the data instance { BYTES: b* } is valid with the data type OK if:
+  - |b*| is less than (2 ^ 32).
 
 Eleminst_ok
 - the element instance { TYPE: rt; REFS: ref* } is valid with the element type rt if:
   - Under the context { RETURN: ?() }, rt is valid.
   - For all ref in ref*:
     - the reference value ref is valid with rt.
+  - |ref*| is less than (2 ^ 32).
 
 Exportinst_ok
 - the export instance { NAME: nm; ADDR: xa } is valid if:
@@ -31732,7 +32084,6 @@ Instr_ok2
     - valtype* is [].
     - localidx* is [].
     - the frame f is valid with the context C'.
-    - the result type C'.RETURN is ?(valtype'^n).
     - instr''* is valid with valtype'^n.
     - Under the context { RETURN: ?() }, the result type valtype'^n is valid.
   - Or:
@@ -31776,7 +32127,6 @@ Instr_ok2/label
 Instr_ok2/frame
 - (FRAME_ n { f } instr*) is valid with [] -> t^n if:
   - the frame f is valid with the context C'.
-  - the result type C'.RETURN is ?(t^n).
   - instr* is valid with t^n.
   - Under the context { RETURN: ?() }, the result type t^n is valid.
 
@@ -31796,9 +32146,13 @@ Instrs_ok2
     - the instruction sequence instr* is [].
     - the instruction type it is [] -> [].
   - Or:
-    - instr* is [instr_1] :: instr_2*.
+    - instr* is [instr'].
+    - it is t_1* ->_ x* t_2*.
+    - instr' is valid with t_1* ->_ x* t_2*.
+  - Or:
+    - instr* is instr_1* :: instr_2*.
     - it is t_1* ->_ x_1* :: x_2* t_3*.
-    - instr_1 is valid with t_1* ->_ x_1* t_2*.
+    - instr_1* is valid with t_1* ->_ x_1* t_2*.
     - For all x_1 in x_1*:
       - the local C.LOCALS[x_1] exists.
       - C.LOCALS[x_1] is (init t).
@@ -31815,9 +32169,13 @@ Instrs_ok2
 Instrs_ok2/empty
 - [] is valid with [] -> [].
 
+Instrs_ok2/instr
+- [instr] is valid with t_1* ->_ x* t_2* if:
+  - instr is valid with t_1* ->_ x* t_2*.
+
 Instrs_ok2/seq
-- [instr_1] :: instr_2* is valid with t_1* ->_ x_1* :: x_2* t_3* if:
-  - instr_1 is valid with t_1* ->_ x_1* t_2*.
+- instr_1* :: instr_2* is valid with t_1* ->_ x_1* :: x_2* t_3* if:
+  - instr_1* is valid with t_1* ->_ x_1* t_2*.
   - For all x_1 in x_1*:
     - the local C.LOCALS[x_1] exists.
     - C.LOCALS[x_1] is (init t).
@@ -31989,9 +32347,9 @@ Step_read/return_call_ref-frame-* yy
   a. Trap.
 6. Assert: Due to validation, val'' is some REF.FUNC_ADDR.
 7. Let (REF.FUNC_ADDR a) be val''.
-8. Assert: Due to validation, (a < |$funcinst(z)|).
-9. Assert: Due to validation, $Expand($funcinst(z)[a].TYPE) is some ->.
-10. Let (FUNC t_1^n -> t_2^m) be $Expand($funcinst(z)[a].TYPE).
+8. Assert: Due to validation, (a < |$s(z).FUNCS|).
+9. Assert: Due to validation, $Expand($s(z).FUNCS[a].TYPE) is some ->.
+10. Let (FUNC t_1^n -> t_2^m) be $Expand($s(z).FUNCS[a].TYPE).
 11. Assert: Due to validation, there are at least n values on the top of the stack.
 12. Pop the values val^n from the stack.
 13. Pop all values val'* from the top of the stack.
@@ -32018,7 +32376,7 @@ Step_read/throw_ref-handler-*
   a. Pop the handler (HANDLER_ _ { _ }) from the stack.
   b. Push the value (REF.EXN_ADDR a) to the stack.
   c. Execute the instruction THROW_REF.
-7. Else if (a >= |$exninst(z)|), then:
+7. Else if (a >= |$s(z).EXNS|), then:
   a. Let [catch_0] :: catch'* be catch''*.
   b. If catch_0 is some CATCH_ALL, then:
     1) Let (CATCH_ALL l) be catch_0.
@@ -32036,11 +32394,11 @@ Step_read/throw_ref-handler-*
     3) Push the value (REF.EXN_ADDR a) to the stack.
     4) Execute the instruction (BR l).
 8. Else:
-  a. Let val* be $exninst(z)[a].FIELDS.
+  a. Let val* be $s(z).EXNS[a].FIELDS.
   b. Let [catch_0] :: catch'* be catch''*.
   c. If catch_0 is some CATCH, then:
     1) Let (CATCH x l) be catch_0.
-    2) If ((x < |$tagaddr(z)|) /\ ($exninst(z)[a].TAG = $tagaddr(z)[x])), then:
+    2) If ((x < |$f(z).MODULE.TAGS|) /\ ($s(z).EXNS[a].TAG = $f(z).MODULE.TAGS[x])), then:
       a) Pop the handler (HANDLER_ _ { _ }) from the stack.
       b) Push the values val* to the stack.
       c) Execute the instruction (BR l).
@@ -32052,7 +32410,7 @@ Step_read/throw_ref-handler-*
       e) Execute the instruction THROW_REF.
   d. Else if catch_0 is some CATCH_REF, then:
     1) Let (CATCH_REF x l) be catch_0.
-    2) If ((x >= |$tagaddr(z)|) \/ ($exninst(z)[a].TAG =/= $tagaddr(z)[x])), then:
+    2) If ((x >= |$f(z).MODULE.TAGS|) \/ ($s(z).EXNS[a].TAG =/= $f(z).MODULE.TAGS[x])), then:
       a) Let [catch] :: catch'* be catch''*.
       b) Pop the handler (HANDLER_ _ { _ }) from the stack.
       c) Push the handler (HANDLER_ n { catch'* }) to the stack.
@@ -32192,22 +32550,21 @@ Step_read/memory.init-oob-* x y
   a. Trap.
 
 Step/call_ref-hostfunc-* yy
-1. Let (FRAME_ _ { f }) be the topmost FRAME_.
-2. Assert: Due to validation, a value is on the top of the stack.
-3. Pop the value (REF.FUNC_ADDR a) from the stack.
-4. Assert: Due to validation, (a < |$funcinst((s, f))|).
-5. Let fi be $funcinst((s, f))[a].
-6. Assert: Due to validation, fi.CODE is some _HOSTFUNC.
-7. Let (_HOSTFUNC hf) be fi.CODE.
-8. Assert: Due to validation, $Expand(fi.TYPE) is some ->.
-9. Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
-10. Assert: Due to validation, there are at least n values on the top of the stack.
-11. Pop the values val^n from the stack.
-12. Assert: Due to validation, (|$hostcall((_HOSTFUNC hf), s, val^n)| > 0).
-13. If an element of $hostcall((_HOSTFUNC hf), s, val^n) is some RES, then:
+1. Assert: Due to validation, a value is on the top of the stack.
+2. Pop the value (REF.FUNC_ADDR a) from the stack.
+3. Assert: Due to validation, (a < |s.FUNCS|).
+4. Let fi be s.FUNCS[a].
+5. Assert: Due to validation, fi.CODE is some _HOSTFUNC.
+6. Let (_HOSTFUNC hf) be fi.CODE.
+7. Assert: Due to validation, $Expand(fi.TYPE) is some ->.
+8. Let (FUNC t_1^n -> t_2^m) be $Expand(fi.TYPE).
+9. Assert: Due to validation, there are at least n values on the top of the stack.
+10. Pop the values val^n from the stack.
+11. Assert: Due to validation, (|$hostcall((_HOSTFUNC hf), s, val^n)| > 0).
+12. If an element of $hostcall((_HOSTFUNC hf), s, val^n) is some RES, then:
   a. Let (RES s' result) be an element of $hostcall((_HOSTFUNC hf), s, val^n).
   b. Execute the sequence $lift_result(result).
-14. If BOT is contained in $hostcall((_HOSTFUNC hf), s, val^n), then:
+13. If BOT is contained in $hostcall((_HOSTFUNC hf), s, val^n), then:
   a. Push the values val^n to the stack.
   b. Push the value (REF.FUNC_ADDR a) to the stack.
   c. Execute the instruction (CALL_REF yy).
@@ -32402,11 +32759,9 @@ Step_pure/ref.eq
 2. Pop the value ref_2 from the stack.
 3. Assert: Due to validation, a value of value type ref is on the top of the stack.
 4. Pop the value ref_1 from the stack.
-5. If ((ref_1 = REF.NULL_ADDR) /\ (ref_2 = REF.NULL_ADDR)), then:
+5. If (ref_1 = ref_2), then:
   a. Push the value (I32.CONST 1) to the stack.
-6. Else if (ref_1 = ref_2), then:
-  a. Push the value (I32.CONST 1) to the stack.
-7. Else:
+6. Else:
   a. Push the value (I32.CONST 0) to the stack.
 
 Step_pure/i31.get sx
@@ -32604,7 +32959,7 @@ Step_pure/vextract_lane lanetype X M sx'? i
 3. If sx'? is not defined, then:
   a. Assert: Due to validation, lanetype is numtype.
   b. Assert: Due to validation, (i < |$lanes_(lanetype X M, c_1)|).
-  c. Let c_2 be $lanes_(lanetype X M, c_1)[i].
+  c. Let c_2 be $lunpacknum_(lanetype, $lanes_(lanetype X M, c_1)[i]).
   d. Push the value (lanetype.CONST c_2) to the stack.
 4. Else:
   a. Assert: Due to validation, lanetype is packtype.
@@ -32698,19 +33053,19 @@ Step_read/br_on_cast_fail l rt_1 rt_2
 
 Step_read/call x
 1. Let z be the current state.
-2. Assert: Due to validation, (x < |$moduleinst(z).FUNCS|).
-3. Let a be $moduleinst(z).FUNCS[x].
-4. Assert: Due to validation, (a < |$funcinst(z)|).
+2. Assert: Due to validation, (x < |$f(z).MODULE.FUNCS|).
+3. Let a be $f(z).MODULE.FUNCS[x].
+4. Assert: Due to validation, (a < |$s(z).FUNCS|).
 5. Push the value (REF.FUNC_ADDR a) to the stack.
-6. Execute the instruction (CALL_REF $funcinst(z)[a].TYPE).
+6. Execute the instruction (CALL_REF $s(z).FUNCS[a].TYPE).
 
 Step_read/return_call x
 1. Let z be the current state.
-2. Assert: Due to validation, (x < |$moduleinst(z).FUNCS|).
-3. Let a be $moduleinst(z).FUNCS[x].
-4. Assert: Due to validation, (a < |$funcinst(z)|).
+2. Assert: Due to validation, (x < |$f(z).MODULE.FUNCS|).
+3. Let a be $f(z).MODULE.FUNCS[x].
+4. Assert: Due to validation, (a < |$s(z).FUNCS|).
 5. Push the value (REF.FUNC_ADDR a) to the stack.
-6. Execute the instruction (RETURN_CALL_REF $funcinst(z)[a].TYPE).
+6. Execute the instruction (RETURN_CALL_REF $s(z).FUNCS[a].TYPE).
 
 Step_read/return_call_ref yy
 1. Let z be the current state.
@@ -32732,9 +33087,9 @@ Step_read/return_call_ref yy
     1) Trap.
   e. Assert: Due to validation, val'' is some REF.FUNC_ADDR.
   f. Let (REF.FUNC_ADDR a) be val''.
-  g. Assert: Due to validation, (a < |$funcinst(z)|).
-  h. Assert: Due to validation, $Expand($funcinst(z)[a].TYPE) is some ->.
-  i. Let (FUNC t_1^n -> t_2^m) be $Expand($funcinst(z)[a].TYPE).
+  g. Assert: Due to validation, (a < |$s(z).FUNCS|).
+  h. Assert: Due to validation, $Expand($s(z).FUNCS[a].TYPE) is some ->.
+  i. Let (FUNC t_1^n -> t_2^m) be $Expand($s(z).FUNCS[a].TYPE).
   j. Assert: Due to validation, there are at least n values on the top of the stack.
   k. Pop the values val^n from the stack.
   l. Pop all values val'* from the top of the stack.
@@ -32771,7 +33126,7 @@ Step_read/throw_ref
       a) Pop the handler (HANDLER_ _ { _ }) from the stack.
       b) Push the value (REF.EXN_ADDR a) to the stack.
       c) Execute the instruction THROW_REF.
-    3) Else if (a >= |$exninst(z)|), then:
+    3) Else if (a >= |$s(z).EXNS|), then:
       a) Let [catch_0] :: catch'* be catch''*.
       b) If catch_0 is some CATCH_ALL, then:
         1. Let (CATCH_ALL l) be catch_0.
@@ -32789,11 +33144,11 @@ Step_read/throw_ref
         3. Push the value (REF.EXN_ADDR a) to the stack.
         4. Execute the instruction (BR l).
     4) Else:
-      a) Let val* be $exninst(z)[a].FIELDS.
+      a) Let val* be $s(z).EXNS[a].FIELDS.
       b) Let [catch_0] :: catch'* be catch''*.
       c) If catch_0 is some CATCH, then:
         1. Let (CATCH x l) be catch_0.
-        2. If ((x < |$tagaddr(z)|) /\ ($exninst(z)[a].TAG = $tagaddr(z)[x])), then:
+        2. If ((x < |$f(z).MODULE.TAGS|) /\ ($s(z).EXNS[a].TAG = $f(z).MODULE.TAGS[x])), then:
           a. Pop the handler (HANDLER_ _ { _ }) from the stack.
           b. Push the values val* to the stack.
           c. Execute the instruction (BR l).
@@ -32805,7 +33160,7 @@ Step_read/throw_ref
           e. Execute the instruction THROW_REF.
       d) Else if catch_0 is some CATCH_REF, then:
         1. Let (CATCH_REF x l) be catch_0.
-        2. If ((x >= |$tagaddr(z)|) \/ ($exninst(z)[a].TAG =/= $tagaddr(z)[x])), then:
+        2. If ((x >= |$f(z).MODULE.TAGS|) \/ ($s(z).EXNS[a].TAG =/= $f(z).MODULE.TAGS[x])), then:
           a. Let [catch] :: catch'* be catch''*.
           b. Pop the handler (HANDLER_ _ { _ }) from the stack.
           c. Push the handler (HANDLER_ n { catch'* }) to the stack.
@@ -33038,7 +33393,7 @@ Step_read/memory.fill x
   a. Push the value (at.CONST i) to the stack.
   b. Push the value val to the stack.
   c. Execute the instruction (STORE I32 ?(8) x $memarg0()).
-  d. Push the value (at.CONST (i + 1)) to the stack.
+  d. Push the value (at.CONST $iadd_($size(at), i, 1)) to the stack.
   e. Push the value val to the stack.
   f. Push the value (at.CONST (n - 1)) to the stack.
   g. Execute the instruction (MEMORY.FILL x).
@@ -33063,8 +33418,8 @@ Step_read/memory.copy x_1 x_2
     2) Push the value (at_2.CONST i_2) to the stack.
     3) Execute the instruction (LOAD I32 ?(8 _ U) x_2 $memarg0()).
     4) Execute the instruction (STORE I32 ?(8) x_1 $memarg0()).
-    5) Push the value (at_1.CONST (i_1 + 1)) to the stack.
-    6) Push the value (at_2.CONST (i_2 + 1)) to the stack.
+    5) Push the value (at_1.CONST $iadd_($size(at_1), i_1, 1)) to the stack.
+    6) Push the value (at_2.CONST $iadd_($size(at_2), i_2, 1)) to the stack.
   b. Else:
     1) Push the value (at_1.CONST ((i_1 + n) - 1)) to the stack.
     2) Push the value (at_2.CONST ((i_2 + n) - 1)) to the stack.
@@ -33094,8 +33449,8 @@ Step_read/memory.init x y
   b. Push the value (at.CONST i) to the stack.
   c. Push the value (I32.CONST $data(z, y).BYTES[j]) to the stack.
   d. Execute the instruction (STORE I32 ?(8) x $memarg0()).
-  e. Push the value (at.CONST (i + 1)) to the stack.
-  f. Push the value (I32.CONST (j + 1)) to the stack.
+  e. Push the value (at.CONST $iadd_($size(at), i, 1)) to the stack.
+  f. Push the value (I32.CONST $iadd_(32, j, 1)) to the stack.
   g. Push the value (I32.CONST (n - 1)) to the stack.
   h. Execute the instruction (MEMORY.INIT x y).
 
@@ -33104,8 +33459,8 @@ Step_read/ref.null ht
 
 Step_read/ref.func x
 1. Let z be the current state.
-2. Assert: Due to validation, (x < |$moduleinst(z).FUNCS|).
-3. Push the value (REF.FUNC_ADDR $moduleinst(z).FUNCS[x]) to the stack.
+2. Assert: Due to validation, (x < |$f(z).MODULE.FUNCS|).
+3. Push the value (REF.FUNC_ADDR $f(z).MODULE.FUNCS[x]) to the stack.
 
 Step_read/ref.test rt
 1. Let (FRAME_ _ { f }) be the topmost FRAME_.
@@ -33146,13 +33501,13 @@ Step_read/struct.get sx? x i
   a. Trap.
 5. Assert: Due to validation, val is some REF.STRUCT_ADDR.
 6. Let (REF.STRUCT_ADDR a) be val.
-7. Assert: Due to validation, (i < |$structinst(z)[a].FIELDS|).
-8. Assert: Due to validation, (a < |$structinst(z)|).
+7. Assert: Due to validation, (i < |$s(z).STRUCTS[a].FIELDS|).
+8. Assert: Due to validation, (a < |$s(z).STRUCTS|).
 9. Assert: Due to validation, $Expand($type(z, x)) is some STRUCT.
 10. Let (STRUCT list_0) be $Expand($type(z, x)).
 11. Let (mut? zt)* be list_0.
 12. Assert: Due to validation, (i < |zt*|).
-13. Push the value $unpackfield_(zt*[i], sx?, $structinst(z)[a].FIELDS[i]) to the stack.
+13. Push the value $unpackfield_(zt*[i], sx?, $s(z).STRUCTS[a].FIELDS[i]) to the stack.
 
 Step_read/array.new_default x
 1. Let z be the current state.
@@ -33204,13 +33559,13 @@ Step_read/array.get sx? x
   a. Trap.
 7. Assert: Due to validation, val is some REF.ARRAY_ADDR.
 8. Let (REF.ARRAY_ADDR a) be val.
-9. Assert: Due to validation, (a < |$arrayinst(z)|).
-10. If (i >= |$arrayinst(z)[a].FIELDS|), then:
+9. Assert: Due to validation, (a < |$s(z).ARRAYS|).
+10. If (i >= |$s(z).ARRAYS[a].FIELDS|), then:
   a. Trap.
 11. Assert: Due to validation, $Expand($type(z, x)) is some ARRAY.
 12. Let (ARRAY fieldtype_0) be $Expand($type(z, x)).
 13. Let (mut? zt) be fieldtype_0.
-14. Push the value $unpackfield_(zt, sx?, $arrayinst(z)[a].FIELDS[i]) to the stack.
+14. Push the value $unpackfield_(zt, sx?, $s(z).ARRAYS[a].FIELDS[i]) to the stack.
 
 Step_read/array.len
 1. Let z be the current state.
@@ -33220,8 +33575,8 @@ Step_read/array.len
   a. Trap.
 5. Assert: Due to validation, val is some REF.ARRAY_ADDR.
 6. Let (REF.ARRAY_ADDR a) be val.
-7. Assert: Due to validation, (a < |$arrayinst(z)|).
-8. Push the value (I32.CONST |$arrayinst(z)[a].FIELDS|) to the stack.
+7. Assert: Due to validation, (a < |$s(z).ARRAYS|).
+8. Push the value (I32.CONST |$s(z).ARRAYS[a].FIELDS|) to the stack.
 
 Step_read/array.fill x
 1. Let z be the current state.
@@ -33237,9 +33592,9 @@ Step_read/array.fill x
   a. Trap.
 11. Assert: Due to validation, val' is some REF.ARRAY_ADDR.
 12. Let (REF.ARRAY_ADDR a) be val'.
-13. If (a >= |$arrayinst(z)|), then:
+13. If (a >= |$s(z).ARRAYS|), then:
   a. Do nothing.
-14. Else if ((i + n) > |$arrayinst(z)[a].FIELDS|), then:
+14. Else if ((i + n) > |$s(z).ARRAYS[a].FIELDS|), then:
   a. Trap.
 15. If (n = 0), then:
   a. Do nothing.
@@ -33273,12 +33628,12 @@ Step_read/array.copy x_1 x_2
 14. If val' is some REF.ARRAY_ADDR, then:
   a. Let (REF.ARRAY_ADDR a_1) be val'.
   b. If val is some REF.ARRAY_ADDR, then:
-    1) If ((a_1 < |$arrayinst(z)|) /\ ((i_1 + n) > |$arrayinst(z)[a_1].FIELDS|)), then:
+    1) If ((a_1 < |$s(z).ARRAYS|) /\ ((i_1 + n) > |$s(z).ARRAYS[a_1].FIELDS|)), then:
       a) Trap.
     2) Let (REF.ARRAY_ADDR a_2) be val.
-    3) If (a_2 >= |$arrayinst(z)|), then:
+    3) If (a_2 >= |$s(z).ARRAYS|), then:
       a) Do nothing.
-    4) Else if ((i_2 + n) > |$arrayinst(z)[a_2].FIELDS|), then:
+    4) Else if ((i_2 + n) > |$s(z).ARRAYS[a_2].FIELDS|), then:
       a) Trap.
     5) If (n = 0), then:
       a) Do nothing.
@@ -33325,7 +33680,7 @@ Step_read/array.init_elem x y
   a. Trap.
 11. Assert: Due to validation, val is some REF.ARRAY_ADDR.
 12. Let (REF.ARRAY_ADDR a) be val.
-13. If ((a < |$arrayinst(z)|) /\ ((i + n) > |$arrayinst(z)[a].FIELDS|)), then:
+13. If ((a < |$s(z).ARRAYS|) /\ ((i + n) > |$s(z).ARRAYS[a].FIELDS|)), then:
   a. Trap.
 14. If ((j + n) > |$elem(z, y).REFS|), then:
   a. Trap.
@@ -33357,7 +33712,7 @@ Step_read/array.init_data x y
   a. Trap.
 11. Assert: Due to validation, val is some REF.ARRAY_ADDR.
 12. Let (REF.ARRAY_ADDR a) be val.
-13. If ((a < |$arrayinst(z)|) /\ ((i + n) > |$arrayinst(z)[a].FIELDS|)), then:
+13. If ((a < |$s(z).ARRAYS|) /\ ((i + n) > |$s(z).ARRAYS[a].FIELDS|)), then:
   a. Trap.
 14. If $Expand($type(z, x)) is some ARRAY, then:
   a. Let (ARRAY fieldtype_0) be $Expand($type(z, x)).
@@ -33388,8 +33743,8 @@ Step/call_ref yy
   a. Trap.
 5. Assert: Due to validation, val' is some REF.FUNC_ADDR.
 6. Let (REF.FUNC_ADDR a) be val'.
-7. If (a < |$funcinst(z)|), then:
-  a. Let fi be $funcinst(z)[a].
+7. If (a < |$s(z).FUNCS|), then:
+  a. Let fi be $s(z).FUNCS[a].
   b. If fi.CODE is some FUNC, then:
     1) Let (FUNC x local_0* instr*) be fi.CODE.
     2) Let t* be [].
@@ -33403,8 +33758,8 @@ Step/call_ref yy
     8) Let f be { LOCALS: ?(val)^n :: $default_(t)*; MODULE: fi.MODULE }.
     9) Push the frame (FRAME_ m { f }) to the stack.
     10) Enter instr* with label (LABEL_ m { [] }).
-8. If (a < |$funcinst((s, f))|), then:
-  a. Let fi be $funcinst((s, f))[a].
+8. If (a < |s.FUNCS|), then:
+  a. Let fi be s.FUNCS[a].
   b. If fi.CODE is some _HOSTFUNC, then:
     1) Let (_HOSTFUNC hf) be fi.CODE.
     2) Assert: Due to validation, $Expand(fi.TYPE) is some ->.
@@ -33422,15 +33777,15 @@ Step/call_ref yy
 
 Step/throw x
 1. Let z be the current state.
-2. Assert: Due to validation, (x < |$tagaddr(z)|).
+2. Assert: Due to validation, (x < |$f(z).MODULE.TAGS|).
 3. Assert: Due to validation, $Expand($as_deftype($tag(z, x).TYPE)) is some ->.
 4. Let (FUNC t^n -> resulttype_0) be $Expand($as_deftype($tag(z, x).TYPE)).
 5. Assert: Due to validation, (resulttype_0 = []).
-6. Let a be |$exninst(z)|.
+6. Let a be |$s(z).EXNS|.
 7. Assert: Due to validation, there are at least n values on the top of the stack.
 8. Pop the values val^n from the stack.
-9. Let exn be { TAG: $tagaddr(z)[x]; FIELDS: val^n }.
-10. Perform $add_exninst(z, [exn]).
+9. Let exn be { TAG: $f(z).MODULE.TAGS[x]; FIELDS: val^n }.
+10. Perform $add_exninst(z, exn).
 11. Push the value (REF.EXN_ADDR a) to the stack.
 12. Execute the instruction THROW_REF.
 
@@ -33538,12 +33893,12 @@ Step/struct.new x
 2. Assert: Due to validation, $Expand($type(z, x)) is some STRUCT.
 3. Let (STRUCT list_0) be $Expand($type(z, x)).
 4. Let (mut? zt)^n be list_0.
-5. Let a be |$structinst(z)|.
+5. Let a be |$s(z).STRUCTS|.
 6. Assert: Due to validation, there are at least n values on the top of the stack.
 7. Pop the values val^n from the stack.
 8. Let si be { TYPE: $type(z, x); FIELDS: $packfield_(zt, val)^n }.
 9. Push the value (REF.STRUCT_ADDR a) to the stack.
-10. Perform $add_structinst(z, [si]).
+10. Perform $add_structinst(z, si).
 
 Step/struct.set x i
 1. Let z be the current state.
@@ -33566,12 +33921,12 @@ Step/array.new_fixed x n
 2. Assert: Due to validation, $Expand($type(z, x)) is some ARRAY.
 3. Let (ARRAY fieldtype_0) be $Expand($type(z, x)).
 4. Let (mut? zt) be fieldtype_0.
-5. Let a be |$arrayinst(z)|.
+5. Let a be |$s(z).ARRAYS|.
 6. Assert: Due to validation, there are at least n values on the top of the stack.
 7. Pop the values val^n from the stack.
 8. Let ai be { TYPE: $type(z, x); FIELDS: $packfield_(zt, val)^n }.
 9. Push the value (REF.ARRAY_ADDR a) to the stack.
-10. Perform $add_arrayinst(z, [ai]).
+10. Perform $add_arrayinst(z, ai).
 
 Step/array.set x
 1. Let z be the current state.
@@ -33585,7 +33940,7 @@ Step/array.set x
   a. Trap.
 9. Assert: Due to validation, val' is some REF.ARRAY_ADDR.
 10. Let (REF.ARRAY_ADDR a) be val'.
-11. If ((a < |$arrayinst(z)|) /\ (i >= |$arrayinst(z)[a].FIELDS|)), then:
+11. If ((a < |$s(z).ARRAYS|) /\ (i >= |$s(z).ARRAYS[a].FIELDS|)), then:
   a. Trap.
 12. Assert: Due to validation, $Expand($type(z, x)) is some ARRAY.
 13. Let (ARRAY fieldtype_0) be $Expand($type(z, x)).
@@ -33706,9 +34061,27 @@ canon_ N
 1. Return (2 ^ ($signif(N) - 1)).
 
 cont b
-1. Assert: Due to validation, (128 < b).
+1. Assert: Due to validation, (128 <= b).
 2. Assert: Due to validation, (b < 192).
 3. Return (b - 128).
+
+utf8single ch
+1. If (ch < 128), then:
+  a. Return [ch].
+2. If ((128 <= ch) /\ ((ch < 2048) /\ (ch >= $cont(b_2)))), then:
+  a. Let ((2 ^ 6) * (b_1 - 192)) be (ch - $cont(b_2)).
+  b. Return [b_1, b_2].
+3. If ((2048 <= ch) /\ ((ch < 55296) /\ (ch >= $cont(b_3)))), then:
+  a. Let (((2 ^ 12) * (b_1 - 224)) + ((2 ^ 6) * $cont(b_2))) be (ch - $cont(b_3)).
+  b. Return [b_1, b_2, b_3].
+4. If ((57344 <= ch) /\ ((ch < 65536) /\ (ch >= $cont(b_3)))), then:
+  a. Let (((2 ^ 12) * (b_1 - 224)) + ((2 ^ 6) * $cont(b_2))) be (ch - $cont(b_3)).
+  b. Return [b_1, b_2, b_3].
+5. Assert: Due to validation, (65536 <= ch).
+6. Assert: Due to validation, (ch < 1114112).
+7. Assert: Due to validation, (ch >= $cont(b_4)).
+8. Let ((((2 ^ 18) * (b_1 - 240)) + ((2 ^ 12) * $cont(b_2))) + ((2 ^ 6) * $cont(b_3))) be (ch - $cont(b_4)).
+9. Return [b_1, b_2, b_3, b_4].
 
 funcsxx externidx'*
 1. If (externidx'* = []), then:
@@ -34345,8 +34718,8 @@ free_rectype (REC subtype*)
 free_deftype (_DEF rectype n)
 1. Return $free_rectype(rectype).
 
-free_tagtype deftype
-1. Return $free_deftype(deftype).
+free_tagtype typeuse
+1. Return $free_typeuse(typeuse).
 
 free_globaltype (mut? valtype)
 1. Return $free_valtype(valtype).
@@ -34502,7 +34875,7 @@ free_instr instr'
   a. Return {}.
 24. If instr' is some TRY_TABLE, then:
   a. Let (TRY_TABLE blocktype catch* instr*) be instr'.
-  b. Return $free_blocktype(blocktype) ++ $free_list($free_catch(catch)*) ++ $free_list($free_instr(instr)*).
+  b. Return $free_blocktype(blocktype) ++ $free_list($free_catch(catch)*) ++ $free_block(instr*).
 25. If instr' is some CONST, then:
   a. Let (numtype.CONST numlit) be instr'.
   b. Return $free_numtype(numtype).
@@ -34905,11 +35278,10 @@ inv_signed_ N i
 4. Return (i + (2 ^ N)).
 
 sx storagetype
-1. If storagetype is consttype, then:
+1. If storagetype is valtype, then:
   a. Return ?().
-2. If storagetype is packtype, then:
-  a. Return ?(S).
-3. Fail.
+2. Assert: Due to validation, storagetype is packtype.
+3. Return ?(S).
 
 zero lanetype
 1. If lanetype is Jnn, then:
@@ -35053,10 +35425,12 @@ ige_ N sx i_1 i_2
 3. Return $bool(($signed_(N, i_1) >= $signed_(N, i_2))).
 
 lpacknum_ lanetype c
-1. If lanetype is numtype, then:
+1. If lanetype is addrtype, then:
   a. Return c.
-2. Assert: Due to validation, lanetype is packtype.
-3. Return $wrap__($size($lunpack(lanetype)), $psize(lanetype), c).
+2. If lanetype is Fnn, then:
+  a. Return c.
+3. Assert: Due to validation, lanetype is packtype.
+4. Return $wrap__($size($lunpack(lanetype)), $psize(lanetype), c).
 
 cpacknum_ storagetype c
 1. If storagetype is consttype, then:
@@ -35065,10 +35439,12 @@ cpacknum_ storagetype c
 3. Return $wrap__($size($lunpack(storagetype)), $psize(storagetype), c).
 
 lunpacknum_ lanetype c
-1. If lanetype is numtype, then:
+1. If lanetype is addrtype, then:
   a. Return c.
-2. Assert: Due to validation, lanetype is packtype.
-3. Return $extend__($psize(lanetype), $size($lunpack(lanetype)), U, c).
+2. If lanetype is Fnn, then:
+  a. Return c.
+3. Assert: Due to validation, lanetype is packtype.
+4. Return $extend__($psize(lanetype), $size($lunpack(lanetype)), U, c).
 
 cunpacknum_ storagetype c
 1. If storagetype is consttype, then:
@@ -35220,7 +35596,7 @@ zeroop lanetype' X M_1 lanetype X M_2 vcvtop__
   b. If (lanetype is Fnn /\ vcvtop__ is some CONVERT), then:
     1) Return ?().
 2. Assert: Due to validation, lanetype' is Fnn.
-3. If lanetype is Jnn, then:
+3. If lanetype is addrtype, then:
   a. If vcvtop__ is some TRUNC_SAT, then:
     1) Let (TRUNC_SAT sx zero?) be vcvtop__.
     2) Return zero?.
@@ -35243,7 +35619,7 @@ halfop lanetype' X M_1 lanetype X M_2 vcvtop__
     1) Let (CONVERT half? sx) be vcvtop__.
     2) Return half?.
 2. Assert: Due to validation, lanetype' is Fnn.
-3. If lanetype is Jnn, then:
+3. If lanetype is addrtype, then:
   a. If vcvtop__ is some TRUNC_SAT, then:
     1) Return ?().
   b. If vcvtop__ is some RELAXED_TRUNC, then:
@@ -35573,10 +35949,10 @@ vcvtop__ Lnn_1 X M Lnn_2 X M' vcvtop v_1
 
 vshiftop_ Jnn X M vshiftop_ v i
 1. If (vshiftop_ = SHL), then:
-  a. Return $ivshiftop_(Jnn X M, $ishl_, v, i).
+  a. Return $ivshiftop_(Jnn X M, $ishl_, v, (i \ $lsizenn(Jnn))).
 2. Assert: Due to validation, vshiftop_ is some SHR.
 3. Let (SHR sx) be vshiftop_.
-4. Return $ivshiftopsx_(Jnn X M, $ishr_, sx, v, i).
+4. Return $ivshiftopsx_(Jnn X M, $ishr_, sx, v, (i \ $lsizenn(Jnn))).
 
 vbitmaskop_ Jnn X M v
 1. Return $ivbitmaskop_(Jnn X M, v).
@@ -35658,12 +36034,25 @@ vextbinop__ Jnn_1 X M_1 Jnn_2 X M_2 vextbinop__ v_1 v_2
 4. Return $ivextbinop__(Jnn_1 X M_1, Jnn_2 X M_2, $ivrelaxed_dot_, S, $relaxed2($R_idot(), `sx, S, U), 0, M_1, v_1, v_2).
 
 vextternop__ Jnn_1 X M_1 Jnn_2 X M_2 RELAXED_DOT_ADDS c_1 c_2 c_3
-1. Let M be (2 * M_2).
-2. Let Jnn be $jsizenn^-1((2 * $lsizenn1(Jnn_1))).
-3. Let c' be $vextbinop__(Jnn_1 X M_1, Jnn X M, RELAXED_DOTS, c_1, c_2).
-4. Let c'' be $vextunop__(Jnn X M, Jnn_2 X M_2, (EXTADD_PAIRWISE S), c').
-5. Let c be an element of $vbinop_(Jnn_2 X M_2, ADD, c'', c_3).
-6. Return c.
+1. Let N be $relaxed2($R_idot_add(), `nat, (2 * $lsizenn1(Jnn_1)), $lsizenn2(Jnn_2)).
+2. Let ci_1* be $lanes_(Jnn_1 X M_1, c_1).
+3. Let ci_2* be $lanes_(Jnn_1 X M_1, c_2).
+4. Let ci'_1* be [].
+5. For each ci_1 in ci_1*, do:
+  a. Let ci'_1 be $extend__($lsizenn1(Jnn_1), N, S, ci_1).
+  b. Append ci'_1 to the ci'_1*.
+6. Let ci'_2* be [].
+7. For each ci_2 in ci_2*, do:
+  a. Let ci'_2 be $extend__($lsizenn1(Jnn_1), N, $relaxed2($R_idot(), `sx, S, U), ci_2).
+  b. Append ci'_2 to the ci'_2*.
+8. Let ci* be $ivrelaxed_dot_(N, ci'_1*, ci'_2*).
+9. Let ci'* be [].
+10. For each ci in ci*, do:
+  a. Let ci' be $extend__(N, $lsizenn2(Jnn_2), S, ci).
+  b. Append ci' to the ci'*.
+11. Let c' be $inv_lanes_(Jnn_2 X M_2, $ivadd_pairwise_($lsizenn2(Jnn_2), ci'*)).
+12. Let c be an element of $vbinop_(Jnn_2 X M_2, ADD, c', c_3).
+13. Return c.
 
 Ki
 1. Return 1024.
@@ -35749,50 +36138,35 @@ store (s, f)
 frame (s, f)
 1. Return f.
 
-tagaddr (s, f)
-1. Return f.MODULE.TAGS.
+s z
+1. Return $store(z).
 
-moduleinst (s, f)
-1. Return f.MODULE.
+f z
+1. Return $frame(z).
 
-taginst (s, f)
-1. Return s.TAGS.
-
-globalinst (s, f)
-1. Return s.GLOBALS.
-
-meminst (s, f)
-1. Return s.MEMS.
-
-tableinst (s, f)
-1. Return s.TABLES.
-
-funcinst (s, f)
-1. Return s.FUNCS.
-
-datainst (s, f)
-1. Return s.DATAS.
-
-eleminst (s, f)
-1. Return s.ELEMS.
-
-structinst (s, f)
-1. Return s.STRUCTS.
-
-arrayinst (s, f)
-1. Return s.ARRAYS.
-
-exninst (s, f)
-1. Return s.EXNS.
+sof z
+1. Return $store(z).
 
 fof z
 1. Return $frame(z).
 
+moduleinst z
+1. Return $fof(z).MODULE.
+
+funcinst z a
+1. Return $sof(z).FUNCS[a].
+
+structinst z a
+1. Return $sof(z).STRUCTS[a].
+
+arrayinst z a
+1. Return $sof(z).ARRAYS[a].
+
+exninst z a
+1. Return $sof(z).EXNS[a].
+
 type z x
 1. Return $fof(z).MODULE.TYPES[x].
-
-sof z
-1. Return $store(z).
 
 tag z x
 1. Return $sof(z).TAGS[$fof(z).MODULE.TAGS[x]].
@@ -35848,14 +36222,20 @@ with_struct z a i fv
 with_array z a i fv
 1. Replace $sof(z).ARRAYS[a].FIELDS[i] with fv.
 
-add_structinst z si*
-1. Append si* to the $sof(z).STRUCTS.
+add_structinst z si
+1. Let a be $fof(z).
+2. Append si to the $sof(z).STRUCTS.
+3. Return a.
 
-add_arrayinst z ai*
-1. Append ai* to the $sof(z).ARRAYS.
+add_arrayinst z ai
+1. Let a be $fof(z).
+2. Append ai to the $sof(z).ARRAYS.
+3. Return a.
 
-add_exninst z exn*
-1. Append exn* to the $sof(z).EXNS.
+add_exninst z exn
+1. Let a be $fof(z).
+2. Append exn to the $sof(z).EXNS.
+3. Return a.
 
 growtable tableinst n r
 1. Let { TYPE: (at ([ i .. j? ]) rt); REFS: r'* } be tableinst.

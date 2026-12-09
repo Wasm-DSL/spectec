@@ -5,6 +5,7 @@ open Source
 open Il.Ast
 open Il
 open Il.Walk
+open Il.Subst
 
 (* Errors *)
 
@@ -50,10 +51,21 @@ let check_matching c_args match_args =
   | Ok (Some _) -> true
   | Ok None | Error _ -> false
 
-let get_case_typ t = 
+(* Name for an unnamed case argument, derived from its type (e.g. `typeidx`, `typeuse*`),
+   so that it does not take a generic fresh name that later passes may also generate. *)
+let rec name_of_typ t =
+  match t.it with
+  | VarT (id, _) -> id.it
+  | IterT (t', iter) when iter = List || iter = Opt || iter = List1 ->
+    (match name_of_typ t' with
+    | "_" -> "_"
+    | s -> s ^ Il.Print.string_of_iter iter)
+  | _ -> "_"
+
+let get_case_typ t =
   match t.it with
   | TupT typs -> typs
-  | _ -> ["_" $ t.at, t]
+  | _ -> [name_of_typ t $ t.at, t]
 
 let collect_all_instances case_typ ids at inst =
   match inst.it with
@@ -126,9 +138,12 @@ let generate_subst_list lhs quants =
 
   (* Compute cartesian product for all cases and generate a subst *)
   let cases' = product_of_lists cases in
-  List.map (List.fold_left (fun (quants, subst) (id, (quants', exp)) -> 
+  let subst_list = List.map (List.fold_left (fun (quants, subst) (id, (quants', exp)) -> 
     (quants' @ quants, Il.Subst.add_varid subst id exp)) ([], Il.Subst.empty)
-  ) cases' 
+  ) cases' in
+Lib.List.nub (fun (quants', subst) (quants'', subst') ->
+    Eq.eq_list Eq.eq_param quants' quants'' && Map.equal (fun exp exp' -> Eq.eq_exp exp exp') subst.varid subst'.varid
+  ) subst_list
 
 let t_clause clause =
   match clause.it with 
