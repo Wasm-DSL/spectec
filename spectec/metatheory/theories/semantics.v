@@ -903,7 +903,6 @@ with reduce_typ : store -> il_typ -> option il_typ -> Prop :=
     reduce_typ s t None
 
 with expand_typ : store -> il_typ -> il_deftyp -> Prop :=
-  (* a nop when t is VAR *)
   | et_plain : forall s t t',
     reduce_typ s t (Some t') ->
     expand_typ s t (AliasT t')
@@ -911,7 +910,6 @@ with expand_typ : store -> il_typ -> il_deftyp -> Prop :=
     reduce_typ s t (Some (MatchT x [] (([], [], dt) :: insts))) ->
     expand_typ s t dt
 
-(* defined types are nominal *)
 with eq_typ : store -> il_typ -> il_typ -> Prop :=
   | eqt_rule : forall s t1 t2 t',
     reduce_typ s t1 (Some t') ->
@@ -929,7 +927,7 @@ with catable_typ : il_env -> il_typ -> Prop :=
     List.Forall (fun tf => catable_typ env (tf_typ tf)) tfs ->
     catable_typ env t
 
-(* Subtyping (TODO in the DSL: ought to be coinductive) *)
+(* Subtyping *)
 
 with sub_typ : il_env -> il_typ -> il_typ -> Prop :=
   | sbt_tup : forall env x1 t1 x2 t2 xts1 xts2,
@@ -1250,7 +1248,7 @@ with ok_sym : il_env -> il_sym -> il_typ -> Prop :=
     eq_typ (env_to_store env) t t' ->
     ok_sym env g t
 
-(* Premises:  E |- pr : OK -| E'  (E' are the variables pr binds) *)
+(* Premises *)
 
 with ok_prem : il_env -> il_prem -> il_env -> Prop :=
   | okpr_rel : forall env x args e ps t rules sbst,
@@ -1270,8 +1268,6 @@ with ok_prem : il_env -> il_prem -> il_env -> Prop :=
     ok_exp (env @@ paramenv qs) e1 t ->
     ok_exp env e2 t ->
     ok_prem env (LetPr qs e1 e2) (paramenv qs)
-  (* the pushed expressions are typed in the body's scope: the iteration
-     variables plus what pr binds (DSL reuses the name E' for both) *)
   | okpr_iter : forall env pr it it' env1 env2 eps eqs t2s,
     ok_iter env it it' env1 ->
     List.Forall (fun ep => ok_typ env (pull_typ ep)) eps ->
@@ -1346,8 +1342,6 @@ with ok_arg : il_env -> il_arg -> il_param -> il_subst -> Prop :=
 with ok_args : il_env -> list il_arg -> list il_param -> il_subst -> Prop :=
   | okas_nil : forall env,
     ok_args env [] [] subst_empty
-  (* the tail's parameters are instantiated with the head's substitution
-     (the DSL uses the tail's own result, which is circular) *)
   | okas_cons : forall env a1 p1 sbst1 args ps sbst,
     ok_arg env a1 p1 sbst1 ->
     ok_args env args (List.map (subst_param sbst1) ps) sbst ->

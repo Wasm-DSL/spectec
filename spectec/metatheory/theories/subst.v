@@ -239,7 +239,6 @@ Definition ids_subst (s : il_subst) : list il_id :=
   range_ids s.
 
 (* Freshness
-
    The DSL's [Fresh_id] is a builtin relation, and its [$refresh_*] functions
    are total.  We model it as follows:
    - [fresh_id av x], a concrete name supply used inside the substitution
@@ -342,11 +341,27 @@ Definition seq_refresh {X : Type} (f : il_subst -> X -> X * il_subst) (s : il_su
     (fst r1 :: fst r, snd r)
   end.
 
-(* [av]: identifiers to avoid, i.e. everything in the scope of the binders;
-   the identifiers of the substitution are added here *)
+(* [av]: identifiers to avoid, i.e. everything in the scope of the binders.
+   Each binder also avoids the identifiers of [s ++ acc], whose range holds
+   the names already chosen for the earlier binders; otherwise x and x'
+   could both be renamed to x''. *)
 Definition seq_refresh_params (sp : il_subst -> il_param -> il_param) (av : list il_id) (s : il_subst) (ps : list il_param) :=
-  let av' := av ++ ids_subst s in
-  seq_refresh (fun s' p => refresh_param av' (sp s' p)) s subst_empty ps.
+  seq_refresh (fun s' p => refresh_param (av ++ ids_subst s') (sp s' p)) s subst_empty ps.
+
+(* Pairwise distinct fresh names for a group of binders, each avoiding [av]
+   and the names chosen before it *)
+Fixpoint fresh_ids (av : list il_id) (xs : list il_id) : list il_id :=
+  match xs with
+  | [] => []
+  | x :: xs' => let x' := fresh_id av x in x' :: fresh_ids (x' :: av) xs'
+  end.
+
+(* Rename the pulled variables of an iteration to [xs'] *)
+Definition rename_pulls (eps : list exppull) (xs' : list il_id) : list exppull :=
+  List.map (fun '(ep, x') => (x', pull_typ ep, pull_exp ep)) (zip eps xs').
+
+Definition pulls_subst (eps : list exppull) (xs' : list il_id) : il_subst :=
+  many_svars (zip (List.map pull_id eps) (List.map VarE xs')).
 
 Definition subst_fun (s : il_subst) (x : il_id) : il_id :=
   match StringMap.find x s.(S_FUN) with
@@ -430,9 +445,9 @@ subst_exp (s : il_subst) (e : il_exp) {struct e} : il_exp :=
       | I_SUP x en => let x' := fresh_id av x in (I_SUP x' (subst_exp s en), subst_svar x (VarE x'))
       | _ => (it, subst_empty)
       end in
-    let eps' := List.map (fun '(x, t, ep) => (fresh_id av x, subst_typ s t, subst_exp s ep)) eps in
-    let s_eps := many_svars (List.map (fun '(x, _, _) => (x, VarE (fresh_id av x))) eps) in
-    IterE (subst_exp (append_subst s (append_subst (snd r_it) s_eps)) e1) (fst r_it) eps'
+    let xs' := fresh_ids (ids_subst (snd r_it) ++ av) (List.map pull_id eps) in
+    let eps' := List.map (fun '(x, t, ep) => (x, subst_typ s t, subst_exp s ep)) eps in
+    IterE (subst_exp (append_subst s (append_subst (snd r_it) (pulls_subst eps xs'))) e1) (fst r_it) (rename_pulls eps' xs')
   | CvtE e1 nt1 nt2 => CvtE (subst_exp s e1) nt1 nt2
   | SubE e1 t1 t2 => SubE (subst_exp s e1) (subst_typ s t1) (subst_typ s t2)
   | IfE e1 e2 e3 => IfE (subst_exp s e1) (subst_exp s e2) (subst_exp s e3)
@@ -483,9 +498,9 @@ subst_sym (s : il_subst) (g : il_sym) {struct g} : il_sym :=
       | I_SUP x en => let x' := fresh_id av x in (I_SUP x' (subst_exp s en), subst_svar x (VarE x'))
       | _ => (it, subst_empty)
       end in
-    let eps' := List.map (fun '(x, t, ep) => (fresh_id av x, subst_typ s t, subst_exp s ep)) eps in
-    let s_eps := many_svars (List.map (fun '(x, _, _) => (x, VarE (fresh_id av x))) eps) in
-    IterG (subst_sym (append_subst s (append_subst (snd r_it) s_eps)) g1) (fst r_it) eps'
+    let xs' := fresh_ids (ids_subst (snd r_it) ++ av) (List.map pull_id eps) in
+    let eps' := List.map (fun '(x, t, ep) => (x, subst_typ s t, subst_exp s ep)) eps in
+    IterG (subst_sym (append_subst s (append_subst (snd r_it) (pulls_subst eps xs'))) g1) (fst r_it) (rename_pulls eps' xs')
   end
 
 with
@@ -529,11 +544,11 @@ subst_prem (s : il_subst) (p : il_prem) {struct p} : il_prem :=
       | I_SUP x en => let x' := fresh_id av x in (I_SUP x' (subst_exp s en), subst_svar x (VarE x'))
       | _ => (it, subst_empty)
       end in
-    let eps' := List.map (fun '(x, t, ep) => (fresh_id av x, subst_typ s t, subst_exp s ep)) eps in
-    let s_eps := many_svars (List.map (fun '(x, _, _) => (x, VarE (fresh_id av x))) eps) in
-    let s_in := append_subst s (append_subst (snd r_it) s_eps) in
+    let xs' := fresh_ids (ids_subst (snd r_it) ++ av) (List.map pull_id eps) in
+    let eps' := List.map (fun '(x, t, ep) => (x, subst_typ s t, subst_exp s ep)) eps in
+    let s_in := append_subst s (append_subst (snd r_it) (pulls_subst eps xs')) in
     let rp := subst_refresh_prem av s_in p' in
-    IterPr (fst rp) (fst r_it) eps'
+    IterPr (fst rp) (fst r_it) (rename_pulls eps' xs')
       (List.map (fun '(e, x, t) => (subst_exp (append_subst s_in (snd rp)) e, x, subst_typ s t)) eqs)
   end
 
@@ -557,13 +572,15 @@ subst_refresh_prem (av : list il_id) (s : il_subst) (p : il_prem) {struct p} : i
       | I_SUP x en => let x' := fresh_id av' x in (I_SUP x' (subst_exp s en), subst_svar x (VarE x'))
       | _ => (it, subst_empty)
       end in
-    let eps' := List.map (fun '(x, t, ep) => (fresh_id av' x, subst_typ s t, subst_exp s ep)) eps in
-    let s_eps := many_svars (List.map (fun '(x, _, _) => (x, VarE (fresh_id av' x))) eps) in
-    let s_in := append_subst s (append_subst (snd r_it) s_eps) in
+    let xs' := fresh_ids (ids_subst (snd r_it) ++ av') (List.map pull_id eps) in
+    let eps' := List.map (fun '(x, t, ep) => (x, subst_typ s t, subst_exp s ep)) eps in
+    let s_in := append_subst s (append_subst (snd r_it) (pulls_subst eps xs')) in
     let rp := subst_refresh_prem av' s_in p' in
-    (IterPr (fst rp) (fst r_it) eps'
-      (List.map (fun '(e, x, t) => (subst_exp (append_subst s_in (snd rp)) e, fresh_id av' x, subst_typ s t)) eqs),
-     many_svars (List.map (fun '(_, x, _) => (x, VarE (fresh_id av' x))) eqs))
+    let zs := fresh_ids (ids_subst (snd rp) ++ ids_subst s_in ++ av') (List.map push_id eqs) in
+    let eqs' := List.map (fun '(e, x, t) => (subst_exp (append_subst s_in (snd rp)) e, x, subst_typ s t)) eqs in
+    (IterPr (fst rp) (fst r_it) (rename_pulls eps' xs')
+      (List.map (fun '(eq, z) => (push_exp eq, z, push_typ eq)) (zip eqs' zs)),
+     many_svars (zip (List.map push_id eqs) (List.map VarE zs)))
   end
 
 with
@@ -572,12 +589,13 @@ subst_deftyp (s : il_subst) (dt : il_deftyp) {struct dt} : il_deftyp :=
   match dt with
   | AliasT t => AliasT (subst_typ s t)
   | StructT tfs => StructT (List.map (fun '(a, qs, t, prs) =>
-    (* $subst_typprems *)
+    (* $subst_typprems; s0 = s ++ the renamings so far, which the binder
+       avoids as in seq_refresh_params *)
     let av := ids_subst s ++ ids_deftyp dt in
     let rt := match t with
       | TupT xts =>
         let r := seq_refresh (fun s0 '(x, tx) =>
-          let x' := fresh_id av x in ((x', subst_typ s0 tx), subst_svar x (VarE x'))) s subst_empty xts in
+          let x' := fresh_id (av ++ ids_subst s0) x in ((x', subst_typ s0 tx), subst_svar x (VarE x'))) s subst_empty xts in
         (TupT (fst r), snd r)
       | _ => (subst_typ s t, subst_empty)
       end in
@@ -592,7 +610,7 @@ subst_deftyp (s : il_subst) (dt : il_deftyp) {struct dt} : il_deftyp :=
     let rt := match t with
       | TupT xts =>
         let r := seq_refresh (fun s0 '(x, tx) =>
-          let x' := fresh_id av x in ((x', subst_typ s0 tx), subst_svar x (VarE x'))) s subst_empty xts in
+          let x' := fresh_id (av ++ ids_subst s0) x in ((x', subst_typ s0 tx), subst_svar x (VarE x'))) s subst_empty xts in
         (TupT (fst r), snd r)
       | _ => (subst_typ s t, subst_empty)
       end in

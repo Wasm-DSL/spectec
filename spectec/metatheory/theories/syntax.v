@@ -71,10 +71,6 @@ Inductive numtyp : Type :=
   | RealT
 .
 
-(* Numbers use Stdlib N, Z and Q, as in the Rocq backend.  Q is not
-   canonical (1#2 and 2#4 are different terms), while value equality is
-   Leibniz equality; hence rationals are kept in normal form (Qred), which
-   all operations in numerics.v ensure. *)
 Inductive il_num : Type :=
   | NatE : N -> il_num
   | IntE : Z -> il_num
