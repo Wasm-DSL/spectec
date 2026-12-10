@@ -159,14 +159,15 @@ Definition numbin (op : numbinop) (val1 val2 : il_num) : option il_num :=
     if negb (iszero val2) && Z.eqb (Z.modulo i1 i2) 0 then Some (IntE (Z.div i1 i2)) else None
   | DivOp, RatE q1, RatE q2 => if negb (iszero val2) then Some (RatE (Qred (Qdiv q1 q2))) else None
   | DivOp, RealE r1, RealE r2 => if negb (iszero val2) then Some (RealE (r1 / r2)%R) else None
-  (* The DSL does not fix the sign convention of INT modulo; Z.modulo takes
-     the sign of the divisor *)
   | ModOp, NatE n1, NatE n2 => if negb (iszero val2) then Some (NatE (N.modulo n1 n2)) else None
   | ModOp, IntE i1, IntE i2 => if negb (iszero val2) then Some (IntE (Z.modulo i1 i2)) else None
   | PowOp, NatE n1, NatE n2 => Some (NatE (N.pow n1 n2))
   | PowOp, IntE i1, IntE i2 => if Z.leb 0 i2 then Some (IntE (Z.pow i1 i2)) else None
   | PowOp, RatE q1, RatE q2 =>
-    option_map (fun z => RatE (Qred (Qpower q1 z))) (Q_to_Z q2)
+    match Q_to_Z q2 with
+    | Some z => if iszero val1 && Z.ltb z 0 then None else Some (RatE (Qred (Qpower q1 z)))
+    | None => None
+    end
   | PowOp, RealE r1, RealE r2 => Some (RealE (powR r1 r2))
   | _, _, _ => None
   end
