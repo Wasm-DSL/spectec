@@ -30,20 +30,24 @@ Definition gram_def : Type := list il_param * il_typ * list il_prod.
 
 (* Typing context  E = {S, EXP (id, typ)*} *)
 
+(* SCOPE (Rocq only) is not part of the DSL's context: it carries the
+   identifiers in scope to the store of the reduction rules, see S_SCOPE.
+   Typing never reads it. *)
 Record il_env := {
   VARS : StringMap.t var_def;
   TYPS : StringMap.t typ_def;
   DEFS : StringMap.t definition_def;
   RELS : StringMap.t rel_def;
-  GRAMS : StringMap.t gram_def
+  GRAMS : StringMap.t gram_def;
+  SCOPE : list il_id
 }.
 
 #[export] Instance eta_il_env : Settable _ :=
-  settable! Build_il_env <VARS; TYPS; DEFS; RELS; GRAMS>.
+  settable! Build_il_env <VARS; TYPS; DEFS; RELS; GRAMS; SCOPE>.
 
 Definition env_empty : il_env :=
   {| VARS := StringMap.empty _; TYPS := StringMap.empty _; DEFS := StringMap.empty _;
-     RELS := StringMap.empty _; GRAMS := StringMap.empty _ |}.
+     RELS := StringMap.empty _; GRAMS := StringMap.empty _; SCOPE := [] |}.
 
 Definition append_env (e1 e2 : il_env) : il_env :=
 {|
@@ -51,7 +55,9 @@ Definition append_env (e1 e2 : il_env) : il_env :=
   TYPS := union e1.(TYPS) e2.(TYPS);
   DEFS := union e1.(DEFS) e2.(DEFS);
   RELS := union e1.(RELS) e2.(RELS);
-  GRAMS := union e1.(GRAMS) e2.(GRAMS)
+  GRAMS := union e1.(GRAMS) e2.(GRAMS);
+  (* e2 is a local extension of the context e1 *)
+  SCOPE := e1.(SCOPE)
 |}.
 
 Definition single_var (x : il_id) (t : il_typ) : il_env :=
@@ -78,22 +84,40 @@ Fixpoint many_vars (xs : list (il_id * il_typ)) : il_env :=
 
 Notation "x @@ y" := (append_env x y) (at level 20) : env_scope.
 
-(* Store  S = {TYP, FUN, REL, GRAM} *)
+(* Store  S = {TYP, FUN, REL, GRAM}
+
+   S_SCOPE (Rocq only): the identifiers visible to the redex that a fresh
+   name must avoid (Fresh_id in subst.v).  The rules that open a new scope
+   (a clause body, the premises after the one stepping) set or extend it
+   with with_scope; the others pass it on unchanged. *)
 
 Record store := {
   S_TYPS : StringMap.t typ_def;
   S_DEFS : StringMap.t definition_def;
   S_RELS : StringMap.t rel_def;
-  S_GRAMS : StringMap.t gram_def
+  S_GRAMS : StringMap.t gram_def;
+  S_SCOPE : list il_id
 }.
+
+#[export] Instance eta_store : Settable _ :=
+  settable! Build_store <S_TYPS; S_DEFS; S_RELS; S_GRAMS; S_SCOPE>.
+
+Definition with_scope (s : store) (sc : list il_id) : store := s <| S_SCOPE := sc |>.
 
 (* $storeenv *)
 Definition store_to_env (s : store) : il_env :=
   {| VARS := StringMap.empty _; TYPS := s.(S_TYPS); DEFS := s.(S_DEFS);
-     RELS := s.(S_RELS); GRAMS := s.(S_GRAMS) |}.
+     RELS := s.(S_RELS); GRAMS := s.(S_GRAMS); SCOPE := s.(S_SCOPE) |}.
 
 Definition env_to_store (e : il_env) : store :=
-  {| S_TYPS := e.(TYPS); S_DEFS := e.(DEFS); S_RELS := e.(RELS); S_GRAMS := e.(GRAMS) |}.
+  {| S_TYPS := e.(TYPS); S_DEFS := e.(DEFS); S_RELS := e.(RELS); S_GRAMS := e.(GRAMS);
+     S_SCOPE := e.(SCOPE) |}.
+
+Definition env_with_scope (e : il_env) (sc : list il_id) : il_env := e <| SCOPE := sc |>.
+
+Lemma env_to_store_scope (e : il_env) sc :
+  env_to_store (env_with_scope e sc) = with_scope (env_to_store e) sc.
+Proof. by []. Qed.
 
 (* Lookup: $lookup_typ etc. (last binding wins, via the right-biased union) *)
 

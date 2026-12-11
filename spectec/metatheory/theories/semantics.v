@@ -68,21 +68,25 @@ Inductive
 (* Types *)
 
 step_typ : store -> il_typ -> option il_typ -> Prop :=
+  (* A type parameter (no instances, see $paramenv) does not unfold: its
+     MATCH would be stuck, and substituting the parameter would leave it
+     behind.  The DSL unfolds it (dsl-issues.txt). *)
   | stt_var_apply : forall s x args ps insts,
     s_lookup_typ s x = Some (ps, insts) ->
+    insts <> [] ->
     step_typ s (VarT x args) (Some (MatchT x args insts))
   | stt_match_alias : forall s x t insts,
     step_typ s (MatchT x [] (([], [], AliasT t) :: insts)) (Some t)
   | stt_match_match : forall s x args qs args' dt insts sbst qs' ams',
     size args = size args' ->
-    step_argmatch s qs (zip args args') sbst (Some (qs', ams')) ->
+    step_argmatch (with_scope s (ids_deftyp dt)) qs (zip args args') sbst (Some (qs', ams')) ->
     step_typ s (MatchT x args ((qs, args', dt) :: insts))
       (Some (MatchT x (List.map fst ams')
         [(qs', List.map snd ams', subst_deftyp sbst dt);
          ([], List.map fst ams', AliasT (MatchT x args insts))]))
   | stt_match_fail : forall s x args qs args' dt insts sbst,
     size args = size args' ->
-    step_argmatch s qs (zip args args') sbst None ->
+    step_argmatch (with_scope s (ids_deftyp dt)) qs (zip args args') sbst None ->
     step_typ s (MatchT x args ((qs, args', dt) :: insts)) (Some (MatchT x args insts))
   | stt_var_ctx : forall s x args n a oa,
     List.nth_error args n = Some a ->
@@ -293,7 +297,7 @@ with step_exp : store -> il_exp -> option il_exp -> Prop :=
   | se_iter_star : forall s e eps ess es0 ess' y,
     List.Forall2 (fun ep es => pull_exp ep = ListE es) eps ess ->
     ess = es0 :: ess' ->
-    Fresh_id y ->
+    Fresh_id (ids_exp (IterE e I_STAR eps)) y ->
     step_exp s (IterE e I_STAR eps) (Some (IterE e (I_SUP y (NumE (NatE (N.of_nat (size es0))))) eps))
   | se_iter_sup_good : forall s e y n eps ess,
     List.Forall2 (fun ep es => pull_exp ep = ListE es) eps ess ->
@@ -349,7 +353,7 @@ with step_exp : store -> il_exp -> option il_exp -> Prop :=
 
   | se_match_match : forall s args qs args' e prs cs sbst qs' ams',
     size args = size args' ->
-    step_argmatch s qs (zip args args') sbst (Some (qs', ams')) ->
+    step_argmatch (with_scope s (ids_exp e ++ ids_prems prs)) qs (zip args args') sbst (Some (qs', ams')) ->
     let ep := subst_expprems sbst e prs in
     step_exp s (MatchE args ((qs, args', e, prs) :: cs))
       (Some (MatchE (List.map fst ams')
@@ -357,7 +361,7 @@ with step_exp : store -> il_exp -> option il_exp -> Prop :=
          ([], List.map fst ams', MatchE args cs, [])]))
   | se_match_fail : forall s args qs args' e prs cs sbst,
     size args = size args' ->
-    step_argmatch s qs (zip args args') sbst None ->
+    step_argmatch (with_scope s (ids_exp e ++ ids_prems prs)) qs (zip args args') sbst None ->
     step_exp s (MatchE args ((qs, args', e, prs) :: cs)) (Some (MatchE args cs))
   (* Non-computational.  The DSL leaves e and pr* unsubstituted, which leaves
      the removed quantifiers free; we substitute them. *)
@@ -537,11 +541,11 @@ with step_argmatch : store -> list il_quant -> list argmatch -> il_subst -> opti
     step_argmatch_plain s ams oams ->
     step_argmatch s qs ams subst_empty (option_map (fun ams' => (qs, ams')) oams)
   | sam_ctx : forall s q1s qs q2s am1s am am2s sbst qs' ams',
-    step_argmatch s qs [am] sbst (Some (qs', ams')) ->
+    step_argmatch (with_scope s (S_SCOPE s ++ ids_params (q1s ++ q2s) ++ ids_argmatches (am1s ++ am2s))) qs [am] sbst (Some (qs', ams')) ->
     step_argmatch s (q1s ++ qs ++ q2s) (am1s ++ am :: am2s) sbst
       (Some (q1s ++ qs' ++ List.map (subst_param sbst) q2s, am1s ++ ams' ++ List.map (subst_argmatch sbst) am2s))
   | sam_ctx_fail : forall s q1s qs q2s am1s am am2s sbst,
-    step_argmatch s qs [am] sbst None ->
+    step_argmatch (with_scope s (S_SCOPE s ++ ids_params (q1s ++ q2s) ++ ids_argmatches (am1s ++ am2s))) qs [am] sbst None ->
     step_argmatch s (q1s ++ qs ++ q2s) (am1s ++ am :: am2s) sbst None
   | sam_typ : forall s x t,
     step_argmatch s [TypP x] [(TypA t, TypA (VarT x []))] (subst_styp x t) (Some ([], []))
@@ -569,11 +573,11 @@ with step_expmatch : store -> list il_quant -> list expmatch -> il_subst -> opti
     step_expmatch_plain s ems oems ->
     step_expmatch s qs ems subst_empty (option_map (fun ems' => (qs, ems')) oems)
   | sem_ctx : forall s q1s qs q2s em1s em em2s sbst qs' ems',
-    step_expmatch s qs [em] sbst (Some (qs', ems')) ->
+    step_expmatch (with_scope s (S_SCOPE s ++ ids_params (q1s ++ q2s) ++ ids_expmatches (em1s ++ em2s))) qs [em] sbst (Some (qs', ems')) ->
     step_expmatch s (q1s ++ qs ++ q2s) (em1s ++ em :: em2s) sbst
       (Some (q1s ++ qs' ++ List.map (subst_param sbst) q2s, em1s ++ ems' ++ List.map (subst_expmatch sbst) em2s))
   | sem_ctx_fail : forall s q1s qs q2s em1s em em2s sbst,
-    step_expmatch s qs [em] sbst None ->
+    step_expmatch (with_scope s (S_SCOPE s ++ ids_params (q1s ++ q2s) ++ ids_expmatches (em1s ++ em2s))) qs [em] sbst None ->
     step_expmatch s (q1s ++ qs ++ q2s) (em1s ++ em :: em2s) sbst None
   (* inner match can only instantiate iteration variables *)
   | sem_iter_quest_none : forall s qs e' eps,
@@ -581,7 +585,7 @@ with step_expmatch : store -> list il_quant -> list expmatch -> il_subst -> opti
       (Some (qs, List.map (fun ep => (OptE None, pull_exp ep)) eps))
   | sem_iter_quest_some : forall s qs e e' eps xs',
     size xs' = size eps ->
-    List.Forall Fresh_id xs' ->
+    List.Forall (Fresh_id (S_SCOPE s ++ ids_params qs ++ ids_exp e ++ ids_exp (IterE e' I_OPT eps))) xs' ->
     List.NoDup xs' ->
     step_expmatch s qs [(OptE (Some e), IterE e' I_OPT eps)] subst_empty
       (Some (list_zipWith (fun x' ep => ExpP x' (pull_typ ep)) xs' eps ++ qs,
@@ -591,7 +595,7 @@ with step_expmatch : store -> list il_quant -> list expmatch -> il_subst -> opti
   | sem_iter_sup : forall s qs es e' y en eps xss,
     size xss = size es ->
     List.Forall (fun xs => size xs = size eps) xss ->
-    List.Forall (List.Forall Fresh_id) xss ->
+    List.Forall (List.Forall (Fresh_id (S_SCOPE s ++ ids_params qs ++ ids_exp (ListE es) ++ ids_exp (IterE e' (I_SUP y en) eps)))) xss ->
     List.NoDup (List.concat xss) ->
     step_expmatch s qs [(ListE es, IterE e' (I_SUP y en) eps)] subst_empty
       (Some (List.concat (List.map (fun xs => list_zipWith (fun x' ep => ExpP x' (pull_typ ep)) xs eps) xss) ++ qs,
@@ -633,7 +637,6 @@ with step_expmatch_plain : store -> list expmatch -> option (list expmatch) -> P
   | semp_tup : forall s es es',
     size es = size es' ->
     step_expmatch_plain s [(TupE es, TupE es')] (Some (zip es es'))
-  (* premises on the pattern don't matter *)
   | semp_inj_good : forall s t t' op e e' q,
     step_expmatch_plain s [(CaseE t op e (Some trueqpr), CaseE t' op e' q)] (Some [(e, e')])
   | semp_inj_bad : forall s t t' op op' e e' q,
@@ -678,7 +681,7 @@ with step_expmatch_plain : store -> list expmatch -> option (list expmatch) -> P
   | semp_iter_plus_bad : forall s e' eps,
     step_expmatch_plain s [(ListE [], IterE e' I_PLUS eps)] None
   | semp_iter_star : forall s es e' eps y,
-    Fresh_id y ->
+    Fresh_id (ids_exp (ListE es) ++ ids_exp (IterE e' I_STAR eps)) y ->
     step_expmatch_plain s [(ListE es, IterE e' I_STAR eps)] (Some [(ListE es, IterE e' (I_SUP y (NumE (NatE (N.of_nat (size es))))) eps)])
   | semp_sub_sub : forall s e t1 t2 e' t1' t2',
     sub_typ (store_to_env s) t1 t1' ->
@@ -726,14 +729,13 @@ with step_param : store -> il_param -> option il_param -> Prop :=
 (* Premises:  S |- pr* ~>_s pr'*?  *)
 
 with step_prems : store -> list il_prem -> il_subst -> option (list il_prem) -> Prop :=
-  (* Refreshing: [av] is arbitrary, the new names must be fresh (Fresh_id) *)
   | sp_ctx : forall s ps1 p ps2 sbst ps' ps2' s' av,
-    step_prems s [p] sbst (Some ps') ->
+    step_prems (with_scope s (S_SCOPE s ++ ids_prems ps2)) [p] sbst (Some ps') ->
     refresh_prems av ps2 = (ps2', s') ->
-    List.Forall Fresh_id (range_ids s') ->
+    List.Forall (Fresh_id (S_SCOPE s ++ ids_prems (p :: ps2) ++ ids_subst sbst)) (range_ids s') ->
     step_prems s (ps1 ++ p :: ps2) (append_subst sbst s') (Some (ps1 ++ ps' ++ List.map (subst_prem sbst) ps2'))
   | sp_ctx_fail : forall s ps1 p ps2 sbst,
-    step_prems s [p] sbst None ->
+    step_prems (with_scope s (S_SCOPE s ++ ids_prems ps2)) [p] sbst None ->
     step_prems s (ps1 ++ p :: ps2) sbst None
 
   (* Non-computational.  The DSL leaves pr'* unsubstituted; we apply s. *)
@@ -743,7 +745,7 @@ with step_prems : store -> list il_prem -> il_subst -> option (list il_prem) -> 
     List.In (qs, e', prs) (List.map (subst_rule sa) rules) ->
     ok_subst (store_to_env s) sbst qs ->
     refresh_prems av prs = (prs', s') ->
-    List.Forall Fresh_id (range_ids s') ->
+    List.Forall (Fresh_id (S_SCOPE s ++ ids_prems prs ++ ids_subst sbst ++ ids_exp e' ++ ids_exp e)) (range_ids s') ->
     step_prems s [RulePr x args e] subst_empty
       (Some (List.map (subst_prem sbst) prs' ++ [IfPr (CmpE (BoolCmpop EqOp) (subst_exp (append_subst sbst s') e') e)]))
   | sp_if_true : forall s,
@@ -770,7 +772,7 @@ with step_prems : store -> list il_prem -> il_subst -> option (list il_prem) -> 
     eps <> [] ->
     List.Forall2 (fun ep e' => pull_exp ep = OptE (Some e')) eps es ->
     size ys = size (prem_binders pr) ->
-    List.Forall Fresh_id ys ->
+    List.Forall (Fresh_id (S_SCOPE s ++ ids_prem (IterPr pr I_OPT eps eqs))) ys ->
     List.NoDup ys ->
     let si := many_svars (zip (List.map pull_id eps) es) in
     let r := rename_prem pr ys in
@@ -791,7 +793,7 @@ with step_prems : store -> list il_prem -> il_subst -> option (list il_prem) -> 
   | sp_iter_star : forall s pr eps eqs ess es0 ess' y,
     List.Forall2 (fun ep es => pull_exp ep = ListE es) eps ess ->
     ess = es0 :: ess' ->
-    Fresh_id y ->
+    Fresh_id (ids_prem (IterPr pr I_STAR eps eqs)) y ->
     step_prems s [IterPr pr I_STAR eps eqs] subst_empty
       (Some [IterPr pr (I_SUP y (NumE (NatE (N.of_nat (size es0))))) eps eqs])
   (* yss: distinct fresh names for the binders of each iteration's copy of pr *)
@@ -800,7 +802,7 @@ with step_prems : store -> list il_prem -> il_subst -> option (list il_prem) -> 
     List.Forall (fun es => size es = n) ess ->
     size yss = n ->
     List.Forall (fun ys => size ys = size (prem_binders pr)) yss ->
-    List.Forall (List.Forall Fresh_id) yss ->
+    List.Forall (List.Forall (Fresh_id (S_SCOPE s ++ ids_prem (IterPr pr (I_SUP y (NumE (NatE (N.of_nat n)))) eps eqs)))) yss ->
     List.NoDup (List.concat yss) ->
     let si := iter_subst eps ess y (VarE y) in
     let r := fun i => rename_prem pr (nth [] yss i) in
@@ -833,10 +835,10 @@ with step_prems : store -> list il_prem -> il_subst -> option (list il_prem) -> 
     step_prems s [p] sbst None ->
     step_prems s [NegPr p] subst_empty None
   | sp_iter_ctx1 : forall s pr it eps eqs sbst pr',
-    step_prems s [pr] sbst (Some [pr']) ->
+    step_prems (with_scope s (S_SCOPE s ++ ids_prem (IterPr pr it eps eqs))) [pr] sbst (Some [pr']) ->
     step_prems s [IterPr pr it eps eqs] subst_empty (Some [IterPr pr' it eps (List.map (subst_exppush sbst) eqs)])
   | sp_iter_ctx_fail1 : forall s pr it eps eqs sbst,
-    step_prems s [pr] sbst None ->
+    step_prems (with_scope s (S_SCOPE s ++ ids_prem (IterPr pr it eps eqs))) [pr] sbst None ->
     step_prems s [IterPr pr it eps eqs] subst_empty None
   | sp_iter_ctx2 : forall s pr it eps eqs oit,
     step_iter s it oit ->
@@ -855,10 +857,10 @@ with step_quantprems : store -> quantprems -> option quantprems -> Prop :=
   | sqp_guess : forall s qs prs sbst prs' s' av,
     ok_subst (store_to_env s) sbst qs ->
     refresh_prems av prs = (prs', s') ->
-    List.Forall Fresh_id (range_ids s') ->
+    List.Forall (Fresh_id (ids_params qs ++ ids_prems prs ++ ids_subst sbst)) (range_ids s') ->
     step_quantprems s (qs, prs) (Some ([], List.map (subst_prem sbst) prs'))
   | sqp_ctx : forall s qs prs sbst ops,
-    step_prems s prs sbst ops ->
+    step_prems (with_scope s []) prs sbst ops ->
     step_quantprems s (qs, prs) (option_map (fun prs' => (qs, prs')) ops)
 
 (* Definitions *)
@@ -886,7 +888,7 @@ with step_clause : store -> il_clause -> option il_clause -> Prop :=
     step_exp s e oe ->
     step_clause s (qs, args, e, prs) (option_map (fun e' => (qs, args, e', prs)) oe)
   | stc_ctx4 : forall s qs args e prs sbst ops,
-    step_prems s prs sbst ops ->
+    step_prems (with_scope s (ids_exp e)) prs sbst ops ->
     step_clause s (qs, args, e, prs) (option_map (fun prs' => (qs, args, subst_exp sbst e, prs')) ops)
 
 (* Type reduction, expansion and equivalence *)

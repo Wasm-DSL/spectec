@@ -225,6 +225,10 @@ with ids_deftyp (dt : il_deftyp) : list il_id :=
 Definition ids_params (ps : list il_param) : list il_id := List.concat (List.map ids_param ps).
 Definition ids_prems (prs : list il_prem) : list il_id := List.concat (List.map ids_prem prs).
 Definition ids_args (args : list il_arg) : list il_id := List.concat (List.map ids_arg args).
+Definition ids_argmatches (ams : list argmatch) : list il_id :=
+  List.concat (List.map (fun am => ids_arg am.1 ++ ids_arg am.2) ams).
+Definition ids_expmatches (ems : list expmatch) : list il_id :=
+  List.concat (List.map (fun em => ids_exp em.1 ++ ids_exp em.2) ems).
 
 (* Identifiers in the range of a substitution *)
 Definition range_ids (s : il_subst) : list il_id :=
@@ -247,11 +251,15 @@ Definition ids_subst (s : il_subst) : list il_id :=
      binding site passes every identifier in scope (the substitution's domain
      and range, and the phrase the binder scopes over), so renaming never
      captures;
-   - [Fresh_id], the freshness predicate used by the reduction rules that
-     need fresh names relative to a context they cannot see (these premises
-     also require the names to be pairwise distinct). *)
+   - [Fresh_id av x], the freshness premise of the reduction rules that
+     introduce binders: [x] does not occur in [av].  The DSL's builtin takes
+     no scope; here [av] holds every identifier the new binder scopes over:
+     the identifiers of the redex and, where the new binders outlive the
+     step (the clause body, the later premises), the store's S_SCOPE, which
+     the enclosing rules fill in (env.v).  [fresh_ids_spec] shows the
+     premises can always be met. *)
 
-Parameter Fresh_id : il_id -> Prop.
+Definition Fresh_id (av : list il_id) (x : il_id) : Prop := ~ List.In x av.
 
 Fixpoint primes (n : nat) : string :=
   match n with
@@ -297,6 +305,9 @@ Qed.
 
 Lemma fresh_id_fresh : forall av x, ~ List.In (fresh_id av x) av.
 Proof. move=> av x; exact: fresh_search_fresh. Qed.
+
+Lemma Fresh_id_avoid : forall av, exists y, Fresh_id av y.
+Proof. move=> av; exists (fresh_id av "x"%string); exact: fresh_id_fresh. Qed.
 
 Definition refresh_expid (av : list il_id) (x : il_id) : il_id * il_subst :=
   let x' := fresh_id av x in (x', subst_svar x (VarE x')).
@@ -355,6 +366,20 @@ Fixpoint fresh_ids (av : list il_id) (xs : list il_id) : list il_id :=
   | [] => []
   | x :: xs' => let x' := fresh_id av x in x' :: fresh_ids (x' :: av) xs'
   end.
+
+Lemma fresh_ids_spec : forall av xs,
+  size (fresh_ids av xs) = size xs /\ List.Forall (Fresh_id av) (fresh_ids av xs) /\
+  List.NoDup (fresh_ids av xs).
+Proof.
+  move=> av xs; elim: xs av => [|x xs IH] av /=; first by split; [|split; constructor].
+  have [Hs [Hf Hd]] := IH (fresh_id av x :: av).
+  split; first by rewrite Hs.
+  split.
+  - constructor; first exact: fresh_id_fresh.
+    apply: List.Forall_impl Hf => y; rewrite /Fresh_id /= => Hy Hin; apply: Hy; by right.
+  - constructor => // Hin.
+    have := proj1 (List.Forall_forall _ _) Hf _ Hin; rewrite /Fresh_id /=; apply; by left.
+Qed.
 
 (* Rename the pulled variables of an iteration to [xs'] *)
 Definition rename_pulls (eps : list exppull) (xs' : list il_id) : list exppull :=
