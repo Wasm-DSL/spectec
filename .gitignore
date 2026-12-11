@@ -4,7 +4,3 @@
 **/_build
 **/_output
 *.swp
-
-**/.vscode
-**/_opam
-**/.lia.cache
