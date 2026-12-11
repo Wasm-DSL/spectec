@@ -38,7 +38,7 @@ end
 
 module NonEmptyList :
 sig
-  type 'a t [@@deriving show]
+  type 'a t
 
   val from_list : 'a list -> 'a t option
   val from_list_unsafe : 'a list -> 'a t

@@ -7,21 +7,19 @@ Just here to separate the logic for rendering Lean code into raw strings from bu
 snake_case names directly correspond to camelCase names in the Lean reference, whereas names starting with underscores (like _params) do not, and are my own refactorings for convenience.
 *)
 
-type doc_comment = string [@@deriving show]
-type decl_id = string [@@deriving show]
-type ident = string [@@deriving show]
-type hole = Hole [@@deriving show]
+type doc_comment = string
+type decl_id = string
+type ident = string
+type hole = Hole
 
 type 'a non_empty_list = 'a Util.Lib.NonEmptyList.t 
-let pp_non_empty_list pp_a fmt nel =
-  Format.pp_print_list pp_a fmt (Util.Lib.NonEmptyList.to_list nel)
 
 
 (* TODO: check again *)
 type level =
   | LevelLit of int           (* 0, 1, 2, ... *)
   | LevelVar of ident         (* u, v *)
-[@@deriving show]
+
   (*
     TODO: currently unused and thus not yet implemented, but there are some other productions from 
     
@@ -35,7 +33,7 @@ type _index_type =
   | Plain
   | Option
   | Unsafe
-[@@deriving show]
+
 
 type term =
   | Hole of hole
@@ -206,7 +204,7 @@ type term =
       let_decl: let_decl;
       body: term;
     }
-[@@deriving show]
+
 
 (*
   letOpt ::= "nondep" | "postponeValue" | "usedOnly" | "zeta" | "generalize"
@@ -223,7 +221,7 @@ and let_opt =
   | UsedOnly        (* usedOnly *)
   | Zeta            (* zeta *)
   | Generalize      (* generalize *)
-[@@deriving show]
+
 
 (*
   letConfigItem ::= "+" letOpt | "-" letOpt | "(" "eq" ":=" binderIdent ")"
@@ -240,7 +238,7 @@ and let_config_item =
   | LetOptPos of let_opt      (* + letOpt *)
   | LetOptNeg of let_opt      (* - letOpt *)
   | LetOptEq of ident         (* (eq := binderIdent) *)
-[@@deriving show]
+
 
 (*
   letPatDecl ::= term (":" term)? ":=" term
@@ -266,7 +264,7 @@ and let_pat_decl = {
   type_: term option;
   value: term;
 }
-[@@deriving show]
+
 
 (*
   letDecl ::= letPatDecl(true) | letIdDecl | letPatDecl(false) | letEqnsDecl
@@ -277,7 +275,7 @@ and let_pat_decl = {
 *)
 and let_decl =
   | LetPatDecl of let_pat_decl
-[@@deriving show]
+
 
 
 
@@ -285,13 +283,13 @@ and fun_binder =
   | Ident_FB of ident
   | BracketedBinder_FB of bracketed_binder
   | Hole_FB
-[@@deriving show]
+
 
 and _slice_bounds =
   | SliceFrom of term
   | SliceTo of term
   | SliceBetween of term * term
-[@@deriving show]
+
 
 and struct_inst_field =
   | Ident_SIF of ident
@@ -300,7 +298,7 @@ and struct_inst_field =
     is_private: bool;
     term: term;
   }
-[@@deriving show]
+
 
 
 
@@ -312,27 +310,27 @@ and struct_inst_l_val =
 
     https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/#Lean___Parser___Term___structInstLVal:~:text=a%20term%20in%20square%20brackets%2C%20followed%20by%20a%20sequence%20of%20zero%20or%20more%20subfields
   *)
-[@@deriving show]
+
 
 and argument =
   | Term of term
-[@@deriving show]
+
 
 
 
 and _numtype =
-  | LeanNat of (Z.t [@printer fun fmt z -> Format.pp_print_string fmt (Z.to_string z)])
-  | LeanInt of (Z.t [@printer fun fmt z -> Format.pp_print_string fmt (Z.to_string z)])
-  | LeanRat of (Q.t [@printer fun fmt q -> Format.pp_print_string fmt (Q.to_string q)])
+  | LeanNat of (Z.t)
+  | LeanInt of (Z.t)
+  | LeanRat of (Q.t)
   | LeanReal of float
-[@@deriving show]
+
 
 
 
 and _ident_or_hole =
   | Ident_IOH of ident
   | Hole_IOH of hole
-[@@deriving show]
+
 
 
 and bracketed_binder =
@@ -340,38 +338,38 @@ and bracketed_binder =
   | OptAutoParam of _ident_or_hole non_empty_list * term * term
   | ImplicitParam of _ident_or_hole non_empty_list * term
   | InstanceParam of term  (* [BEq X] — anonymous instance binder *)
-[@@deriving show]
+
 
 and _params =
   | Ident_P of ident
   | Hole_P of hole
   | BracketedBinder of bracketed_binder
-[@@deriving show]
-
-and decl_sig = _params list * term [@@deriving show]
-
-and opt_decl_sig = _params list * term option [@@deriving show]
 
 
-and tactic_seq = tactic list [@@deriving show]   (* separated by ; or newlines *)
+and decl_sig = _params list * term 
+
+and opt_decl_sig = _params list * term option 
+
+
+and tactic_seq = tactic list    (* separated by ; or newlines *)
 
 and tactic =
   | TacticExact of term                  (* exact <term> *)
   | TacticIntros of ident list           (* intros [x y z ...] *)
   | TacticAssumption                     (* assumption *)
   | TacticFirst of tactic_seq list       (* first | seq | seq | ... *)
-[@@deriving show]
+
 
 type visibility =
   | Private
   | Protected
   | Public
-[@@deriving show]
+
 
 type recursion_modifer =
   | Partial
   | NonRec
-[@@deriving show]
+
 
 type decl_modifier = {
   comment: doc_comment option;
@@ -381,12 +379,12 @@ type decl_modifier = {
   unsafe: bool;
   recursion_modifer: recursion_modifer option;
 }
-[@@deriving show]
+
 
 type _deriving = {
   deriving: ident list;
   derive_deceq: bool;
-}[@@deriving show]
+}
 
 (* Not part of Lean 4's own core grammar -- a custom command declared by
    test-lean/ExtendedDeriveDecEq.lean:
@@ -394,10 +392,10 @@ type _deriving = {
    Modeled with the same `ident+` (non-empty list) shape as that rule, even
    though the elaborator only ever consults the first name and warns on the
    rest -- see [Backend.deceq_commands_for], which always emits exactly one. *)
-type _derive_deceq = ident non_empty_list [@@deriving show]
+type _derive_deceq = ident non_empty_list 
 
 
-type _def_case = term * term [@@deriving show]
+type _def_case = term * term 
 
 type _def =
   | DefAsgn of {
@@ -418,14 +416,14 @@ type _def =
       signature: opt_decl_sig;
       body: struct_inst_field list;
     }
-[@@deriving show]
+
 
 type _inductive_case = {
   modifier: decl_modifier;
   id: ident;
   signature: opt_decl_sig;
 }
-[@@deriving show]
+
 
 type _inductive = {
   modifier: decl_modifier;
@@ -434,7 +432,7 @@ type _inductive = {
   cases: _inductive_case list;
   deriving: _deriving;
 }
-[@@deriving show]
+
 
 type _abbrev = 
   | AbbrevAsgn of {
@@ -449,7 +447,7 @@ type _abbrev =
       signature: opt_decl_sig;
       body: _def_case list;
     }
-[@@deriving show]
+
 
 type struct_field =
   | StructSimpleBinder of {
@@ -459,7 +457,7 @@ type struct_field =
       (* TODO: := expr | by <tactic> *)
     }
   (* TODO: structExplicitBinder, structImplicitBinder, structInstBinder *)
-[@@deriving show]
+
 
 type _structure = {
   modifier: decl_modifier;
@@ -471,7 +469,7 @@ type _structure = {
   fields: struct_field list;
   deriving: _deriving;
 }
-[@@deriving show]
+
 
 type opaque = {
   modifier: decl_modifier;
@@ -479,7 +477,7 @@ type opaque = {
   signature: decl_sig;
   rhs: term option;
 }
-[@@deriving show]
+
 
 (* TODO: technically, this is not just _def, but also theorems. *)
 type mutual =
@@ -492,7 +490,7 @@ type mutual =
   *)
   | MutualInductiveStructure of _inductive list * _structure list
   | MutualDefAbbrev of _def list * _abbrev list
-[@@deriving show]
+
 
 type instance = {
   modifier: decl_modifier;
@@ -501,7 +499,7 @@ type instance = {
   signature: decl_sig;            (* type is REQUIRED for instance (not opt_decl_sig) *)
   body: struct_inst_field list;   (* the `where` fields *)
 }
-[@@deriving show]
+
 
 type _theorem = {
   modifier: decl_modifier;
@@ -509,12 +507,12 @@ type _theorem = {
   signature: decl_sig;
   proof: term;
 }
-[@@deriving show]
+
 
 type axiom = {
   id: decl_id;
   signature: decl_sig;
-}[@@deriving show]
+}
 
 type command =
   | Def of _def
@@ -527,13 +525,13 @@ type command =
   | Theorem of _theorem
   | DeriveDeceq of _derive_deceq
   | Axiom of axiom
-[@@deriving show]
+
 
 (* Not part of Lean 4's own command grammar: an import precedes every
    command in a file and isn't a command itself, so -- like every other
    _-prefixed type in this file -- it's modeled on its own rather than
    folded into [command]. *)
-type _imports = ident list [@@deriving show]
+type _imports = ident list 
 
 (* Not a Lean AST construct either: the whole generated file, imports then
    commands. Was previously just `command list` with the intent noted in a
@@ -543,4 +541,4 @@ type _script = {
   imports: _imports;
   commands: command list;
 }
-[@@deriving show]
+
