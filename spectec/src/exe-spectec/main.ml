@@ -59,6 +59,7 @@ let all_passes = [
   Sub;
   Sideconditions;
   DefToRel;
+  Sideconditions;
   AliasDemut;
   ImproveIds;
   DatatypeDiet;

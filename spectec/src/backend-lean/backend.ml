@@ -325,7 +325,7 @@ let rec create_exp (e : Il.Ast.exp) : term
           (create_exp exp)
           selector_elems
 
-    | CaseE (mixop, exp)
+    | CaseE (mixop, exp, _)
       ->
         let mixop_args : term list
           = match exp.it with
@@ -364,7 +364,7 @@ let rec create_exp (e : Il.Ast.exp) : term
     | OptE (Some exp) -> FunApp (Ident "some", NonEmptyList.from_list_unsafe [Term (create_exp exp)])
     | OptE (None) -> Ident "none"
     | TheE exp -> FunApp (DotProj (Ident "Option", Ident "get!"), NonEmptyList.from_list_unsafe [Term (create_exp exp)])
-    | StrE struct_fields
+    | StrE (struct_fields, _)
       ->
         let field_terms = List.map (
           fun (atom, exp) -> (create_atom atom, create_exp exp)
@@ -1528,7 +1528,20 @@ let create_typcase
                 create_typ typ
               ))
             ) id_typ_list
-        | _ -> failwith "typ under typcase must be TupT!"
+        | _ ->
+            (* A single unnamed payload is not wrapped in a 1-tuple *)
+            let rec name_of_typ (t : Il.Ast.typ) = match t.it with
+              | VarT (id, _) -> id.it
+              | BoolT -> "bool"
+              | NumT _ -> "num"
+              | TextT -> "text"
+              | TupT _ -> "pair"
+              | IterT (t', _) -> name_of_typ t'
+            in
+            [BracketedBinder(ExplicitParam(
+              NonEmptyList.from_list_unsafe [Ident_IOH ("v_" ^ name_of_typ typ)],
+              create_typ typ
+            ))]
   in
 
   (* TODO: Check what this means and if it is needed. *)
@@ -1587,9 +1600,8 @@ let remove_overlapping_clauses (clauses : Il.Ast.clause list) : Il.Ast.clause li
     let DefD (_, args1, exp1, _) = c1.it in
     let DefD (_, args2, exp2, _) = c2.it in
     let lhs_same = Il.Eq.eq_list Il.Eq.eq_arg args1 args2 in
-    let rhs_same = Il.Eq.eq_exp
-                     (Il.Eval.reduce_exp !il_env exp1)
-                     (Il.Eval.reduce_exp !il_env exp2)
+    let reduce exp = let Ok exp' | Error exp' = Il.Eval.reduce_exp !il_env exp in exp' in
+    let rhs_same = Il.Eq.eq_exp (reduce exp1) (reduce exp2)
     in
     lhs_same && rhs_same
   in
