@@ -16,13 +16,15 @@ end)
 type env = {
   mutable il_env : Il.Env.t;
   mutable rel_set : StringSet.t;
-  mutable rec_funcs : StringSet.t
+  mutable rec_funcs : StringSet.t;
+  mutable axiom_funcs : StringSet.t
 }
 
 let empty_env () = {
   il_env = Il.Env.empty;
   rel_set = StringSet.empty;
-  rec_funcs = StringSet.empty
+  rec_funcs = StringSet.empty;
+  axiom_funcs = StringSet.empty
 }
 
 let make_arg_from_param p = 
@@ -38,6 +40,12 @@ let fun_prefix = "fun_"
 let force_func_hint_id = "recfunc"
 
 let has_rec_hint  hint = hint.hintid.it = force_func_hint_id
+
+let axiom_hint_id = "axiom"
+
+let has_axiom_hint hint = hint.hintid.it = axiom_hint_id
+
+let is_axiom_func env id = StringSet.mem id.it env.axiom_funcs
 
 let apply_iter_to_var id iter =
   match iter with
@@ -175,14 +183,14 @@ and transform_typ_normal call_map env t = fst (transform_typ call_map env t)
 and transform_exp call_map env e: (exp * (id * typ * int) list) = 
   let t_func = transform_exp call_map env in
   let it, iter_ids = (match e.it with
-  | CaseE (m, e1) -> 
+  | CaseE (m, e1, ch) -> 
     let e1', iter_ids = t_func e1 in 
-    CaseE (m, e1'), iter_ids
-  | StrE fields -> 
+    CaseE (m, e1', ch), iter_ids
+  | StrE (fields, ch) -> 
     let fields', iter_ids = List.split (List.map (fun (a, e1) -> 
       let e1', iter_ids = t_func e1 in
       (a, e1'), iter_ids) fields) in
-    StrE fields', List.concat iter_ids
+    StrE (fields', ch), List.concat iter_ids
   | UnE (unop, optyp, e1) -> 
     let e1', iter_ids = t_func e1 in 
     UnE (unop, optyp, e1'), iter_ids
@@ -464,7 +472,7 @@ let collect_list_length_vars () : StringSet.t ref * (module Iter.Arg) =
     end
   in Arg.acc, (module Arg)
 
-let must_be_relation env clauses = 
+let must_be_relation env id clauses = 
   let is_let p = 
     match p.it with
     | LetPr _ -> true
@@ -480,6 +488,8 @@ let must_be_relation env clauses =
   let rel_def_checker = { exists_base_checker with collect_exp = utilizes_rel_def env} in
   assert (!listn_set = StringSet.empty);
   let module Acc = Iter.Make(Arg) in
+  (* Axioms stay as functions *)
+  not (is_axiom_func env id) &&
   List.exists (fun c -> match c.it with 
   | DefD (quants, args, exp, prems) -> 
     Acc.args args;
@@ -549,7 +559,7 @@ let generate_matching_rules env args tupt r =
   | RuleD (id, quants, mixop, exp', prems) -> 
     let (args', _) = Lib.List.split_last (get_tuple_exp exp') in
     let new_exp = TupE args' $$ exp'.at % tupt in
-    (try Eval.match_list Eval.match_exp env.il_env Subst.empty args' args with Eval.Irred -> None) |>
+    (match Eval.match_list Eval.match_exp env.il_env Subst.empty args' args with Ok s -> s | Error _ -> None) |>
     Option.map (fun _ -> 
       {r with it = RuleD (id, quants, tail_mixop mixop, new_exp, filter_return_prems prems prems)}
     )
@@ -635,19 +645,19 @@ let rec transform_def (env : env) def =
   (match def.it with
   | RelD (id, qs, m, typ, rules) -> 
     [{ def with it =RelD (id, qs, m, typ, List.map (transform_rule env) rules) }]
-  | DecD (id, params, typ, clauses) when must_be_relation env clauses -> 
+  | DecD (id, params, typ, clauses) when must_be_relation env id clauses -> 
     env.rel_set <- StringSet.add id.it env.rel_set;
     cvt_def_to_rel env id params typ clauses
   | DecD (id, params, typ, clauses) -> 
     [{ def with it = DecD (id, params, typ, List.map (transform_clause env) clauses) }]
   | RecD [{it = DecD (id, params, typ, clauses); at; _}] when 
-    StringSet.mem id.it env.rec_funcs && not (must_be_relation env clauses) ->
+    (StringSet.mem id.it env.rec_funcs || is_axiom_func env id) && not (must_be_relation env id clauses) ->
     let def' = DecD (id, params, typ, List.map (transform_clause env) clauses) $ at in
     [{ def with it = RecD [def'] }]
   | RecD defs when List.for_all is_decD defs -> 
     let ids_ref = ref StringSet.empty in
     List.iter (fun d -> match d.it with
-    | DecD (id, _, _, _) -> 
+    | DecD (id, _, _, _) when not (is_axiom_func env id) -> 
       ids_ref := StringSet.add (fun_prefix ^ id.it) !ids_ref;
       env.rel_set <- StringSet.add id.it env.rel_set
     | _ -> () 
@@ -667,13 +677,15 @@ let create_rec_func_set env (d : def) =
   match d.it with
   | HintD {it = DecH (id, hints); _} when List.exists has_rec_hint hints  ->
     env.rec_funcs <- StringSet.add id.it env.rec_funcs
+  | HintD {it = DecH (id, hints); _} when List.exists has_axiom_hint hints  ->
+    env.axiom_funcs <- StringSet.add id.it env.axiom_funcs
   | _ -> ()
 
 let get_rel_arg env (i, arg) =
   match arg.it with
   | DefA id -> 
     begin match (Env.find_opt_def env.il_env id) with
-    | Some (_, _, clauses) when must_be_relation env clauses -> 
+    | Some (_, _, clauses) when must_be_relation env id clauses -> 
       Some (i, id)
     | _ -> None
     end
@@ -710,11 +722,11 @@ let create_rel_set (env : env) il =
     | _ -> false
   in
   List.iter (fun d -> match d.it with
-  | DecD (id, _, _, clauses) when must_be_relation env clauses -> 
+  | DecD (id, _, _, clauses) when must_be_relation env id clauses -> 
     env.rel_set <- StringSet.add id.it env.rel_set
   | RecD defs when List.for_all is_decD defs -> 
     List.iter (fun d' -> match d'.it with
-    | DecD (id', _, _, _) -> 
+    | DecD (id', _, _, _) when not (is_axiom_func env id') ->
       env.rel_set <- StringSet.add id'.it env.rel_set
     | _ -> ()
     ) defs
@@ -782,6 +794,7 @@ let reorder_new_defs new_defs d =
 let monomorphization il =
   let env = empty_env () in
   env.il_env <- Il.Env.env_of_script il;
+  List.iter (create_rec_func_set env) il;
   create_rel_set env il;
   
   let def_ids = collect_fcalls_with_def env il in

@@ -52,7 +52,7 @@ let rec is_recursive_exp id e =
     | OptE None -> false
   | UnE (_, _, e)
     | ProjE (e, _)
-    | CaseE (_, e)
+    | CaseE (_, e, _)
     | UncaseE (e, _)
     | OptE (Some e)
     | TheE e
@@ -70,7 +70,7 @@ let rec is_recursive_exp id e =
     | IfE (e1, e2, e3) -> is_recursive_exp id e1 || is_recursive_exp id e2 || is_recursive_exp id e3
   | TupE es
     | ListE es -> List.exists (is_recursive_exp id) es
-  | StrE es -> List.exists (is_recursive_exp id) (List.map snd es)
+  | StrE (es, _) -> List.exists (is_recursive_exp id) (List.map snd es)
   | UpdE (e1, p, e2)
     | ExtE (e1, p, e2) -> is_recursive_exp id e1 || is_recursive_exp id e2 || is_recursive_path id p
   | CallE (id', args) -> List.mem id'.it id || List.exists (is_recursive_arg id) args
@@ -146,11 +146,11 @@ let rec subst_exp x v e =
   | CmpE (a, b, e1, e2) -> f (CmpE (a, b, g e1, g e2))
   | TupE es -> f (TupE (List.map g es))
   | ProjE (e, i) -> f (ProjE (g e, i))
-  | CaseE (a, e) -> f (CaseE (a, g e))
+  | CaseE (a, e, ch) -> f (CaseE (a, g e, ch))
   | UncaseE (e, a) -> f (UncaseE (g e, a))
   | OptE (Some e) -> f (OptE (Some (g e)))
   | TheE e -> f (TheE (g e))
-  | StrE es -> f (StrE (List.map (fun (a, e) -> (a, g e)) es))
+  | StrE (es, ch) -> f (StrE (List.map (fun (a, e) -> (a, g e)) es, ch))
   | DotE (e, a) -> f (DotE (g e, a))
   | CompE (e1, e2) -> f (CompE (g e1, g e2))
   | ListE es -> f (ListE (List.map g es))
@@ -254,7 +254,7 @@ let rec get_arg_types = function
 
 let rec get_constr_strings exp =
   match exp.it with
-  | CaseE (op, arg) ->
+  | CaseE (op, arg, _) ->
      let args = transform_case_tup arg in
      let suffs = List.map get_constr_strings args |> List.flatten in
      [(* to_string *) op] :: List.map (fun suff -> (* to_string *) op :: suff) suffs
@@ -370,9 +370,9 @@ let generate_split_clauses clauses casei op paramtyps packagedparamtyps =
             | VarE x ->
                Some (DefD (generate_dummy_params paramtyps clause.at @ quants,
                            replace_nth casei (generate_dummy_args paramtyps clause.at) args,
-                           subst_exp x.it ((CaseE (op, package_case_tup (generate_dummy_exps paramtyps clause.at) e.at packagedparamtyps) $$ (e.at, e.note))) exp,
+                           subst_exp x.it ((CaseE (op, package_case_tup (generate_dummy_exps paramtyps clause.at) e.at packagedparamtyps, Unchecked) $$ (e.at, e.note))) exp,
                            prems) $ clause.at)
-            | CaseE (op', e) when to_string op = to_string op' ->
+            | CaseE (op', e, _) when to_string op = to_string op' ->
                let es = transform_case_tup e in
                let es = List.map (fun e -> {argi with it = ExpA e}) es in
                let newargs = replace_nth casei es args in
@@ -457,7 +457,7 @@ let rec transform_def (datatypes : datatypes) rec_names def =
                                  (CaseE
                                     (op,
                                      package_case_tup (
-                                         generate_dummy_exps paramtyps id.at) id.at packaged_paramtyps) $$ (id.at, splittyp)) $ id.at]
+                                         generate_dummy_exps paramtyps id.at) id.at packaged_paramtyps, Unchecked) $$ (id.at, splittyp)) $ id.at]
                               (generate_args params),
                             CallE ({id with it = id.it ^ "_" ^ to_string op},
                                    replace_nth casei

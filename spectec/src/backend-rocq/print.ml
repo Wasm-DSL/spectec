@@ -9,7 +9,8 @@ type rocq_env = {
   mutable il_env : Il.Env.t;
   mutable proj_set : StringSet.t;
   mutable wf_lemma_map : bool StringMap.t;
-  mutable typ_to_wf_map : text StringMap.t
+  mutable typ_to_wf_map : text StringMap.t;
+  mutable axiom_set : StringSet.t
 }
 
 let new_env () = {
@@ -17,7 +18,8 @@ let new_env () = {
   il_env = Il.Env.empty;
   proj_set = StringSet.empty;
   wf_lemma_map = StringMap.empty;
-  typ_to_wf_map = StringMap.empty
+  typ_to_wf_map = StringMap.empty;
+  axiom_set = StringSet.empty
 }
 
 let iter_prem_rels_list = ["List.Forall"; "List.Forall2"; "List_Forall3"]
@@ -27,6 +29,9 @@ let iter_exp_opt_funcs = ["option_map"; "option_zipWith"; "option_map3"]
 let error at msg = Util.Error.error at "Rocq translation" msg 
 
 let env_ref = ref (new_env ())
+
+let reduce_typ env typ =
+  let Ok typ' | Error typ' = Il.Eval.reduce_typ env typ in typ'
 
 let is_let p =
   match p.it with
@@ -345,18 +350,18 @@ and render_exp exp_type exp =
     | [_] -> r_func e
     | _ -> make_proj_chain i (List.length typs - 1) e 
     end
-  | CaseE (m, e) when exp_type = LHS -> 
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env exp.note) |> render_id in
+  | CaseE (m, e, _) when exp_type = LHS -> 
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env exp.note) |> render_id in
     let exps = transform_case_tup e in
     begin match exps with
     | [] -> render_mixop name m
     | _ -> parens (render_mixop name m ^ " " ^ String.concat " " (List.map r_func exps))
     end
-  | CaseE (m, e) -> 
+  | CaseE (m, e, _) -> 
     let exps = transform_case_tup e in
-    let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env exp.note) |> render_id  in
+    let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env exp.note) |> render_id  in
     (* Reduce here to remove type aliasing *)
-    let args = get_type_args (Il.Eval.reduce_typ !env_ref.il_env exp.note) in
+    let args = get_type_args (reduce_typ !env_ref.il_env exp.note) in
     let implicit_args = if args = [] then "" else " " ^ String.concat " " (List.init (List.length args) (fun _ -> "_")) in
     begin match exps with
     | [] -> render_mixop name m
@@ -366,11 +371,11 @@ and render_exp exp_type exp =
   | OptE (Some e) -> parens ("Some " ^ r_func e)
   | OptE None -> "None"
   | TheE e -> parens ("!" ^ parens (r_func e))
-  | StrE fields -> "{| " ^ (String.concat "; " (List.map (fun (a, e) -> 
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env exp.note) |> render_id in *)
+  | StrE (fields, _) -> "{| " ^ (String.concat "; " (List.map (fun (a, e) -> 
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env exp.note) |> render_id in *)
     render_atom a ^ " := " ^ r_func e) fields)) ^ " |}"
   | DotE (e, a) -> 
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env e.note) |> render_id in *)
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env e.note) |> render_id in *)
     parens (render_atom a ^ " " ^ r_func e)
   | CompE (e1, e2) -> parens (r_func e1 ^ " @@ " ^ r_func e2)
   | ListE [] -> "[:: ]"
@@ -464,7 +469,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let quant = render_quant RHS (ExpP (new_name $ no_region, new_name_typ) $ no_region) in
     parens ("list_update_func " ^ r_func_e (list_name n) ^ " " ^ r_func_e e ^ render_lambda [quant] extend_term)
   | [{it = DotP (_p, a); _}] when is_extend -> 
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p.note) |> render_id in *)
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p.note) |> render_id in *)
     let projection_term = parens (render_atom a ^ " " ^ r_func_e (list_name n)) in
     let extend_term = parens (projection_term ^ " ++ " ^ r_func_e end_exp) in
     render_record_update (r_func_e (list_name n)) (render_atom a) extend_term
@@ -477,7 +482,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let quant = render_quant RHS (ExpP ("_" $ no_region, new_name_typ) $ no_region) in
     parens ("list_update_func " ^ r_func_e (list_name n) ^ " " ^ r_func_e e ^ " " ^ render_lambda [quant] (r_func_e end_exp))
   | [{it = DotP (_p, a); _}] ->
-    (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p.note) |> render_id in *)
+    (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p.note) |> render_id in *)
     render_record_update (r_func_e (list_name n)) (render_atom a) (r_func_e end_exp)
   | [{it = SliceP (_, e1, e2); _}] -> 
     parens ("list_slice_update " ^ r_func_e (list_name n) ^ " " ^ r_func_e e1 ^ " " ^ r_func_e e2 ^ " " ^ r_func_e end_exp)
@@ -491,7 +496,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let (dot_paths, ps') = list_split is_dot (p :: ps) in
     let (end_name, end_atom, dot_paths') = match List.rev dot_paths with
       | {it = DotP (_p, a'); _} :: ds -> 
-        (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p.note) |> render_id in *)
+        (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p.note) |> render_id in *)
         (render_atom a', a', ds)
       | _ -> assert false (* Impossible since it has p *)
     in
@@ -504,7 +509,7 @@ and render_path (paths : path list) typ at n name is_extend end_exp =
     let update_fields = String.concat ";" (List.map (fun p -> 
       match p.it with
       | DotP (_p', a) -> 
-        (* let name = Il.Print.string_of_typ_name (Il.Eval.reduce_typ !env_ref.il_env p'.note) |> render_id in *)
+        (* let name = Il.Print.string_of_typ_name (reduce_typ !env_ref.il_env p'.note) |> render_id in *)
         render_atom a
       | _ -> error at "Should be a record access" 
     ) dot_paths) in
@@ -546,10 +551,58 @@ let render_params params =
 let render_match_args args =
   string_of_list_prefix " " ", " (render_arg LHS) args
 
-let string_of_eqtype_proof recursive (cant_do_equality: bool) id (quants : quant list) =
-  let quanters = render_quants quants in 
+(* Type parameters take a decider argument, so that nested occurrences inside
+   mutually recursive types can be decided by the recursive call *)
+let render_eq_dec_quant q = 
+  match q.it with
+  | TypP id -> 
+    let id' = render_id id.it in 
+    parens (id' ^ " : Type") ^ " " ^ parens (id' ^ "_eq_dec : forall (x y : " ^ id' ^ "), {x = y} + {x <> y}")
+  | _ -> render_quant RHS q
+
+(* The eqType instance of a type parameter provides its decider *)
+let render_eq_dec_arg q = 
+  match q.it with
+  | TypP id -> render_id id.it ^ " " ^ parens ("@eq_comparable " ^ render_id id.it)
+  | _ -> get_param_id q
+
+let string_of_eq_dec_header id quants = 
+  let id' = render_id id in 
+  id' ^ "_eq_dec" ^ string_of_list_prefix " " " " render_eq_dec_quant quants ^ 
+  " (v1 v2 : " ^ id' ^ render_quants_ids quants ^ ")"
+
+let string_of_eq_dec_proof (cant_do_equality : bool) tactic =
+  let proof = if cant_do_equality then "Admitted" else tactic ^ ". Defined" in
+  "Proof. " ^ proof ^ ".\n\n"
+
+let string_of_eqtype_instance id (quants : quant list) = 
+  (* Type parameters are quantified as eqTypes *)
+  let quanters = render_params quants in 
   let quanter_ids = render_quants_ids quants in
   let id' = render_id id in 
+  let eq_dec_app = id' ^ "_eq_dec" ^ string_of_list_prefix " " " " render_eq_dec_arg quants in
+  "Definition " ^ id' ^ "_eqb" ^ quanters ^ " (v1 v2 : " ^ id' ^ quanter_ids ^ ") : bool :=\n" ^
+  "\tis_left" ^ parens (eq_dec_app ^ " v1 v2") ^ ".\n" ^  
+  "Definition eq" ^ id' ^ "P" ^ quanters ^ " : Equality.axiom " ^ parens (id' ^ "_eqb" ^ quanter_ids) ^ " :=\n" ^
+  "\teq_dec_Equality_axiom " ^ parens (id' ^ quanter_ids) ^ " " ^ parens eq_dec_app ^ ".\n\n" ^
+  "HB.instance Definition _" ^ quanters ^ " := hasDecEq.Build " ^ parens (id' ^ quanter_ids) ^ " " ^ parens ("eq" ^ id' ^ "P" ^ quanter_ids) ^ ".\n" ^
+  "Hint Resolve " ^ id' ^ "_eq_dec : eq_dec_db" 
+
+let fixme_eq_dec cant_do_equality = 
+  if cant_do_equality then comment_parens "FIXME - No clear way to do decidable equality" ^ "\n" else ""
+
+(* Decidable equality proof for a group of mutually recursive types, 
+   proven together so that nested occurrences can use the recursive calls *)
+let string_of_mutual_eqtype_proof (cant_do_equality: bool) (typs : (string * quant list) list) =
+  let tactic = (if List.length typs > 1 then "all: " else "") ^ "decide equality; do ? decidable_equality_step" in
+  fixme_eq_dec cant_do_equality ^ 
+  "Fixpoint " ^ String.concat "\n\nwith " (List.map (fun (id, quants) -> 
+    string_of_eq_dec_header id quants ^ " {struct v1} :\n" ^
+    "  {v1 = v2} + {v1 <> v2}") typs) ^ ".\n" ^ 
+  string_of_eq_dec_proof cant_do_equality tactic ^
+  String.concat ".\n\n" (List.map (fun (id, quants) -> string_of_eqtype_instance id quants) typs)
+
+let string_of_eqtype_proof recursive (cant_do_equality: bool) id (quants : quant list) =
   (* Decidable equality proof *)
   (* e.g.
     Definition functype_eq_dec : forall (tf1 tf2 : functype),
@@ -561,27 +614,13 @@ let string_of_eqtype_proof recursive (cant_do_equality: bool) id (quants : quant
 
     HB.instance Definition _ := hasDecEq.Build (functype) (eqfunctypeP).
     *)
-  (if cant_do_equality then comment_parens "FIXME - No clear way to do decidable equality" ^ "\n" else "") ^
-  (match recursive with
-  | true -> 
-    
-    "Fixpoint " ^ id' ^ "_eq_dec" ^ quanters ^ " (v1 v2 : " ^ id' ^ quanter_ids ^ ") {struct v1} :\n" ^
-    "  {v1 = v2} + {v1 <> v2}.\n" ^
-    let proof = if cant_do_equality then "Admitted" else "decide equality; do ? decidable_equality_step. Defined" in
-    "Proof. " ^ proof ^ ".\n\n"
-  | false -> 
-    "Definition " ^ id' ^ "_eq_dec : forall" ^ quanters ^ " (v1 v2 : " ^ id' ^ quanter_ids ^ "),\n" ^
-    "  {v1 = v2} + {v1 <> v2}.\n" ^
-    
-    let proof = if cant_do_equality then "Admitted" else "do ? decidable_equality_step. Defined" in
-    "Proof. " ^ proof ^ ".\n\n") ^ 
-
-  "Definition " ^ id' ^ "_eqb" ^ quanters ^ " (v1 v2 : " ^ id' ^ quanter_ids ^ ") : bool :=\n" ^
-  "\tis_left" ^ parens (id' ^ "_eq_dec" ^ quanter_ids ^ " v1 v2") ^ ".\n" ^  
-  "Definition eq" ^ id' ^ "P" ^ quanters ^ " : Equality.axiom " ^ parens (id' ^ "_eqb" ^ quanter_ids) ^ " :=\n" ^
-  "\teq_dec_Equality_axiom " ^ parens (id' ^ quanter_ids) ^ " " ^ parens (id' ^ "_eq_dec" ^ quanter_ids) ^ ".\n\n" ^
-  "HB.instance Definition _" ^ quanters ^ " := hasDecEq.Build " ^ parens (id' ^ quanter_ids) ^ " " ^ parens ("eq" ^ id' ^ "P" ^ quanter_ids) ^ ".\n" ^
-  "Hint Resolve " ^ id' ^ "_eq_dec : eq_dec_db" 
+  if recursive then string_of_mutual_eqtype_proof cant_do_equality [(id, quants)] else
+  fixme_eq_dec cant_do_equality ^ 
+  "Definition " ^ render_id id ^ "_eq_dec : forall" ^ string_of_list_prefix " " " " render_eq_dec_quant quants ^ 
+  " (v1 v2 : " ^ render_id id ^ render_quants_ids quants ^ "),\n" ^
+  "  {v1 = v2} + {v1 <> v2}.\n" ^
+  string_of_eq_dec_proof cant_do_equality "do ? decidable_equality_step" ^ 
+  string_of_eqtype_instance id quants
 
 let string_of_relation_args typ = 
   string_of_list "" " -> " " -> " (render_type REL) (transform_case_typ typ)
@@ -684,8 +723,7 @@ let render_coercion (base_typ_id, typ_params) coerc_typ_id proj_func_id =
   "Global Instance " ^ proj_func_id ^ "_coercion" ^ render_params typ_params ^ " : Coercion " ^ base_typ_id ^ " " ^ coerc_typ_id ^ " := { coerce := " ^ proj_func_id ^ 
   string_of_list_prefix " " " " get_param_id typ_params ^ " }" 
 
-let cant_do_equality quants cases = 
-  (List.exists is_typ_quant quants) ||
+let cant_do_equality cases = 
   (List.exists (fun (_, (_, quants', _), _) -> List.exists is_typ_quant quants') cases)
   
 let render_case_typs t = 
@@ -702,7 +740,7 @@ let render_variant_typ is_recursive prefix id quants cases =
   (* Inhabitance proof *)
   ".\n\n" ^ inhabitance_proof id quants cases ^
   (* Eq proof *)
-  ".\n\n" ^ string_of_eqtype_proof is_recursive (cant_do_equality quants cases) id quants
+  ".\n\n" ^ string_of_eqtype_proof is_recursive (cant_do_equality cases) id quants
 
 let render_extra_clause params = 
   "|" ^ string_of_list_prefix " " ", " (fun _ -> "_") params ^ " => default_val"
@@ -779,12 +817,20 @@ let render_rel_axiom prefix id typ =
 let render_global_declaration id typ exp = 
   "Definition " ^ id ^ " : " ^ render_type RHS typ ^ " := " ^ render_exp RHS exp
 
-let render_extra_info def = 
+let get_variant_typ def = 
   match def.it with
-  | TypD (id, _, [{it = InstD (quants, _, {it = VariantT typcases; _}); _}]) -> 
-    Some (inhabitance_proof id.it quants typcases ^ ".\n\n" ^
-    string_of_eqtype_proof true (cant_do_equality quants typcases) id.it quants)
+  | TypD (id, _, [{it = InstD (quants, _, {it = VariantT typcases; _}); _}]) -> Some (id.it, quants, typcases)
   | _ -> None
+
+(* Inhabitance proofs and a single mutual decidable equality proof for all variant types *)
+let render_extra_info defs = 
+  match List.filter_map get_variant_typ defs with
+  | [] -> None
+  | typs -> 
+    Some (String.concat ".\n\n" (List.map (fun (id, quants, typcases) -> inhabitance_proof id quants typcases) typs) ^ ".\n\n" ^
+    string_of_mutual_eqtype_proof 
+      (List.exists (fun (_, _, typcases) -> cant_do_equality typcases) typs) 
+      (List.map (fun (id, quants, _) -> (id, quants)) typs))
 
 let has_prems c = 
   let only_otherwise_or_let prems =
@@ -846,7 +892,7 @@ let rec string_of_def has_endline recursive def =
         List.map (string_of_def true true) defs
       )
     | [d] -> 
-      let extra_info = render_extra_info d in
+      let extra_info = render_extra_info [d] in
       start_prefix d ^ 
       string_of_def false true d ^
       begin match extra_info with
@@ -855,21 +901,32 @@ let rec string_of_def has_endline recursive def =
       end
     | (d :: _) -> 
       let prefix = "\n\nwith\n\n" in
-      let extra_info = String.concat ".\n\n" (List.filter_map render_extra_info defs) in
+      let extra_info = render_extra_info defs in
       start_prefix d ^ 
       String.concat prefix (
         List.map (string_of_def false true) defs
       ) ^ ".\n\n" ^ 
-      extra_info ^ if extra_info = "" then "" else end_newline
+      begin match extra_info with
+      | None -> ""
+      | Some s -> s ^ end_newline
+      end
     )
   | _ -> error def.at ("Unsupported def: " ^ Il.Print.string_of_def def)
 
-let exported_string = 
-  "(* Imported Code *)\n" ^
+let library_imports_string =
   "From Stdlib Require Import String List Unicode.Utf8 NArith QArith QArith.Qround.\n" ^
   "From mathcomp Require Import ssreflect eqtype ssrbool ssrfun seq.\n" ^
   "From HB Require Import structures.\n" ^
-  "From RecordUpdate Require Import RecordSet.\n" ^
+  "From RecordUpdate Require Import RecordSet.\n"
+
+let open_scopes_string =
+  "Open Scope wasm_scope.\n" ^
+  "Import ListNotations.\n" ^
+  "Import RecordSetNotations.\n\n"
+
+let exported_string =
+  "(* Imported Code *)\n" ^
+  library_imports_string ^
   "Declare Scope wasm_scope.\n\n" ^
   "Class Inhabited (T: Type) := { default_val : T }.\n\n" ^
   "Definition lookup_total {T: Type} {_: Inhabited T} (l: seq T) (n: N) : T :=\n" ^
@@ -965,6 +1022,7 @@ let exported_string =
   "Global Instance Inh_rat : Inhabited Q := { default_val := 0%Q }.\n\n" ^
   "Global Instance Inh_prod {T1 T2: Type} {_: Inhabited T1} {_: Inhabited T2} : Inhabited (prod T1 T2) := { default_val := (default_val, default_val) }.\n\n" ^
   "Global Instance Inh_type : Inhabited Type := { default_val := nat }.\n\n" ^
+  "Global Instance Inh_string : Inhabited string := { default_val := EmptyString }.\n\n" ^
 
   "Definition N_geb (x y : N) : bool := N.leb y x.\n\n" ^
   "Definition N_gtb (x y : N) : bool := N.ltb y x.\n\n" ^
@@ -1089,9 +1147,7 @@ let exported_string =
   "\tx == y -> x = y.\n" ^
   "Proof. by move/eqP. Qed.\n\n" ^
   "Hint Resolve eqb_eq : core.\n" ^
-  "Open Scope wasm_scope.\n" ^
-  "Import ListNotations.\n" ^
-  "Import RecordSetNotations.\n\n"
+  open_scopes_string
 
 let rec filter_def def = 
   match def.it with
@@ -1104,6 +1160,31 @@ let is_proj_hint h = h.hintid.it = Middlend.Uncaseremoval.uncase_proj_hint_id
 let is_wf_hint h = h.hintid.it = Middlend.Undep.wf_hint_id
 let is_wf_func_hint h = h.hintid.it = Middlend.Undep.wf_func_id
 let is_wf_rel_hint h = h.hintid.it = Middlend.Undep.wf_rel_id
+let axiom_hint_ids = ["builtin"; Middlend.Deftorel.axiom_hint_id]
+let is_axiom_hint h = List.mem h.hintid.it axiom_hint_ids
+
+let rec register_axioms env def =
+  match def.it with
+  | HintD { it = DecH (id, hints); _} when List.exists is_axiom_hint hints ->
+    env.axiom_set <- StringSet.add id.it env.axiom_set
+  | RecD defs -> List.iter (register_axioms env) defs
+  | _ -> ()
+
+let is_axiomatized def =
+  match def.it with
+  | DecD (id, _, _, _) -> StringSet.mem id.it !env_ref.axiom_set
+  | _ -> false
+
+  let rec axiomatize_def def =
+  match def.it with
+  | DecD (id, params, typ, _) when is_axiomatized def -> [{ def with it = DecD (id, params, typ, []) }]
+  | RecD defs ->
+    let axioms, rest = List.partition is_axiomatized defs in
+    List.concat_map axiomatize_def axioms @
+    (match List.concat_map axiomatize_def rest with
+    | [] -> []
+    | rest' -> [{ def with it = RecD rest' }])
+  | _ -> [def]
 
 let rec register_hints env def =
   match def.it with
@@ -1132,10 +1213,43 @@ let rec register_hints env def =
   | RecD defs -> List.iter (register_hints env) defs
   | _ -> ()
      
-let string_of_script (il : script) =
+let rec split_wf_lemmas defs =
+  List.fold_right (fun def (defs', wf_defs) ->
+    match def.it with
+    | RecD ds ->
+      let ds', wf_ds = split_wf_lemmas ds in
+      let wrap ds'' = if ds'' = [] then [] else [{def with it = RecD ds''}] in
+      (wrap ds' @ defs', wrap wf_ds @ wf_defs)
+    | _ when is_wf_lemma def -> (defs', def :: wf_defs)
+    | _ -> (def :: defs', wf_defs)
+  ) defs ([], [])
+
+let prepare_script (il : script) =
   !env_ref.il_env <- Il.Env.env_of_script il;
-  List.iter (register_hints !env_ref) il; 
-  let il' = Disamb.transform il in 
+  List.iter (register_hints !env_ref) il;
+  List.iter (register_axioms !env_ref) il;
+  let il = List.concat_map axiomatize_def il in
+  let il' = Disamb.transform il in
+  List.filter_map filter_def il'
+
+let render_defs defs = String.concat "" (List.map (string_of_def true false) defs)
+
+let string_of_script (il : script) =
   exported_string ^
   "(* Generated Code *)\n" ^
-  String.concat "" (List.filter_map filter_def il' |> List.map (string_of_def true false))
+  render_defs (prepare_script il)
+
+(* Renders the definitions and the well-formedness lemmas separately.
+   The latter imports the former through main_module (qualified by namespace, if non-empty) *)
+let string_of_split_script namespace main_module (il : script) =
+  let defs, wf_defs = split_wf_lemmas (prepare_script il) in
+  let from_namespace = if namespace = "" then "" else "From " ^ namespace ^ " " in
+  (exported_string ^
+  "(* Generated Code *)\n" ^
+  render_defs defs,
+  "(* Imported Code *)\n" ^
+  library_imports_string ^
+  from_namespace ^ "Require Import " ^ main_module ^ ".\n\n" ^
+  open_scopes_string ^
+  "(* Generated Well-Formedness Lemmas *)\n" ^
+  render_defs wf_defs)

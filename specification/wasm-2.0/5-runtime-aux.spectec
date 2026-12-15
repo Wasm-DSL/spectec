@@ -120,6 +120,7 @@ def $growtable(ti, n, r) = ti'
   -- if ti = { TYPE (`[i .. j?] rt), REFS r'* }
   -- if i' = $(|r'*| + n)
   -- (if i' <= j)?
+  -- if i' < $(2^32)
   -- if ti' = { TYPE (`[i' .. j?] rt), REFS r'* r^n }
 
 def $growmemory(mi, n) = mi'
