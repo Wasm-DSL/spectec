@@ -99,7 +99,7 @@ Documentation can be found in the [`doc`](doc) subdirectory.
 
 ### Prerequisites
 
-You will need `ocaml` installed with `dune`, `menhir`, `mdx`, and the `zarith` library using `opam`.
+You will need `ocaml` installed with `dune`, `menhir`, `mdx`, `pprint`, and the `zarith` library using `opam`.
 
 * Install `opam` version 2.0.5 or higher.
   ```
@@ -112,9 +112,9 @@ You will need `ocaml` installed with `dune`, `menhir`, `mdx`, and the `zarith` l
   $ opam switch create 5.4.0
   ```
   
-* Install `dune` version 3.11.0, `menhir` version 20230608, `mdx` version 2.3.1, and `zarith` version 1.13, via `opam`
+* Install `dune` version 3.11.0, `menhir` version 20230608, `mdx` version 2.3.1, `zarith` version 1.13, and `pprint` version 20230830, via `opam`
   ```
-  $ opam install dune menhir mdx zarith
+  $ opam install dune menhir mdx zarith pprint
   ```
 
 ### Building the Project
