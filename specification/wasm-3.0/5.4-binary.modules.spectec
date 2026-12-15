@@ -47,7 +47,7 @@ grammar Bfuncsec : typeidx* hint(desc "function section") =
 ;; Table section
 
 grammar Btable : table =
-  | tt:Btabletype => TABLE tt (REF.NULL ht)  -- if tt = at lim (REF NULL? ht)
+  | tt:Btabletype => TABLE tt (REF.NULL ht)  -- if tt = at lim (REF null? ht)
   | 0x40 0x00 tt:Btabletype e:Bexpr => TABLE tt e
 
 grammar Btablesec : table* hint(desc "table section") =

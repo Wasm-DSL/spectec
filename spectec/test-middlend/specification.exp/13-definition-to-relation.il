@@ -58,7 +58,7 @@ def $opt_(syntax X, X*) : X??
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:14.1-14.82
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:14.1-14.96
 def $concat_(syntax X, X**) : X*
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:15.1-15.34
   def $concat_{syntax X}(syntax X, []) = []
@@ -95,7 +95,7 @@ def $inv_concatn_(syntax X, nat : nat, X*) : X**
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:35.1-35.78
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:35.1-35.92
 def $disjoint_(syntax X, X*) : bool
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:36.1-36.37
   def $disjoint_{syntax X}(syntax X, []) = true
@@ -128,7 +128,7 @@ def $setminus_(syntax X, X*, X*) : X*
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:51.1-51.46
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:51.1-51.60
 def $setproduct2_(syntax X, X : X, X**) : X**
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:57.1-57.44
   def $setproduct2_{syntax X, w_1 : X}(syntax X, w_1, []) = []
@@ -139,7 +139,7 @@ def $setproduct2_(syntax X, X : X, X**) : X**
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:50.1-50.47
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:50.1-50.61
 def $setproduct1_(syntax X, X*, X**) : X**
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:55.1-55.46
   def $setproduct1_{syntax X, `w**` : X**}(syntax X, [], w#7*{w#7 <- `w*#2`}*{`w*#2` <- `w**`}) = []
@@ -150,7 +150,7 @@ def $setproduct1_(syntax X, X*, X**) : X**
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:49.1-49.84
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:49.1-49.98
 def $setproduct_(syntax X, X**) : X**
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:53.1-53.40
   def $setproduct_{syntax X}(syntax X, []) = [[]]
@@ -2045,21 +2045,14 @@ def $as_deftype(typeuse : typeuse) : deftype?
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.6-308.13
-relation fun_tagsxt: `%%`(externtype*, tagtype*)
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.6-308.13
-  rule fun_tagsxt_case_0:
-    `%%`([], [])
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.6-308.13
-  rule fun_tagsxt_case_1{jt : typeuse, `xt*` : externtype*, var_0 : tagtype*}:
-    `%%`([TAG_externtype(jt)] ++ xt#1*{xt#1 <- `xt*`}, [jt] ++ var_0)
-    -- fun_tagsxt: `%%`(xt*{xt <- `xt*`}, var_0)
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.6-308.13
-  rule fun_tagsxt_case_2{externtype : externtype, `xt*` : externtype*, var_0 : tagtype*}:
-    `%%`([externtype] ++ xt#2*{xt#2 <- `xt*`}, var_0)
-    -- fun_tagsxt: `%%`(xt*{xt <- `xt*`}, var_0)
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.1-308.116
+def $tagsxt(externtype*) : tagtype*
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:314.1-314.23
+  def $tagsxt([]) = []
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:315.1-315.44
+  def $tagsxt{jt : typeuse, `xt*` : externtype*}([TAG_externtype(jt)] ++ xt#1*{xt#1 <- `xt*`}) = [jt] ++ $tagsxt(xt*{xt <- `xt*`})
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:316.1-316.57
+  def $tagsxt{externtype : externtype, `xt*` : externtype*}([externtype] ++ xt#2*{xt#2 <- `xt*`}) = $tagsxt(xt*{xt <- `xt*`})
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
@@ -2068,32 +2061,24 @@ rec {
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.6-308.13
 relation tagsxt_is_wf: `%%`(`var_0*` : externtype*, `ret_val*` : tagtype*)
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.6-308.13
-  rule tagsxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : tagtype*, var_0 : tagtype*}:
+  rule tagsxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : tagtype*}:
     `%%`(`var_0*`, `ret_val*`)
-    -- fun_tagsxt: `%%`(`var_0*`, var_0)
     -- (wf_externtype: `%`(var_0,))*{var_0 <- `var_0*`}
-    -- if (`ret_val*` = var_0)
+    -- if (`ret_val*` = $tagsxt(`var_0*`))
     -- (wf_typeuse: `%`(ret_val,))*{ret_val <- `ret_val*`}
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.6-309.16
-relation fun_globalsxt: `%%`(externtype*, globaltype*)
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.6-309.16
-  rule fun_globalsxt_case_0:
-    `%%`([], [])
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.6-309.16
-  rule fun_globalsxt_case_1{gt : globaltype, `xt*` : externtype*, var_0 : globaltype*}:
-    `%%`([GLOBAL_externtype(gt)] ++ xt#3*{xt#3 <- `xt*`}, [gt] ++ var_0)
-    -- fun_globalsxt: `%%`(xt*{xt <- `xt*`}, var_0)
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.6-309.16
-  rule fun_globalsxt_case_2{externtype : externtype, `xt*` : externtype*, var_0 : globaltype*}:
-    `%%`([externtype] ++ xt#4*{xt#4 <- `xt*`}, var_0)
-    -- fun_globalsxt: `%%`(xt*{xt <- `xt*`}, var_0)
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.1-309.116
+def $globalsxt(externtype*) : globaltype*
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:318.1-318.26
+  def $globalsxt([]) = []
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:319.1-319.53
+  def $globalsxt{gt : globaltype, `xt*` : externtype*}([GLOBAL_externtype(gt)] ++ xt#3*{xt#3 <- `xt*`}) = [gt] ++ $globalsxt(xt*{xt <- `xt*`})
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:320.1-320.63
+  def $globalsxt{externtype : externtype, `xt*` : externtype*}([externtype] ++ xt#4*{xt#4 <- `xt*`}) = $globalsxt(xt*{xt <- `xt*`})
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
@@ -2102,32 +2087,24 @@ rec {
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.6-309.16
 relation globalsxt_is_wf: `%%`(`var_0*` : externtype*, `ret_val*` : globaltype*)
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.6-309.16
-  rule globalsxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : globaltype*, var_0 : globaltype*}:
+  rule globalsxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : globaltype*}:
     `%%`(`var_0*`, `ret_val*`)
-    -- fun_globalsxt: `%%`(`var_0*`, var_0)
     -- (wf_externtype: `%`(var_0,))*{var_0 <- `var_0*`}
-    -- if (`ret_val*` = var_0)
+    -- if (`ret_val*` = $globalsxt(`var_0*`))
     -- (wf_globaltype: `%`(ret_val,))*{ret_val <- `ret_val*`}
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.6-310.13
-relation fun_memsxt: `%%`(externtype*, memtype*)
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.6-310.13
-  rule fun_memsxt_case_0:
-    `%%`([], [])
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.6-310.13
-  rule fun_memsxt_case_1{mt : memtype, `xt*` : externtype*, var_0 : memtype*}:
-    `%%`([MEM_externtype(mt)] ++ xt#5*{xt#5 <- `xt*`}, [mt] ++ var_0)
-    -- fun_memsxt: `%%`(xt*{xt <- `xt*`}, var_0)
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.6-310.13
-  rule fun_memsxt_case_2{externtype : externtype, `xt*` : externtype*, var_0 : memtype*}:
-    `%%`([externtype] ++ xt#6*{xt#6 <- `xt*`}, var_0)
-    -- fun_memsxt: `%%`(xt*{xt <- `xt*`}, var_0)
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.1-310.116
+def $memsxt(externtype*) : memtype*
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:322.1-322.23
+  def $memsxt([]) = []
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:323.1-323.44
+  def $memsxt{mt : memtype, `xt*` : externtype*}([MEM_externtype(mt)] ++ xt#5*{xt#5 <- `xt*`}) = [mt] ++ $memsxt(xt*{xt <- `xt*`})
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:324.1-324.57
+  def $memsxt{externtype : externtype, `xt*` : externtype*}([externtype] ++ xt#6*{xt#6 <- `xt*`}) = $memsxt(xt*{xt <- `xt*`})
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
@@ -2136,32 +2113,24 @@ rec {
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.6-310.13
 relation memsxt_is_wf: `%%`(`var_0*` : externtype*, `ret_val*` : memtype*)
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.6-310.13
-  rule memsxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : memtype*, var_0 : memtype*}:
+  rule memsxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : memtype*}:
     `%%`(`var_0*`, `ret_val*`)
-    -- fun_memsxt: `%%`(`var_0*`, var_0)
     -- (wf_externtype: `%`(var_0,))*{var_0 <- `var_0*`}
-    -- if (`ret_val*` = var_0)
+    -- if (`ret_val*` = $memsxt(`var_0*`))
     -- (wf_memtype: `%`(ret_val,))*{ret_val <- `ret_val*`}
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.6-311.15
-relation fun_tablesxt: `%%`(externtype*, tabletype*)
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.6-311.15
-  rule fun_tablesxt_case_0:
-    `%%`([], [])
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.6-311.15
-  rule fun_tablesxt_case_1{tt : tabletype, `xt*` : externtype*, var_0 : tabletype*}:
-    `%%`([TABLE_externtype(tt)] ++ xt#7*{xt#7 <- `xt*`}, [tt] ++ var_0)
-    -- fun_tablesxt: `%%`(xt*{xt <- `xt*`}, var_0)
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.6-311.15
-  rule fun_tablesxt_case_2{externtype : externtype, `xt*` : externtype*, var_0 : tabletype*}:
-    `%%`([externtype] ++ xt#8*{xt#8 <- `xt*`}, var_0)
-    -- fun_tablesxt: `%%`(xt*{xt <- `xt*`}, var_0)
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.1-311.116
+def $tablesxt(externtype*) : tabletype*
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:326.1-326.25
+  def $tablesxt([]) = []
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:327.1-327.50
+  def $tablesxt{tt : tabletype, `xt*` : externtype*}([TABLE_externtype(tt)] ++ xt#7*{xt#7 <- `xt*`}) = [tt] ++ $tablesxt(xt*{xt <- `xt*`})
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:328.1-328.61
+  def $tablesxt{externtype : externtype, `xt*` : externtype*}([externtype] ++ xt#8*{xt#8 <- `xt*`}) = $tablesxt(xt*{xt <- `xt*`})
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
@@ -2170,32 +2139,24 @@ rec {
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.6-311.15
 relation tablesxt_is_wf: `%%`(`var_0*` : externtype*, `ret_val*` : tabletype*)
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.6-311.15
-  rule tablesxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : tabletype*, var_0 : tabletype*}:
+  rule tablesxt_is_wf_0{`var_0*` : externtype*, `ret_val*` : tabletype*}:
     `%%`(`var_0*`, `ret_val*`)
-    -- fun_tablesxt: `%%`(`var_0*`, var_0)
     -- (wf_externtype: `%`(var_0,))*{var_0 <- `var_0*`}
-    -- if (`ret_val*` = var_0)
+    -- if (`ret_val*` = $tablesxt(`var_0*`))
     -- (wf_tabletype: `%`(ret_val,))*{ret_val <- `ret_val*`}
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.6-312.14
-relation fun_funcsxt: `%%`(externtype*, deftype*)
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.6-312.14
-  rule fun_funcsxt_case_0:
-    `%%`([], [])
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.6-312.14
-  rule fun_funcsxt_case_1{rectype : rectype, n : n, `xt*` : externtype*, var_0 : deftype*}:
-    `%%`([FUNC_externtype(_DEF_typeuse(rectype, n))] ++ xt#9*{xt#9 <- `xt*`}, [_DEF_deftype(rectype, n)] ++ var_0)
-    -- fun_funcsxt: `%%`(xt#10*{xt#10 <- `xt*`}, var_0)
-
-  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.6-312.14
-  rule fun_funcsxt_case_2{externtype : externtype, `xt*` : externtype*, var_0 : deftype*}:
-    `%%`([externtype] ++ xt#11*{xt#11 <- `xt*`}, var_0)
-    -- fun_funcsxt: `%%`(xt*{xt <- `xt*`}, var_0)
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.1-312.116
+def $funcsxt(externtype*) : deftype*
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:330.1-330.24
+  def $funcsxt([]) = []
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:331.1-331.47
+  def $funcsxt{rectype : rectype, n : n, `xt*` : externtype*}([FUNC_externtype(_DEF_typeuse(rectype, n))] ++ xt#9*{xt#9 <- `xt*`}) = [_DEF_deftype(rectype, n)] ++ $funcsxt(xt#10*{xt#10 <- `xt*`})
+  ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:332.1-332.59
+  def $funcsxt{externtype : externtype, `xt*` : externtype*}([externtype] ++ xt#11*{xt#11 <- `xt*`}) = $funcsxt(xt*{xt <- `xt*`})
 }
 
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
@@ -7314,11 +7275,11 @@ relation Heaptype_ok: `%|-%:OK`(context, heaptype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:10.1-10.91
 relation Reftype_ok: `%|-%:OK`(context, reftype)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:30.1-32.37
-  rule _{C : context, heaptype : heaptype}:
-    `%|-%:OK`(C, REF_reftype(?(NULL_null), heaptype))
+  rule _{C : context, `null?` : null?, heaptype : heaptype}:
+    `%|-%:OK`(C, REF_reftype(null?{null <- `null?`}, heaptype))
     -- Heaptype_ok: `%|-%:OK`(C, heaptype)
     -- wf_context: `%`(C,)
-    -- wf_reftype: `%`(REF_reftype(?(NULL_null), heaptype),)
+    -- wf_reftype: `%`(REF_reftype(null?{null <- `null?`}, heaptype),)
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:11.1-11.91
 relation Valtype_ok: `%|-%:OK`(context, valtype)
@@ -7384,11 +7345,11 @@ relation Resulttype_ok: `%|-%:OK`(context, resulttype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:92.1-92.104
 relation Fieldtype_ok: `%|-%:OK`(context, fieldtype)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:130.1-132.43
-  rule _{C : context, storagetype : storagetype}:
-    `%|-%:OK`(C, `%%`_fieldtype(?(MUT_mut), storagetype))
+  rule _{C : context, `mut?` : mut?, storagetype : storagetype}:
+    `%|-%:OK`(C, `%%`_fieldtype(mut?{mut <- `mut?`}, storagetype))
     -- Storagetype_ok: `%|-%:OK`(C, storagetype)
     -- wf_context: `%`(C,)
-    -- wf_fieldtype: `%`(`%%`_fieldtype(?(MUT_mut), storagetype),)
+    -- wf_fieldtype: `%`(`%%`_fieldtype(mut?{mut <- `mut?`}, storagetype),)
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:93.1-93.106
 relation Storagetype_ok: `%|-%:OK`(context, storagetype)
@@ -7432,8 +7393,8 @@ relation Comptype_ok: `%|-%:OK`(context, comptype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:97.1-97.126
 relation Subtype_ok2: `%|-%:%`(context, subtype, oktypenat)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:167.1-176.49
-  rule _{C : context, `typeuse*` : typeuse*, comptype : comptype, i : nat, `comptype'*` : comptype*, `typeuse'**` : typeuse**, `var_0*` : subtype*}:
-    `%|-%:%`(C, SUB_subtype(?(FINAL_final), typeuse*{typeuse <- `typeuse*`}, comptype), OK_oktypenat(i))
+  rule _{C : context, `final?` : final?, `typeuse*` : typeuse*, comptype : comptype, i : nat, `comptype'*` : comptype*, `typeuse'**` : typeuse**, `var_0*` : subtype*}:
+    `%|-%:%`(C, SUB_subtype(final?{final <- `final?`}, typeuse*{typeuse <- `typeuse*`}, comptype), OK_oktypenat(i))
     -- (fun_unrollht_: `%%%`(C, $heaptype_typeuse(typeuse), var_0))*{var_0 <- `var_0*`, typeuse <- `typeuse*`}
     -- if (|typeuse*{typeuse <- `typeuse*`}| <= 1)
     -- (Typeuse_ok: `%|-%:OK`(C, typeuse))*{typeuse <- `typeuse*`}
@@ -7445,7 +7406,7 @@ relation Subtype_ok2: `%|-%:%`(context, subtype, oktypenat)
     -- (Comptype_sub: `%|-%<:%`(C, comptype, comptype'))*{comptype' <- `comptype'*`}
     -- wf_context: `%`(C,)
     -- (wf_subtype: `%`(var_0,))*{var_0 <- `var_0*`}
-    -- wf_subtype: `%`(SUB_subtype(?(FINAL_final), typeuse*{typeuse <- `typeuse*`}, comptype),)
+    -- wf_subtype: `%`(SUB_subtype(final?{final <- `final?`}, typeuse*{typeuse <- `typeuse*`}, comptype),)
     -- (wf_subtype: `%`(SUB_subtype(?(), typeuse'*{typeuse' <- `typeuse'*`}, comptype'),))*{comptype' <- `comptype'*`, `typeuse'*` <- `typeuse'**`}
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:98.1-98.126
@@ -7722,11 +7683,11 @@ relation Reftype_sub: `%|-%<:%`(context, reftype, reftype)
     -- wf_reftype: `%`(REF_reftype(?(), ht_2),)
 
   ;; ../../../../specification/wasm-3.0/2.2-validation.subtyping.spectec:109.1-111.37
-  rule null{C : context, ht_1 : heaptype, ht_2 : heaptype}:
-    `%|-%<:%`(C, REF_reftype(?(NULL_null), ht_1), REF_reftype(?(NULL_null), ht_2))
+  rule null{C : context, `null?` : null?, ht_1 : heaptype, ht_2 : heaptype}:
+    `%|-%<:%`(C, REF_reftype(null?{null <- `null?`}, ht_1), REF_reftype(?(NULL_null), ht_2))
     -- Heaptype_sub: `%|-%<:%`(C, ht_1, ht_2)
     -- wf_context: `%`(C,)
-    -- wf_reftype: `%`(REF_reftype(?(NULL_null), ht_1),)
+    -- wf_reftype: `%`(REF_reftype(null?{null <- `null?`}, ht_1),)
     -- wf_reftype: `%`(REF_reftype(?(NULL_null), ht_2),)
 
 ;; ../../../../specification/wasm-3.0/2.2-validation.subtyping.spectec:11.1-11.103
@@ -7860,8 +7821,8 @@ relation wf_oktypeidx: `%`(oktypeidx,)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
 relation Subtype_ok: `%|-%:%`(context, subtype, oktypeidx)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
-  rule _{C : context, `x*` : idx*, comptype : comptype, x_0 : idx, `comptype'*` : comptype*, `yy**` : typeuse**, `var_0*` : subtype*}:
-    `%|-%:%`(C, SUB_subtype(?(FINAL_final), _IDX_typeuse(x)*{x <- `x*`}, comptype), OK_oktypeidx(x_0))
+  rule _{C : context, `final?` : final?, `x*` : idx*, comptype : comptype, x_0 : idx, `comptype'*` : comptype*, `yy**` : typeuse**, `var_0*` : subtype*}:
+    `%|-%:%`(C, SUB_subtype(final?{final <- `final?`}, _IDX_typeuse(x)*{x <- `x*`}, comptype), OK_oktypeidx(x_0))
     -- (fun_unrolldt: `%%`(C.TYPES_context[$proj_uN_0(x).0], var_0))*{var_0 <- `var_0*`, x <- `x*`}
     -- if (|x*{x <- `x*`}| <= 1)
     -- (if ($proj_uN_0(x).0 < $proj_uN_0(x_0).0))*{x <- `x*`}
@@ -7873,7 +7834,7 @@ relation Subtype_ok: `%|-%:%`(context, subtype, oktypeidx)
     -- (Comptype_sub: `%|-%<:%`(C, comptype, comptype'))*{comptype' <- `comptype'*`}
     -- wf_context: `%`(C,)
     -- (wf_subtype: `%`(var_0,))*{var_0 <- `var_0*`}
-    -- wf_subtype: `%`(SUB_subtype(?(FINAL_final), _IDX_typeuse(x)*{x <- `x*`}, comptype),)
+    -- wf_subtype: `%`(SUB_subtype(final?{final <- `final?`}, _IDX_typeuse(x)*{x <- `x*`}, comptype),)
     -- wf_oktypeidx: `%`(OK_oktypeidx(x_0),)
     -- (wf_subtype: `%`(SUB_subtype(?(), yy*{yy <- `yy*`}, comptype'),))*{comptype' <- `comptype'*`, `yy*` <- `yy**`}
 
@@ -7924,11 +7885,11 @@ relation Tagtype_ok: `%|-%:OK`(context, tagtype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
 relation Globaltype_ok: `%|-%:OK`(context, globaltype)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
-  rule _{C : context, t : valtype}:
-    `%|-%:OK`(C, `%%`_globaltype(?(MUT_mut), t))
+  rule _{C : context, `mut?` : mut?, t : valtype}:
+    `%|-%:OK`(C, `%%`_globaltype(mut?{mut <- `mut?`}, t))
     -- Valtype_ok: `%|-%:OK`(C, t)
     -- wf_context: `%`(C,)
-    -- wf_globaltype: `%`(`%%`_globaltype(?(MUT_mut), t),)
+    -- wf_globaltype: `%`(`%%`_globaltype(mut?{mut <- `mut?`}, t),)
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
 relation Memtype_ok: `%|-%:OK`(context, memtype)
@@ -8410,10 +8371,10 @@ relation Instr_ok: `%|-%:%`(context, instr, instrtype)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype(t*{t <- `t*`} ++ [REF_valtype(?(NULL_null), ht)],), [], `%`_resulttype(t*{t <- `t*`} ++ [REF_valtype(?(), ht)],)),)
 
   ;; ../../../../specification/wasm-3.0/2.3-validation.instructions.spectec:92.1-94.40
-  rule br_on_non_null{C : context, l : labelidx, `t*` : valtype*, ht : heaptype}:
+  rule br_on_non_null{C : context, l : labelidx, `t*` : valtype*, ht : heaptype, `null?` : null?}:
     `%|-%:%`(C, BR_ON_NON_NULL_instr(l), `%->_%%`_instrtype(`%`_resulttype(t*{t <- `t*`} ++ [REF_valtype(?(NULL_null), ht)],), [], `%`_resulttype(t*{t <- `t*`},)))
     -- if ($proj_uN_0(l).0 < |C.LABELS_context|)
-    -- if (C.LABELS_context[$proj_uN_0(l).0] = `%`_resulttype(t*{t <- `t*`} ++ [REF_valtype(?(NULL_null), ht)],))
+    -- if (C.LABELS_context[$proj_uN_0(l).0] = `%`_resulttype(t*{t <- `t*`} ++ [REF_valtype(null?{null <- `null?`}, ht)],))
     -- wf_context: `%`(C,)
     -- wf_instr: `%`(BR_ON_NON_NULL_instr(l),)
     -- wf_instrtype: `%`(`%->_%%`_instrtype(`%`_resulttype(t*{t <- `t*`} ++ [REF_valtype(?(NULL_null), ht)],), [], `%`_resulttype(t*{t <- `t*`},)),)
@@ -9604,14 +9565,14 @@ relation Tag_ok: `%|-%:%`(context, tag, tagtype)
 ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
 relation Global_ok: `%|-%:%`(context, global, globaltype)
   ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
-  rule _{C : context, globaltype : globaltype, expr : expr, t : valtype}:
+  rule _{C : context, globaltype : globaltype, expr : expr, `mut?` : mut?, t : valtype}:
     `%|-%:%`(C, GLOBAL_global(globaltype, expr), globaltype)
     -- Globaltype_ok: `%|-%:OK`(C, globaltype)
-    -- if (globaltype = `%%`_globaltype(?(MUT_mut), t))
+    -- if (globaltype = `%%`_globaltype(mut?{mut <- `mut?`}, t))
     -- Expr_ok_const: `%|-%:%CONST`(C, expr, t)
     -- wf_context: `%`(C,)
     -- wf_global: `%`(GLOBAL_global(globaltype, expr),)
-    -- wf_globaltype: `%`(`%%`_globaltype(?(MUT_mut), t),)
+    -- wf_globaltype: `%`(`%%`_globaltype(mut?{mut <- `mut?`}, t),)
 
 ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
 relation Mem_ok: `%|-%:%`(context, mem, memtype)
@@ -9890,13 +9851,8 @@ relation funcidx_nonfuncs_is_wf: `%%`(nonfuncs : nonfuncs, `ret_val*` : funcidx*
 ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
 relation Module_ok: `|-%:%`(module, moduletype)
   ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
-  rule _{`type*` : type*, `import*` : import*, `tag*` : tag*, `global*` : global*, `mem*` : mem*, `table*` : table*, `func*` : func*, `data*` : data*, `elem*` : elem*, `start?` : start?, `export*` : export*, C : context, `xt_I*` : externtype*, `xt_E*` : externtype*, `dt'*` : deftype*, C' : context, `jt*` : tagtype*, `gt*` : globaltype*, `mt*` : memtype*, `tt*` : tabletype*, `dt*` : deftype*, `ok*` : datatype*, `rt*` : reftype*, `nm*` : name*, `jt_I*` : tagtype*, `mt_I*` : memtype*, `tt_I*` : tabletype*, `gt_I*` : globaltype*, `dt_I*` : deftype*, `x*` : idx*, var_6 : deftype*, var_5 : tabletype*, var_4 : memtype*, var_3 : globaltype*, var_2 : tagtype*, var_1 : funcidx*, var_0 : moduletype}:
+  rule _{`type*` : type*, `import*` : import*, `tag*` : tag*, `global*` : global*, `mem*` : mem*, `table*` : table*, `func*` : func*, `data*` : data*, `elem*` : elem*, `start?` : start?, `export*` : export*, C : context, `xt_I*` : externtype*, `xt_E*` : externtype*, `dt'*` : deftype*, C' : context, `jt*` : tagtype*, `gt*` : globaltype*, `mt*` : memtype*, `tt*` : tabletype*, `dt*` : deftype*, `ok*` : datatype*, `rt*` : reftype*, `nm*` : name*, `jt_I*` : tagtype*, `mt_I*` : memtype*, `tt_I*` : tabletype*, `gt_I*` : globaltype*, `dt_I*` : deftype*, `x*` : idx*, var_1 : funcidx*, var_0 : moduletype}:
     `|-%:%`(MODULE_module(`%`_list(type*{type <- `type*`},), `%`_list(import*{import <- `import*`},), `%`_list(tag*{tag <- `tag*`},), `%`_list(global*{global <- `global*`},), `%`_list(mem*{mem <- `mem*`},), `%`_list(table*{table <- `table*`},), `%`_list(func*{func <- `func*`},), `%`_list(data*{data <- `data*`},), `%`_list(elem*{elem <- `elem*`},), start?{start <- `start?`}, `%`_list(export*{export <- `export*`},)), var_0)
-    -- fun_funcsxt: `%%`(xt_I*{xt_I <- `xt_I*`}, var_6)
-    -- fun_tablesxt: `%%`(xt_I*{xt_I <- `xt_I*`}, var_5)
-    -- fun_memsxt: `%%`(xt_I*{xt_I <- `xt_I*`}, var_4)
-    -- fun_globalsxt: `%%`(xt_I*{xt_I <- `xt_I*`}, var_3)
-    -- fun_tagsxt: `%%`(xt_I*{xt_I <- `xt_I*`}, var_2)
     -- fun_funcidx_nonfuncs: `%%`(`%%%%%`_nonfuncs(global*{global <- `global*`}, mem*{mem <- `mem*`}, table*{table <- `table*`}, elem*{elem <- `elem*`}, export*{export <- `export*`}), var_1)
     -- fun_clos_moduletype: `%%%`(C, `%->%`_moduletype(xt_I*{xt_I <- `xt_I*`}, xt_E*{xt_E <- `xt_E*`}), var_0)
     -- Types_ok: `%|-%:%`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []}, type*{type <- `type*`}, dt'*{dt' <- `dt'*`})
@@ -9923,20 +9879,20 @@ relation Module_ok: `|-%:%`(module, moduletype)
     -- if (C = C' +++ {TYPES [], TAGS jt_I*{jt_I <- `jt_I*`} ++ jt*{jt <- `jt*`}, GLOBALS gt*{gt <- `gt*`}, MEMS mt_I*{mt_I <- `mt_I*`} ++ mt*{mt <- `mt*`}, TABLES tt_I*{tt_I <- `tt_I*`} ++ tt*{tt <- `tt*`}, FUNCS [], DATAS ok*{ok <- `ok*`}, ELEMS rt*{rt <- `rt*`}, LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []})
     -- if (C' = {TYPES dt'*{dt' <- `dt'*`}, TAGS [], GLOBALS gt_I*{gt_I <- `gt_I*`}, MEMS [], TABLES [], FUNCS dt_I*{dt_I <- `dt_I*`} ++ dt*{dt <- `dt*`}, DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS x*{x <- `x*`}, RECS []})
     -- if (x*{x <- `x*`} = var_1)
-    -- if (jt_I*{jt_I <- `jt_I*`} = var_2)
-    -- if (gt_I*{gt_I <- `gt_I*`} = var_3)
-    -- if (mt_I*{mt_I <- `mt_I*`} = var_4)
-    -- if (tt_I*{tt_I <- `tt_I*`} = var_5)
-    -- if (dt_I*{dt_I <- `dt_I*`} = var_6)
+    -- if (jt_I*{jt_I <- `jt_I*`} = $tagsxt(xt_I*{xt_I <- `xt_I*`}))
+    -- if (gt_I*{gt_I <- `gt_I*`} = $globalsxt(xt_I*{xt_I <- `xt_I*`}))
+    -- if (mt_I*{mt_I <- `mt_I*`} = $memsxt(xt_I*{xt_I <- `xt_I*`}))
+    -- if (tt_I*{tt_I <- `tt_I*`} = $tablesxt(xt_I*{xt_I <- `xt_I*`}))
+    -- if (dt_I*{dt_I <- `dt_I*`} = $funcsxt(xt_I*{xt_I <- `xt_I*`}))
     -- wf_context: `%`(C,)
     -- wf_context: `%`(C',)
     -- (wf_name: `%`(nm,))*{nm <- `nm*`}
     -- wf_moduletype: `%`(var_0,)
     -- (wf_uN: `%%`(32, iter))*{iter <- var_1}
-    -- (wf_typeuse: `%`(iter,))*{iter <- var_2}
-    -- (wf_globaltype: `%`(iter,))*{iter <- var_3}
-    -- (wf_memtype: `%`(iter,))*{iter <- var_4}
-    -- (wf_tabletype: `%`(iter,))*{iter <- var_5}
+    -- (wf_typeuse: `%`(iter,))*{iter <- $tagsxt(xt_I*{xt_I <- `xt_I*`})}
+    -- (wf_globaltype: `%`(iter,))*{iter <- $globalsxt(xt_I*{xt_I <- `xt_I*`})}
+    -- (wf_memtype: `%`(iter,))*{iter <- $memsxt(xt_I*{xt_I <- `xt_I*`})}
+    -- (wf_tabletype: `%`(iter,))*{iter <- $tablesxt(xt_I*{xt_I <- `xt_I*`})}
     -- wf_module: `%`(MODULE_module(`%`_list(type*{type <- `type*`},), `%`_list(import*{import <- `import*`},), `%`_list(tag*{tag <- `tag*`},), `%`_list(global*{global <- `global*`},), `%`_list(mem*{mem <- `mem*`},), `%`_list(table*{table <- `table*`},), `%`_list(func*{func <- `func*`},), `%`_list(data*{data <- `data*`},), `%`_list(elem*{elem <- `elem*`},), start?{start <- `start?`}, `%`_list(export*{export <- `export*`},)),)
     -- wf_moduletype: `%`(`%->%`_moduletype(xt_I*{xt_I <- `xt_I*`}, xt_E*{xt_E <- `xt_E*`}),)
     -- wf_context: `%`({TYPES [], TAGS [], GLOBALS [], MEMS [], TABLES [], FUNCS [], DATAS [], ELEMS [], LOCALS [], LABELS [], RETURN ?(), REFS [], RECS []},)
@@ -24957,7 +24913,7 @@ relation allocX_is_wf(syntax X, syntax Y): `%%%%`(store : store, X_0 : X, Y_0 : 
 ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.1-32.117
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.1-32.139
 def $allocXs(syntax X, syntax Y, store : store, X*, Y*) : (store, addr*)?
   ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:33.1-33.57
   def $allocXs{syntax X, syntax Y, s : store}(syntax X, syntax Y, s, [], []) = ?((s, []))
@@ -26577,8 +26533,8 @@ grammar Bfuncsec : typeidx*
 ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
 grammar Btable : table
   ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
-  prod{tt : tabletype, ht : heaptype, at : addrtype, lim : limits} tt:Btabletype => TABLE_table(tt, [`REF.NULL`_instr(ht)])
-    -- if (tt = `%%%`_tabletype(at, lim, REF_reftype(?(NULL_null), ht)))
+  prod{tt : tabletype, ht : heaptype, at : addrtype, lim : limits, `null?` : null?} tt:Btabletype => TABLE_table(tt, [`REF.NULL`_instr(ht)])
+    -- if (tt = `%%%`_tabletype(at, lim, REF_reftype(null?{null <- `null?`}, ht)))
   ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
   prod{tt : tabletype, e : expr} {{0x40} {0x00} {tt:Btabletype} {e:Bexpr}} => TABLE_table(tt, e)
 
