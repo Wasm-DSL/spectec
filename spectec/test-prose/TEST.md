@@ -38,7 +38,7 @@ The function type :math:`{t_1^\ast}~\rightarrow~{t_2^?}` is always :ref:`valid <
 
 
 
-The global type :math:`({\mathsf{mut}^?}~t)` is always :ref:`valid <valid-val>`.
+The global type :math:`({\mathit{mut}}~t)` is always :ref:`valid <valid-val>`.
 
 
 
@@ -3615,7 +3615,7 @@ Functype_ok
 - the function type t_1* -> t_2? is always valid.
 
 Globaltype_ok
-- the global type (MUT? t) is always valid.
+- the global type (mut t) is always valid.
 
 Tabletype_ok
 - the table type limits is valid if:

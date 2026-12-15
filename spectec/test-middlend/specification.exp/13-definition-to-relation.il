@@ -26533,8 +26533,8 @@ grammar Bfuncsec : typeidx*
 ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
 grammar Btable : table
   ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
-  prod{tt : tabletype, ht : heaptype, at : addrtype, lim : limits} tt:Btabletype => TABLE_table(tt, [`REF.NULL`_instr(ht)])
-    -- if (tt = `%%%`_tabletype(at, lim, REF_reftype(?(NULL_null), ht)))
+  prod{tt : tabletype, ht : heaptype, at : addrtype, lim : limits, `null?` : null?} tt:Btabletype => TABLE_table(tt, [`REF.NULL`_instr(ht)])
+    -- if (tt = `%%%`_tabletype(at, lim, REF_reftype(null?{null <- `null?`}, ht)))
   ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
   prod{tt : tabletype, e : expr} {{0x40} {0x00} {tt:Btabletype} {e:Bexpr}} => TABLE_table(tt, e)
 
