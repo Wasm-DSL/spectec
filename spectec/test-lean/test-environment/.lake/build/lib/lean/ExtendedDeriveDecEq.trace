@@ -1,0 +1,32 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["526b588f3ae7cc98.olean"],
+  "m": false,
+  "i": "cf48357794876e62.ilean",
+  "c": "1c18d10ae03cc023.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/zhengyew/spectec/spectec/test-lean/test-environment/.lake/build/lib/lean /home/zhengyew/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean /home/zhengyew/spectec/spectec/test-lean/test-environment/ExtendedDeriveDecEq.lean -o /home/zhengyew/spectec/spectec/test-lean/test-environment/.lake/build/lib/lean/ExtendedDeriveDecEq.olean -i /home/zhengyew/spectec/spectec/test-lean/test-environment/.lake/build/lib/lean/ExtendedDeriveDecEq.ilean -c /home/zhengyew/spectec/spectec/test-lean/test-environment/.lake/build/ir/ExtendedDeriveDecEq.c --setup /home/zhengyew/spectec/spectec/test-lean/test-environment/.lake/build/ir/ExtendedDeriveDecEq.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["ExtendedDeriveDecEq:deps",
+   [["deps",
+     [["«test-environments»/ExtendedDeriveDecEq:extraDep",
+       [["@«test-environments»:extraDep", "00000000000006bb"]]],
+      ["imports", "00000000000006bb"]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.32.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35",
+   "5d4a267a1ba5cafb"],
+  ["/home/zhengyew/spectec/spectec/test-lean/test-environment/ExtendedDeriveDecEq.lean",
+   "7e313e18649b568b"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: ExtendedDeriveDecEq", "cda77128951737b6"],
+  ["Package.id?: (some test-environments)", "72404ffaa3df50c1"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "a3ab79a439389caa"}
