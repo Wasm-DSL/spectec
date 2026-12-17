@@ -1,0 +1,5 @@
+name = "test-environments"
+defaultTargets = ["ExtendedDeriveDecEq"]
+
+[[lean_lib]]
+name = "ExtendedDeriveDecEq"

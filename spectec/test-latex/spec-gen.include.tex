@@ -1,0 +1,3443 @@
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& N & ::= & 0 ~~|~~ 1 ~~|~~ 2 ~~|~~ \dots \\
+& M & ::= & 0 ~~|~~ 1 ~~|~~ 2 ~~|~~ \dots \\
+& n & ::= & 0 ~~|~~ 1 ~~|~~ 2 ~~|~~ \dots \\
+& m & ::= & 0 ~~|~~ 1 ~~|~~ 2 ~~|~~ \dots \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{Ki}} & = & 1024 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{min}}(i, j) & = & i & \quad \mbox{if}~ i \leq j \\
+{\mathrm{min}}(i, j) & = & j & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{sum}}(\epsilon) & = & 0 \\
+{\mathrm{sum}}(n~{{n'}^\ast}) & = & n + {\mathrm{sum}}({{n'}^\ast}) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+\epsilon & = & \epsilon \\
+w & = & w \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+\epsilon & = & \epsilon \\
+w & = & w \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{concat}}(\epsilon) & = & \epsilon \\
+{\mathrm{concat}}(({w^\ast})~{({{w'}^\ast})^\ast}) & = & {w^\ast}~{\mathrm{concat}}({({{w'}^\ast})^\ast}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+\epsilon~{\mathrm{disjoint}} & = & \mathsf{true} \\
+w~{{w'}^\ast}~{\mathrm{disjoint}} & = & {\neg(w \in {{w'}^\ast})} \land {{w'}^\ast}~{\mathrm{disjoint}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {\mathit{list}}(X) & ::= & {X^\ast} & \quad \mbox{if}~ {|{X^\ast}|} < {2^{32}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(byte)} & {\mathit{byte}} & ::= & \mathtt{0x00} ~~|~~ \ldots ~~|~~ \mathtt{0xFF} \\
+\mbox{(unsigned integer)} & {u}{N} & ::= & 0 ~~|~~ \ldots ~~|~~ {2^{N}} - 1 \\
+\mbox{(signed integer)} & {s}{N} & ::= & {-{2^{N - 1}}} ~~|~~ \ldots ~~|~~ {-1} ~~|~~ 0 ~~|~~ {+1} ~~|~~ \ldots ~~|~~ {2^{N - 1}} - 1 \\
+\mbox{(integer)} & {i}{N} & ::= & {u}{N} \\
+& {\mathit{u{\kern-0.1em\scriptstyle 31}}} & ::= & {u}{31} \\
+& {\mathit{u{\kern-0.1em\scriptstyle 32}}} & ::= & {u}{32} \\
+& {\mathit{u{\kern-0.1em\scriptstyle 64}}} & ::= & {u}{64} \\
+& {\mathit{i{\kern-0.1em\scriptstyle 32}}} & ::= & {i}{32} \\
+& {\mathit{i{\kern-0.1em\scriptstyle 64}}} & ::= & {i}{64} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{signif}}(32) & = & 23 \\
+{\mathrm{signif}}(64) & = & 52 \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{expon}}(32) & = & 8 \\
+{\mathrm{expon}}(64) & = & 11 \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+M & = & {\mathrm{signif}}(N) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+E & = & {\mathrm{expon}}(N) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(floating-point number)} & {f}{N} & ::= & {+{{\mathit{fNmag}}}} ~~|~~ {-{{\mathit{fNmag}}}} \\
+& e & ::= & \dots ~~|~~ {-2} ~~|~~ {-1} ~~|~~ 0 ~~|~~ 1 ~~|~~ 2 ~~|~~ \dots \\
+\mbox{(floating-point magnitude)} & {{\mathit{fNmag}}} & ::= & (1 + m \cdot {2^{{-M}}}) \cdot {2^{e}} & \quad \mbox{if}~ m < {2^{M}} \land 2 - {2^{E - 1}} \leq e \leq {2^{E - 1}} - 1 \\
+& & | & (0 + m \cdot {2^{{-M}}}) \cdot {2^{e}} & \quad \mbox{if}~ m < {2^{M}} \land 2 - {2^{E - 1}} = e \\
+& & | & \infty \\
+& & | & {\mathsf{nan}}{(m)} & \quad \mbox{if}~ 1 \leq m < {2^{M}} \\
+& {\mathit{f{\kern-0.1em\scriptstyle 32}}} & ::= & {f}{32} \\
+& {\mathit{f{\kern-0.1em\scriptstyle 64}}} & ::= & {f}{64} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{+0} & = & {+((0 + 0 \cdot {2^{{-M}}}) \cdot {2^{e}})} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{+1} & = & {+((1 + 1 \cdot {2^{{-M}}}) \cdot {2^{0}})} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{canon}}}_{N} & = & {2^{{\mathrm{signif}}(N) - 1}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(character)} & {\mathit{char}} & ::= & \mathrm{U{+}00} ~~|~~ \ldots ~~|~~ \mathrm{U{+}D7FF} ~~|~~ \mathrm{U{+}E000} ~~|~~ \ldots ~~|~~ \mathrm{U{+}10FFFF} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(name)} & {\mathit{name}} & ::= & {{\mathit{char}}^\ast} & \quad \mbox{if}~ {|{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({{\mathit{char}}^\ast})|} < {2^{32}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(index)} & {\mathit{idx}} & ::= & {\mathit{u{\kern-0.1em\scriptstyle 32}}} \\
+\mbox{(type index)} & {\mathit{typeidx}} & ::= & {\mathit{idx}} \\
+\mbox{(function index)} & {\mathit{funcidx}} & ::= & {\mathit{idx}} \\
+\mbox{(global index)} & {\mathit{globalidx}} & ::= & {\mathit{idx}} \\
+\mbox{(table index)} & {\mathit{tableidx}} & ::= & {\mathit{idx}} \\
+\mbox{(memory index)} & {\mathit{memidx}} & ::= & {\mathit{idx}} \\
+\mbox{(label index)} & {\mathit{labelidx}} & ::= & {\mathit{idx}} \\
+\mbox{(local index)} & {\mathit{localidx}} & ::= & {\mathit{idx}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(number type)} & {\mathit{valtype}} & ::= & \mathsf{i{\scriptstyle 32}} ~~|~~ \mathsf{i{\scriptstyle 64}} ~~|~~ \mathsf{f{\scriptstyle 32}} ~~|~~ \mathsf{f{\scriptstyle 64}} \\
+& {\mathsf{i}}{n} & ::= & \mathsf{i{\scriptstyle 32}} ~~|~~ \mathsf{i{\scriptstyle 64}} \\
+& {\mathsf{f}}{n} & ::= & \mathsf{f{\scriptstyle 32}} ~~|~~ \mathsf{f{\scriptstyle 64}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(result type)} & {\mathit{resulttype}} & ::= & {{\mathit{valtype}}^?} \\
+& {\mathit{mut}} & ::= & {\mathsf{mut}^?} \\
+\mbox{(limits)} & {\mathit{limits}} & ::= & {}[ {\mathit{u{\kern-0.1em\scriptstyle 32}}} .. {{\mathit{u{\kern-0.1em\scriptstyle 32}}}^?} ] \\
+\mbox{(global type)} & {\mathit{globaltype}} & ::= & {\mathit{mut}}~{\mathit{valtype}} \\
+\mbox{(function type)} & {\mathit{functype}} & ::= & {{\mathit{valtype}}^\ast} \rightarrow {{\mathit{valtype}}^\ast} \\
+\mbox{(table type)} & {\mathit{tabletype}} & ::= & {\mathit{limits}} \\
+\mbox{(memory type)} & {\mathit{memtype}} & ::= & {\mathit{limits}} \\
+\mbox{(external type)} & {\mathit{externtype}} & ::= & \mathsf{func}~{\mathit{functype}} ~~|~~ \mathsf{global}~{\mathit{globaltype}} ~~|~~ \mathsf{table}~{\mathit{tabletype}} ~~|~~ \mathsf{mem}~{\mathit{memtype}} \\
+\mbox{(module type)} & {\mathit{moduletype}} & ::= & {{\mathit{externtype}}^\ast} \rightarrow {{\mathit{externtype}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{val}}}_{{\mathsf{i}}{n}} & ::= & {i}{{|{\mathsf{i}}{n}|}} \\
+& {{\mathit{val}}}_{{\mathsf{f}}{n}} & ::= & {f}{{|{\mathsf{f}}{n}|}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(signedness)} & {\mathit{sx}} & ::= & \mathsf{u} ~~|~~ \mathsf{s} \\
+\mbox{(pack size)} & {\mathit{sz}} & ::= & \mathsf{{\scriptstyle 8}} ~~|~~ \mathsf{{\scriptstyle 16}} ~~|~~ \mathsf{{\scriptstyle 32}} ~~|~~ \mathsf{{\scriptstyle 64}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{unop}}}_{{\mathsf{i}}{n}} & ::= & \mathsf{clz} ~~|~~ \mathsf{ctz} ~~|~~ \mathsf{popcnt} \\
+& {{\mathit{unop}}}_{{\mathsf{f}}{n}} & ::= & \mathsf{abs} ~~|~~ \mathsf{neg} ~~|~~ \mathsf{sqrt} ~~|~~ \mathsf{ceil} ~~|~~ \mathsf{floor} ~~|~~ \mathsf{trunc} ~~|~~ \mathsf{nearest} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{binop}}}_{{\mathsf{i}}{n}} & ::= & \mathsf{add} ~~|~~ \mathsf{sub} ~~|~~ \mathsf{mul} ~~|~~ {\mathsf{div}}{{\mathit{sx}}} ~~|~~ {\mathsf{rem}}{{\mathit{sx}}} \\
+& & | & \mathsf{and} ~~|~~ \mathsf{or} ~~|~~ \mathsf{xor} ~~|~~ \mathsf{shl} ~~|~~ {\mathsf{shr}}{{\mathit{sx}}} ~~|~~ \mathsf{rotl} ~~|~~ \mathsf{rotr} \\
+& {{\mathit{binop}}}_{{\mathsf{f}}{n}} & ::= & \mathsf{add} ~~|~~ \mathsf{sub} ~~|~~ \mathsf{mul} ~~|~~ \mathsf{div} ~~|~~ \mathsf{min} ~~|~~ \mathsf{max} ~~|~~ \mathsf{copysign} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{testop}}}_{{\mathsf{i}}{n}} & ::= & \mathsf{eqz} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{relop}}}_{{\mathsf{i}}{n}} & ::= & \mathsf{eq} ~~|~~ \mathsf{ne} ~~|~~ {\mathsf{lt}}{{\mathit{sx}}} ~~|~~ {\mathsf{gt}}{{\mathit{sx}}} ~~|~~ {\mathsf{le}}{{\mathit{sx}}} ~~|~~ {\mathsf{ge}}{{\mathit{sx}}} \\
+& {{\mathit{relop}}}_{{\mathsf{f}}{n}} & ::= & \mathsf{eq} ~~|~~ \mathsf{ne} ~~|~~ \mathsf{lt} ~~|~~ \mathsf{gt} ~~|~~ \mathsf{le} ~~|~~ \mathsf{ge} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{cvtop}}}_{{{\mathsf{i}}{n}}_1, {{\mathsf{i}}{n}}_2} & ::= & \mathsf{extend}~{\mathit{sx}} & \quad \mbox{if}~ {|{{\mathsf{i}}{n}}_1|} < {|{{\mathsf{i}}{n}}_2|} \\
+& & | & \mathsf{wrap} & \quad \mbox{if}~ {|{{\mathsf{i}}{n}}_1|} > {|{{\mathsf{i}}{n}}_2|} \\
+& {{\mathit{cvtop}}}_{{{\mathsf{i}}{n}}_1, {{\mathsf{f}}{n}}_2} & ::= & \mathsf{convert}~{\mathit{sx}} \\
+& & | & \mathsf{reinterpret} & \quad \mbox{if}~ {|{{\mathsf{i}}{n}}_1|} = {|{{\mathsf{f}}{n}}_2|} \\
+& {{\mathit{cvtop}}}_{{{\mathsf{f}}{n}}_1, {{\mathsf{i}}{n}}_2} & ::= & \mathsf{trunc}~{\mathit{sx}} \\
+& & | & \mathsf{reinterpret} & \quad \mbox{if}~ {|{{\mathsf{f}}{n}}_1|} = {|{{\mathsf{i}}{n}}_2|} \\
+& {{\mathit{cvtop}}}_{{{\mathsf{f}}{n}}_1, {{\mathsf{f}}{n}}_2} & ::= & \mathsf{promote} & \quad \mbox{if}~ {|{{\mathsf{f}}{n}}_1|} < {|{{\mathsf{f}}{n}}_2|} \\
+& & | & \mathsf{demote} & \quad \mbox{if}~ {|{{\mathsf{f}}{n}}_1|} > {|{{\mathsf{f}}{n}}_2|} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(memory argument)} & {\mathit{memarg}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{align}~{\mathit{u{\kern-0.1em\scriptstyle 32}}} ,  \mathsf{offset}~{\mathit{u{\kern-0.1em\scriptstyle 32}}} \} \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{loadop}}}_{{\mathsf{i}}{n}} & ::= & {{\mathit{sz}}}{\mathsf{\_}}{{\mathit{sx}}} & \quad \mbox{if}~ {\mathit{sz}} < {|{\mathsf{i}}{n}|} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(block type)} & {\mathit{blocktype}} & ::= & {{\mathit{valtype}}^?} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(instruction)} & {\mathit{instr}} & ::= & \mathsf{nop} \\
+& & | & \mathsf{unreachable} \\
+& & | & \mathsf{drop} \\
+& & | & \mathsf{select} \\
+& & | & \mathsf{block}~{\mathit{blocktype}}~{{\mathit{instr}}^\ast} \\
+& & | & \mathsf{loop}~{\mathit{blocktype}}~{{\mathit{instr}}^\ast} \\
+& & | & \mathsf{if}~{\mathit{blocktype}}~{{\mathit{instr}}^\ast}~\mathsf{else}~{{\mathit{instr}}^\ast} \\
+& & | & \mathsf{br}~{\mathit{labelidx}} \\
+& & | & \mathsf{br\_if}~{\mathit{labelidx}} \\
+& & | & \mathsf{br\_table}~{{\mathit{labelidx}}^\ast}~{\mathit{labelidx}} \\
+& & | & \mathsf{call}~{\mathit{funcidx}} \\
+& & | & \mathsf{call\_indirect}~{\mathit{typeidx}} \\
+& & | & \mathsf{return} \\
+& & | & {\mathit{valtype}}{.}\mathsf{const}~{{\mathit{val}}}_{{\mathit{valtype}}} \\
+& & | & {\mathit{valtype}} {.} {{\mathit{unop}}}_{{\mathit{valtype}}} \\
+& & | & {\mathit{valtype}} {.} {{\mathit{binop}}}_{{\mathit{valtype}}} \\
+& & | & {\mathit{valtype}} {.} {{\mathit{testop}}}_{{\mathit{valtype}}} \\
+& & | & {\mathit{valtype}} {.} {{\mathit{relop}}}_{{\mathit{valtype}}} \\
+& & | & {\mathit{valtype}}_1 {.} {{{\mathit{cvtop}}}_{{\mathit{valtype}}_2, {\mathit{valtype}}_1}}{\mathsf{\_}}{{\mathit{valtype}}_2} & \quad \mbox{if}~ {\mathit{valtype}}_1 \neq {\mathit{valtype}}_2 \\
+& & | & \mathsf{local{.}get}~{\mathit{localidx}} \\
+& & | & \mathsf{local{.}set}~{\mathit{localidx}} \\
+& & | & \mathsf{local{.}tee}~{\mathit{localidx}} \\
+& & | & \mathsf{global{.}get}~{\mathit{globalidx}} \\
+& & | & \mathsf{global{.}set}~{\mathit{globalidx}} \\
+& & | & {{\mathit{valtype}}{.}\mathsf{load}}{{{{\mathit{loadop}}}_{{\mathit{valtype}}}^?}}~{\mathit{memarg}} \\
+& & | & {{\mathit{valtype}}{.}\mathsf{store}}{{{\mathit{sz}}^?}}~{\mathit{memarg}} & \quad \mbox{if}~ ({\mathit{valtype}} = {\mathsf{i}}{n} \land {\mathit{sz}} < {|{\mathsf{i}}{n}|})^? \\
+& & | & \mathsf{memory{.}size} \\
+& & | & \mathsf{memory{.}grow} \\
+\mbox{(expression)} & {\mathit{expr}} & ::= & {{\mathit{instr}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(type)} & {\mathit{type}} & ::= & \mathsf{type}~{\mathit{functype}} \\
+\mbox{(local)} & {\mathit{local}} & ::= & \mathsf{local}~{\mathit{valtype}} \\
+\mbox{(function)} & {\mathit{func}} & ::= & \mathsf{func}~{\mathit{typeidx}}~{{\mathit{local}}^\ast}~{\mathit{expr}} \\
+\mbox{(global)} & {\mathit{global}} & ::= & \mathsf{global}~{\mathit{globaltype}}~{\mathit{expr}} \\
+\mbox{(table)} & {\mathit{table}} & ::= & \mathsf{table}~{\mathit{tabletype}} \\
+\mbox{(memory)} & {\mathit{mem}} & ::= & \mathsf{memory}~{\mathit{memtype}} \\
+\mbox{(table segment)} & {\mathit{elem}} & ::= & \mathsf{elem}~{\mathit{expr}}~{{\mathit{funcidx}}^\ast} \\
+\mbox{(memory segment)} & {\mathit{data}} & ::= & \mathsf{data}~{\mathit{expr}}~{{\mathit{byte}}^\ast} \\
+\mbox{(start function)} & {\mathit{start}} & ::= & \mathsf{start}~{\mathit{funcidx}} \\
+\mbox{(external index)} & {\mathit{externidx}} & ::= & \mathsf{func}~{\mathit{funcidx}} ~~|~~ \mathsf{global}~{\mathit{globalidx}} ~~|~~ \mathsf{table}~{\mathit{tableidx}} ~~|~~ \mathsf{mem}~{\mathit{memidx}} \\
+\mbox{(export)} & {\mathit{export}} & ::= & \mathsf{export}~{\mathit{name}}~{\mathit{externidx}} \\
+\mbox{(import)} & {\mathit{import}} & ::= & \mathsf{import}~{\mathit{name}}~{\mathit{name}}~{\mathit{externtype}} \\
+\mbox{(module)} & {\mathit{module}} & ::= & \mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{|\mathsf{i{\scriptstyle 32}}|} & = & 32 \\
+{|\mathsf{i{\scriptstyle 64}}|} & = & 64 \\
+{|\mathsf{f{\scriptstyle 32}}|} & = & 32 \\
+{|\mathsf{f{\scriptstyle 64}}|} & = & 64 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{funcs}}(\epsilon) & = & \epsilon \\
+{\mathrm{funcs}}((\mathsf{func}~{\mathit{ft}})~{{\mathit{xt}}^\ast}) & = & {\mathit{ft}}~{\mathrm{funcs}}({{\mathit{xt}}^\ast}) \\
+{\mathrm{funcs}}({\mathit{externtype}}~{{\mathit{xt}}^\ast}) & = & {\mathrm{funcs}}({{\mathit{xt}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{globals}}(\epsilon) & = & \epsilon \\
+{\mathrm{globals}}((\mathsf{global}~{\mathit{gt}})~{{\mathit{xt}}^\ast}) & = & {\mathit{gt}}~{\mathrm{globals}}({{\mathit{xt}}^\ast}) \\
+{\mathrm{globals}}({\mathit{externtype}}~{{\mathit{xt}}^\ast}) & = & {\mathrm{globals}}({{\mathit{xt}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{tables}}(\epsilon) & = & \epsilon \\
+{\mathrm{tables}}((\mathsf{table}~{\mathit{tt}})~{{\mathit{xt}}^\ast}) & = & {\mathit{tt}}~{\mathrm{tables}}({{\mathit{xt}}^\ast}) \\
+{\mathrm{tables}}({\mathit{externtype}}~{{\mathit{xt}}^\ast}) & = & {\mathrm{tables}}({{\mathit{xt}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{mems}}(\epsilon) & = & \epsilon \\
+{\mathrm{mems}}((\mathsf{mem}~{\mathit{mt}})~{{\mathit{xt}}^\ast}) & = & {\mathit{mt}}~{\mathrm{mems}}({{\mathit{xt}}^\ast}) \\
+{\mathrm{mems}}({\mathit{externtype}}~{{\mathit{xt}}^\ast}) & = & {\mathrm{mems}}({{\mathit{xt}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+& = & \{ \mathsf{align}~0,\;\allowbreak \mathsf{offset}~0 \} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+\mathbb{B}(\mathsf{false}) & = & 0 \\
+\mathbb{B}(\mathsf{true}) & = & 1 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{signed}}}_{N}(i) & = & i & \quad \mbox{if}~ i < {2^{N - 1}} \\
+{{\mathrm{signed}}}_{N}(i) & = & i - {2^{N}} & \quad \mbox{if}~ {2^{N - 1}} \leq i < {2^{N}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{signed}}}_{N}^{{-1}}}}{(i)} & = & i & \quad \mbox{if}~ 0 \leq i < {2^{N - 1}} \\
+{{{{\mathrm{signed}}}_{N}^{{-1}}}}{(i)} & = & i + {2^{N}} & \quad \mbox{if}~ {-{2^{N - 1}}} \leq i < 0 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{iadd}}}_{N}(i_1, i_2) & = & (i_1 + i_2) \mathbin{\mathrm{mod}} {2^{N}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{isub}}}_{N}(i_1, i_2) & = & ({2^{N}} + i_1 - i_2) \mathbin{\mathrm{mod}} {2^{N}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{imul}}}_{N}(i_1, i_2) & = & (i_1 \cdot i_2) \mathbin{\mathrm{mod}} {2^{N}} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{idiv}}}_{N}^{\mathsf{u}}}}{(i_1, 0)} & = & \epsilon \\
+{{{{\mathrm{idiv}}}_{N}^{\mathsf{u}}}}{(i_1, i_2)} & = & {\mathrm{truncz}}(i_1 / i_2) \\
+{{{{\mathrm{idiv}}}_{N}^{\mathsf{s}}}}{(i_1, 0)} & = & \epsilon \\
+{{{{\mathrm{idiv}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & \epsilon & \quad \mbox{if}~ {{\mathrm{signed}}}_{N}(i_1) / {{\mathrm{signed}}}_{N}(i_2) = {2^{N - 1}} \\
+{{{{\mathrm{idiv}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & {{{{\mathrm{signed}}}_{N}^{{-1}}}}{({\mathrm{truncz}}({{\mathrm{signed}}}_{N}(i_1) / {{\mathrm{signed}}}_{N}(i_2)))} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{irem}}}_{N}^{\mathsf{u}}}}{(i_1, 0)} & = & \epsilon \\
+{{{{\mathrm{irem}}}_{N}^{\mathsf{u}}}}{(i_1, i_2)} & = & i_1 - i_2 \cdot {\mathrm{truncz}}(i_1 / i_2) \\
+{{{{\mathrm{irem}}}_{N}^{\mathsf{s}}}}{(i_1, 0)} & = & \epsilon \\
+{{{{\mathrm{irem}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & {{{{\mathrm{signed}}}_{N}^{{-1}}}}{(j_1 - j_2 \cdot {\mathrm{truncz}}(j_1 / j_2))} & \quad \mbox{if}~ j_1 = {{\mathrm{signed}}}_{N}(i_1) \land j_2 = {{\mathrm{signed}}}_{N}(i_2) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{ieqz}}}_{N}(i_1) & = & \mathbb{B}(i_1 = 0) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{inez}}}_{N}(i_1) & = & \mathbb{B}(i_1 \neq 0) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{ieq}}}_{N}(i_1, i_2) & = & \mathbb{B}(i_1 = i_2) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{ine}}}_{N}(i_1, i_2) & = & \mathbb{B}(i_1 \neq i_2) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{ilt}}}_{N}^{\mathsf{u}}}}{(i_1, i_2)} & = & \mathbb{B}(i_1 < i_2) \\
+{{{{\mathrm{ilt}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & \mathbb{B}({{\mathrm{signed}}}_{N}(i_1) < {{\mathrm{signed}}}_{N}(i_2)) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{igt}}}_{N}^{\mathsf{u}}}}{(i_1, i_2)} & = & \mathbb{B}(i_1 > i_2) \\
+{{{{\mathrm{igt}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & \mathbb{B}({{\mathrm{signed}}}_{N}(i_1) > {{\mathrm{signed}}}_{N}(i_2)) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{ile}}}_{N}^{\mathsf{u}}}}{(i_1, i_2)} & = & \mathbb{B}(i_1 \leq i_2) \\
+{{{{\mathrm{ile}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & \mathbb{B}({{\mathrm{signed}}}_{N}(i_1) \leq {{\mathrm{signed}}}_{N}(i_2)) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{{{\mathrm{ige}}}_{N}^{\mathsf{u}}}}{(i_1, i_2)} & = & \mathbb{B}(i_1 \geq i_2) \\
+{{{{\mathrm{ige}}}_{N}^{\mathsf{s}}}}{(i_1, i_2)} & = & \mathbb{B}({{\mathrm{signed}}}_{N}(i_1) \geq {{\mathrm{signed}}}_{N}(i_2)) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{add}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{iadd}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{sub}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{isub}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{mul}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{imul}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{{\mathsf{div}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{idiv}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+{{\mathsf{rem}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{irem}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+{\mathsf{and}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{iand}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{or}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{ior}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{xor}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{ixor}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{shl}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{ishl}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{{\mathsf{shr}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{ishr}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+{\mathsf{rotl}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{irotl}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{rotr}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{irotr}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{clz}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}})} & = & {{\mathrm{iclz}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}) \\
+{\mathsf{ctz}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}})} & = & {{\mathrm{ictz}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}) \\
+{\mathsf{popcnt}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}})} & = & {{\mathrm{ipopcnt}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{eqz}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}})} & = & {{\mathrm{ieqz}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{eq}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{ieq}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{\mathsf{ne}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{\mathrm{ine}}}_{{|{\mathsf{i}}{n}|}}({\mathit{iN}}_1, {\mathit{iN}}_2) \\
+{{\mathsf{lt}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{ilt}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+{{\mathsf{gt}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{igt}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+{{\mathsf{le}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{ile}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+{{\mathsf{ge}}{{\mathit{sx}}}}{{}_{{\mathsf{i}}{n}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} & = & {{{{\mathrm{ige}}}_{{|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}}_1, {\mathit{iN}}_2)} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{add}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fadd}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{sub}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fsub}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{mul}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fmul}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{div}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fdiv}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{min}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fmin}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{max}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fmax}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{copysign}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fcopysign}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{abs}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{fabs}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+{\mathsf{neg}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{fneg}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+{\mathsf{sqrt}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{fsqrt}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+{\mathsf{ceil}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{fceil}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+{\mathsf{floor}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{ffloor}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+{\mathsf{trunc}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{ftrunc}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+{\mathsf{nearest}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{fnearest}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{eq}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{feq}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{ne}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fne}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{lt}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{flt}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{gt}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fgt}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{le}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fle}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+{\mathsf{ge}}{{}_{{\mathsf{f}}{n}}}{({\mathit{fN}}_1, {\mathit{fN}}_2)} & = & {{\mathrm{fge}}}_{{|{\mathsf{f}}{n}|}}({\mathit{fN}}_1, {\mathit{fN}}_2) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathsf{extend}~{\mathit{sx}}}{{}_{\mathsf{i{\scriptstyle 32}}, \mathsf{i{\scriptstyle 64}}}}{({\mathit{iN}})} & = & {{{{\mathrm{extend}}}_{32, 64}^{{\mathit{sx}}}}}{({\mathit{iN}})} \\
+{\mathsf{wrap}}{{}_{\mathsf{i{\scriptstyle 64}}, \mathsf{i{\scriptstyle 32}}}}{({\mathit{iN}})} & = & {{\mathrm{wrap}}}_{64, 32}({\mathit{iN}}) \\
+{\mathsf{trunc}~{\mathit{sx}}}{{}_{{\mathsf{f}}{n}, {\mathsf{i}}{n}}}{({\mathit{fN}})} & = & {{{{\mathrm{trunc}}}_{{|{\mathsf{f}}{n}|}, {|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{fN}})} \\
+{\mathsf{promote}}{{}_{\mathsf{f{\scriptstyle 32}}, \mathsf{f{\scriptstyle 64}}}}{({\mathit{fN}})} & = & {{\mathrm{promote}}}_{32, 64}({\mathit{fN}}) \\
+{\mathsf{demote}}{{}_{\mathsf{f{\scriptstyle 64}}, \mathsf{f{\scriptstyle 32}}}}{({\mathit{fN}})} & = & {{\mathrm{demote}}}_{64, 32}({\mathit{fN}}) \\
+{\mathsf{convert}~{\mathit{sx}}}{{}_{{\mathsf{i}}{n}, {\mathsf{f}}{n}}}{({\mathit{iN}})} & = & {{{{\mathrm{convert}}}_{{|{\mathsf{i}}{n}|}, {|{\mathsf{f}}{n}|}}^{{\mathit{sx}}}}}{({\mathit{iN}})} \\
+{\mathsf{reinterpret}}{{}_{{\mathsf{i}}{n}, {\mathsf{f}}{n}}}{({\mathit{iN}})} & = & {{\mathrm{reinterpret}}}_{{\mathsf{i}}{n}, {\mathsf{f}}{n}}({\mathit{iN}}) & \quad \mbox{if}~ {|{\mathsf{i}}{n}|} = {|{\mathsf{f}}{n}|} \\
+{\mathsf{reinterpret}}{{}_{{\mathsf{f}}{n}, {\mathsf{i}}{n}}}{({\mathit{fN}})} & = & {{\mathrm{reinterpret}}}_{{\mathsf{f}}{n}, {\mathsf{i}}{n}}({\mathit{fN}}) & \quad \mbox{if}~ {|{\mathsf{i}}{n}|} = {|{\mathsf{f}}{n}|} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(address)} & {\mathit{addr}} & ::= & 0 ~~|~~ 1 ~~|~~ 2 ~~|~~ \dots \\
+\mbox{(function address)} & {\mathit{funcaddr}} & ::= & {\mathit{addr}} \\
+\mbox{(global address)} & {\mathit{globaladdr}} & ::= & {\mathit{addr}} \\
+\mbox{(table address)} & {\mathit{tableaddr}} & ::= & {\mathit{addr}} \\
+\mbox{(memory address)} & {\mathit{memaddr}} & ::= & {\mathit{addr}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(external value)} & {\mathit{externaddr}} & ::= & \mathsf{func}~{\mathit{funcaddr}} ~~|~~ \mathsf{global}~{\mathit{globaladdr}} ~~|~~ \mathsf{table}~{\mathit{tableaddr}} ~~|~~ \mathsf{mem}~{\mathit{memaddr}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(value)} & {\mathit{val}} & ::= & {\mathit{valtype}}{.}\mathsf{const}~{{\mathit{val}}}_{{\mathit{valtype}}} \\
+\mbox{(result)} & {\mathit{result}} & ::= & {{\mathit{val}}^\ast} ~~|~~ \mathsf{trap} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(function instance)} & {\mathit{funcinst}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{type}~{\mathit{functype}} \\
+\mathsf{module}~{\mathit{moduleinst}} \\
+\mathsf{code}~{\mathit{func}} \} \\
+\end{array} \\
+\mbox{(global instance)} & {\mathit{globalinst}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{type}~{\mathit{globaltype}} \\
+\mathsf{value}~{\mathit{val}} \} \\
+\end{array} \\
+\mbox{(table instance)} & {\mathit{tableinst}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{type}~{\mathit{tabletype}} \\
+\mathsf{refs}~{({{\mathit{funcaddr}}^?})^\ast} \} \\
+\end{array} \\
+\mbox{(memory instance)} & {\mathit{meminst}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{type}~{\mathit{memtype}} \\
+\mathsf{bytes}~{{\mathit{byte}}^\ast} \} \\
+\end{array} \\
+\mbox{(export instance)} & {\mathit{exportinst}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{name}~{\mathit{name}} \\
+\mathsf{addr}~{\mathit{externaddr}} \} \\
+\end{array} \\
+\mbox{(module instance)} & {\mathit{moduleinst}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{types}~{{\mathit{functype}}^\ast} \\
+\mathsf{funcs}~{{\mathit{funcaddr}}^\ast} \\
+\mathsf{globals}~{{\mathit{globaladdr}}^\ast} \\
+\mathsf{tables}~{{\mathit{tableaddr}}^\ast} \\
+\mathsf{mems}~{{\mathit{memaddr}}^\ast} \\
+\mathsf{exports}~{{\mathit{exportinst}}^\ast} \} \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(store)} & {\mathit{store}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{funcs}~{{\mathit{funcinst}}^\ast} \\
+\mathsf{globals}~{{\mathit{globalinst}}^\ast} \\
+\mathsf{tables}~{{\mathit{tableinst}}^\ast} \\
+\mathsf{mems}~{{\mathit{meminst}}^\ast} \} \\
+\end{array} \\
+\mbox{(frame)} & {\mathit{frame}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{locals}~{{\mathit{val}}^\ast} \\
+\mathsf{module}~{\mathit{moduleinst}} \} \\
+\end{array} \\
+\mbox{(state)} & {\mathit{state}} & ::= & {\mathit{store}} ; {\mathit{frame}} \\
+\mbox{(configuration)} & {\mathit{config}} & ::= & {\mathit{state}} ; {{\mathit{instr}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(administrative instruction)} & {\mathit{instr}} & ::= & {\mathit{instr}} \\
+& & | & \mathsf{call}~{\mathit{funcaddr}} \\
+& & | & {{\mathsf{label}}_{n}}{\{ {{\mathit{instr}}^\ast} \}}~{{\mathit{instr}}^\ast} \\
+& & | & {{\mathsf{frame}}_{n}}{\{ {\mathit{frame}} \}}~{{\mathit{instr}}^\ast} \\
+& & | & \mathsf{trap} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{{\mathrm{default}}}_{\mathsf{i{\scriptstyle 32}}} & = & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~0) \\
+{{\mathrm{default}}}_{\mathsf{i{\scriptstyle 64}}} & = & (\mathsf{i{\scriptstyle 64}}{.}\mathsf{const}~0) \\
+{{\mathrm{default}}}_{\mathsf{f{\scriptstyle 32}}} & = & (\mathsf{f{\scriptstyle 32}}{.}\mathsf{const}~{+0}) \\
+{{\mathrm{default}}}_{\mathsf{f{\scriptstyle 64}}} & = & (\mathsf{f{\scriptstyle 64}}{.}\mathsf{const}~{+0}) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{funcs}}(\epsilon) & = & \epsilon \\
+{\mathrm{funcs}}((\mathsf{func}~{\mathit{fa}})~{{\mathit{xv}}^\ast}) & = & {\mathit{fa}}~{\mathrm{funcs}}({{\mathit{xv}}^\ast}) \\
+{\mathrm{funcs}}({\mathit{externaddr}}~{{\mathit{xv}}^\ast}) & = & {\mathrm{funcs}}({{\mathit{xv}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{globals}}(\epsilon) & = & \epsilon \\
+{\mathrm{globals}}((\mathsf{global}~{\mathit{ga}})~{{\mathit{xv}}^\ast}) & = & {\mathit{ga}}~{\mathrm{globals}}({{\mathit{xv}}^\ast}) \\
+{\mathrm{globals}}({\mathit{externaddr}}~{{\mathit{xv}}^\ast}) & = & {\mathrm{globals}}({{\mathit{xv}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{tables}}(\epsilon) & = & \epsilon \\
+{\mathrm{tables}}((\mathsf{table}~{\mathit{ta}})~{{\mathit{xv}}^\ast}) & = & {\mathit{ta}}~{\mathrm{tables}}({{\mathit{xv}}^\ast}) \\
+{\mathrm{tables}}({\mathit{externaddr}}~{{\mathit{xv}}^\ast}) & = & {\mathrm{tables}}({{\mathit{xv}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{mems}}(\epsilon) & = & \epsilon \\
+{\mathrm{mems}}((\mathsf{mem}~{\mathit{ma}})~{{\mathit{xv}}^\ast}) & = & {\mathit{ma}}~{\mathrm{mems}}({{\mathit{xv}}^\ast}) \\
+{\mathrm{mems}}({\mathit{externaddr}}~{{\mathit{xv}}^\ast}) & = & {\mathrm{mems}}({{\mathit{xv}}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{store} & = & s \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{frame} & = & f \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{module}{.}\mathsf{funcs} & = & f{.}\mathsf{module}{.}\mathsf{funcs} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{funcs} & = & s{.}\mathsf{funcs} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{globals} & = & s{.}\mathsf{globals} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{tables} & = & s{.}\mathsf{tables} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{mems} & = & s{.}\mathsf{mems} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{module} & = & f{.}\mathsf{module} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{types}{}[x] & = & f{.}\mathsf{module}{.}\mathsf{types}{}[x] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{funcs}{}[x] & = & s{.}\mathsf{funcs}{}[f{.}\mathsf{module}{.}\mathsf{funcs}{}[x]] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{globals}{}[x] & = & s{.}\mathsf{globals}{}[f{.}\mathsf{module}{.}\mathsf{globals}{}[x]] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{tables}{}[x] & = & s{.}\mathsf{tables}{}[f{.}\mathsf{module}{.}\mathsf{tables}{}[x]] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{mems}{}[x] & = & s{.}\mathsf{mems}{}[f{.}\mathsf{module}{.}\mathsf{mems}{}[x]] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){.}\mathsf{locals}{}[x] & = & f{.}\mathsf{locals}{}[x] \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){}[{.}\mathsf{locals}{}[x] = v] & = & s ; f{}[{.}\mathsf{locals}{}[x] = v] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){}[{.}\mathsf{globals}{}[x]{.}\mathsf{value} = v] & = & s{}[{.}\mathsf{globals}{}[f{.}\mathsf{module}{.}\mathsf{globals}{}[x]]{.}\mathsf{value} = v] ; f \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){}[{.}\mathsf{tables}{}[x]{.}\mathsf{refs}{}[i] = a] & = & s{}[{.}\mathsf{tables}{}[f{.}\mathsf{module}{.}\mathsf{tables}{}[x]]{.}\mathsf{refs}{}[i] = a] ; f \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){}[{.}\mathsf{tables}{}[x] = {\mathit{ti}}] & = & s{}[{.}\mathsf{tables}{}[f{.}\mathsf{module}{.}\mathsf{tables}{}[x]] = {\mathit{ti}}] ; f \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){}[{.}\mathsf{mems}{}[x]{.}\mathsf{bytes}{}[i : j] = {b^\ast}] & = & s{}[{.}\mathsf{mems}{}[f{.}\mathsf{module}{.}\mathsf{mems}{}[x]]{.}\mathsf{bytes}{}[i : j] = {b^\ast}] ; f \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+(s ; f){}[{.}\mathsf{mems}{}[x] = {\mathit{mi}}] & = & s{}[{.}\mathsf{mems}{}[f{.}\mathsf{module}{.}\mathsf{mems}{}[x]] = {\mathit{mi}}] ; f \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{growtable}}({\mathit{ti}}, n) & = & {\mathit{ti}'} & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ {\mathit{ti}} = \{ \mathsf{type}~{}[ i .. {j^?} ],\; \mathsf{refs}~{a^\ast} \} \\
+{\land}~ {i'} = {|{a^\ast}|} + n \\
+{\land}~ {\mathit{ti}'} = \{ \mathsf{type}~{}[ {i'} .. {j^?} ],\; \mathsf{refs}~{a^\ast}~{\epsilon^{n}} \} \\
+{\land}~ ({i'} \leq j)^? \\
+{\land}~ {i'} < {2^{32}} \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{growmemory}}({\mathit{mi}}, n) & = & {\mathit{mi}'} & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ {\mathit{mi}} = \{ \mathsf{type}~{}[ i .. {j^?} ],\; \mathsf{bytes}~{b^\ast} \} \\
+{\land}~ {i'} = {|{b^\ast}|} / (64 \, {\mathrm{Ki}}) + n \\
+{\land}~ {\mathit{mi}'} = \{ \mathsf{type}~{}[ {i'} .. {j^?} ],\; \mathsf{bytes}~{b^\ast}~{0^{n \cdot 64 \, {\mathrm{Ki}}}} \} \\
+{\land}~ ({i'} \leq j)^? \\
+{\land}~ {i'} \leq {2^{16}} \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+\mbox{(context)} & {\mathit{context}} & ::= & \{ \begin{array}[t]{@{}l@{}l@{}}
+\mathsf{types}~{{\mathit{functype}}^\ast} ,  \mathsf{funcs}~{{\mathit{functype}}^\ast} ,  \mathsf{globals}~{{\mathit{globaltype}}^\ast} \\
+\mathsf{tables}~{{\mathit{tabletype}}^\ast} ,  \mathsf{mems}~{{\mathit{memtype}}^\ast} \\
+\mathsf{locals}~{{\mathit{valtype}}^\ast} ,  \mathsf{labels}~{{\mathit{resulttype}}^\ast} ,  \mathsf{return}~{{\mathit{resulttype}}^?} \} \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{K{-}limits}’}}$
+
+$\boxed{\mbox{‘\texttt{K{-}func}’}}$
+
+$\boxed{\mbox{‘\texttt{K{-}global}’}}$
+
+$\boxed{\mbox{‘\texttt{K{-}table}’}}$
+
+$\boxed{\mbox{‘\texttt{K{-}mem}’}}$
+
+$\boxed{\mbox{‘\texttt{K{-}extern}’}}$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+n \leq k
+ \qquad
+(n \leq m \leq k)^?
+}{
+\mbox{‘\texttt{K{-}limits}’}
+} \, {[\textsc{\scriptsize Limits\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{K{-}func}’}
+} \, {[\textsc{\scriptsize Functype\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{K{-}global}’}
+} \, {[\textsc{\scriptsize Globaltype\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}limits}’}
+}{
+\mbox{‘\texttt{K{-}table}’}
+} \, {[\textsc{\scriptsize Tabletype\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}limits}’}
+}{
+\mbox{‘\texttt{K{-}mem}’}
+} \, {[\textsc{\scriptsize Memtype\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}func}’}
+}{
+\mbox{‘\texttt{K{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_ok{-}func}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}global}’}
+}{
+\mbox{‘\texttt{K{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_ok{-}global}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}table}’}
+}{
+\mbox{‘\texttt{K{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_ok{-}table}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}mem}’}
+}{
+\mbox{‘\texttt{K{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_ok{-}mem}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{S{-}limits}’}}$
+
+$\boxed{\mbox{‘\texttt{S{-}func}’}}$
+
+$\boxed{\mbox{‘\texttt{S{-}global}’}}$
+
+$\boxed{\mbox{‘\texttt{S{-}table}’}}$
+
+$\boxed{\mbox{‘\texttt{S{-}mem}’}}$
+
+$\boxed{\mbox{‘\texttt{S{-}extern}’}}$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+n_1 \geq n_2
+ \qquad
+(m_1 \leq m_2)^?
+}{
+\mbox{‘\texttt{S{-}limits}’}
+} \, {[\textsc{\scriptsize Limits\_sub{-}max}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+n_1 \geq n_2
+}{
+\mbox{‘\texttt{S{-}limits}’}
+} \, {[\textsc{\scriptsize Limits\_sub{-}eps}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{S{-}func}’}
+} \, {[\textsc{\scriptsize Functype\_sub}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{S{-}global}’}
+} \, {[\textsc{\scriptsize Globaltype\_sub}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{S{-}limits}’}
+}{
+\mbox{‘\texttt{S{-}table}’}
+} \, {[\textsc{\scriptsize Tabletype\_sub}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{S{-}limits}’}
+}{
+\mbox{‘\texttt{S{-}mem}’}
+} \, {[\textsc{\scriptsize Memtype\_sub}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{S{-}func}’}
+}{
+\mbox{‘\texttt{S{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_sub{-}func}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{S{-}global}’}
+}{
+\mbox{‘\texttt{S{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_sub{-}global}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{S{-}table}’}
+}{
+\mbox{‘\texttt{S{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_sub{-}table}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{S{-}mem}’}
+}{
+\mbox{‘\texttt{S{-}extern}’}
+} \, {[\textsc{\scriptsize Externtype\_sub{-}mem}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{T}’}}$
+
+$\boxed{\mbox{‘\texttt{T*}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}expr}’}}$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T*}’}
+}{
+\mbox{‘\texttt{T{-}expr}’}
+} \, {[\textsc{\scriptsize Expr\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T*}’}
+} \, {[\textsc{\scriptsize Instrs\_ok{-}empty}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T}’}
+}{
+\mbox{‘\texttt{T*}’}
+} \, {[\textsc{\scriptsize Instrs\_ok{-}instr}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T*}’}
+ \qquad
+\mbox{‘\texttt{T*}’}
+}{
+\mbox{‘\texttt{T*}’}
+} \, {[\textsc{\scriptsize Instrs\_ok{-}seq}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T*}’}
+}{
+\mbox{‘\texttt{T*}’}
+} \, {[\textsc{\scriptsize Instrs\_ok{-}frame}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}nop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}unreachable}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}drop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}select}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T*}’}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}block}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T*}’}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}loop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T*}’}
+ \qquad
+\mbox{‘\texttt{T*}’}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}if}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{labels}{}[l] = {t^?}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}br}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{labels}{}[l] = {t^?}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}br\_if}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+{t^?} = C{.}\mathsf{labels}{}[{l'}]
+ \qquad
+(({t^?} = C{.}\mathsf{labels}{}[l]))^\ast
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}br\_table}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{funcs}{}[x] = {t_1^\ast} \rightarrow {t_2^?}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}call}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{tables}{}[0] = {\mathit{tt}}
+ \qquad
+C{.}\mathsf{types}{}[x] = {t_1^\ast} \rightarrow {t_2^?}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}call\_indirect}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{return} = ({t^?})
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}return}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}const}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}unop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}binop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}testop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}relop}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}cvtop}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{locals}{}[x] = t
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}local.get}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{locals}{}[x] = t
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}local.set}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{locals}{}[x] = t
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}local.tee}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{globals}{}[x] = {\mathit{mut}}~t
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}global.get}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{globals}{}[x] = \mathsf{mut}~t
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}global.set}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{mt}}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}memory.size}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{mt}}
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}memory.grow}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{mt}}
+ \qquad
+{2^{{\mathit{memarg}}{.}\mathsf{align}}} \leq {|t|} / 8
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}load{-}val}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{mt}}
+ \qquad
+{2^{{\mathit{memarg}}{.}\mathsf{align}}} \leq M / 8
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}load{-}pack}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{mt}}
+ \qquad
+{2^{{\mathit{memarg}}{.}\mathsf{align}}} \leq {|t|} / 8
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}store{-}val}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{mt}}
+ \qquad
+{2^{{\mathit{memarg}}{.}\mathsf{align}}} \leq M / 8
+}{
+\mbox{‘\texttt{T}’}
+} \, {[\textsc{\scriptsize Instr\_ok{-}store{-}pack}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{C{-}instr}’}}$
+
+$\boxed{\mbox{‘\texttt{C{-}expr}’}}$
+
+$\boxed{\mbox{‘\texttt{TC{-}expr}’}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\mbox{‘\texttt{C{-}instr}’}
+} \, {[\textsc{\scriptsize Instr\_const{-}const}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{globals}{}[x] = t
+}{
+\mbox{‘\texttt{C{-}instr}’}
+} \, {[\textsc{\scriptsize Instr\_const{-}global.get}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+(\mbox{‘\texttt{C{-}instr}’})^\ast
+}{
+\mbox{‘\texttt{C{-}expr}’}
+} \, {[\textsc{\scriptsize Expr\_const}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T{-}expr}’}
+ \qquad
+\mbox{‘\texttt{C{-}expr}’}
+}{
+\mbox{‘\texttt{TC{-}expr}’}
+} \, {[\textsc{\scriptsize Expr\_ok\_const}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{T{-}type}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}func}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}global}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}table}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}mem}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}elem}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}data}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}start}’}}$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}func}’}
+}{
+\mbox{‘\texttt{T{-}type}’}
+} \, {[\textsc{\scriptsize Type\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{types}{}[x] = {t_1^\ast} \rightarrow {t_2^?}
+ \qquad
+\mbox{‘\texttt{T{-}expr}’}
+}{
+\mbox{‘\texttt{T{-}func}’}
+} \, {[\textsc{\scriptsize Func\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}global}’}
+ \qquad
+{\mathit{gt}} = {\mathit{mut}}~t
+ \qquad
+\mbox{‘\texttt{TC{-}expr}’}
+}{
+\mbox{‘\texttt{T{-}global}’}
+} \, {[\textsc{\scriptsize Global\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}table}’}
+}{
+\mbox{‘\texttt{T{-}table}’}
+} \, {[\textsc{\scriptsize Table\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}mem}’}
+}{
+\mbox{‘\texttt{T{-}mem}’}
+} \, {[\textsc{\scriptsize Mem\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{tables}{}[0] = {\mathit{tt}}
+ \qquad
+\mbox{‘\texttt{TC{-}expr}’}
+ \qquad
+((C{.}\mathsf{funcs}{}[x] = {\mathit{ft}}))^\ast
+}{
+\mbox{‘\texttt{T{-}elem}’}
+} \, {[\textsc{\scriptsize Elem\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[0] = {\mathit{lim}}
+ \qquad
+\mbox{‘\texttt{TC{-}expr}’}
+}{
+\mbox{‘\texttt{T{-}data}’}
+} \, {[\textsc{\scriptsize Data\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{funcs}{}[x] = \epsilon \rightarrow \epsilon
+}{
+\mbox{‘\texttt{T{-}start}’}
+} \, {[\textsc{\scriptsize Start\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{T{-}import}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}export}’}}$
+
+$\boxed{\mbox{‘\texttt{T{-}externidx}’}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}extern}’}
+}{
+\mbox{‘\texttt{T{-}import}’}
+} \, {[\textsc{\scriptsize Import\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T{-}externidx}’}
+}{
+\mbox{‘\texttt{T{-}export}’}
+} \, {[\textsc{\scriptsize Export\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{funcs}{}[x] = {\mathit{ft}}
+}{
+\mbox{‘\texttt{T{-}externidx}’}
+} \, {[\textsc{\scriptsize Externidx\_ok{-}func}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{globals}{}[x] = {\mathit{gt}}
+}{
+\mbox{‘\texttt{T{-}externidx}’}
+} \, {[\textsc{\scriptsize Externidx\_ok{-}global}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{tables}{}[x] = {\mathit{tt}}
+}{
+\mbox{‘\texttt{T{-}externidx}’}
+} \, {[\textsc{\scriptsize Externidx\_ok{-}table}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C{.}\mathsf{mems}{}[x] = {\mathit{mt}}
+}{
+\mbox{‘\texttt{T{-}externidx}’}
+} \, {[\textsc{\scriptsize Externidx\_ok{-}mem}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{T{-}module}’}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\begin{array}{@{}c@{}}
+(\mbox{‘\texttt{T{-}type}’})^\ast
+ \qquad
+(\mbox{‘\texttt{T{-}import}’})^\ast
+ \\
+(\mbox{‘\texttt{T{-}global}’})^\ast
+ \qquad
+(\mbox{‘\texttt{T{-}func}’})^\ast
+ \qquad
+(\mbox{‘\texttt{T{-}table}’})^\ast
+ \qquad
+(\mbox{‘\texttt{T{-}mem}’})^\ast
+ \\
+(\mbox{‘\texttt{T{-}elem}’})^\ast
+ \qquad
+(\mbox{‘\texttt{T{-}data}’})^\ast
+ \qquad
+(\mbox{‘\texttt{T{-}start}’})^?
+ \qquad
+(\mbox{‘\texttt{T{-}export}’})^\ast
+ \\
+{|{{\mathit{tt}}^\ast}|} \leq 1
+ \qquad
+{|{{\mathit{mt}}^\ast}|} \leq 1
+ \qquad
+{{\mathit{nm}}^\ast}~{\mathrm{disjoint}}
+ \\
+C = \{ \mathsf{types}~{{\mathit{ft}'}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ift}}^\ast}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{igt}}^\ast}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{itt}}^\ast}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{imt}}^\ast}~{{\mathit{mt}}^\ast} \}
+ \\
+{C'} = \{ \mathsf{types}~{{\mathit{ft}'}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ift}}^\ast}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{igt}}^\ast} \}
+ \\
+{{\mathit{ift}}^\ast} = {\mathrm{funcs}}({{\mathit{ixt}}^\ast})
+ \qquad
+{{\mathit{igt}}^\ast} = {\mathrm{globals}}({{\mathit{ixt}}^\ast})
+ \qquad
+{{\mathit{itt}}^\ast} = {\mathrm{tables}}({{\mathit{ixt}}^\ast})
+ \qquad
+{{\mathit{imt}}^\ast} = {\mathrm{mems}}({{\mathit{ixt}}^\ast})
+\end{array}
+}{
+\mbox{‘\texttt{T{-}module}’}
+} \, {[\textsc{\scriptsize Module\_ok}]}
+\qquad
+\end{array}
+$$
+
+$\boxed{\mbox{‘\texttt{E}’}}$
+
+$\boxed{\mbox{‘\texttt{E}’}}$
+
+$\boxed{\mbox{‘\texttt{E}’}}$
+
+$\boxed{\mbox{‘\texttt{E}’}}$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step{-}pure}]} \quad & z ; {{\mathit{instr}}^\ast} & \mbox{‘\texttt{E}’} & z ; {{{\mathit{instr}}'}^\ast} & \quad \mbox{if}~ \mbox{‘\texttt{E}’} \\
+{[\textsc{\scriptsize Step{-}read}]} \quad & z ; {{\mathit{instr}}^\ast} & \mbox{‘\texttt{E}’} & z ; {{{\mathit{instr}}'}^\ast} & \quad \mbox{if}~ \mbox{‘\texttt{E}’} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Steps{-}refl}]} \quad & z ; {{\mathit{instr}}^\ast} & \mbox{‘\texttt{E}’} & z ; {{\mathit{instr}}^\ast} \\
+{[\textsc{\scriptsize Steps{-}trans}]} \quad & z ; {{\mathit{instr}}^\ast} & \mbox{‘\texttt{E}’} & {z''} ; {{{\mathit{instr}}''}^\ast} & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ \mbox{‘\texttt{E}’} \\
+{\land}~ \mbox{‘\texttt{E}’} \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{\mbox{‘\texttt{E{-}expr}’}}$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Eval\_expr}]} \quad & z ; {{\mathit{instr}}^\ast} & \mbox{‘\texttt{E{-}expr}’} & {z'} ; {{\mathit{val}}^\ast} & \quad \mbox{if}~ \mbox{‘\texttt{E}’} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}unreachable}]} \quad & \mathsf{unreachable} & \mbox{‘\texttt{E}’} & \mathsf{trap} \\
+{[\textsc{\scriptsize Step\_pure{-}nop}]} \quad & \mathsf{nop} & \mbox{‘\texttt{E}’} & \epsilon \\
+{[\textsc{\scriptsize Step\_pure{-}drop}]} \quad & {\mathit{val}}~\mathsf{drop} & \mbox{‘\texttt{E}’} & \epsilon \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}select{-}true}]} \quad & {\mathit{val}}_1~{\mathit{val}}_2~(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c)~\mathsf{select} & \mbox{‘\texttt{E}’} & {\mathit{val}}_1 & \quad \mbox{if}~ c \neq 0 \\
+{[\textsc{\scriptsize Step\_pure{-}select{-}false}]} \quad & {\mathit{val}}_1~{\mathit{val}}_2~(\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c)~\mathsf{select} & \mbox{‘\texttt{E}’} & {\mathit{val}}_2 & \quad \mbox{if}~ c = 0 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_read{-}block}]} \quad & z ; (\mathsf{block}~{t^?}~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & ({{\mathsf{label}}_{n}}{\{ \epsilon \}}~{{\mathit{instr}}^\ast}) & \quad \mbox{if}~ {t^?} = \epsilon \land n = 0 \lor {t^?} \neq \epsilon \land n = 1 \\
+{[\textsc{\scriptsize Step\_read{-}loop}]} \quad & z ; (\mathsf{loop}~{t^?}~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & ({{\mathsf{label}}_{0}}{\{ \mathsf{loop}~{t^?}~{{\mathit{instr}}^\ast} \}}~{{\mathit{instr}}^\ast}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}if{-}true}]} \quad & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c)~(\mathsf{if}~{t^?}~{{\mathit{instr}}_1^\ast}~\mathsf{else}~{{\mathit{instr}}_2^\ast}) & \mbox{‘\texttt{E}’} & (\mathsf{block}~{t^?}~{{\mathit{instr}}_1^\ast}) & \quad \mbox{if}~ c \neq 0 \\
+{[\textsc{\scriptsize Step\_pure{-}if{-}false}]} \quad & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c)~(\mathsf{if}~{t^?}~{{\mathit{instr}}_1^\ast}~\mathsf{else}~{{\mathit{instr}}_2^\ast}) & \mbox{‘\texttt{E}’} & (\mathsf{block}~{t^?}~{{\mathit{instr}}_2^\ast}) & \quad \mbox{if}~ c = 0 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}label{-}vals}]} \quad & ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}}^\ast} \}}~{{\mathit{val}}^\ast}) & \mbox{‘\texttt{E}’} & {{\mathit{val}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}br{-}zero}]} \quad & ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}'}^\ast} \}}~{{\mathit{val}'}^\ast}~{{\mathit{val}}^{n}}~(\mathsf{br}~0)~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & {{\mathit{val}}^{n}}~{{\mathit{instr}'}^\ast} \\
+{[\textsc{\scriptsize Step\_pure{-}br{-}succ}]} \quad & ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}'}^\ast} \}}~{{\mathit{val}}^\ast}~(\mathsf{br}~l + 1)~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & {{\mathit{val}}^\ast}~(\mathsf{br}~l) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}br\_if{-}true}]} \quad & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c)~(\mathsf{br\_if}~l) & \mbox{‘\texttt{E}’} & (\mathsf{br}~l) & \quad \mbox{if}~ c \neq 0 \\
+{[\textsc{\scriptsize Step\_pure{-}br\_if{-}false}]} \quad & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c)~(\mathsf{br\_if}~l) & \mbox{‘\texttt{E}’} & \epsilon & \quad \mbox{if}~ c = 0 \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}br\_table{-}lt}]} \quad & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(\mathsf{br\_table}~{l^\ast}~{l'}) & \mbox{‘\texttt{E}’} & (\mathsf{br}~{l^\ast}{}[i]) & \quad \mbox{if}~ i < {|{l^\ast}|} \\
+{[\textsc{\scriptsize Step\_pure{-}br\_table{-}ge}]} \quad & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(\mathsf{br\_table}~{l^\ast}~{l'}) & \mbox{‘\texttt{E}’} & (\mathsf{br}~{l'}) & \quad \mbox{if}~ i \geq {|{l^\ast}|} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_read{-}call}]} \quad & z ; (\mathsf{call}~x) & \mbox{‘\texttt{E}’} & (\mathsf{call}~z{.}\mathsf{module}{.}\mathsf{funcs}{}[x]) \\
+{[\textsc{\scriptsize Step\_read{-}call\_indirect{-}call}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(\mathsf{call\_indirect}~x) & \mbox{‘\texttt{E}’} & (\mathsf{call}~a) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ z{.}\mathsf{tables}{}[0]{.}\mathsf{refs}{}[i] = a \\
+{\land}~ z{.}\mathsf{types}{}[x] = z{.}\mathsf{funcs}{}[a]{.}\mathsf{type} \\
+\end{array} \\
+{[\textsc{\scriptsize Step\_read{-}call\_indirect{-}trap}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(\mathsf{call\_indirect}~x) & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{otherwise} \\
+{[\textsc{\scriptsize Step\_read{-}call\_addr}]} \quad & z ; {{\mathit{val}}^{k}}~(\mathsf{call}~a) & \mbox{‘\texttt{E}’} & ({{\mathsf{frame}}_{n}}{\{ f \}}~({{\mathsf{label}}_{n}}{\{ \epsilon \}}~{{\mathit{instr}}^\ast})) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ z{.}\mathsf{funcs}{}[a] = \{ \mathsf{type}~({t_1^{k}} \rightarrow {t_2^{n}}),\; \mathsf{module}~{\mathit{mm}},\; \mathsf{code}~{\mathit{func}} \} \\
+{\land}~ {\mathit{func}} = \mathsf{func}~x~{(\mathsf{local}~t)^\ast}~{{\mathit{instr}}^\ast} \\
+{\land}~ f = \{ \mathsf{locals}~{{\mathit{val}}^{k}}~{({{\mathrm{default}}}_{t})^\ast},\;\allowbreak \mathsf{module}~{\mathit{mm}} \} \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}frame{-}vals}]} \quad & ({{\mathsf{frame}}_{n}}{\{ f \}}~{{\mathit{val}}^{n}}) & \mbox{‘\texttt{E}’} & {{\mathit{val}}^{n}} \\
+{[\textsc{\scriptsize Step\_pure{-}return{-}frame}]} \quad & ({{\mathsf{frame}}_{n}}{\{ f \}}~{{\mathit{val}'}^\ast}~{{\mathit{val}}^{n}}~\mathsf{return}~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & {{\mathit{val}}^{n}} \\
+{[\textsc{\scriptsize Step\_pure{-}return{-}label}]} \quad & ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}'}^\ast} \}}~{{\mathit{val}}^\ast}~\mathsf{return}~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & {{\mathit{val}}^\ast}~\mathsf{return} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}trap{-}vals}]} \quad & {{\mathit{val}}^\ast}~\mathsf{trap}~{{\mathit{instr}}^\ast} & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{if}~ {{\mathit{val}}^\ast} \neq \epsilon \lor {{\mathit{instr}}^\ast} \neq \epsilon \\
+{[\textsc{\scriptsize Step\_pure{-}trap{-}label}]} \quad & ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}'}^\ast} \}}~\mathsf{trap}) & \mbox{‘\texttt{E}’} & \mathsf{trap} \\
+{[\textsc{\scriptsize Step\_pure{-}trap{-}frame}]} \quad & ({{\mathsf{frame}}_{n}}{\{ f \}}~\mathsf{trap}) & \mbox{‘\texttt{E}’} & \mathsf{trap} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step{-}ctxt{-}label}]} \quad & z ; ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}}_0^\ast} \}}~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & {z'} ; ({{\mathsf{label}}_{n}}{\{ {{\mathit{instr}}_0^\ast} \}}~{{{\mathit{instr}}'}^\ast}) & \quad \mbox{if}~ \mbox{‘\texttt{E}’} \\
+{[\textsc{\scriptsize Step{-}ctxt{-}frame}]} \quad & s ; f ; ({{\mathsf{frame}}_{n}}{\{ {f'} \}}~{{\mathit{instr}}^\ast}) & \mbox{‘\texttt{E}’} & {s'} ; f ; ({{\mathsf{frame}}_{n}}{\{ {f''} \}}~{{{\mathit{instr}}'}^\ast}) & \quad \mbox{if}~ \mbox{‘\texttt{E}’} \\
+{[\textsc{\scriptsize Step{-}ctxt{-}instrs}]} \quad & z ; {{\mathit{val}}^\ast}~{{\mathit{instr}}^\ast}~{{{\mathit{instr}}}_1^\ast} & \mbox{‘\texttt{E}’} & {z'} ; {{\mathit{val}}^\ast}~{{{\mathit{instr}}'}^\ast}~{{{\mathit{instr}}}_1^\ast} & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ \mbox{‘\texttt{E}’} \\
+{\land}~ {{\mathit{val}}^\ast} \neq \epsilon \lor {{{\mathit{instr}}}_1^\ast} \neq \epsilon \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}unop{-}val}]} \quad & (t{.}\mathsf{const}~c_1)~(t {.} {\mathit{unop}}) & \mbox{‘\texttt{E}’} & (t{.}\mathsf{const}~c) & \quad \mbox{if}~ c \in {{\mathit{unop}}}{{}_{t}}{(c_1)} \\
+{[\textsc{\scriptsize Step\_pure{-}unop{-}trap}]} \quad & (t{.}\mathsf{const}~c_1)~(t {.} {\mathit{unop}}) & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{if}~ {{\mathit{unop}}}{{}_{t}}{(c_1)} = \epsilon \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}binop{-}val}]} \quad & (t{.}\mathsf{const}~c_1)~(t{.}\mathsf{const}~c_2)~(t {.} {\mathit{binop}}) & \mbox{‘\texttt{E}’} & (t{.}\mathsf{const}~c) & \quad \mbox{if}~ c \in {{\mathit{binop}}}{{}_{t}}{(c_1, c_2)} \\
+{[\textsc{\scriptsize Step\_pure{-}binop{-}trap}]} \quad & (t{.}\mathsf{const}~c_1)~(t{.}\mathsf{const}~c_2)~(t {.} {\mathit{binop}}) & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{if}~ {{\mathit{binop}}}{{}_{t}}{(c_1, c_2)} = \epsilon \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}testop}]} \quad & (t{.}\mathsf{const}~c_1)~(t {.} {\mathit{testop}}) & \mbox{‘\texttt{E}’} & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c) & \quad \mbox{if}~ c = {{\mathit{testop}}}{{}_{t}}{(c_1)} \\
+{[\textsc{\scriptsize Step\_pure{-}relop}]} \quad & (t{.}\mathsf{const}~c_1)~(t{.}\mathsf{const}~c_2)~(t {.} {\mathit{relop}}) & \mbox{‘\texttt{E}’} & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~c) & \quad \mbox{if}~ c = {{\mathit{relop}}}{{}_{t}}{(c_1, c_2)} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}cvtop{-}val}]} \quad & (t_1{.}\mathsf{const}~c_1)~(t_2 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{t_1}) & \mbox{‘\texttt{E}’} & (t_2{.}\mathsf{const}~c) & \quad \mbox{if}~ c \in {{\mathit{cvtop}}}{{}_{t_1, t_2}}{(c_1)} \\
+{[\textsc{\scriptsize Step\_pure{-}cvtop{-}trap}]} \quad & (t_1{.}\mathsf{const}~c_1)~(t_2 {.} {{\mathit{cvtop}}}{\mathsf{\_}}{t_1}) & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{if}~ {{\mathit{cvtop}}}{{}_{t_1, t_2}}{(c_1)} = \epsilon \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_read{-}local.get}]} \quad & z ; (\mathsf{local{.}get}~x) & \mbox{‘\texttt{E}’} & z{.}\mathsf{locals}{}[x] \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step{-}local.set}]} \quad & z ; {\mathit{val}}~(\mathsf{local{.}set}~x) & \mbox{‘\texttt{E}’} & z{}[{.}\mathsf{locals}{}[x] = {\mathit{val}}] ; \epsilon \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_pure{-}local.tee}]} \quad & {\mathit{val}}~(\mathsf{local{.}tee}~x) & \mbox{‘\texttt{E}’} & {\mathit{val}}~{\mathit{val}}~(\mathsf{local{.}set}~x) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_read{-}global.get}]} \quad & z ; (\mathsf{global{.}get}~x) & \mbox{‘\texttt{E}’} & z{.}\mathsf{globals}{}[x]{.}\mathsf{value} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step{-}global.set}]} \quad & z ; {\mathit{val}}~(\mathsf{global{.}set}~x) & \mbox{‘\texttt{E}’} & z{}[{.}\mathsf{globals}{}[x]{.}\mathsf{value} = {\mathit{val}}] ; \epsilon \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_read{-}load{-}num{-}trap}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(\mathsf{load}~t~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{if}~ i + {\mathit{ao}}{.}\mathsf{offset} + {|t|} / 8 > {|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|} \\
+{[\textsc{\scriptsize Step\_read{-}load{-}num{-}val}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(\mathsf{load}~t~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & (t{.}\mathsf{const}~c) & \quad \mbox{if}~ {{\mathrm{bytes}}}_{t}(c) = z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}{}[i + {\mathit{ao}}{.}\mathsf{offset} : {|t|} / 8] \\
+{[\textsc{\scriptsize Step\_read{-}load{-}pack{-}trap}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~({{\mathsf{i}}{n}{.}\mathsf{load}}{{n}{\mathsf{\_}}{{\mathit{sx}}}}~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & \mathsf{trap} & \quad \mbox{if}~ i + {\mathit{ao}}{.}\mathsf{offset} + n / 8 > {|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|} \\
+{[\textsc{\scriptsize Step\_read{-}load{-}pack{-}val}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~({{\mathsf{i}}{n}{.}\mathsf{load}}{{n}{\mathsf{\_}}{{\mathit{sx}}}}~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & ({\mathsf{i}}{n}{.}\mathsf{const}~{{{{\mathrm{extend}}}_{n, {|{\mathsf{i}}{n}|}}^{{\mathit{sx}}}}}{(c)}) & \quad \mbox{if}~ {{\mathrm{bytes}}}_{{\mathsf{i}}{n}}(c) = z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}{}[i + {\mathit{ao}}{.}\mathsf{offset} : n / 8] \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step{-}store{-}num{-}trap}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(t{.}\mathsf{const}~c)~(\mathsf{store}~t~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & z ; \mathsf{trap} & \quad \mbox{if}~ i + {\mathit{ao}}{.}\mathsf{offset} + {|t|} / 8 > {|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|} \\
+{[\textsc{\scriptsize Step{-}store{-}num{-}val}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~(t{.}\mathsf{const}~c)~(\mathsf{store}~t~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & z{}[{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}{}[i + {\mathit{ao}}{.}\mathsf{offset} : {|t|} / 8] = {b^\ast}] ; \epsilon & \quad \mbox{if}~ {b^\ast} = {{\mathrm{bytes}}}_{t}(c) \\
+{[\textsc{\scriptsize Step{-}store{-}pack{-}trap}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~({\mathsf{i}}{n}{.}\mathsf{const}~c)~({{\mathsf{i}}{n}{.}\mathsf{store}}{n}~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & z ; \mathsf{trap} & \quad \mbox{if}~ i + {\mathit{ao}}{.}\mathsf{offset} + n / 8 > {|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|} \\
+{[\textsc{\scriptsize Step{-}store{-}pack{-}val}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i)~({\mathsf{i}}{n}{.}\mathsf{const}~c)~({{\mathsf{i}}{n}{.}\mathsf{store}}{n}~{\mathit{ao}}) & \mbox{‘\texttt{E}’} & z{}[{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}{}[i + {\mathit{ao}}{.}\mathsf{offset} : n / 8] = {b^\ast}] ; \epsilon & \quad \mbox{if}~ {b^\ast} = {{\mathrm{bytes}}}_{{\mathsf{i}}{n}}({{\mathrm{wrap}}}_{{|{\mathsf{i}}{n}|}, n}(c)) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step\_read{-}memory.size}]} \quad & z ; (\mathsf{memory{.}size}) & \mbox{‘\texttt{E}’} & (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n) & \quad \mbox{if}~ n \cdot 64 \cdot {\mathrm{Ki}} = {|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrcl@{}l@{}}
+{[\textsc{\scriptsize Step{-}memory.grow{-}succeed}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n)~(\mathsf{memory{.}grow}) & \mbox{‘\texttt{E}’} & z{}[{.}\mathsf{mems}{}[0] = {\mathit{mi}}] ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{|z{.}\mathsf{mems}{}[0]{.}\mathsf{bytes}|} / (64 \, {\mathrm{Ki}})) & \quad \mbox{if}~ {\mathrm{growmemory}}(z{.}\mathsf{mems}{}[0], n) = {\mathit{mi}} \\
+{[\textsc{\scriptsize Step{-}memory.grow{-}fail}]} \quad & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~n)~(\mathsf{memory{.}grow}) & \mbox{‘\texttt{E}’} & z ; (\mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~{{{{\mathrm{signed}}}_{32}^{{-1}}}}{({-1})}) \\
+\end{array}
+$$
+
+$\boxed{{\mathit{store}} \vdash {\mathit{externaddr}} : {\mathit{externtype}}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s{.}\mathsf{globals}{}[a] = {\mathit{globalinst}}
+}{
+s \vdash \mathsf{global}~a : \mathsf{global}~{\mathit{globalinst}}{.}\mathsf{type}
+} \, {[\textsc{\scriptsize Externaddr\_ok{-}global}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s{.}\mathsf{mems}{}[a] = {\mathit{meminst}}
+}{
+s \vdash \mathsf{mem}~a : \mathsf{mem}~{\mathit{meminst}}{.}\mathsf{type}
+} \, {[\textsc{\scriptsize Externaddr\_ok{-}mem}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s{.}\mathsf{tables}{}[a] = {\mathit{tableinst}}
+}{
+s \vdash \mathsf{table}~a : \mathsf{table}~{\mathit{tableinst}}{.}\mathsf{type}
+} \, {[\textsc{\scriptsize Externaddr\_ok{-}table}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s{.}\mathsf{funcs}{}[a] = {\mathit{funcinst}}
+}{
+s \vdash \mathsf{func}~a : \mathsf{func}~{\mathit{funcinst}}{.}\mathsf{type}
+} \, {[\textsc{\scriptsize Externaddr\_ok{-}func}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s \vdash {\mathit{externaddr}} : {\mathit{xt}'}
+ \qquad
+\mbox{‘\texttt{K{-}extern}’}
+ \qquad
+\mbox{‘\texttt{S{-}extern}’}
+}{
+s \vdash {\mathit{externaddr}} : {\mathit{xt}}
+} \, {[\textsc{\scriptsize Externaddr\_ok{-}sub}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{funcs}}(\epsilon) & = & \epsilon \\
+{\mathrm{funcs}}((\mathsf{func}~{\mathit{fa}})~{{\mathit{externaddr}'}^\ast}) & = & {\mathit{fa}}~{\mathrm{funcs}}({{\mathit{externaddr}'}^\ast}) \\
+{\mathrm{funcs}}({\mathit{externaddr}}~{{\mathit{externaddr}'}^\ast}) & = & {\mathrm{funcs}}({{\mathit{externaddr}'}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{globals}}(\epsilon) & = & \epsilon \\
+{\mathrm{globals}}((\mathsf{global}~{\mathit{ga}})~{{\mathit{externaddr}'}^\ast}) & = & {\mathit{ga}}~{\mathrm{globals}}({{\mathit{externaddr}'}^\ast}) \\
+{\mathrm{globals}}({\mathit{externaddr}}~{{\mathit{externaddr}'}^\ast}) & = & {\mathrm{globals}}({{\mathit{externaddr}'}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{tables}}(\epsilon) & = & \epsilon \\
+{\mathrm{tables}}((\mathsf{table}~{\mathit{ta}})~{{\mathit{externaddr}'}^\ast}) & = & {\mathit{ta}}~{\mathrm{tables}}({{\mathit{externaddr}'}^\ast}) \\
+{\mathrm{tables}}({\mathit{externaddr}}~{{\mathit{externaddr}'}^\ast}) & = & {\mathrm{tables}}({{\mathit{externaddr}'}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{mems}}(\epsilon) & = & \epsilon \\
+{\mathrm{mems}}((\mathsf{mem}~{\mathit{ma}})~{{\mathit{externaddr}'}^\ast}) & = & {\mathit{ma}}~{\mathrm{mems}}({{\mathit{externaddr}'}^\ast}) \\
+{\mathrm{mems}}({\mathit{externaddr}}~{{\mathit{externaddr}'}^\ast}) & = & {\mathrm{mems}}({{\mathit{externaddr}'}^\ast}) & \quad \mbox{otherwise} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocfunc}}(s, {\mathit{moduleinst}}, {\mathit{func}}) & = & (s{}[{.}\mathsf{funcs} \mathrel{{=}{\oplus}} {\mathit{fi}}], {|s{.}\mathsf{funcs}|}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ {\mathit{fi}} = \{ \mathsf{type}~{\mathit{moduleinst}}{.}\mathsf{types}{}[x],\; \mathsf{module}~{\mathit{moduleinst}},\; \mathsf{code}~{\mathit{func}} \} \\
+{\land}~ {\mathit{func}} = \mathsf{func}~x~{{\mathit{local}}^\ast}~{\mathit{expr}} \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocfuncs}}(s, {\mathit{moduleinst}}, \epsilon) & = & (s, \epsilon) \\
+{\mathrm{allocfuncs}}(s, {\mathit{moduleinst}}, {\mathit{func}}~{{\mathit{func}'}^\ast}) & = & (s_2, {\mathit{fa}}~{{\mathit{fa}'}^\ast}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ (s_1, {\mathit{fa}}) = {\mathrm{allocfunc}}(s, {\mathit{moduleinst}}, {\mathit{func}}) \\
+{\land}~ (s_2, {{\mathit{fa}'}^\ast}) = {\mathrm{allocfuncs}}(s_1, {\mathit{moduleinst}}, {{\mathit{func}'}^\ast}) \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocglobal}}(s, {\mathit{globaltype}}, {\mathit{val}}) & = & (s{}[{.}\mathsf{globals} \mathrel{{=}{\oplus}} {\mathit{gi}}], {|s{.}\mathsf{globals}|}) & \quad \mbox{if}~ {\mathit{gi}} = \{ \mathsf{type}~{\mathit{globaltype}},\;\allowbreak \mathsf{value}~{\mathit{val}} \} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocglobals}}(s, \epsilon, \epsilon) & = & (s, \epsilon) \\
+{\mathrm{allocglobals}}(s, {\mathit{globaltype}}~{{\mathit{globaltype}'}^\ast}, {\mathit{val}}~{{\mathit{val}'}^\ast}) & = & (s_2, {\mathit{ga}}~{{\mathit{ga}'}^\ast}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ (s_1, {\mathit{ga}}) = {\mathrm{allocglobal}}(s, {\mathit{globaltype}}, {\mathit{val}}) \\
+{\land}~ (s_2, {{\mathit{ga}'}^\ast}) = {\mathrm{allocglobals}}(s_1, {{\mathit{globaltype}'}^\ast}, {{\mathit{val}'}^\ast}) \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{alloctable}}(s, {}[ i .. {j^?} ]) & = & (s{}[{.}\mathsf{tables} \mathrel{{=}{\oplus}} {\mathit{ti}}], {|s{.}\mathsf{tables}|}) & \quad \mbox{if}~ {\mathit{ti}} = \{ \mathsf{type}~{}[ i .. {j^?} ],\;\allowbreak \mathsf{refs}~{\epsilon^{i}} \} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{alloctables}}(s, \epsilon) & = & (s, \epsilon) \\
+{\mathrm{alloctables}}(s, {\mathit{tabletype}}~{{\mathit{tabletype}'}^\ast}) & = & (s_2, {\mathit{ta}}~{{\mathit{ta}'}^\ast}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ (s_1, {\mathit{ta}}) = {\mathrm{alloctable}}(s, {\mathit{tabletype}}) \\
+{\land}~ (s_2, {{\mathit{ta}'}^\ast}) = {\mathrm{alloctables}}(s_1, {{\mathit{tabletype}'}^\ast}) \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocmem}}(s, {}[ i .. {j^?} ]) & = & (s{}[{.}\mathsf{mems} \mathrel{{=}{\oplus}} {\mathit{mi}}], {|s{.}\mathsf{mems}|}) & \quad \mbox{if}~ {\mathit{mi}} = \{ \mathsf{type}~{}[ i .. {j^?} ],\;\allowbreak \mathsf{bytes}~{0^{i \cdot 64 \, {\mathrm{Ki}}}} \} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocmems}}(s, \epsilon) & = & (s, \epsilon) \\
+{\mathrm{allocmems}}(s, {\mathit{memtype}}~{{\mathit{memtype}'}^\ast}) & = & (s_2, {\mathit{ma}}~{{\mathit{ma}'}^\ast}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ (s_1, {\mathit{ma}}) = {\mathrm{allocmem}}(s, {\mathit{memtype}}) \\
+{\land}~ (s_2, {{\mathit{ma}'}^\ast}) = {\mathrm{allocmems}}(s_1, {{\mathit{memtype}'}^\ast}) \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{instexport}}({{\mathit{fa}}^\ast}, {{\mathit{ga}}^\ast}, {{\mathit{ta}}^\ast}, {{\mathit{ma}}^\ast}, \mathsf{export}~{\mathit{name}}~(\mathsf{func}~x)) & = & \{ \mathsf{name}~{\mathit{name}},\;\allowbreak \mathsf{addr}~(\mathsf{func}~{{\mathit{fa}}^\ast}{}[x]) \} \\
+{\mathrm{instexport}}({{\mathit{fa}}^\ast}, {{\mathit{ga}}^\ast}, {{\mathit{ta}}^\ast}, {{\mathit{ma}}^\ast}, \mathsf{export}~{\mathit{name}}~(\mathsf{global}~x)) & = & \{ \mathsf{name}~{\mathit{name}},\;\allowbreak \mathsf{addr}~(\mathsf{global}~{{\mathit{ga}}^\ast}{}[x]) \} \\
+{\mathrm{instexport}}({{\mathit{fa}}^\ast}, {{\mathit{ga}}^\ast}, {{\mathit{ta}}^\ast}, {{\mathit{ma}}^\ast}, \mathsf{export}~{\mathit{name}}~(\mathsf{table}~x)) & = & \{ \mathsf{name}~{\mathit{name}},\;\allowbreak \mathsf{addr}~(\mathsf{table}~{{\mathit{ta}}^\ast}{}[x]) \} \\
+{\mathrm{instexport}}({{\mathit{fa}}^\ast}, {{\mathit{ga}}^\ast}, {{\mathit{ta}}^\ast}, {{\mathit{ma}}^\ast}, \mathsf{export}~{\mathit{name}}~(\mathsf{mem}~x)) & = & \{ \mathsf{name}~{\mathit{name}},\;\allowbreak \mathsf{addr}~(\mathsf{mem}~{{\mathit{ma}}^\ast}{}[x]) \} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{allocmodule}}(s, {\mathit{module}}, {{\mathit{externaddr}}^\ast}, {{\mathit{val}}^\ast}) & = & (s_4, {\mathit{moduleinst}}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ {\mathit{module}} = \mathsf{module}~{(\mathsf{type}~{\mathit{ft}})^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^{n_{\mathit{func}}}}~{(\mathsf{global}~{\mathit{globaltype}}~{\mathit{expr}}_1)^{n_{\mathit{global}}}}~{(\mathsf{table}~{\mathit{tabletype}})^{n_{\mathit{table}}}}~{(\mathsf{memory}~{\mathit{memtype}})^{n_{\mathit{mem}}}}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast} \\
+{\land}~ {{\mathit{fa}}_{\mathit{ex}}^\ast} = {\mathrm{funcs}}({{\mathit{externaddr}}^\ast}) \\
+{\land}~ {{\mathit{ga}}_{\mathit{ex}}^\ast} = {\mathrm{globals}}({{\mathit{externaddr}}^\ast}) \\
+{\land}~ {{\mathit{ta}}_{\mathit{ex}}^\ast} = {\mathrm{tables}}({{\mathit{externaddr}}^\ast}) \\
+{\land}~ {{\mathit{ma}}_{\mathit{ex}}^\ast} = {\mathrm{mems}}({{\mathit{externaddr}}^\ast}) \\
+{\land}~ {{\mathit{fa}}^\ast} = {{|s{.}\mathsf{funcs}|} + i_{\mathit{func}}^{i_{\mathit{func}}<n_{\mathit{func}}}} \\
+{\land}~ {{\mathit{ga}}^\ast} = {{|s{.}\mathsf{globals}|} + i_{\mathit{global}}^{i_{\mathit{global}}<n_{\mathit{global}}}} \\
+{\land}~ {{\mathit{ta}}^\ast} = {{|s{.}\mathsf{tables}|} + i_{\mathit{table}}^{i_{\mathit{table}}<n_{\mathit{table}}}} \\
+{\land}~ {{\mathit{ma}}^\ast} = {{|s{.}\mathsf{mems}|} + i_{\mathit{mem}}^{i_{\mathit{mem}}<n_{\mathit{mem}}}} \\
+{\land}~ {{\mathit{xi}}^\ast} = {{\mathrm{instexport}}({{\mathit{fa}}_{\mathit{ex}}^\ast}~{{\mathit{fa}}^\ast}, {{\mathit{ga}}_{\mathit{ex}}^\ast}~{{\mathit{ga}}^\ast}, {{\mathit{ta}}_{\mathit{ex}}^\ast}~{{\mathit{ta}}^\ast}, {{\mathit{ma}}_{\mathit{ex}}^\ast}~{{\mathit{ma}}^\ast}, {\mathit{export}})^\ast} \\
+{\land}~ {\mathit{moduleinst}} = \{ \begin{array}[t]{@{}l@{}}
+\mathsf{types}~{{\mathit{ft}}^\ast},\; \\
+  \mathsf{funcs}~{{\mathit{fa}}_{\mathit{ex}}^\ast}~{{\mathit{fa}}^\ast},\; \\
+  \mathsf{globals}~{{\mathit{ga}}_{\mathit{ex}}^\ast}~{{\mathit{ga}}^\ast},\; \\
+  \mathsf{tables}~{{\mathit{ta}}_{\mathit{ex}}^\ast}~{{\mathit{ta}}^\ast},\; \\
+  \mathsf{mems}~{{\mathit{ma}}_{\mathit{ex}}^\ast}~{{\mathit{ma}}^\ast},\; \\
+  \mathsf{exports}~{{\mathit{xi}}^\ast} \}\end{array} \\
+{\land}~ (s_1, {{\mathit{fa}}^\ast}) = {\mathrm{allocfuncs}}(s, {\mathit{moduleinst}}, {{\mathit{func}}^{n_{\mathit{func}}}}) \\
+{\land}~ (s_2, {{\mathit{ga}}^\ast}) = {\mathrm{allocglobals}}(s_1, {{\mathit{globaltype}}^{n_{\mathit{global}}}}, {{\mathit{val}}^\ast}) \\
+{\land}~ (s_3, {{\mathit{ta}}^\ast}) = {\mathrm{alloctables}}(s_2, {{\mathit{tabletype}}^{n_{\mathit{table}}}}) \\
+{\land}~ (s_4, {{\mathit{ma}}^\ast}) = {\mathrm{allocmems}}(s_3, {{\mathit{memtype}}^{n_{\mathit{mem}}}}) \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{initelem}}(s, {\mathit{moduleinst}}, \epsilon, \epsilon) & = & s \\
+{\mathrm{initelem}}(s, {\mathit{moduleinst}}, i~{{i'}^\ast}, ({a^\ast})~{({{a'}^\ast})^\ast}) & = & s_2 & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ s_1 = s{}[{.}\mathsf{tables}{}[{\mathit{moduleinst}}{.}\mathsf{tables}{}[0]]{.}\mathsf{refs}{}[i : {|{a^\ast}|}] = {a^\ast}] \\
+{\land}~ s_2 = {\mathrm{initelem}}(s_1, {\mathit{moduleinst}}, {{i'}^\ast}, {({{a'}^\ast})^\ast}) \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{initdata}}(s, {\mathit{moduleinst}}, \epsilon, \epsilon) & = & s \\
+{\mathrm{initdata}}(s, {\mathit{moduleinst}}, i~{{i'}^\ast}, ({b^\ast})~{({{b'}^\ast})^\ast}) & = & s_2 & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ s_1 = s{}[{.}\mathsf{mems}{}[{\mathit{moduleinst}}{.}\mathsf{mems}{}[0]]{.}\mathsf{bytes}{}[i : {|{b^\ast}|}] = {b^\ast}] \\
+{\land}~ s_2 = {\mathrm{initdata}}(s_1, {\mathit{moduleinst}}, {{i'}^\ast}, {({{b'}^\ast})^\ast}) \\
+\end{array} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{instantiate}}(s, {\mathit{module}}, {{\mathit{externaddr}}^\ast}) & = & s_3 ; f ; {(\mathsf{call}~{x'})^?} & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ \mbox{‘\texttt{T{-}module}’} \\
+{\land}~ (s \vdash {\mathit{externaddr}} : {\mathit{xt}}_{\mathsf{i}})^\ast \\
+{\land}~ {\mathit{module}} = \mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast} \\
+{\land}~ {{\mathit{type}}^\ast} = {(\mathsf{type}~{\mathit{functype}})^\ast} \\
+{\land}~ {{\mathit{global}}^\ast} = {(\mathsf{global}~{\mathit{globaltype}}~{\mathit{expr}}_{\mathsf{g}})^\ast} \\
+{\land}~ {{\mathit{elem}}^\ast} = {(\mathsf{elem}~{\mathit{expr}}_{\mathsf{e}}~{x^\ast})^\ast} \\
+{\land}~ {{\mathit{data}}^\ast} = {(\mathsf{data}~{\mathit{expr}}_{\mathsf{d}}~{b^\ast})^\ast} \\
+{\land}~ {{\mathit{start}}^?} = {(\mathsf{start}~{x'})^?} \\
+{\land}~ n_{\mathsf{f}} = {|{{\mathit{func}}^\ast}|} \\
+{\land}~ {\mathit{moduleinst}}_{\mathit{init}} = \{ \begin{array}[t]{@{}l@{}}
+\mathsf{types}~{{\mathit{functype}}^\ast},\; \\
+  \mathsf{funcs}~{\mathrm{funcs}}({{\mathit{externaddr}}^\ast})~{{|s{.}\mathsf{funcs}|} + i_{\mathsf{f}}^{i_{\mathsf{f}}<n_{\mathsf{f}}}},\; \\
+  \mathsf{globals}~{\mathrm{globals}}({{\mathit{externaddr}}^\ast}) \}\end{array} \\
+{\land}~ f_{\mathit{init}} = \{ \mathsf{module}~{\mathit{moduleinst}}_{\mathit{init}} \} \\
+{\land}~ z = s ; f_{\mathit{init}} \\
+{\land}~ (\mbox{‘\texttt{E{-}expr}’})^\ast \\
+{\land}~ (\mbox{‘\texttt{E{-}expr}’})^\ast \\
+{\land}~ (\mbox{‘\texttt{E{-}expr}’})^\ast \\
+{\land}~ (s_1, {\mathit{moduleinst}}) = {\mathrm{allocmodule}}(s, {\mathit{module}}, {{\mathit{externaddr}}^\ast}, {{\mathit{val}}^\ast}) \\
+{\land}~ s_2 = {\mathrm{initelem}}(s_1, {\mathit{moduleinst}}, {i_{\mathsf{e}}^\ast}, {{{\mathit{moduleinst}}{.}\mathsf{funcs}{}[x]^\ast}^\ast}) \\
+{\land}~ s_3 = {\mathrm{initdata}}(s_2, {\mathit{moduleinst}}, {i_{\mathsf{d}}^\ast}, {{b^\ast}^\ast}) \\
+{\land}~ f = \{ \mathsf{module}~{\mathit{moduleinst}} \} \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{invoke}}(s, {\mathit{fa}}, {{\mathit{val}}^{n}}) & = & s ; f ; {{\mathit{val}}^{n}}~(\mathsf{call}~{\mathit{fa}}) & \quad
+\begin{array}[t]{@{}l@{}}
+\mbox{if}~ f = \{ \mathsf{module}~\{  \} \} \\
+{\land}~ (s ; f){.}\mathsf{funcs}{}[{\mathit{fa}}]{.}\mathsf{type} = {t_1^{n}} \rightarrow {t_2^\ast} \\
+\end{array} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{list}}({\mathtt{X}}) & ::= & n{:}{\mathtt{u32}}~~{({\mathit{el}}{:}{\mathtt{X}})^{n}} & \quad\Rightarrow\quad{} & {{\mathit{el}}^{n}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{byte}} & ::= & \mathtt{0x00} ~~|~~ \ldots ~~|~~ \mathtt{0xFF} \\
+& {{\mathtt{u}}}{N} & ::= & n{:}{\mathtt{byte}} & \quad\Rightarrow\quad{} & n & \quad \mbox{if}~ n < {2^{7}} \land n < {2^{N}} \\
+& & | & n{:}{\mathtt{byte}}~~m{:}{{\mathtt{u}}}{(N - 7)} & \quad\Rightarrow\quad{} & {2^{7}} \cdot m + (n - {2^{7}}) & \quad \mbox{if}~ n \geq {2^{7}} \land N > 7 \\
+& {{\mathtt{s}}}{N} & ::= & n{:}{\mathtt{byte}} & \quad\Rightarrow\quad{} & n & \quad \mbox{if}~ n < {2^{6}} \land n < {2^{N - 1}} \\
+& & | & n{:}{\mathtt{byte}} & \quad\Rightarrow\quad{} & n - {2^{7}} & \quad \mbox{if}~ {2^{6}} \leq n < {2^{7}} \land n \geq {2^{7}} - {2^{N - 1}} \\
+& & | & n{:}{\mathtt{byte}}~~i{:}{{\mathtt{s}}}{(N - 7)} & \quad\Rightarrow\quad{} & {2^{7}} \cdot i + (n - {2^{7}}) & \quad \mbox{if}~ n \geq {2^{7}} \land N > 7 \\
+& {{\mathtt{i}}}{N} & ::= & i{:}{{\mathtt{s}}}{N} & \quad\Rightarrow\quad{} & {{{{\mathrm{signed}}}_{N}^{{-1}}}}{(i)} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {{\mathtt{f}}}{N} & ::= & {b^\ast}{:}{{\mathtt{byte}}^{N / 8}} & \quad\Rightarrow\quad{} & {{\mathrm{bytes}}}_{{\mathsf{f}}{N}}({b^\ast}) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{u32}} & ::= & {{\mathtt{u}}}{32} \\
+& {\mathtt{u64}} & ::= & {{\mathtt{u}}}{64} \\
+& {\mathtt{i32}} & ::= & {{\mathtt{i}}}{32} \\
+& {\mathtt{i64}} & ::= & {{\mathtt{i}}}{64} \\
+& {\mathtt{f32}} & ::= & {{\mathtt{f}}}{32} \\
+& {\mathtt{f64}} & ::= & {{\mathtt{f}}}{64} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lcl@{}l@{}}
+{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{ch}}) & = & b & \quad \mbox{if}~ {\mathit{ch}} < \mathrm{U{+}80} \land {\mathit{ch}} = b \\
+{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{ch}}) & = & b_1~b_2 & \quad \mbox{if}~ \mathrm{U{+}80} \leq {\mathit{ch}} < \mathrm{U{+}0800} \land {\mathit{ch}} = {2^{6}} \cdot (b_1 - \mathtt{0xC0}) + (b_2 - \mathtt{0x80}) \\
+{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{ch}}) & = & b_1~b_2~b_3 & \quad \mbox{if}~ (\mathrm{U{+}0800} \leq {\mathit{ch}} < \mathrm{U{+}D800} \lor \mathrm{U{+}E000} \leq {\mathit{ch}} < \mathrm{U{+}10000}) \land {\mathit{ch}} = {2^{12}} \cdot (b_1 - \mathtt{0xE0}) + {2^{6}} \cdot (b_2 - \mathtt{0x80}) + (b_3 - \mathtt{0x80}) \\
+{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{ch}}) & = & b_1~b_2~b_3~b_4 & \quad \mbox{if}~ (\mathrm{U{+}10000} \leq {\mathit{ch}} < \mathrm{U{+}110000}) \land {\mathit{ch}} = {2^{18}} \cdot (b_1 - \mathtt{0xF0}) + {2^{12}} \cdot (b_2 - \mathtt{0x80}) + {2^{6}} \cdot (b_3 - \mathtt{0x80}) + (b_4 - \mathtt{0x80}) \\
+{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({{\mathit{ch}}^\ast}) & = & {\mathrm{concat}}({{\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{ch}})^\ast}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{name}} & ::= & {b^\ast}{:}{\mathtt{list}}({\mathtt{byte}}) & \quad\Rightarrow\quad{} & {\mathit{name}} & \quad \mbox{if}~ {\mathrm{utf{\kern-0.1em\scriptstyle 8}}}({\mathit{name}}) = {b^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{typeidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{funcidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{globalidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{tableidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{memidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{localidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{labelidx}} & ::= & x{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & x \\
+& {\mathtt{externidx}} & ::= & \mathtt{0x00}~~x{:}{\mathtt{funcidx}} & \quad\Rightarrow\quad{} & \mathsf{func}~x \\
+& & | & \mathtt{0x01}~~x{:}{\mathtt{tableidx}} & \quad\Rightarrow\quad{} & \mathsf{table}~x \\
+& & | & \mathtt{0x02}~~x{:}{\mathtt{memidx}} & \quad\Rightarrow\quad{} & \mathsf{mem}~x \\
+& & | & \mathtt{0x03}~~x{:}{\mathtt{globalidx}} & \quad\Rightarrow\quad{} & \mathsf{global}~x \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{valtype}} & ::= & \mathtt{0x7F} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} \\
+& & | & \mathtt{0x7E} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} \\
+& & | & \mathtt{0x7D} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} \\
+& & | & \mathtt{0x7C} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{resulttype}} & ::= & {t^\ast}{:}{\mathtt{list}}({\mathtt{valtype}}) & \quad\Rightarrow\quad{} & {t^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{functype}} & ::= & \mathtt{0x60}~~{t_1^\ast}{:}{\mathtt{resulttype}}~~{t_2^\ast}{:}{\mathtt{resulttype}} & \quad\Rightarrow\quad{} & {t_1^\ast} \rightarrow {t_2^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{mut}} & ::= & \mathtt{0x00} & \quad\Rightarrow\quad{} & \epsilon \\
+& & | & \mathtt{0x01} & \quad\Rightarrow\quad{} & \mathsf{mut} \\
+& {\mathtt{limits}} & ::= & \mathtt{0x00}~~n{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & {}[ n .. \epsilon ] \\
+& & | & \mathtt{0x01}~~n{:}{\mathtt{u32}}~~m{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & {}[ n .. m ] \\
+& {\mathtt{globaltype}} & ::= & t{:}{\mathtt{valtype}}~~{\mathit{mut}}{:}{\mathtt{mut}} & \quad\Rightarrow\quad{} & {\mathit{mut}}~t \\
+& {\mathtt{tabletype}} & ::= & \mathtt{0x70}~~{\mathit{lim}}{:}{\mathtt{limits}} & \quad\Rightarrow\quad{} & {\mathit{lim}} \\
+& {\mathtt{memtype}} & ::= & {\mathit{lim}}{:}{\mathtt{limits}} & \quad\Rightarrow\quad{} & {\mathit{lim}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{externtype}} & ::= & \mathtt{0x00}~~{\mathit{ft}}{:}{\mathtt{functype}} & \quad\Rightarrow\quad{} & \mathsf{func}~{\mathit{ft}} \\
+& & | & \mathtt{0x01}~~{\mathit{tt}}{:}{\mathtt{tabletype}} & \quad\Rightarrow\quad{} & \mathsf{table}~{\mathit{tt}} \\
+& & | & \mathtt{0x02}~~{\mathit{mt}}{:}{\mathtt{memtype}} & \quad\Rightarrow\quad{} & \mathsf{mem}~{\mathit{mt}} \\
+& & | & \mathtt{0x03}~~{\mathit{gt}}{:}{\mathtt{globaltype}} & \quad\Rightarrow\quad{} & \mathsf{global}~{\mathit{gt}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{blocktype}} & ::= & \mathtt{0x40} & \quad\Rightarrow\quad{} & \epsilon \\
+& & | & t{:}{\mathtt{valtype}} & \quad\Rightarrow\quad{} & t \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{instr}} & ::= & \mathtt{0x00} & \quad\Rightarrow\quad{} & \mathsf{unreachable} \\
+& & | & \mathtt{0x01} & \quad\Rightarrow\quad{} & \mathsf{nop} \\
+& & | & \mathtt{0x02}~~{\mathit{bt}}{:}{\mathtt{blocktype}}~~{({\mathit{in}}{:}{\mathtt{instr}})^\ast}~~\mathtt{0x0B} & \quad\Rightarrow\quad{} & \mathsf{block}~{\mathit{bt}}~{{\mathit{in}}^\ast} \\
+& & | & \mathtt{0x03}~~{\mathit{bt}}{:}{\mathtt{blocktype}}~~{({\mathit{in}}{:}{\mathtt{instr}})^\ast}~~\mathtt{0x0B} & \quad\Rightarrow\quad{} & \mathsf{loop}~{\mathit{bt}}~{{\mathit{in}}^\ast} \\
+& & | & \mathtt{0x04}~~{\mathit{bt}}{:}{\mathtt{blocktype}}~~{({\mathit{in}}{:}{\mathtt{instr}})^\ast}~~\mathtt{0x0B} & \quad\Rightarrow\quad{} & \mathsf{if}~{\mathit{bt}}~{{\mathit{in}}^\ast}~\mathsf{else}~\epsilon \\
+& & | & \mathtt{0x04}~~{\mathit{bt}}{:}{\mathtt{blocktype}}~~{({\mathit{in}}_1{:}{\mathtt{instr}})^\ast}~~\mathtt{0x05}~~{({\mathit{in}}_2{:}{\mathtt{instr}})^\ast}~~\mathtt{0x0B} & \quad\Rightarrow\quad{} & \mathsf{if}~{\mathit{bt}}~{{\mathit{in}}_1^\ast}~\mathsf{else}~{{\mathit{in}}_2^\ast} \\
+& & | & \mathtt{0x0C}~~l{:}{\mathtt{labelidx}} & \quad\Rightarrow\quad{} & \mathsf{br}~l \\
+& & | & \mathtt{0x0D}~~l{:}{\mathtt{labelidx}} & \quad\Rightarrow\quad{} & \mathsf{br\_if}~l \\
+& & | & \mathtt{0x0E}~~{l^\ast}{:}{\mathtt{list}}({\mathtt{labelidx}})~~l_{\mathsf{n}}{:}{\mathtt{labelidx}} & \quad\Rightarrow\quad{} & \mathsf{br\_table}~{l^\ast}~l_{\mathsf{n}} \\
+& & | & \mathtt{0x0F} & \quad\Rightarrow\quad{} & \mathsf{return} \\
+& & | & \mathtt{0x10}~~x{:}{\mathtt{funcidx}} & \quad\Rightarrow\quad{} & \mathsf{call}~x \\
+& & | & \mathtt{0x11}~~x{:}{\mathtt{typeidx}}~~\mathtt{0x00} & \quad\Rightarrow\quad{} & \mathsf{call\_indirect}~x \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{instr}} & ::= & \dots \\
+& & | & \mathtt{0x1A} & \quad\Rightarrow\quad{} & \mathsf{drop} \\
+& & | & \mathtt{0x1B} & \quad\Rightarrow\quad{} & \mathsf{select} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{instr}} & ::= & \dots \\
+& & | & \mathtt{0x20}~~x{:}{\mathtt{localidx}} & \quad\Rightarrow\quad{} & \mathsf{local{.}get}~x \\
+& & | & \mathtt{0x21}~~x{:}{\mathtt{localidx}} & \quad\Rightarrow\quad{} & \mathsf{local{.}set}~x \\
+& & | & \mathtt{0x22}~~x{:}{\mathtt{localidx}} & \quad\Rightarrow\quad{} & \mathsf{local{.}tee}~x \\
+& & | & \mathtt{0x23}~~x{:}{\mathtt{globalidx}} & \quad\Rightarrow\quad{} & \mathsf{global{.}get}~x \\
+& & | & \mathtt{0x24}~~x{:}{\mathtt{globalidx}} & \quad\Rightarrow\quad{} & \mathsf{global{.}set}~x \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{memarg}} & ::= & n{:}{\mathtt{u32}}~~m{:}{\mathtt{u32}} & \quad\Rightarrow\quad{} & \{ \mathsf{align}~n,\;\allowbreak \mathsf{offset}~m \} \\
+& {\mathtt{instr}} & ::= & \dots \\
+& & | & \mathtt{0x28}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{load}~\mathsf{i{\scriptstyle 32}}~{\mathit{ao}} \\
+& & | & \mathtt{0x29}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{load}~\mathsf{i{\scriptstyle 64}}~{\mathit{ao}} \\
+& & | & \mathtt{0x2A}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{load}~\mathsf{f{\scriptstyle 32}}~{\mathit{ao}} \\
+& & | & \mathtt{0x2B}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{load}~\mathsf{f{\scriptstyle 64}}~{\mathit{ao}} \\
+& & | & \mathtt{0x2C}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 32}}{.}\mathsf{load}}{{8}{\mathsf{\_}}{\mathsf{s}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x2D}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 32}}{.}\mathsf{load}}{{8}{\mathsf{\_}}{\mathsf{u}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x2E}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 32}}{.}\mathsf{load}}{{16}{\mathsf{\_}}{\mathsf{s}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x2F}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 32}}{.}\mathsf{load}}{{16}{\mathsf{\_}}{\mathsf{u}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x30}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{load}}{{8}{\mathsf{\_}}{\mathsf{s}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x31}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{load}}{{8}{\mathsf{\_}}{\mathsf{u}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x32}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{load}}{{16}{\mathsf{\_}}{\mathsf{s}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x33}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{load}}{{16}{\mathsf{\_}}{\mathsf{u}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x34}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{load}}{{32}{\mathsf{\_}}{\mathsf{s}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x35}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{load}}{{32}{\mathsf{\_}}{\mathsf{u}}}~{\mathit{ao}} \\
+& & | & \mathtt{0x36}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{store}~\mathsf{i{\scriptstyle 32}}~{\mathit{ao}} \\
+& & | & \mathtt{0x37}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{store}~\mathsf{i{\scriptstyle 64}}~{\mathit{ao}} \\
+& & | & \mathtt{0x38}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{store}~\mathsf{f{\scriptstyle 32}}~{\mathit{ao}} \\
+& & | & \mathtt{0x39}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & \mathsf{store}~\mathsf{f{\scriptstyle 64}}~{\mathit{ao}} \\
+& & | & \mathtt{0x3A}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{8}~{\mathit{ao}} \\
+& & | & \mathtt{0x3B}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 32}}{.}\mathsf{store}}{16}~{\mathit{ao}} \\
+& & | & \mathtt{0x3C}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{store}}{8}~{\mathit{ao}} \\
+& & | & \mathtt{0x3D}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{store}}{16}~{\mathit{ao}} \\
+& & | & \mathtt{0x3E}~~{\mathit{ao}}{:}{\mathtt{memarg}} & \quad\Rightarrow\quad{} & {\mathsf{i{\scriptstyle 64}}{.}\mathsf{store}}{32}~{\mathit{ao}} \\
+& & | & \mathtt{0x3F}~~\mathtt{0x00} & \quad\Rightarrow\quad{} & \mathsf{memory{.}size} \\
+& & | & \mathtt{0x40}~~\mathtt{0x00} & \quad\Rightarrow\quad{} & \mathsf{memory{.}grow} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{instr}} & ::= & \dots \\
+& & | & \mathtt{0x41}~~i{:}{\mathtt{i32}} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}}{.}\mathsf{const}~i \\
+& & | & \mathtt{0x42}~~i{:}{\mathtt{i64}} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}}{.}\mathsf{const}~i \\
+& & | & \mathtt{0x43}~~p{:}{\mathtt{f32}} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}}{.}\mathsf{const}~p \\
+& & | & \mathtt{0x44}~~p{:}{\mathtt{f64}} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}}{.}\mathsf{const}~p \\
+& & | & \mathtt{0x45} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{eqz} \\
+& & | & \mathtt{0x46} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{eq} \\
+& & | & \mathtt{0x47} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{ne} \\
+& & | & \mathtt{0x48} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{lt}}{\mathsf{s}}) \\
+& & | & \mathtt{0x49} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{lt}}{\mathsf{u}}) \\
+& & | & \mathtt{0x4A} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{gt}}{\mathsf{s}}) \\
+& & | & \mathtt{0x4B} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{gt}}{\mathsf{u}}) \\
+& & | & \mathtt{0x4C} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{le}}{\mathsf{s}}) \\
+& & | & \mathtt{0x4D} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{le}}{\mathsf{u}}) \\
+& & | & \mathtt{0x4E} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{ge}}{\mathsf{s}}) \\
+& & | & \mathtt{0x4F} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{ge}}{\mathsf{u}}) \\
+& & | & \mathtt{0x50} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{eqz} \\
+& & | & \mathtt{0x51} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{eq} \\
+& & | & \mathtt{0x52} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{ne} \\
+& & | & \mathtt{0x53} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{lt}}{\mathsf{s}}) \\
+& & | & \mathtt{0x54} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{lt}}{\mathsf{u}}) \\
+& & | & \mathtt{0x55} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{gt}}{\mathsf{s}}) \\
+& & | & \mathtt{0x56} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{gt}}{\mathsf{u}}) \\
+& & | & \mathtt{0x57} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{le}}{\mathsf{s}}) \\
+& & | & \mathtt{0x58} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{le}}{\mathsf{u}}) \\
+& & | & \mathtt{0x59} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{ge}}{\mathsf{s}}) \\
+& & | & \mathtt{0x5A} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{ge}}{\mathsf{u}}) \\
+& & | & \mathtt{0x5B} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{eq} \\
+& & | & \mathtt{0x5C} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{ne} \\
+& & | & \mathtt{0x5D} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{lt} \\
+& & | & \mathtt{0x5E} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{gt} \\
+& & | & \mathtt{0x5F} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{le} \\
+& & | & \mathtt{0x60} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{ge} \\
+& & | & \mathtt{0x61} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{eq} \\
+& & | & \mathtt{0x62} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{ne} \\
+& & | & \mathtt{0x63} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{lt} \\
+& & | & \mathtt{0x64} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{gt} \\
+& & | & \mathtt{0x65} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{le} \\
+& & | & \mathtt{0x66} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{ge} \\
+& & | & \mathtt{0x67} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{clz} \\
+& & | & \mathtt{0x68} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{ctz} \\
+& & | & \mathtt{0x69} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{popcnt} \\
+& & | & \mathtt{0x6A} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{add} \\
+& & | & \mathtt{0x6B} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{sub} \\
+& & | & \mathtt{0x6C} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{mul} \\
+& & | & \mathtt{0x6D} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{div}}{\mathsf{s}}) \\
+& & | & \mathtt{0x6E} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{div}}{\mathsf{u}}) \\
+& & | & \mathtt{0x6F} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{rem}}{\mathsf{s}}) \\
+& & | & \mathtt{0x70} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{rem}}{\mathsf{u}}) \\
+& & | & \mathtt{0x71} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{and} \\
+& & | & \mathtt{0x72} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{or} \\
+& & | & \mathtt{0x73} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{xor} \\
+& & | & \mathtt{0x74} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{shl} \\
+& & | & \mathtt{0x75} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{shr}}{\mathsf{s}}) \\
+& & | & \mathtt{0x76} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} ({\mathsf{shr}}{\mathsf{u}}) \\
+& & | & \mathtt{0x77} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{rotl} \\
+& & | & \mathtt{0x78} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} \mathsf{rotr} \\
+& & | & \mathtt{0x79} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{clz} \\
+& & | & \mathtt{0x7A} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{ctz} \\
+& & | & \mathtt{0x7B} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{popcnt} \\
+& & | & \mathtt{0x7C} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{add} \\
+& & | & \mathtt{0x7D} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{sub} \\
+& & | & \mathtt{0x7E} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{mul} \\
+& & | & \mathtt{0x7F} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{div}}{\mathsf{s}}) \\
+& & | & \mathtt{0x80} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{div}}{\mathsf{u}}) \\
+& & | & \mathtt{0x81} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{rem}}{\mathsf{s}}) \\
+& & | & \mathtt{0x82} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{rem}}{\mathsf{u}}) \\
+& & | & \mathtt{0x83} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{and} \\
+& & | & \mathtt{0x84} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{or} \\
+& & | & \mathtt{0x85} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{xor} \\
+& & | & \mathtt{0x86} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{shl} \\
+& & | & \mathtt{0x87} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{shr}}{\mathsf{s}}) \\
+& & | & \mathtt{0x88} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} ({\mathsf{shr}}{\mathsf{u}}) \\
+& & | & \mathtt{0x89} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{rotl} \\
+& & | & \mathtt{0x8A} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} \mathsf{rotr} \\
+& & | & \mathtt{0x8B} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{abs} \\
+& & | & \mathtt{0x8C} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{neg} \\
+& & | & \mathtt{0x8D} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{ceil} \\
+& & | & \mathtt{0x8E} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{floor} \\
+& & | & \mathtt{0x8F} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{trunc} \\
+& & | & \mathtt{0x90} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{nearest} \\
+& & | & \mathtt{0x91} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{sqrt} \\
+& & | & \mathtt{0x92} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{add} \\
+& & | & \mathtt{0x93} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{sub} \\
+& & | & \mathtt{0x94} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{mul} \\
+& & | & \mathtt{0x95} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{div} \\
+& & | & \mathtt{0x96} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{min} \\
+& & | & \mathtt{0x97} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{max} \\
+& & | & \mathtt{0x98} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} \mathsf{copysign} \\
+& & | & \mathtt{0x99} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{abs} \\
+& & | & \mathtt{0x9A} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{neg} \\
+& & | & \mathtt{0x9B} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{ceil} \\
+& & | & \mathtt{0x9C} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{floor} \\
+& & | & \mathtt{0x9D} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{trunc} \\
+& & | & \mathtt{0x9E} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{nearest} \\
+& & | & \mathtt{0x9F} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{sqrt} \\
+& & | & \mathtt{0xA0} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{add} \\
+& & | & \mathtt{0xA1} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{sub} \\
+& & | & \mathtt{0xA2} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{mul} \\
+& & | & \mathtt{0xA3} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{div} \\
+& & | & \mathtt{0xA4} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{min} \\
+& & | & \mathtt{0xA5} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{max} \\
+& & | & \mathtt{0xA6} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} \mathsf{copysign} \\
+& & | & \mathtt{0xA7} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} {\mathsf{wrap}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 64}}} \\
+& & | & \mathtt{0xA8} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} {\mathsf{trunc}~\mathsf{s}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 32}}} \\
+& & | & \mathtt{0xA9} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} {\mathsf{trunc}~\mathsf{u}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 32}}} \\
+& & | & \mathtt{0xAA} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} {\mathsf{trunc}~\mathsf{s}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xAB} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} {\mathsf{trunc}~\mathsf{u}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xAC} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{extend}~\mathsf{s}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xAD} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{extend}~\mathsf{u}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xAE} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{trunc}~\mathsf{s}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 32}}} \\
+& & | & \mathtt{0xAF} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{trunc}~\mathsf{u}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 32}}} \\
+& & | & \mathtt{0xB0} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{trunc}~\mathsf{s}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xB1} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{trunc}~\mathsf{u}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xB2} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{convert}~\mathsf{s}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xB3} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{convert}~\mathsf{u}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xB4} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{convert}~\mathsf{s}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 64}}} \\
+& & | & \mathtt{0xB5} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{convert}~\mathsf{u}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 64}}} \\
+& & | & \mathtt{0xB6} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{demote}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xB7} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} {\mathsf{convert}~\mathsf{s}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xB8} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} {\mathsf{convert}~\mathsf{u}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xB9} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} {\mathsf{convert}~\mathsf{s}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 64}}} \\
+& & | & \mathtt{0xBA} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} {\mathsf{convert}~\mathsf{u}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 64}}} \\
+& & | & \mathtt{0xBB} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{promote}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xBC} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 32}} {.} {\mathsf{reinterpret}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 32}}} \\
+& & | & \mathtt{0xBD} & \quad\Rightarrow\quad{} & \mathsf{i{\scriptstyle 64}} {.} {\mathsf{reinterpret}}{\mathsf{\_}}{\mathsf{f{\scriptstyle 64}}} \\
+& & | & \mathtt{0xBE} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 32}} {.} {\mathsf{reinterpret}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 32}}} \\
+& & | & \mathtt{0xBF} & \quad\Rightarrow\quad{} & \mathsf{f{\scriptstyle 64}} {.} {\mathsf{reinterpret}}{\mathsf{\_}}{\mathsf{i{\scriptstyle 64}}} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{expr}} & ::= & {({\mathit{in}}{:}{\mathtt{instr}})^\ast}~~\mathtt{0x0B} & \quad\Rightarrow\quad{} & {{\mathit{in}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+\mbox{(section)} & {{\mathtt{section}}}_{N}({\mathtt{X}}) & ::= & N{:}{\mathtt{byte}}~~{\mathit{len}}{:}{\mathtt{u32}}~~{{\mathit{en}}^\ast}{:}{\mathtt{X}} & \quad\Rightarrow\quad{} & {{\mathit{en}}^\ast} & \quad \mbox{if}~ {\mathit{len}} = ||{\mathtt{X}}|| \\
+& & | & \epsilon & \quad\Rightarrow\quad{} & \epsilon \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+\mbox{(custom data)} & {\mathtt{custom}} & ::= & {\mathtt{name}}~~{{\mathtt{byte}}^\ast} \\
+\mbox{(custom section)} & {\mathtt{customsec}} & ::= & {{\mathtt{section}}}_{0}({\mathtt{custom}}) \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{type}} & ::= & {\mathit{ft}}{:}{\mathtt{functype}} & \quad\Rightarrow\quad{} & \mathsf{type}~{\mathit{ft}} \\
+\mbox{(type section)} & {\mathtt{typesec}} & ::= & {{\mathit{ty}}^\ast}{:}{{\mathtt{section}}}_{1}({\mathtt{list}}({\mathtt{type}})) & \quad\Rightarrow\quad{} & {{\mathit{ty}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{import}} & ::= & {\mathit{nm}}_1{:}{\mathtt{name}}~~{\mathit{nm}}_2{:}{\mathtt{name}}~~{\mathit{xt}}{:}{\mathtt{externtype}} & \quad\Rightarrow\quad{} & \mathsf{import}~{\mathit{nm}}_1~{\mathit{nm}}_2~{\mathit{xt}} \\
+\mbox{(import section)} & {\mathtt{importsec}} & ::= & {{\mathit{im}}^\ast}{:}{{\mathtt{section}}}_{2}({\mathtt{list}}({\mathtt{import}})) & \quad\Rightarrow\quad{} & {{\mathit{im}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+\mbox{(function section)} & {\mathtt{funcsec}} & ::= & {x^\ast}{:}{{\mathtt{section}}}_{3}({\mathtt{list}}({\mathtt{typeidx}})) & \quad\Rightarrow\quad{} & {x^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{table}} & ::= & {\mathit{tt}}{:}{\mathtt{tabletype}} & \quad\Rightarrow\quad{} & \mathsf{table}~{\mathit{tt}} \\
+\mbox{(table section)} & {\mathtt{tablesec}} & ::= & {{\mathit{tab}}^\ast}{:}{{\mathtt{section}}}_{4}({\mathtt{list}}({\mathtt{table}})) & \quad\Rightarrow\quad{} & {{\mathit{tab}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{mem}} & ::= & {\mathit{mt}}{:}{\mathtt{memtype}} & \quad\Rightarrow\quad{} & \mathsf{memory}~{\mathit{mt}} \\
+\mbox{(memory section)} & {\mathtt{memsec}} & ::= & {{\mathit{mem}}^\ast}{:}{{\mathtt{section}}}_{5}({\mathtt{list}}({\mathtt{mem}})) & \quad\Rightarrow\quad{} & {{\mathit{mem}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{global}} & ::= & {\mathit{gt}}{:}{\mathtt{globaltype}}~~e{:}{\mathtt{expr}} & \quad\Rightarrow\quad{} & \mathsf{global}~{\mathit{gt}}~e \\
+\mbox{(global section)} & {\mathtt{globalsec}} & ::= & {{\mathit{glob}}^\ast}{:}{{\mathtt{section}}}_{6}({\mathtt{list}}({\mathtt{global}})) & \quad\Rightarrow\quad{} & {{\mathit{glob}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{export}} & ::= & {\mathit{nm}}{:}{\mathtt{name}}~~{\mathit{xx}}{:}{\mathtt{externidx}} & \quad\Rightarrow\quad{} & \mathsf{export}~{\mathit{nm}}~{\mathit{xx}} \\
+\mbox{(export section)} & {\mathtt{exportsec}} & ::= & {{\mathit{ex}}^\ast}{:}{{\mathtt{section}}}_{7}({\mathtt{list}}({\mathtt{export}})) & \quad\Rightarrow\quad{} & {{\mathit{ex}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{start}} & ::= & x{:}{\mathtt{funcidx}} & \quad\Rightarrow\quad{} & (\mathsf{start}~x) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {{\mathit{start}}^?} & ::= & {{\mathit{start}}^\ast} \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+\mbox{(start section)} & {\mathtt{startsec}} & ::= & {{\mathit{start}}^?}{:}{{\mathtt{section}}}_{8}({\mathtt{start}}) & \quad\Rightarrow\quad{} & {{\mathit{start}}^?} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{elem}} & ::= & \mathtt{0x00}~~e{:}{\mathtt{expr}}~~{x^\ast}{:}{\mathtt{list}}({\mathtt{funcidx}}) & \quad\Rightarrow\quad{} & \mathsf{elem}~e~{x^\ast} \\
+\mbox{(element section)} & {\mathtt{elemsec}} & ::= & {{\mathit{elem}}^\ast}{:}{{\mathtt{section}}}_{9}({\mathtt{list}}({\mathtt{elem}})) & \quad\Rightarrow\quad{} & {{\mathit{elem}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {\mathit{code}} & ::= & ({{\mathit{local}}^\ast}, {\mathit{expr}}) \\
+\end{array}
+$$
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+\mbox{(local)} & {\mathtt{locals}} & ::= & n{:}{\mathtt{u32}}~~t{:}{\mathtt{valtype}} & \quad\Rightarrow\quad{} & {(\mathsf{local}~t)^{n}} \\
+& {\mathtt{func}} & ::= & {{{\mathit{local}}^\ast}^\ast}{:}{\mathtt{list}}({\mathtt{locals}})~~{\mathit{expr}}{:}{\mathtt{expr}} & \quad\Rightarrow\quad{} & ({\mathrm{concat}}({{{\mathit{local}}^\ast}^\ast}), {\mathit{expr}}) \\
+& {\mathtt{code}} & ::= & {\mathit{len}}{:}{\mathtt{u32}}~~{\mathit{code}}{:}{\mathtt{func}} & \quad\Rightarrow\quad{} & {\mathit{code}} & \quad \mbox{if}~ {\mathit{len}} = ||{\mathtt{func}}|| \\
+\mbox{(code section)} & {\mathtt{codesec}} & ::= & {{\mathit{code}}^\ast}{:}{{\mathtt{section}}}_{10}({\mathtt{list}}({\mathtt{code}})) & \quad\Rightarrow\quad{} & {{\mathit{code}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{data}} & ::= & \mathtt{0x00}~~e{:}{\mathtt{expr}}~~{b^\ast}{:}{\mathtt{list}}({\mathtt{byte}}) & \quad\Rightarrow\quad{} & \mathsf{data}~e~{b^\ast} \\
+\mbox{(data section)} & {\mathtt{datasec}} & ::= & {{\mathit{data}}^\ast}{:}{{\mathtt{section}}}_{11}({\mathtt{list}}({\mathtt{data}})) & \quad\Rightarrow\quad{} & {{\mathit{data}}^\ast} \\
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}l@{}l@{}}
+& {\mathtt{module}} & ::= & \begin{array}[t]{@{}l@{}} \mathtt{0x00}~~\mathtt{0x61}~~\mathtt{0x73}~~\mathtt{0x6D}~~1{:}{\mathtt{u32}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{type}}^\ast}{:}{\mathtt{typesec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{import}}^\ast}{:}{\mathtt{importsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{typeidx}}^\ast}{:}{\mathtt{funcsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{table}}^\ast}{:}{\mathtt{tablesec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{mem}}^\ast}{:}{\mathtt{memsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{global}}^\ast}{:}{\mathtt{globalsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{export}}^\ast}{:}{\mathtt{exportsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{start}}^?}{:}{\mathtt{startsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{elem}}^\ast}{:}{\mathtt{elemsec}} \\
+  {{\mathtt{customsec}}^\ast}~~{({{\mathit{local}}^\ast}, {\mathit{expr}})^\ast}{:}{\mathtt{codesec}} \\
+  {{\mathtt{customsec}}^\ast}~~{{\mathit{data}}^\ast}{:}{\mathtt{datasec}} \\
+  {{\mathtt{customsec}}^\ast} \end{array} & \quad\Rightarrow\quad{} & & \\
+&&& \multicolumn{4}{@{}l@{}}{\quad
+\begin{array}[t]{@{}l@{}l@{}}
+\mathsf{module}~{{\mathit{type}}^\ast}~{{\mathit{import}}^\ast}~{{\mathit{func}}^\ast}~{{\mathit{global}}^\ast}~{{\mathit{table}}^\ast}~{{\mathit{mem}}^\ast}~{{\mathit{elem}}^\ast}~{{\mathit{data}}^\ast}~{{\mathit{start}}^?}~{{\mathit{export}}^\ast} & \quad \mbox{if}~ ({\mathit{func}} = \mathsf{func}~{\mathit{typeidx}}~{{\mathit{local}}^\ast}~{\mathit{expr}})^\ast \\
+\end{array}
+} \\
+\end{array}
+$$
+
+$\boxed{{\vdash}\, {\mathit{context}} : \mathsf{ok}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+C = \{ \begin{array}[t]{@{}l@{}}
+\mathsf{types}~{{\mathit{ft}}^\ast},\; \\
+  \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\; \\
+  \mathsf{globals}~{{\mathit{gt}}^\ast},\; \\
+  \mathsf{mems}~{{\mathit{mt}}^\ast},\; \\
+  \mathsf{tables}~{{\mathit{tt}}^\ast},\; \\
+  \mathsf{locals}~{{\mathit{lct}}^\ast},\; \\
+  \mathsf{labels}~{{\mathit{rt}}^\ast},\; \\
+  \mathsf{return}~{{\mathit{rt}'}^?},\; \\
+   \}\end{array}
+ \qquad
+(\mbox{‘\texttt{K{-}func}’})^\ast
+ \qquad
+(\mbox{‘\texttt{K{-}global}’})^\ast
+ \qquad
+(\mbox{‘\texttt{K{-}mem}’})^\ast
+ \qquad
+(\mbox{‘\texttt{K{-}table}’})^\ast
+ \qquad
+(\mbox{‘\texttt{K{-}func}’})^\ast
+}{
+{\vdash}\, C : \mathsf{ok}
+} \, {[\textsc{\scriptsize Context\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\vdash}\, {\mathit{val}} : {\mathit{valtype}}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+{\vdash}\, t{.}\mathsf{const}~c_t : t
+} \, {[\textsc{\scriptsize Val\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\vdash}\, {\mathit{result}} : {{\mathit{valtype}}^\ast}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+({\vdash}\, v : t)^\ast
+}{
+{\vdash}\, {v^\ast} : {t^\ast}
+} \, {[\textsc{\scriptsize Result\_ok{-}result}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+{\vdash}\, \mathsf{trap} : {t^\ast}
+} \, {[\textsc{\scriptsize Result\_ok{-}trap}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}[t]{@{}lrrl@{}l@{}}
+& {\mathit{adminexpr}} & ::= & {{\mathit{instr}}^\ast} \\
+\end{array}
+$$
+
+$\boxed{{\mathit{store}} ; {\mathit{context}} \vdash {\mathit{instr}} : {\mathit{functype}}}$
+
+$\boxed{{\mathit{store}} ; {\mathit{context}} \vdash {{\mathit{instr}}^\ast} : {\mathit{functype}}}$
+
+$\boxed{{\mathit{store}} ; {\mathit{context}} \vdash {\mathit{adminexpr}} : {\mathit{resulttype}}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{T}’}
+}{
+s ; C \vdash {\mathit{instr}} : {t_1^\ast} \rightarrow {t_2^\ast}
+} \, {[\textsc{\scriptsize Instr\_ok2{-}plain}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+{|{{t'}^?}|} = n
+ \qquad
+s ; C \vdash {{\mathit{instr}'}^\ast} : {{t'}^?} \rightarrow {t^?}
+ \qquad
+s ; \{ \mathsf{labels}~({{t'}^?}) \} \oplus C \vdash {{\mathit{instr}}^\ast} : \epsilon \rightarrow {t^?}
+}{
+s ; C \vdash {{\mathsf{label}}_{n}}{\{ {{\mathit{instr}'}^\ast} \}}~{{\mathit{instr}}^\ast} : \epsilon \rightarrow {t^?}
+} \, {[\textsc{\scriptsize Instr\_ok2{-}label}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+{|{t^?}|} = n
+ \qquad
+s \vdash f : {C'}
+ \qquad
+s ; {C'} \oplus \{ \mathsf{return}~{t^?} \} \vdash {{\mathit{instr}}^\ast} : {t^?}
+}{
+s ; C \vdash {{\mathsf{frame}}_{n}}{\{ f \}}~{{\mathit{instr}}^\ast} : \epsilon \rightarrow {t^?}
+} \, {[\textsc{\scriptsize Instr\_ok2{-}frame}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s \vdash \mathsf{func}~{\mathit{funcaddr}} : \mathsf{func}~({t_1^\ast} \rightarrow {t_2^\ast})
+}{
+s ; C \vdash \mathsf{call}~{\mathit{funcaddr}} : {t_1^\ast} \rightarrow {t_2^\ast}
+} \, {[\textsc{\scriptsize Instr\_ok2{-}call\_addr}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+s ; C \vdash \mathsf{trap} : {t_1^\ast} \rightarrow {t_2^\ast}
+} \, {[\textsc{\scriptsize Instr\_ok2{-}trap}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+s ; C \vdash \epsilon : \epsilon \rightarrow \epsilon
+} \, {[\textsc{\scriptsize Instrs\_ok2{-}empty}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s ; C \vdash {\mathit{instr}} : {t_1^\ast} \rightarrow {t_2^\ast}
+}{
+s ; C \vdash {\mathit{instr}} : {t_1^\ast} \rightarrow {t_2^\ast}
+} \, {[\textsc{\scriptsize Instrs\_ok2{-}instr}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s ; C \vdash {{{\mathit{instr}}}_1^\ast} : {t_1^\ast} \rightarrow {t_2^\ast}
+ \qquad
+s ; C \vdash {{{\mathit{instr}}}_2^\ast} : {t_2^\ast} \rightarrow {t_3^\ast}
+}{
+s ; C \vdash {{{\mathit{instr}}}_1^\ast}~{{{\mathit{instr}}}_2^\ast} : {t_1^\ast} \rightarrow {t_3^\ast}
+} \, {[\textsc{\scriptsize Instrs\_ok2{-}seq}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s ; C \vdash {{\mathit{instr}}^\ast} : {t_1^\ast} \rightarrow {t_2^\ast}
+}{
+s ; C \vdash {{\mathit{instr}}^\ast} : {t^\ast}~{t_1^\ast} \rightarrow {t^\ast}~{t_2^\ast}
+} \, {[\textsc{\scriptsize Instrs\_ok2{-}frame}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s ; C \vdash {{\mathit{instr}}^\ast} : \epsilon \rightarrow {t^?}
+}{
+s ; C \vdash {{\mathit{instr}}^\ast} : {t^?}
+} \, {[\textsc{\scriptsize Expr\_ok2}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\mathit{store}} \vdash {\mathit{globalinst}} : {\mathit{globaltype}}}$
+
+$\boxed{{\mathit{store}} \vdash {\mathit{meminst}} : {\mathit{memtype}}}$
+
+$\boxed{{\mathit{store}} \vdash {\mathit{tableinst}} : {\mathit{tabletype}}}$
+
+$\boxed{{\mathit{store}} \vdash {\mathit{funcinst}} : {\mathit{functype}}}$
+
+$\boxed{{\mathit{store}} \vdash {\mathit{exportinst}} : \mathsf{ok}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}global}’}
+ \qquad
+{\vdash}\, {\mathit{val}} : t
+}{
+s \vdash \{ \mathsf{type}~{\mathit{mut}}~t,\;\allowbreak \mathsf{value}~{\mathit{val}} \} : {\mathit{mut}}~t
+} \, {[\textsc{\scriptsize Globalinst\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}mem}’}
+ \qquad
+{|{b^\ast}|} = n \cdot 64 \, {\mathrm{Ki}}
+}{
+s \vdash \{ \mathsf{type}~{}[ n .. {m^?} ],\;\allowbreak \mathsf{bytes}~{b^\ast} \} : {}[ n .. {m^?} ]
+} \, {[\textsc{\scriptsize Meminst\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}table}’}
+ \qquad
+{(s \vdash \mathsf{func}~{\mathit{fa}} : \mathsf{func}~{\mathit{ft}})^?}^\ast
+ \qquad
+{|{({{\mathit{fa}}^?})^\ast}|} = n
+}{
+s \vdash \{ \mathsf{type}~{}[ n .. {m^?} ],\;\allowbreak \mathsf{refs}~{({{\mathit{fa}}^?})^\ast} \} : {}[ n .. {m^?} ]
+} \, {[\textsc{\scriptsize Tableinst\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\mbox{‘\texttt{K{-}func}’}
+ \qquad
+s \vdash {\mathit{moduleinst}} : C
+ \qquad
+\mbox{‘\texttt{T{-}func}’}
+}{
+s \vdash \{ \mathsf{type}~{\mathit{ft}},\;\allowbreak \mathsf{module}~{\mathit{moduleinst}},\;\allowbreak \mathsf{code}~{\mathit{func}} \} : {\mathit{ft}}
+} \, {[\textsc{\scriptsize Funcinst\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s \vdash {\mathit{xa}} : {\mathit{xt}}
+}{
+s \vdash \{ \mathsf{name}~{\mathit{nm}},\;\allowbreak \mathsf{addr}~{\mathit{xa}} \} : \mathsf{ok}
+} \, {[\textsc{\scriptsize Exportinst\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\mathit{store}} \vdash {\mathit{moduleinst}} : {\mathit{context}}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\begin{array}{@{}c@{}}
+(\mbox{‘\texttt{K{-}func}’})^\ast
+ \qquad
+(s \vdash \mathsf{global}~{\mathit{globaladdr}} : \mathsf{global}~{\mathit{globaltype}})^\ast
+ \qquad
+(s \vdash \mathsf{func}~{\mathit{funcaddr}} : \mathsf{func}~{\mathit{functype}}_{\mathsf{f}})^\ast
+ \qquad
+(s \vdash \mathsf{mem}~{\mathit{memaddr}} : \mathsf{mem}~{\mathit{memtype}})^\ast
+ \qquad
+(s \vdash \mathsf{table}~{\mathit{tableaddr}} : \mathsf{table}~{\mathit{tabletype}})^\ast
+ \qquad
+(s \vdash {\mathit{exportinst}} : \mathsf{ok})^\ast
+ \\
+{({\mathit{exportinst}}{.}\mathsf{name})^\ast}~{\mathrm{disjoint}}
+ \qquad
+({\mathit{exportinst}}{.}\mathsf{addr} \in {(\mathsf{global}~{\mathit{globaladdr}})^\ast}~{(\mathsf{mem}~{\mathit{memaddr}})^\ast}~{(\mathsf{table}~{\mathit{tableaddr}})^\ast}~{(\mathsf{func}~{\mathit{funcaddr}})^\ast})^\ast
+\end{array}
+}{
+s \vdash \{ \begin{array}[t]{@{}l@{}}
+\mathsf{types}~{{\mathit{functype}}^\ast},\; \\
+  \mathsf{globals}~{{\mathit{globaladdr}}^\ast},\; \\
+  \mathsf{mems}~{{\mathit{memaddr}}^\ast},\; \\
+  \mathsf{tables}~{{\mathit{tableaddr}}^\ast},\; \\
+  \mathsf{funcs}~{{\mathit{funcaddr}}^\ast},\; \\
+  \mathsf{exports}~{{\mathit{exportinst}}^\ast} \}\end{array} : \{ \begin{array}[t]{@{}l@{}}
+\mathsf{types}~{{\mathit{functype}}^\ast},\; \\
+  \mathsf{globals}~{{\mathit{globaltype}}^\ast},\; \\
+  \mathsf{mems}~{{\mathit{memtype}}^\ast},\; \\
+  \mathsf{tables}~{{\mathit{tabletype}}^\ast},\; \\
+  \mathsf{funcs}~{{\mathit{functype}}_{\mathsf{f}}^\ast},\; \\
+   \}\end{array}
+} \, {[\textsc{\scriptsize Moduleinst\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\vdash}\, {\mathit{store}} : \mathsf{ok}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+\begin{array}{@{}c@{}}
+(s \vdash {\mathit{globalinst}} : {\mathit{globaltype}})^\ast
+ \qquad
+(s \vdash {\mathit{meminst}} : {\mathit{memtype}})^\ast
+ \qquad
+(s \vdash {\mathit{tableinst}} : {\mathit{tabletype}})^\ast
+ \qquad
+(s \vdash {\mathit{funcinst}} : {\mathit{functype}})^\ast
+ \\
+s = \{ \mathsf{globals}~{{\mathit{globalinst}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{meminst}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tableinst}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{funcinst}}^\ast} \}
+\end{array}
+}{
+{\vdash}\, s : \mathsf{ok}
+} \, {[\textsc{\scriptsize Store\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\mathit{globalinst}}~\leq~{\mathit{globalinst}}}$
+
+$\boxed{{\mathit{meminst}}~\leq~{\mathit{meminst}}}$
+
+$\boxed{{\mathit{tableinst}}~\leq~{\mathit{tableinst}}}$
+
+$\boxed{{\mathit{funcinst}}~\leq~{\mathit{funcinst}}}$
+
+$\boxed{{\mathit{store}}~\leq~{\mathit{store}}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+{\mathit{mut}} = \mathsf{mut} \lor {\mathit{val}} = {\mathit{val}'}
+}{
+\{ \mathsf{type}~{\mathit{mut}}~t,\;\allowbreak \mathsf{value}~{\mathit{val}} \}~\leq~\{ \mathsf{type}~{\mathit{mut}}~t,\;\allowbreak \mathsf{value}~{\mathit{val}'} \}
+} \, {[\textsc{\scriptsize Extend\_globalinst}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+n \leq {n'}
+ \qquad
+{|{b^\ast}|} \leq {|{{b'}^\ast}|}
+}{
+\{ \mathsf{type}~{}[ n .. {m^?} ],\;\allowbreak \mathsf{bytes}~{b^\ast} \}~\leq~\{ \mathsf{type}~{}[ {n'} .. {m^?} ],\;\allowbreak \mathsf{bytes}~{{b'}^\ast} \}
+} \, {[\textsc{\scriptsize Extend\_meminst}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+n \leq {n'}
+ \qquad
+{|{{\mathit{ref}}^\ast}|} \leq {|{{\mathit{ref}'}^\ast}|}
+}{
+\{ \mathsf{type}~{}[ n .. {m^?} ],\;\allowbreak \mathsf{refs}~{{\mathit{ref}}^\ast} \}~\leq~\{ \mathsf{type}~{}[ {n'} .. {m^?} ],\;\allowbreak \mathsf{refs}~{{\mathit{ref}'}^\ast} \}
+} \, {[\textsc{\scriptsize Extend\_tableinst}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+}{
+\{ \mathsf{type}~{\mathit{ft}},\;\allowbreak \mathsf{module}~{\mathit{mm}},\;\allowbreak \mathsf{code}~{\mathit{fc}} \}~\leq~\{ \mathsf{type}~{\mathit{ft}},\;\allowbreak \mathsf{module}~{\mathit{mm}},\;\allowbreak \mathsf{code}~{\mathit{fc}} \}
+} \, {[\textsc{\scriptsize Extend\_funcinst}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+(s{.}\mathsf{globals}{}[a]~\leq~{s'}{.}\mathsf{globals}{}[a])^{a<{|s{.}\mathsf{globals}|}}
+ \qquad
+(s{.}\mathsf{mems}{}[a]~\leq~{s'}{.}\mathsf{mems}{}[a])^{a<{|s{.}\mathsf{mems}|}}
+ \qquad
+(s{.}\mathsf{tables}{}[a]~\leq~{s'}{.}\mathsf{tables}{}[a])^{a<{|s{.}\mathsf{tables}|}}
+ \qquad
+(s{.}\mathsf{funcs}{}[a]~\leq~{s'}{.}\mathsf{funcs}{}[a])^{a<{|s{.}\mathsf{funcs}|}}
+}{
+s~\leq~{s'}
+} \, {[\textsc{\scriptsize Extend\_store}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+
+$\boxed{{\mathit{store}} \vdash {\mathit{frame}} : {\mathit{context}}}$
+
+$\boxed{{\vdash}\, {\mathit{state}} : {\mathit{context}}}$
+
+$\boxed{{\vdash}\, {\mathit{config}} : {\mathit{resulttype}}}$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+s \vdash {\mathit{moduleinst}} : C
+ \qquad
+({\vdash}\, {\mathit{val}} : t)^\ast
+}{
+s \vdash \{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{module}~{\mathit{moduleinst}} \} : C \oplus \{ \mathsf{locals}~{t^\ast} \}
+} \, {[\textsc{\scriptsize Frame\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+{\vdash}\, s : \mathsf{ok}
+ \qquad
+s \vdash f : C
+}{
+{\vdash}\, s ; f : C
+} \, {[\textsc{\scriptsize State\_ok}]}
+\qquad
+\end{array}
+$$
+
+$$
+\begin{array}{@{}c@{}}\displaystyle
+\frac{
+{\vdash}\, s ; f : C
+ \qquad
+s ; C \vdash {{\mathit{instr}}^\ast} : {t^?}
+}{
+{\vdash}\, s ; f ; {{\mathit{instr}}^\ast} : {t^?}
+} \, {[\textsc{\scriptsize Config\_ok}]}
+\qquad
+\end{array}
+$$
+
+\vspace{1ex}
+

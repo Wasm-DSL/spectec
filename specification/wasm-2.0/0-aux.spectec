@@ -36,7 +36,7 @@ def $list_(syntax X, X?) : X*  hint(show %2)
 def $list_(syntax X, eps) = eps
 def $list_(syntax X, w) = w
 
-def $concat_(syntax X, (X*)*) : X*  hint(show $concat(%2)) hint(inverse $inv_concat_)
+def $concat_(syntax X, (X*)*) : X*  hint(show $concat(%2)) hint(inverse $inv_concat_) hint(recfunc)
 def $concat_(syntax X, eps) = eps
 def $concat_(syntax X, (w*) (w'*)*) = w* $concat_(X, (w'*)*)
 
@@ -49,9 +49,9 @@ def $disjoint_(syntax X, w w'*) = ~(w <- w'*) /\ $disjoint_(X, w'*)
 
 
 ;; [{1, 2}, {a, b, c}] -> {[1, a], [1, b], [1, c], [2, a], [2, b], [2, c]}
-def $setproduct_(syntax X, (X*)*) : (X*)*  hint(show %latex("{\\Large\\times}") %2)
-def $setproduct1_(syntax X, X*, (X*)*) : (X*)*
-def $setproduct2_(syntax X, X, (X*)*) : (X*)*
+def $setproduct_(syntax X, (X*)*) : (X*)*  hint(show %latex("{\\Large\\times}") %2) hint(recfunc)
+def $setproduct1_(syntax X, X*, (X*)*) : (X*)* hint(recfunc)
+def $setproduct2_(syntax X, X, (X*)*) : (X*)* hint(recfunc)
 
 def $setproduct_(syntax X, eps) = (eps)
 def $setproduct_(syntax X, (w_1*) (w*)*) = $setproduct1_(X, w_1*, $setproduct_(X, (w*)*))
