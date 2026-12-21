@@ -52,7 +52,7 @@ def $opt_(syntax X, X*) : X?
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:14.1-14.96
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:14.1-14.82
 def $concat_(syntax X, X**) : X*
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:15.1-15.34
   def $concat_{syntax X}(syntax X, []) = []
@@ -87,7 +87,7 @@ def $inv_concatn_(syntax X, nat : nat, X*) : X**
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:35.1-35.92
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:35.1-35.78
 def $disjoint_(syntax X, X*) : bool
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:36.1-36.37
   def $disjoint_{syntax X}(syntax X, []) = true
@@ -124,7 +124,7 @@ def $setminus_(syntax X, X*, X*) : X*
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:51.1-51.60
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:51.1-51.46
 def $setproduct2_(syntax X, X : X, X**) : X**
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:57.1-57.44
   def $setproduct2_{syntax X, w_1 : X}(syntax X, w_1, []) = []
@@ -135,7 +135,7 @@ def $setproduct2_(syntax X, X : X, X**) : X**
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:50.1-50.61
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:50.1-50.47
 def $setproduct1_(syntax X, X*, X**) : X**
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:55.1-55.46
   def $setproduct1_{syntax X, `w**` : X**}(syntax X, [], w*{w <- `w*`}*{`w*` <- `w**`}) = []
@@ -146,7 +146,7 @@ def $setproduct1_(syntax X, X*, X**) : X**
 ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:49.1-49.98
+;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:49.1-49.84
 def $setproduct_(syntax X, X**) : X**
   ;; ../../../../specification/wasm-3.0/0.3-aux.seq.spectec:53.1-53.40
   def $setproduct_{syntax X}(syntax X, []) = [[]]
@@ -1031,7 +1031,7 @@ def $as_deftype(typeuse : typeuse) : deftype
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.1-308.116
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:308.1-308.87
 def $tagsxt(externtype*) : tagtype*
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:314.1-314.23
   def $tagsxt([]) = []
@@ -1045,7 +1045,7 @@ def $tagsxt(externtype*) : tagtype*
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.1-309.116
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:309.1-309.90
 def $globalsxt(externtype*) : globaltype*
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:318.1-318.26
   def $globalsxt([]) = []
@@ -1059,7 +1059,7 @@ def $globalsxt(externtype*) : globaltype*
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.1-310.116
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:310.1-310.87
 def $memsxt(externtype*) : memtype*
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:322.1-322.23
   def $memsxt([]) = []
@@ -1073,7 +1073,7 @@ def $memsxt(externtype*) : memtype*
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.1-311.116
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:311.1-311.89
 def $tablesxt(externtype*) : tabletype*
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:326.1-326.25
   def $tablesxt([]) = []
@@ -1087,7 +1087,7 @@ def $tablesxt(externtype*) : tabletype*
 ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec
 rec {
 
-;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.1-312.116
+;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:312.1-312.88
 def $funcsxt(externtype*) : deftype*
   ;; ../../../../specification/wasm-3.0/1.2-syntax.types.spectec:330.1-330.24
   def $funcsxt([]) = []
