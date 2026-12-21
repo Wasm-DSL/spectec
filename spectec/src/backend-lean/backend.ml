@@ -1644,7 +1644,10 @@ let get_top_level_construct_type (def : Il.Ast.def) : top_level_construct_type =
       || Hint_index.has_hint (!analysis.hints) ~hint_id:Middlend.Undep.wf_func_id id.it
     -> WfLemmaTheoremConstruct
   | RelD _ -> InductiveRelationConstruct
-  | DecD (id, _, _, _) when Hint_index.has_hint (!analysis.hints) ~hint_id:Backend_interpreter.Interpreter.builtin_hint_id id.it -> OpaqueConstruct
+  | DecD (id, _, _, _) when
+      Hint_index.has_hint (!analysis.hints) ~hint_id:Backend_interpreter.Interpreter.builtin_hint_id id.it
+      || Hint_index.has_hint (!analysis.hints) ~hint_id:Middlend.Deftorel.axiom_hint_id id.it
+      -> OpaqueConstruct
   | DecD (_, _, _, []) -> OpaqueConstruct
   | DecD _ -> DefConstruct
   | HintD _ -> HintConstruct

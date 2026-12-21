@@ -83,7 +83,7 @@ def list_ (X : Type) (var_0_opt : Option X) : List X :=
   | none => []
   | some w => [w]
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:39.1-39.100 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:39.1-39.86 -/
 def concat_ (X : Type) (var_0_lst_lst : List (List X)) : List X :=
   match var_0_lst_lst with
   | [] => []
@@ -105,19 +105,19 @@ inductive fun_disjoint_ (X : Type) [BEq X] : List X → Bool → Prop where
     fun_disjoint_ X ([w] ++ w'_lst) ((! (List.contains w'_lst w)) && var_0)
 
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:54.1-54.60 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:54.1-54.46 -/
 def setproduct2_ (X : Type) (X_0 : X) (var_0_lst_lst : List (List X)) : List (List X) :=
   match var_0_lst_lst with
   | [] => []
   | w'_lst :: w_lst_lst => [[X_0] ++ w'_lst] ++ (setproduct2_ X X_0 w_lst_lst)
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:53.1-53.61 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:53.1-53.47 -/
 def setproduct1_ (X : Type) (var_0_lst : List X) (var_1_lst_lst : List (List X)) : List (List X) :=
   match var_0_lst with
   | [] => []
   | w_1 :: w'_lst => (setproduct2_ X w_1 var_1_lst_lst) ++ (setproduct1_ X w'_lst var_1_lst_lst)
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:52.1-52.98 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/0-aux.spectec:52.1-52.84 -/
 def setproduct_ (X : Type) (var_0_lst_lst : List (List X)) : List (List X) :=
   match var_0_lst_lst with
   | [] => [[]]
@@ -2427,21 +2427,21 @@ def shunpack (v_shape : shape) : numtype :=
   match v_shape with
   | shape.X v_Lnn (dim.mk_dim v_N) => unpack v_Lnn
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:51.1-51.78 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:51.1-51.64 -/
 def funcsxt (var_0_lst : List externtype) : List functype :=
   match var_0_lst with
   | [] => []
   | (externtype.FUNC ft) :: xt_lst => [ft] ++ (funcsxt xt_lst)
   | v_externtype :: xt_lst => funcsxt xt_lst
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:52.1-52.80 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:52.1-52.66 -/
 def globalsxt (var_0_lst : List externtype) : List globaltype :=
   match var_0_lst with
   | [] => []
   | (externtype.GLOBAL gt) :: xt_lst => [gt] ++ (globalsxt xt_lst)
   | v_externtype :: xt_lst => globalsxt xt_lst
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:53.1-53.79 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:53.1-53.65 -/
 def tablesxt (var_0_lst : List externtype) : List tabletype :=
   match var_0_lst with
   | [] => []
@@ -2455,7 +2455,7 @@ theorem tablesxt_is_wf (var_0_lst : List externtype) (ret_val_lst : List tablety
   Forall (fun (ret_val_elem : tabletype) => wf_tabletype ret_val_elem) ret_val_lst :=
   sorry
 
-/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:54.1-54.77 -/
+/- Auxiliary Definition at: ../_specification/wasm-2.0/2-syntax-aux.spectec:54.1-54.63 -/
 def memsxt (var_0_lst : List externtype) : List memtype :=
   match var_0_lst with
   | [] => []

@@ -79,7 +79,7 @@ def opt_ (X : Type) (var_0_lst : List X) : Option (Option X) :=
   | [w] => some (some w)
   | _ => none
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:14.1-14.96 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:14.1-14.82 -/
 def concat_ (X : Type) (var_0_lst_lst : List (List X)) : List X :=
   match var_0_lst_lst with
   | [] => []
@@ -146,19 +146,19 @@ inductive fun_setminus_ (X : Type) [BEq X] : List X → List X → List X → Pr
     fun_setminus_ X ([w_1] ++ w'_lst) w_lst (var_0 ++ var_1)
 
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:51.1-51.60 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:51.1-51.46 -/
 def setproduct2_ (X : Type) (X_0 : X) (var_0_lst_lst : List (List X)) : List (List X) :=
   match var_0_lst_lst with
   | [] => []
   | w'_lst :: w_lst_lst => [[X_0] ++ w'_lst] ++ (setproduct2_ X X_0 w_lst_lst)
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:50.1-50.61 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:50.1-50.47 -/
 def setproduct1_ (X : Type) (var_0_lst : List X) (var_1_lst_lst : List (List X)) : List (List X) :=
   match var_0_lst with
   | [] => []
   | w_1 :: w'_lst => (setproduct2_ X w_1 var_1_lst_lst) ++ (setproduct1_ X w'_lst var_1_lst_lst)
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:49.1-49.98 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/0.3-aux.seq.spectec:49.1-49.84 -/
 def setproduct_ (X : Type) (var_0_lst_lst : List (List X)) : List (List X) :=
   match var_0_lst_lst with
   | [] => [[]]
@@ -1930,7 +1930,7 @@ def as_deftype (v_typeuse : typeuse) : Option deftype :=
   | typeuse._DEF v_rectype v_n => some (deftype._DEF v_rectype v_n)
   | _ => none
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:308.1-308.116 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:308.1-308.87 -/
 def tagsxt (var_0_lst : List externtype) : List tagtype :=
   match var_0_lst with
   | [] => []
@@ -1944,7 +1944,7 @@ theorem tagsxt_is_wf (var_0_lst : List externtype) (ret_val_lst : List tagtype) 
   Forall (fun (ret_val_elem : tagtype) => wf_typeuse ret_val_elem) ret_val_lst :=
   sorry
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:309.1-309.116 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:309.1-309.90 -/
 def globalsxt (var_0_lst : List externtype) : List globaltype :=
   match var_0_lst with
   | [] => []
@@ -1958,7 +1958,7 @@ theorem globalsxt_is_wf (var_0_lst : List externtype) (ret_val_lst : List global
   Forall (fun (ret_val_elem : globaltype) => wf_globaltype ret_val_elem) ret_val_lst :=
   sorry
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:310.1-310.116 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:310.1-310.87 -/
 def memsxt (var_0_lst : List externtype) : List memtype :=
   match var_0_lst with
   | [] => []
@@ -1972,7 +1972,7 @@ theorem memsxt_is_wf (var_0_lst : List externtype) (ret_val_lst : List memtype) 
   Forall (fun (ret_val_elem : memtype) => wf_memtype ret_val_elem) ret_val_lst :=
   sorry
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:311.1-311.116 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:311.1-311.89 -/
 def tablesxt (var_0_lst : List externtype) : List tabletype :=
   match var_0_lst with
   | [] => []
@@ -1986,7 +1986,7 @@ theorem tablesxt_is_wf (var_0_lst : List externtype) (ret_val_lst : List tablety
   Forall (fun (ret_val_elem : tabletype) => wf_tabletype ret_val_elem) ret_val_lst :=
   sorry
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:312.1-312.116 -/
+/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:312.1-312.88 -/
 def funcsxt (var_0_lst : List externtype) : List deftype :=
   match var_0_lst with
   | [] => []
@@ -2026,14 +2026,12 @@ theorem subst_typevar_is_wf (v_typevar : typevar) (var_0_lst : List typevar) (va
   wf_typeuse ret_val :=
   sorry
 
-/- Auxiliary Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:401.1-401.87 -/
-def minus_recs (var_0_lst : List typevar) (var_1_lst : List typeuse) : Option (List typevar × List typeuse) :=
-  match var_0_lst, var_1_lst with
-  | [], [] => some (([], []))
-  | (typevar.REC v_n) :: tv_lst, tu_1 :: tu_lst => minus_recs tv_lst tu_lst
-  | (typevar._IDX x) :: tv_lst, tu_1 :: tu_lst => let (tv'_lst, tu'_lst) := Option.get! (minus_recs tv_lst tu_lst)
-  (minus_recs tv_lst tu_lst) ≠ none → some (([typevar._IDX x] ++ tv'_lst, [tu_1] ++ tu'_lst))
-  | _, _ => none
+/- Axiom Definition at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:401.1-401.87 -/
+opaque minus_recs (var_0_lst : List typevar) (var_1_lst : List typeuse) : Option (List typevar × List typeuse) := by
+  first
+     | exact Inhabited.default
+     | intros ; assumption
+
 
 /- Well-Formedness Theorem at: ../_specification/wasm-3.0/1.2-syntax.types.spectec:401.6-401.17 -/
 theorem minus_recs_is_wf (var_0_lst : List typevar) (var_1_lst : List typeuse) (ret_val : List typevar × List typeuse) :

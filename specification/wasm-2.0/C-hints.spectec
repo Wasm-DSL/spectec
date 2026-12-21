@@ -1,17 +1,27 @@
+;; 0-aux.spectec
+def $concat_ hint(recfunc)
+def $disjoint_ hint(recfunc)
+def $setproduct_ hint(recfunc)
+def $setproduct1_ hint(recfunc)
+def $setproduct2_ hint(recfunc)
+
 ;; 1-syntax.spectec
 def $zero hint(wfopt)
 def $dim hint(wfopt)
 
 ;; 2-syntax-aux.spectec
 def $concat_bytes hint(wfopt)
-def $tablesxt hint(wfopt)
-def $memsxt hint(wfopt)
+def $tablesxt hint(wfopt) hint(recfunc)
+def $memsxt hint(wfopt) hint(recfunc)
 def $dataidx_instr hint(wfopt)
 def $dataidx_instrs hint(wfopt)
 def $dataidx_expr hint(wfopt)
 def $dataidx_func hint(wfopt)
 def $dataidx_funcs hint(wfopt)
 def $memarg0 hint(wfopt)
+
+def $funcsxt hint(recfunc)
+def $globalsxt hint(recfunc)
 
 ;; 3-numerics.spectec
 def $unop_ hint(wfopt)
