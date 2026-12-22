@@ -2,11 +2,19 @@ open Util
 open Source
 open Il.Ast
 
+(*
+
+A pass that:
+- Removes all definitions marked hint(nobackendrender)
+- If any remaining code references the removed definitions, throw an error. In
+  this way, the user is responsible for making sure that the definitions marked
+  hint(nobackendrender) can all be removed cleanly.
+
+*)
+
 let error at msg = Error.error at "handle-explicit-ignores" msg
 
-(* Every id carrying hint(nobackendrender), gathered from the script's HintD
-   entries. A HintD is its own top-level script entry, sibling to (not
-   nested inside) the def it annotates -- see il/ast.ml's def'/hintdef'. *)
+(* Gather a list of every id marked with hint(nobackendrender) *)
 let gather_ignored_ids (il : script) : string list =
   List.filter_map (fun (d : def) -> match d.it with
     | HintD { it = TypH (id, hints); _ }
@@ -18,18 +26,8 @@ let gather_ignored_ids (il : script) : string list =
     | _ -> None
   ) il
 
-(* Every id referenced in `il`, with the location of that reference -- as a
-   def-call, a higher-order argument, a relation premise, a type use, or a
-   grammar use. Callers must pass the script with any ignored defs already
-   filtered out: Iter's visit_defid/visit_relid/visit_typid/visit_gramid
-   fire on a def's own *declaring* occurrence too (its own name in its own
-   header), not just on uses elsewhere, so walking an ignored def's own body
-   would wrongly report it as referencing itself. CallE and DefA both
-   already route through visit_defid (see iter.ml: `CallE (x,_) -> defid x`,
-   `DefA x -> defid x`), so overriding it alone catches direct calls and
-   higher-order-argument passing uniformly; visit_relid/visit_typid/
-   visit_gramid cover RulePr/type-use/grammar-use the same way. *)
-let gather_referenced_ids (il : script) : (string * region) list =
+(* Collect all ids that are referenced in the code snippet `il`. *)
+let gather_all_referenced_ids (il : script) : (string * region) list =
   let collected = ref [] in
   let module Visitor = Il.Iter.Make(struct
     include Il.Iter.Skip
@@ -41,6 +39,7 @@ let gather_referenced_ids (il : script) : (string * region) list =
   List.iter Visitor.def il;
   !collected
 
+(* From a def, remove all components which are on the ignore list *)
 let rec filter_def (ignored : string list) (d : def) : def option =
   match d.it with
   | TypD (id, _, _) | RelD (id, _, _, _, _) | DecD (id, _, _, _) | GramD (id, _, _, _) ->
@@ -58,22 +57,34 @@ let rec filter_def (ignored : string list) (d : def) : def option =
      | defs' -> Some { d with it = RecD defs' })
 
 let transform (il : script) : script =
-  match gather_ignored_ids il with
-  | [] -> il
-  | ignored ->
-    (* Filter first, then scan only the survivors for references -- see the
-       comment on gather_referenced_ids for why the ignored defs' own bodies
-       must not be part of the reference scan. *)
-    let kept = List.filter_map (filter_def ignored) il in
-    let referenced = gather_referenced_ids kept in
-    List.iter (fun name ->
-      match List.find_opt (fun (n, _) -> n = name) referenced with
-      | Some (_, at) ->
-        error at
-          (Printf.sprintf
-             "`%s` is tagged hint(nobackendrender) but is still referenced here -- \
-              remove the reference, or remove the hint"
-             name)
-      | None -> ()
-    ) ignored;
-    kept
+  let ids_to_ignore : text list = gather_ignored_ids il in
+
+  (* Remove all definitions for ids that should be ignored *)
+  let top_level_defs_after_scrubbing_ignores : script =
+    List.filter_map (filter_def ids_to_ignore) il
+  in
+
+  (*
+    We've scrubbed all the DEFINITIONS for ids that should be ignored, but there
+    might still be references to them in the code, so we gather all ids
+    mentioned in the remaining code.
+  *)
+  let all_ids_referenced_in_remaining_code =
+    gather_all_referenced_ids top_level_defs_after_scrubbing_ignores
+  in
+
+  (* Check that none of the remaining mentioned ids are in the ignored list. If
+  so, print an informative error message. *)
+  List.iter (fun id_to_ignore ->
+    match List.find_opt (fun (n, _) -> n = id_to_ignore) all_ids_referenced_in_remaining_code with
+    | Some (_, at) ->
+      error at
+        (Printf.sprintf
+            "`%s` is tagged hint(nobackendrender) but is still referenced here -- \
+            remove the reference, or remove the hint"
+            id_to_ignore)
+    | None -> ()
+  ) ids_to_ignore;
+
+  (* Return the scrubbed code *)
+  top_level_defs_after_scrubbing_ignores
