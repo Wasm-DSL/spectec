@@ -1,12 +1,10 @@
-(* Strips any def tagged hint(nobackendrender), and its own HintD entry, from
-   the script -- see handleexplicitignores.ml for the full explanation. This
-   is expected to run before every other pass, so that nothing downstream
-   (undep's well-formedness lemmas, typefamilyremoval's projections,
-   totalize's catch-alls, deftorel's relation conversion, ...) ever sees the
-   ignored def and generates a companion for it.
+(*
 
-   Errors (via Error.error) if an ignored def is still referenced -- as a
-   call, a higher-order argument, a relation premise, a type use, or a
-   grammar use -- anywhere else in the script, rather than silently leaving
-   a dangling reference for some later pass to fail on more confusingly. *)
+A pass that:
+- Removes all definitions marked hint(nobackendrender)
+- If any remaining code references the removed definitions, throw an error. In
+  this way, the user is responsible for making sure that the definitions marked
+  hint(nobackendrender) can all be removed cleanly.
+
+*)
 val transform : Il.Ast.script -> Il.Ast.script
