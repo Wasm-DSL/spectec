@@ -14,6 +14,7 @@ type target =
  | Splice of Backend_splice.Config.t
  | Interpreter of string list
  | Rocq
+ | Lean
 
 type pass =
   | Sub
@@ -34,15 +35,23 @@ type pass =
   | LetIntroMech
   | DatatypeDiet
   | SinglePatternMatch
+  | HandleExplicitIgnores
 
-(* This list declares the intended order of passes.
+let _skip_passes = [ Unthe ]  (* Not clear how to extend them to indexed types *)
+
+(*
+
+This is a set purely to emphasize that the order of these should not be
+relied upon.
 
 Because passes have dependencies, and because some flags enable multiple
 passers (--all-passes, some targets), we do _not_ want to use the order of
 flags on the command line.
+
 *)
-let _skip_passes = [ Unthe ]  (* Not clear how to extend them to indexed types *)
-let all_passes = [
+module PassSet = Set.Make(struct type t = pass let compare = compare end)
+let available_passes : PassSet.t = PassSet.of_list [
+  HandleExplicitIgnores;
   Ite;
   LetIntroMech;
   TypeFamilyRemoval;
@@ -61,6 +70,50 @@ let all_passes = [
   DatatypeDiet;
   SinglePatternMatch
 ]
+
+let pass_list (backend : target) : pass list =
+  match backend with
+  | Lean -> [
+    HandleExplicitIgnores;
+    Ite;
+    LetIntroMech;
+    TypeFamilyRemoval;
+    Undep;
+    Totalize;
+    Else;
+    ElseSimp;
+    Uncaseremoval;
+    SubExpansion;
+    PatSimp;
+    Sub;
+    Sideconditions;
+    DefToRel;
+    Sideconditions;
+    AliasDemut;
+    ImproveIds;
+    DatatypeDiet;
+    SinglePatternMatch
+    ]
+  | _ -> [
+    HandleExplicitIgnores;
+    Ite;
+    LetIntroMech;
+    TypeFamilyRemoval;
+    Undep;
+    Totalize;
+    Else;
+    ElseSimp;
+    Uncaseremoval;
+    SubExpansion;
+    PatSimp;
+    Sub;
+    Sideconditions;
+    DefToRel;
+    AliasDemut;
+    ImproveIds;
+    DatatypeDiet;
+    SinglePatternMatch
+  ]
 
 type file_kind =
   | Spec
@@ -92,11 +145,10 @@ let print_al = ref false
 let print_al_o = ref ""
 let print_no_pos = ref false
 
-module PS = Set.Make(struct type t = pass let compare = compare; end)
-let selected_passes = ref (PS.empty)
-let enable_pass pass = selected_passes := PS.add pass !selected_passes
+let selected_passes = ref (PassSet.empty)
+let enable_pass pass = selected_passes := PassSet.add pass !selected_passes
 
-let sideconditions_on_defs = ref false
+let sideconditions_on_defs = ref true
 
 let print_il il =
   Printf.printf "%s\n%!" (Il.Print.string_of_script ~suppress_pos:(!print_no_pos) il)
@@ -133,6 +185,7 @@ let pass_flag = function
   | LetIntroMech -> "let-intro-mech"
   | DatatypeDiet -> "datatype-diet"
   | SinglePatternMatch -> "single-pattern-match"
+  | HandleExplicitIgnores -> "handle-explicit-ignores"
 
 
 let pass_desc = function
@@ -154,6 +207,7 @@ let pass_desc = function
   | LetIntroMech -> "Let Premise introduction for mechanization backends"
   | DatatypeDiet -> "Remove datatypes with over 50 constructors"
   | SinglePatternMatch -> "Remove functions that pattern-match on several arguments"
+  | HandleExplicitIgnores -> "Strip defs tagged hint(nobackendrender), and everything derived from them, before any other pass runs"
 
 
 let run_pass : pass -> Il.Ast.script -> Il.Ast.script = function
@@ -175,6 +229,7 @@ let run_pass : pass -> Il.Ast.script -> Il.Ast.script = function
   | ElseSimp -> Middlend.Elsesimp.transform
   | DatatypeDiet -> Middlend.Datatypediet.transform
   | SinglePatternMatch -> Middlend.Singlepatternmatch.transform
+  | HandleExplicitIgnores -> Middlend.Handleexplicitignores.transform
 
 
 (* Argument parsing - Specific for undep pass *)
@@ -241,6 +296,7 @@ let argspec = Arg.align (
     " Generate interpreter";
   "--rocq", Arg.Unit (fun () -> target := Rocq), " Generate Rocq Inductive Definitions (-o main.v [wf.v]: well-formedness lemmas go to wf.v, default main_wf.v)";
   "--rocq-namespace", Arg.Set_string rocq_namespace, " Logical path used by the Rocq well-formedness lemma file to import the main file";
+  "--lean", Arg.Unit (fun () -> target := Lean), " Generate Lean definitions";
   "--debug", Arg.Unit (fun () -> Backend_interpreter.Debugger.debug := true),
     " Debug interpreter";
   "--unified-vars", Arg.Unit (fun () -> Il2al.Unify.rename := false),
@@ -257,8 +313,8 @@ let argspec = Arg.align (
   "--print-al-o", Arg.Set_string print_al_o, " Print al with given name";
   "--print-il-notes", Arg.Set Il.Print.print_notes, " Print IL with type annotations";
   "--print-no-pos", Arg.Set print_no_pos, " Suppress position info in output";
-] @ List.map pass_argspec all_passes @ [
-  "--all-passes", Arg.Unit (fun () -> List.iter enable_pass all_passes)," Run all passes";
+] @ List.map pass_argspec (PassSet.to_list available_passes) @ [
+  "--all-passes", Arg.Unit (fun () -> List.iter enable_pass (PassSet.to_list available_passes))," Run all passes";
 
   "--test-version", Arg.Int (fun i -> Backend_interpreter.Construct.version := i; Il2al.Translate.version := i), " Wasm version to assume for tests (default: 3)";
   "--wf-state", Arg.String set_wf_state, " Denotes the placement of wfness relations for the remove-indexed-types pass 
@@ -295,7 +351,8 @@ let () =
     (match !target with
     | Prose _ | Splice _ | Interpreter _ ->
       enable_pass Sideconditions;
-    | Rocq -> 
+    | Rocq | Lean ->
+      enable_pass HandleExplicitIgnores;
       enable_pass Sideconditions;
       enable_pass Totalize;
       enable_pass Else;
@@ -319,7 +376,7 @@ let () =
 
     let il =
       List.fold_left (fun il pass ->
-        if not (PS.mem pass !selected_passes) then il else
+        if not (PassSet.mem pass !selected_passes) then il else
         (
           last_pass := pass_flag pass;
           pass_count := !pass_count + 1;
@@ -331,14 +388,14 @@ let () =
           Il.Valid.valid il;
           il
         )
-      ) il all_passes
+      ) il (pass_list !target)
     in
     last_pass := "";
 
     if !print_final_il && not !print_all_il then print_il il;
 
     let al =
-      if not !print_al && !print_al_o = "" && (!target = Check || !target = Ast || !target = Latex || !target = Rocq) then []
+      if not !print_al && !print_al_o = "" && (!target = Check || !target = Ast || !target = Latex || !target = Rocq || !target = Lean) then []
       else (
         log "Translating to AL...";
         let interp = match !target with
@@ -466,6 +523,21 @@ let () =
         in
         write_file odst coq_code;
         write_file wf_odst wf_code
+      | _ ->
+        prerr_endline "too many output file names";
+        exit 2
+      )
+    | Lean ->
+      log "Lean Generation...";
+      let lean_ast = Backend_lean.Backend.create_script il in
+      let lean_str = Backend_lean.Render.render_script_to_string lean_ast in
+      (match !odsts with
+      | [] ->
+        print_endline lean_str
+      | [odst] ->
+        let oc = Out_channel.open_text odst in
+        Fun.protect (fun () -> Out_channel.output_string oc lean_str)
+          ~finally:(fun () -> Out_channel.close oc)
       | _ ->
         prerr_endline "too many output file names";
         exit 2

@@ -1,3 +1,10 @@
+;; 0.3-aux.seq.spectec
+def $concat_ hint(recfunc)
+def $disjoint_ hint(recfunc)
+def $setproduct_ hint(recfunc)
+def $setproduct1_ hint(recfunc)
+def $setproduct2_ hint(recfunc)
+
 ;; 1.1-syntax.values.spectec
 def $fnat hint(wfopt)
 def $funcsxx hint(wfopt)
@@ -34,10 +41,11 @@ def $NULLEXNREF hint(wfopt)
 def $NULLEXTERNREF hint(wfopt)
 def $unpack hint(wfopt)
 def $diffrt hint(wfopt)
-def $tagsxt hint(wfopt)
-def $globalsxt hint(wfopt)
-def $memsxt hint(wfopt)
-def $tablesxt hint(wfopt)
+def $funcsxt hint(recfunc) ;; wfopt doesn't have an effect on funcsxt for now
+def $tagsxt hint(wfopt) hint(recfunc)
+def $globalsxt hint(wfopt) hint(recfunc)
+def $memsxt hint(wfopt) hint(recfunc)
+def $tablesxt hint(wfopt) hint(recfunc)
 def $subst_typevar hint(wfopt)
 def $subst_typeuse hint(wfopt)
 def $subst_heaptype hint(wfopt)
@@ -395,5 +403,6 @@ def $ieee_ hint(wfopt)
 
 ;; X.3-notation.execution.spectec
 def $instrdots hint(wfopt)
-def $allocX hint(wfopt)
+def $allocX hint(wfopt) hint(nobackendrender)
+def $allocXs hint(nobackendrender)
 

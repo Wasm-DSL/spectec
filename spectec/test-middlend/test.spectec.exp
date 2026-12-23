@@ -108,6 +108,115 @@ def $len(int*) : nat
   def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
 
 == IL Validation...
+== Running pass handle-explicit-ignores...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool(bool : bool)
+  ;; test.spectec
+  syntax Bool(true) = nat
+
+
+  ;; test.spectec
+  syntax Bool(false) = text
+
+
+;; test.spectec
+def $testtrue(Bool : Bool($sidef(1))) : Bool(true)
+  ;; test.spectec
+  def $testtrue{b : Bool($sidef(1))}(b) = b
+
+;; test.spectec
+def $testfalse(Bool : Bool($sidef(11))) : Bool(false)
+  ;; test.spectec
+  def $testfalse{b : Bool($sidef(11))}(b) = b
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize(3) = 5
+  ;; test.spectec
+  def $t_totalize(10) = 20
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize2(1) = 2
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = ($t_totalize(n) + $t_totalize2((n + 10)))
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass handle-explicit-ignores...
 == Running pass ite...
 
 ;; test.spectec
