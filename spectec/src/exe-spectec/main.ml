@@ -251,7 +251,7 @@ let argspec = Arg.align (
   "--rocq-namespace", Arg.Set_string rocq_namespace, " Logical path used by the Rocq well-formedness lemma file to import the main file";
   "--lean", Arg.Unit (fun () -> target := Lean), " Generate Lean definitions";
   "--lean-il-json", Arg.Unit (fun () -> target := Lean; lean_il_json := true),
-    " Write the IL that --lean translates (after the same passes) as JSON, for the Lean-in-Lean backend in src/backend-lean/lean (-o out.json, default stdout)";
+    " Write the IL that --lean translates (after the same passes) as JSON, for the Lean-in-Lean backend in src/backend-lean (-o out.json, default stdout)";
   "--debug", Arg.Unit (fun () -> Backend_interpreter.Debugger.debug := true),
     " Debug interpreter";
   "--unified-vars", Arg.Unit (fun () -> Il2al.Unify.rename := false),

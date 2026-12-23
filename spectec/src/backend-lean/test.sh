@@ -10,7 +10,7 @@
 # spectec-lean decoded (Test/IlToJson.lean), and X.rt.json must equal X.json as a JSON value (needs python3).
 #
 # Environment:
-#   SPECTEC       the OCaml spectec (default: ../../../_build/default/src/exe-spectec/main.exe; build it with
+#   SPECTEC       the OCaml spectec (default: ../../_build/default/src/exe-spectec/main.exe; build it with
 #                 `dune build src/exe-spectec/main.exe` in spectec/)
 #   SPECTEC_LEAN  the Lean executable (default: .lake/build/bin/spectec-lean; built here with `lake build` if missing)
 #   JSON_RT       the round-trip executable (default: .lake/build/bin/json-roundtrip; `lake build json-roundtrip`)
@@ -21,7 +21,7 @@
 
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-ROOT=$(cd "$HERE/../../.." && pwd)                                    # spectec/
+ROOT=$(cd "$HERE/../.." && pwd)                                    # spectec/
 SPECTEC=${SPECTEC:-$ROOT/_build/default/src/exe-spectec/main.exe}
 SPECTEC_LEAN=${SPECTEC_LEAN:-$HERE/.lake/build/bin/spectec-lean}
 JSON_RT=${JSON_RT:-$HERE/.lake/build/bin/json-roundtrip}

@@ -1,6 +1,6 @@
 # spectec-lean: the Lean backend of SpecTec, written in Lean
 
-Stage 1 of a Lean-in-Lean backend: a faithful port of `../*.ml` (`spectec --lean`). Given the IL after the same
+Stage 1 of a Lean-in-Lean backend: a faithful port of the OCaml backend (the `*.ml` files of this directory, `spectec --lean`). Given the IL after the same
 middle-end passes, it writes byte for byte the Lean file `spectec --lean` writes (same warnings on stderr, same exit
 codes for translation errors). It is the starting point for a backend that is easier to reason about and to prove
 things about; it does NOT replace the OCaml backend yet.
@@ -24,7 +24,7 @@ may not terminate (see `SpecTec/Util/Error.lean`); there is no `partial def`.
 ## Build
 
 ```
-cd spectec/src/backend-lean/lean
+cd spectec/src/backend-lean
 lake build                    # .lake/build/bin/spectec-lean
 lake build json-roundtrip     # optional: .lake/build/bin/json-roundtrip (test only)
 ```
@@ -60,7 +60,7 @@ tests that run when it is built.
 The scratch harness used during development ran 262 specs that produce JSON: 250 identical outputs and 12
 identical failures.
 
-## The JSON format (`../il_json.ml` writes, `SpecTec/Il/Json.lean` reads)
+## The JSON format (`il_json.ml` writes, `SpecTec/Il/Json.lean` reads)
 
 The module doc of `SpecTec/Il/Json.lean` is the normative description. In short:
 
@@ -84,7 +84,7 @@ The module doc of `SpecTec/Il/Json.lean` is the normative description. In short:
 
 ## Differences from the OCaml backend (on purpose)
 
-`remove_overlapping_clauses` in `../backend.ml` no longer evaluates IL expressions (no `Il.Eval`), in both
+`remove_overlapping_clauses` in `backend.ml` no longer evaluates IL expressions (no `Il.Eval`), in both
 backends: a clause is dropped when an earlier kept clause has the same arguments and either no premises or the same
 premises (so a premise-free earlier clause shadows any later clause with equal arguments), with a warning when the
 dropped clause has a syntactically different right-hand side. This changes the OCaml backend too (it is part of this

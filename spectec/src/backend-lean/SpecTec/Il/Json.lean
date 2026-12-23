@@ -1,5 +1,5 @@
 /-
-Reading the IL from JSON (no OCaml counterpart: the writer is `../il_json.ml`, flag `spectec --lean-il-json`). This
+Reading the IL from JSON (no OCaml counterpart: the writer is `il_json.ml` next to this Lake project, flag `spectec --lean-il-json`). This
 module doc is the normative description of the format: `il_json.ml` must write exactly this.
 
 Most instances are DERIVED (`deriving instance FromJson`), so the format of an AST node is fixed by its Lean

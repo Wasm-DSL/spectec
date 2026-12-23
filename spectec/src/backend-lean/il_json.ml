@@ -1,10 +1,10 @@
 (*
-  JSON serialization of the final IL, for the Lean port of this backend (lean/, executable
+  JSON serialization of the final IL, for the Lean port of this backend (the Lake project in this directory, executable
   spectec-lean). `spectec --lean-il-json` runs the same passes as `--lean` and then writes this.
 
-  The normative description of the format is the module doc of lean/SpecTec/Il/Json.lean (the
+  The normative description of the format is the module doc of SpecTec/Il/Json.lean (the
   reader). In short, the reader uses Lean's *derived* `FromJson` instances on the Lean copy of
-  the IL (lean/SpecTec/Il/Ast.lean), so for most nodes:
+  the IL (SpecTec/Il/Ast.lean), so for most nodes:
 
   - a constructor without arguments is the string "C";
   - a constructor with arguments is {"C": {"<name>": value, ...}}, where <name> is the name of the
@@ -40,10 +40,10 @@
 
   Maintenance:
   - FORMAT VERSION: bump `format_version` (here and in Json.lean) whenever the output changes for
-    an unchanged IL, and whenever lean/SpecTec/Il/Ast.lean renames a constructor or an argument.
+    an unchanged IL, and whenever SpecTec/Il/Ast.lean renames a constructor or an argument.
   - Json.lean decodes this with derived `FromJson`, so every new constructor in il/ast.ml,
     xl/atom.ml or xl/mixop.ml needs (1) a case here (the matches below are exhaustive on purpose,
-    so that a new constructor is a compile error) and (2) the same change in lean/SpecTec/Il/Ast.lean.
+    so that a new constructor is a compile error) and (2) the same change in SpecTec/Il/Ast.lean.
 *)
 
 open Util.Source

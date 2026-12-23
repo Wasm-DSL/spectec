@@ -2,7 +2,7 @@
 TEST ONLY (library `SpecTecTest`, not part of the library `SpecTec` or of the executable `spectec-lean`).
 
 `ToJson` instances that MIRROR the `FromJson` instances of `SpecTec/Il/Json.lean`: they write the format that
-`../../il_json.ml` writes, so that the test executable `json-roundtrip` (`Test/JsonRoundtrip.lean`) can decode an IL
+`../il_json.ml` writes, so that the test executable `json-roundtrip` (`Test/JsonRoundtrip.lean`) can decode an IL
 JSON file with `SpecTec.Il.Json.input_of_string` and re-encode the decoded value. Comparing the original and the
 re-encoded file as JSON values shows every field the reader ignores or misreads.
 
