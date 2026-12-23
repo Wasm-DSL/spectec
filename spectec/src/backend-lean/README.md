@@ -37,14 +37,18 @@ build `spectec-lean`.
 ## How `spectec --lean` runs it
 
 After the middle-end passes, `spectec --lean` (in `exe-spectec/main.ml`) writes the IL as JSON to a temporary file
-`$TMPDIR/spectec-il-XXXXXX.json`. It then runs `SPECTEC_ARGV0=<its argv0> spectec-lean TMP.json [-o OUT]` and deletes
-the file afterwards, also after an error. Without `-o` the Lean file goes to stdout. Two or more `-o` give "too many
-output file names" (exit 2). `-l` also logs the command. The first of these executables is used:
+`$TMPDIR/spectec-il-XXXXXX.json` (`/tmp` if `TMPDIR` is unset; the directory must exist and be writable, otherwise
+spectec reports the I/O error and exits with 2). It then runs `SPECTEC_ARGV0=<its argv0> spectec-lean TMP.json [-o OUT]`
+and deletes the file afterwards: also after an error, and when spectec gets SIGTERM or SIGHUP (it then exits with 2,
+once spectec-lean has ended). Only a SIGKILL leaves the file behind. Without `-o` the Lean file goes to stdout. Two or
+more `-o` give "too many output file names" (exit 2). `-l` also logs the command. The executable is:
 
 1. `$SPECTEC_LEAN`, if it is set and not empty. If it is not a file, spectec stops with an error, exit 2.
-2. `A/src/backend-lean/.lake/build/bin/spectec-lean`, for the first ancestor `A` of the directory of the spectec
-   executable that has it. This is the in-tree build, for `spectec/spectec` and `_build/.../main.exe`.
-3. `spectec-lean` on `$PATH`. If there is none, spectec says so and exits with 2.
+2. Otherwise, if the spectec executable is inside a source tree, the in-tree build
+   `A/src/backend-lean/.lake/build/bin/spectec-lean`, where `A` is the nearest ancestor of the executable's directory
+   that has `src/backend-lean/lakefile.toml` (`spectec/` for both `spectec/spectec` and `_build/.../main.exe`). If it
+   is not built, spectec says so and exits with 2; it does not fall back to `$PATH`.
+3. Otherwise (an installed spectec), `spectec-lean` on `$PATH`. If there is none, spectec says so and exits with 2.
 
 `spectec --lean-il-json [-o OUT.json]` runs the same passes and writes the same JSON instead. With it, the two halves
 can be run separately: `spectec-lean OUT.json [-o OUT.lean]`. `--print-il-notes` is carried in the JSON.
@@ -54,7 +58,8 @@ Exit codes (`spectec-lean --help` prints them):
 - 1: a translation error (`<region>: <message>`), or a JSON file that cannot be decoded.
 - 2: a usage error, an uncaught exception (`<argv0>: uncaught exception ...`), too many `-o`, or an I/O error.
 
-`spectec --lean` passes on 0, 1 and 2. For any other status it prints a message and exits with 2. Warnings go to
+`spectec --lean` passes on 0, 1 and 2. For any other status it prints a message and exits with 2: `... was killed by
+signal N` for a shell status 128 + N, otherwise `... failed with exit status N`. Warnings go to
 stderr, in the order the OCaml backend printed them. `SPECTEC_LEAN_TIMING=1` prints the time of each phase.
 
 ## Tests
@@ -99,7 +104,8 @@ what the rule keeps and drops.
   (`git show 2de84414c:spectec/src/backend-lean/backend.ml`; `lean_ast.ml`, `render.ml`, `lean_builder.ml`,
   `lean_utils.ml` and `whole_file_analyses.ml` are next to it). That commit also introduced the overlap rule above, in
   place of the OCaml backend's earlier evaluation with `Il.Eval`. The port then replaced the OCaml backend. It has the
-  same output, warnings, error messages and exit codes. The differences: an uncaught exception prints no OCaml
-  backtrace, the JSON limits above apply to `--lean` as well, and "too many output file names" comes before the backend
-  runs.
+  same output, warnings, error messages and exit codes. The differences: after an uncaught exception only the first
+  line (`<argv0>: uncaught exception ...`) is printed, without the blank line and the `Backtrace:` section; the JSON
+  limits above apply to `--lean` as well; "too many output file names" comes before the backend runs; and `--lean`
+  needs a writable `$TMPDIR` and a built `spectec-lean` (see above).
 - Stage 2 (planned): a redesign of the backend for proofs about it.

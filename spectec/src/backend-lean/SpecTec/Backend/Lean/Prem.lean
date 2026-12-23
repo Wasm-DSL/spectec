@@ -11,7 +11,9 @@ Deviations
 * `create_prem`'s local `create_exp_as_prop` and `create_iter_prem`'s local helpers (`elem_name`, `to_list_if_opt`,
   `elem_typ_of`, `create_iter_data`, `typed_binder`) are top-level functions with the same names; the OCaml record
   types `iter_component_il` / `iter_component_lean` are the structures `Iter_component_il` / `Iter_component_lean`.
-* `make_forall_def`/`make_map_def`/`make_omap_def` return `Result Command` because of their `assert (n >= 1)`.
+* `make_forall_def`/`make_map_def`/`make_omap_def` return `Result Command` because of their `assert (n >= 1)`. The
+  locations in their messages (`src/backend-lean/backend.ml:955:2` & co.) are those of the asserts in the OCaml
+  `backend.ml` at commit 2de84414c, kept so that the message is byte-identical.
 -/
 import SpecTec.Backend.Lean.Exp
 

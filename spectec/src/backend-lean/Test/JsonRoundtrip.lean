@@ -1,5 +1,5 @@
 /-
-TEST ONLY: the executable `json-roundtrip` (lakefile target, not built by default: `lk build json-roundtrip`).
+TEST ONLY: the executable `json-roundtrip` (lakefile target, not built by default: `lake build json-roundtrip`).
 
   json-roundtrip IN.json [-o] OUT.json
 

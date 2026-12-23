@@ -113,7 +113,7 @@ selected. Function clauses are tried in order, the first match wins and a failin
 whose arguments equal those of an earlier clause that has no premises, or the same premises, can never be selected.
 The clauses are processed in order and a clause is dropped iff an earlier KEPT clause shadows it (`shadows`).
 Equality is syntactic (`Il.Eq`), quantifiers are ignored, nothing is evaluated (so `Il.Eval` / `Il.Env` are not used,
-which also removes the hang of audit finding C4). A dropped clause whose right-hand side is syntactically different
+which also removes a hang of the evaluation-based check). A dropped clause whose right-hand side is syntactically different
 from that of the clause shadowing it gets a warning (second component, in order); the two may still be equal after
 evaluation, as for `$cunpack` in wasm 3.0.
 

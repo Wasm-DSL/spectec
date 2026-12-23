@@ -17,7 +17,8 @@ Usage: `spectec-lean IN.json [-o OUT.lean]`; `-h`/`-help`/`--help` prints the us
   the backend runs, so before any error message).
 * With `-o OUT.lean` the rendered text is written to that file exactly; without, it is printed followed by a newline
   (OCaml `print_endline`); two or more output files give "too many output file names" (exit 2), after the backend has
-  run, as in the OCaml.
+  run (when spectec-lean is run by hand; `spectec --lean` checks this itself before running it). The order is that of
+  the OCaml driver at commit 2de84414c.
 * An exception of the backend or the renderer is reported as the OCaml driver does: `Util.Error.Error (at, msg)` as
   `<region>: <msg>` (exit 1); any other exception as `<argv0>: uncaught exception <Printexc.to_string exn>` (exit 2;
   the OCaml then prints a backtrace, which is not reproduced). `argv0` is `$SPECTEC_ARGV0` if set, else

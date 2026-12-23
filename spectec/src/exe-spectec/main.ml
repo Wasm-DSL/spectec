@@ -250,7 +250,7 @@ let argspec = Arg.align (
   "--rocq", Arg.Unit (fun () -> target := Rocq), " Generate Rocq Inductive Definitions (-o main.v [wf.v]: well-formedness lemmas go to wf.v, default main_wf.v)";
   "--rocq-namespace", Arg.Set_string rocq_namespace, " Logical path used by the Rocq well-formedness lemma file to import the main file";
   "--lean", Arg.Unit (fun () -> target := Lean),
-    " Generate Lean definitions (-o out.lean, default stdout) with spectec-lean, the Lean backend in src/backend-lean (built there with `lake build`): $SPECTEC_LEAN, else src/backend-lean/.lake/build/bin/spectec-lean of the source tree this executable is in, else spectec-lean on PATH";
+    " Generate Lean definitions (-o out.lean, default stdout) with spectec-lean, the Lean backend in src/backend-lean (built there with `lake build`): $SPECTEC_LEAN, else src/backend-lean/.lake/build/bin/spectec-lean of the source tree this executable is in (which must be built), else (outside a source tree) spectec-lean on PATH";
   "--lean-il-json", Arg.Unit (fun () -> target := Lean; lean_il_json := true),
     " Write the IL that --lean translates (after the same passes) as JSON instead, the input of spectec-lean (-o out.json, default stdout)";
   "--debug", Arg.Unit (fun () -> Backend_interpreter.Debugger.debug := true),
@@ -293,54 +293,62 @@ let log s = if !logging then Printf.printf "== %s\n%!" s
 
 let spectec_lean = "spectec-lean"
 
-(* The spectec-lean to run (an absolute path), the first of:
+(* The spectec-lean to run (an absolute path):
    1. $SPECTEC_LEAN, if set and not empty (if it is not a file: error, exit 2);
-   2. A/src/backend-lean/.lake/build/bin/spectec-lean for the first ancestor A of the directory of this executable
-      that has it: the in-tree build (A is spectec/ for both spectec/spectec of `make exe` and
-      _build/default/src/exe-spectec/main.exe);
-   3. spectec-lean in a directory of $PATH.
-   None found: error, exit 2. *)
+   2. else, if the directory of this executable is inside a spectec source tree, the in-tree build
+      A/src/backend-lean/.lake/build/bin/spectec-lean, where A is the nearest ancestor that has
+      src/backend-lean/lakefile.toml (spectec/ for both spectec/spectec of `make exe` and
+      _build/default/src/exe-spectec/main.exe); if that is not built: error, exit 2 (no fallback to PATH, so that a
+      spectec-lean of another tree or version is not picked up silently);
+   3. else (an installed spectec) spectec-lean in a directory of $PATH; none: error, exit 2. *)
 let find_spectec_lean () : string =
   let absolute p = if Filename.is_relative p then Filename.concat (Sys.getcwd ()) p else p in
   let is_file p = Sys.file_exists p && not (Sys.is_directory p) in
+  let under dir path = List.fold_left Filename.concat dir path in
   match Sys.getenv_opt "SPECTEC_LEAN" with
   | Some p when p <> "" ->
     if is_file p then absolute p else
     cmd_error ("SPECTEC_LEAN is " ^ p ^ ", which is not a file")
   | _ ->
-    let rec in_tree dir =
-      let p = List.fold_left Filename.concat dir
-        ["src"; "backend-lean"; ".lake"; "build"; "bin"; spectec_lean] in
-      if is_file p then Some p else
+    let rec source_root dir =
+      if is_file (under dir ["src"; "backend-lean"; "lakefile.toml"]) then Some dir else
       let parent = Filename.dirname dir in
-      if parent = dir then None else in_tree parent
+      if parent = dir then None else source_root parent
     in
-    let on_path () =
-      String.split_on_char ':' (Option.value (Sys.getenv_opt "PATH") ~default:"")
-      |> List.find_map (fun dir ->
-        let p = Filename.concat (if dir = "" then Filename.current_dir_name else dir) spectec_lean in
-        if is_file p then Some (absolute p) else None)
-    in
-    match in_tree (Filename.dirname (absolute Sys.executable_name)) with
-    | Some p -> p
+    match source_root (Filename.dirname (absolute Sys.executable_name)) with
+    | Some root ->
+      let p = under root ["src"; "backend-lean"; ".lake"; "build"; "bin"; spectec_lean] in
+      if is_file p then p else
+      cmd_error ("--lean needs the Lean backend executable " ^ spectec_lean ^ ", which is not built in " ^
+        under root ["src"; "backend-lean"] ^ "; build it with `lake build` there, or set SPECTEC_LEAN to its path")
     | None ->
-      match on_path () with
+      let on_path =
+        String.split_on_char ':' (Option.value (Sys.getenv_opt "PATH") ~default:"")
+        |> List.find_map (fun dir ->
+          let p = Filename.concat (if dir = "" then Filename.current_dir_name else dir) spectec_lean in
+          if is_file p then Some (absolute p) else None)
+      in
+      match on_path with
       | Some p -> p
       | None ->
-        cmd_error ("--lean needs the Lean backend executable " ^ spectec_lean ^ ", which was not found; " ^
-          "build it with `lake build` in src/backend-lean, or set SPECTEC_LEAN to its path")
+        cmd_error ("--lean needs the Lean backend executable " ^ spectec_lean ^ ", which was not found on PATH; " ^
+          "set SPECTEC_LEAN to its path")
 
-(* Translates il with spectec-lean: writes the IL JSON to a temporary file, runs `spectec-lean TMP.json [-o odst]`
-   (without odst it prints the Lean file to stdout) with $SPECTEC_ARGV0 = our argv.(0) (the program name it prints in
-   "uncaught exception" lines, as this driver does), and removes the file, also on an exception. Returns spectec's
-   exit code: spectec-lean's 0 (ok), 1 (translation error) or 2 (uncaught exception, usage or I/O error), else 2
-   after a message (e.g. it was killed by a signal). *)
+(* Translates il with spectec-lean: writes the IL JSON to a temporary file in $TMPDIR (default /tmp; it must be
+   writable), runs `spectec-lean TMP.json [-o odst]` (without odst it prints the Lean file to stdout) with
+   $SPECTEC_ARGV0 = our argv.(0) (the program name it prints in "uncaught exception" lines, as this driver does), and
+   removes the file afterwards: also on an exception, and on SIGTERM or SIGHUP (the handler removes it and exits
+   with 2; OCaml runs it only once Sys.command has returned, i.e. after spectec-lean has ended). On SIGKILL the file
+   stays. Returns spectec's exit code: spectec-lean's 0 (ok), 1 (translation error) or 2 (uncaught exception, usage
+   or I/O error), else 2 after a message: "was killed by signal N" for a shell status 128 + N (N <= 64; a
+   heuristic, spectec-lean itself exits only with 0, 1 or 2), else "failed with exit status N". *)
 let run_spectec_lean (il : Il.Ast.script) (odst : string option) : int =
   let exe = find_spectec_lean () in
   let json = Backend_lean.Il_json.string_of_script il in
   let tmp = Filename.temp_file "spectec-il-" ".json" in
+  let remove_tmp () = try Sys.remove tmp with Sys_error _ -> () in
   let status =
-    Fun.protect ~finally:(fun () -> try Sys.remove tmp with Sys_error _ -> ()) (fun () ->
+    Fun.protect ~finally:remove_tmp (fun () ->
       Out_channel.with_open_bin tmp (fun oc -> Out_channel.output_string oc json);
       let args = tmp :: (match odst with None -> [] | Some odst -> ["-o"; odst]) in
       (* the shell's `NAME=value command` rather than env(1): env would take an executable path that contains '='
@@ -348,14 +356,22 @@ let run_spectec_lean (il : Il.Ast.script) (odst : string option) : int =
       let cmd = "SPECTEC_ARGV0=" ^ Filename.quote Sys.argv.(0) ^ " " ^ Filename.quote_command exe args in
       log ("Running " ^ cmd ^ "...");
       flush_all ();  (* what we printed so far (e.g. front-end warnings) comes before the output of spectec-lean *)
-      Sys.command cmd
+      let on_signal = Sys.Signal_handle (fun _ -> remove_tmp (); exit 2) in
+      let set sg h = try Some (sg, Sys.signal sg h) with Invalid_argument _ | Sys_error _ -> None in
+      let old = List.filter_map (fun sg -> set sg on_signal) [Sys.sigterm; Sys.sighup] in
+      Fun.protect ~finally:(fun () -> List.iter (fun (sg, h) -> Sys.set_signal sg h) old)
+        (fun () -> Sys.command cmd)
     )
   in
   match status with
   | 0 | 1 | 2 -> status
   | _ ->
     flush_all ();
-    prerr_endline (Sys.argv.(0) ^ ": " ^ exe ^ " failed with exit status " ^ string_of_int status);
+    let what =
+      if status > 128 && status <= 128 + 64 then "was killed by signal " ^ string_of_int (status - 128)
+      else "failed with exit status " ^ string_of_int status
+    in
+    prerr_endline (Sys.argv.(0) ^ ": " ^ exe ^ " " ^ what);
     2
 
 let () =

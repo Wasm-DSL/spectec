@@ -17,11 +17,9 @@ What `Il.Eq` compares:
   WITH regions, notes and atom info: `IfE` and `NegPr`. This is reproduced exactly.
 
 Deviations / representation choices (all behaviour-preserving):
-* OCaml's polymorphic `=` on the IL AST. In Lean the derived `BEq` of the nested mutual AST types (`Il/Ast.lean`) is a
-  `partial def` (Lean's deriving handler uses `partial` for nested / mutual types), i.e. an opaque constant about which
-  nothing can be proved (not even `(.BoolE true == .BoolE true) = true`). The fallbacks therefore call the total,
-  structurally recursive `ocaml_eq_*` functions defined in this file, which compute the same function as the derived
-  `==` (field by field, regions, notes and atom info included, IEEE `==` on floats via `Xl.Num`'s `BEq Num`).
+* OCaml's polymorphic `=` on the IL AST (the fallbacks) is `ocaml_eq_*`, defined in this file: total structural
+  recursion, field by field (regions, notes and atom info included, IEEE `==` on floats via `Xl.Num`'s `BEq Num`). A
+  derived `BEq` on the nested / mutual AST types would be a `partial def`, opaque to proofs.
 * `eq_opt` / `eq_list` / `eq_pair` are heterogeneous (`α → β → Bool`): OCaml's types are the instances `α = β`. The
   generality lets well-founded recursion attach `x ∈ xs` to the elements of the first list (`wf_preprocess` lemmas
   below), so that the OCaml calls `eq_list eq_arg as1 as2` / `eq_list (eq_pair eq_id eq_typ) xts1 xts2` are written
@@ -112,9 +110,9 @@ theorem eq_list_map_left {α α' β : Type} (g : α' → α) (f : α → β → 
 /-! ## OCaml's polymorphic `=` on the IL AST (no OCaml counterpart)
 
 `ocaml_eq_foo a b` is OCaml's `a = b` at type `foo`: every field compared, regions, notes and atom info included,
-`Num` by `Xl.Num`'s `BEq` (IEEE `==` on reals: `nan <> nan`, `0.0 = -0.0`). It is the derived `BEq` of `Il/Ast.lean`
-written as total structural recursion (the derived one is `partial`, hence opaque to proofs). Used only for the
-fallbacks of `eq.ml`. -/
+`Num` by `Xl.Num`'s `BEq` (IEEE `==` on reals: `nan <> nan`, `0.0 = -0.0`). Written as total structural recursion (a
+derived `BEq` on these types would be `partial`, hence opaque to proofs). Used for the fallbacks of `eq.ml` and by
+`Whole_file_analyses` (`append_visitor`). -/
 
 /-- OCaml's `=` on `'a Mixop.mixop`. -/
 def ocaml_eq_mixop {α : Type} [BEq α] (m1 m2 : Mixop.Mixop α) : Bool :=

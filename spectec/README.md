@@ -124,6 +124,18 @@ You will need `ocaml` installed with `dune`, `menhir`, `mdx`, `pprint`, and the 
 * In the same place, invoke `make test` to run it on the demo files from the `spec` directory.
 
 
+### Prerequisites for the Lean Backend
+
+`spectec --lean` runs `spectec-lean`, a Lean program in [`src/backend-lean`](src/backend-lean). It needs a Lean
+toolchain (install `elan`; it fetches the version in `src/backend-lean/lean-toolchain`) and is built separately:
+```
+$ cd src/backend-lean
+$ lake build
+```
+`make` does not build it. `SPECTEC_LEAN` overrides which executable is run; see
+[`src/backend-lean/README.md`](src/backend-lean/README.md).
+
+
 ### Prerequisites for Latex and Sphinx Backends
 
 To generate a specification document in Latex or Sphinx (to be built into pdf or html), you will also need `pdflatex` and `sphinx-build`.

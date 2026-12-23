@@ -10,8 +10,8 @@ Design (representation choices; behaviour, error text and effect order are the O
   of `Il.Iter.iter (ListN _)`, and `Invalid_argument` of `List.combine` / `List.map2` / `List.for_all2` on malformed IL.
   No analysis diverges, so no `Partial*` monad is needed: the two fixpoints that are not structural
   (`analyze_typp_needs.fixpoint`, `gather_deriving_categories.fixpoint`) and the cycle-guarded `resolve` of
-  `gather_alias_to_variant_map` are written by well-founded recursion with a measure proved to decrease (Tier 1, no
-  fuel, no `partial`).  Measures: number of (def, TypP) pairs whose need is not yet recorded / number of shape ids not
+  `gather_alias_to_variant_map` are written by well-founded recursion with a measure proved to decrease (no fuel,
+  no `partial`).  Measures: number of (def, TypP) pairs whose need is not yet recorded / number of shape ids not
   yet "bad" / number of alias names not yet visited.
 * OCaml `List.assoc_opt` / `List.mem` / `List.mem_assoc` on strings are `List.lookup` / `List.contains` /
   `mem_assoc` (string equality coincides with `compare = 0`).  `List.sort_uniq String.compare` is `sort_uniq_string`
@@ -28,7 +28,7 @@ Design (representation choices; behaviour, error text and effect order are the O
 * `Il.Iter.Make(struct include Skip let visit_exp ... end)` with the captured `collected` ref
   (`gather_types_that_need_append_instances`): a visitor `Iter.Arg (ResultS (List String)) Unit`, the ref is the state.
   The OCaml polymorphic `e1.note.it <> e2.note.it` on `typ'` (it compares the regions inside the `id` phrases) is
-  `!beq_typ' ..` (`Il/Ast.lean`: OCaml's `=` incl. regions and IEEE float equality).
+  `!Il.Eq.ocaml_eq_typ' ..` (`Il_eq.lean`: OCaml's `=` incl. regions and IEEE float equality).
 * The OCaml global `analysis : whole_script_analysis ref` is NOT a global: `analyze_whole_script` returns the record
   and backend functions take it as an argument.
 * `analyze_whole_script` fills the record right to left in the order of the TYPE declaration (OCaml evaluates the
@@ -41,6 +41,7 @@ Design (representation choices; behaviour, error text and effect order are the O
 import Std.Data.TreeMap
 import SpecTec.Il.Ast
 import SpecTec.Backend.Lean.Util
+import SpecTec.Backend.Lean.Il_eq
 import SpecTec.Backend.Lean.Il_walk
 
 set_option linter.deprecated false
@@ -691,7 +692,7 @@ def append_visitor : SpecTec.Il.Iter.Arg (ResultS (List String)) Unit :=
     visit_exp := fun (e : Exp) =>
       match e.it with
       | .CompE e1 e2 =>
-        if !(beq_typ' e1.note.it e2.note.it) then failwith "CompE types don't match!"
+        if !(SpecTec.Il.Eq.ocaml_eq_typ' e1.note.it e2.note.it) then failwith "CompE types don't match!"
         else
           (match e1.note.it with
            | .VarT id [] => modify (fun (collected : List String) => id.it :: collected)   -- e.g. "store"
@@ -944,7 +945,7 @@ def gather_deriving_categories (il : Script) : List (String × Deriving_category
       | .ShapeVariant _ | .ShapeStruct _ =>
         some (if mutual_group_data_ids.contains s.1 then .MutualGroupDataCategory
               else if bad_set.contains s.1 then .SelfNestedDataCategory
-              else if s.2.1 != [] then .PolymorphicDataCategory
+              else if !s.2.1.isEmpty then .PolymorphicDataCategory  -- OCaml `<> []`
               else .PlainDataCategory)
     category.map (fun c => (s.1, c)))
 
