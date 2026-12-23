@@ -1613,14 +1613,26 @@ let create_typcase
   }
 
 (*
-  il_env holds an Il.Env.t built from the whole script (see create_script),
-  used only by remove_overlapping_clauses below to evaluate closed function
-  calls when deciding whether two DecD clauses are duplicates.
-*)
-let il_env : Il.Env.t ref = ref Il.Env.empty
+  Drop the clauses of a function definition that can never be selected.
 
-(*
-  same algorithm as in backend-rocq/disamb.ml
+  The clauses of a function are tried in order: the first clause whose
+  arguments match and whose premises hold is selected, and a clause whose
+  premises fail falls through to the next one. So a clause whose arguments are
+  syntactically equal to those of an earlier clause that has no premises, or
+  the same premises, can never be selected: whenever it would match, that
+  earlier clause matches first.
+
+  Precisely: the clauses are processed in order, and a clause C is dropped iff
+  some earlier KEPT clause K shadows it, where
+
+    K shadows C  iff  the arguments of K and C are equal (Il.Eq.eq_arg) and
+                      (K has no premises or K and C have equal premises (Il.Eq.eq_prem)).
+
+  Equality is syntactic (Il.Eq: variable names count, regions and type
+  annotations do not, except inside IfE and NegPr, which Il.Eq compares with
+  OCaml's =). Quantifiers are ignored. No evaluation is needed, so this backend
+  does not use Il.Eval / Il.Env (an earlier version reduced both right-hand
+  sides with Il.Eval.reduce_exp, which could hang: audit finding C4).
 
   For something like:
 
@@ -1633,26 +1645,50 @@ let il_env : Il.Env.t ref = ref Il.Env.empty
   `| storagetype.I32 => some consttype.I32`
   and
   `| storagetype.I32 => some (consttype_numtype (lunpack lanetype.I32))`
+  and the second one is dropped.
 
-  We check if both the LHS and RHS of the match are the same. In order to
-  to this, we also need to evaluate the RHS, to show that, for instance,
+  When a dropped clause has a syntactically different right-hand side (not
+  Il.Eq.eq_exp) from the clause shadowing it (the first kept clause that does),
+  a warning is printed for it. The two right-hand sides may still be equal
+  after evaluation: cunpack above gets six such warnings (the lanetype clause
+  is expanded into one clause per lanetype case, and each of them has a
+  right-hand side that is only equal to the earlier one after evaluation).
 
-  `some consttype.I32`
-  is the same as
-  `some (consttype_numtype (lunpack lanetype.I32))`
-
+  In practice the clauses that get here have no premises, only `-- otherwise`
+  (ElsePr) or only let premises (LetPr): DefToRel turns a function whose
+  clauses have other premises into a relation, and an axiom is rendered as an
+  opaque definition. Neither kind is a guard in the output
+  (append_prems_to_term drops ElsePr and renders LetPr as `let`), so the Lean
+  match tries the arms in IL order and takes the first whose pattern matches;
+  that is why a shadowed clause is never selected. The rule is sound but not
+  complete: kept clauses can still be redundant match arms, e.g. a clause after
+  an `-- otherwise` clause with the same arguments (ElsePr counts as a premise
+  here), or clauses whose arguments differ only in variable names. Also, when
+  no parameter is ever deconstructed, create_def_construct renders only the
+  first clause and drops the others without a warning; this rule does not
+  cover that.
 *)
 let remove_overlapping_clauses (clauses : Il.Ast.clause list) : Il.Ast.clause list =
-  let same_clause (c1 : Il.Ast.clause) (c2 : Il.Ast.clause) : bool =
-    let DefD (_, args1, exp1, _) = c1.it in
-    let DefD (_, args2, exp2, _) = c2.it in
-    let lhs_same = Il.Eq.eq_list Il.Eq.eq_arg args1 args2 in
-    let reduce exp = let Ok exp' | Error exp' = Il.Eval.reduce_exp !il_env exp in exp' in
-    let rhs_same = Il.Eq.eq_exp (reduce exp1) (reduce exp2)
-    in
-    lhs_same && rhs_same
+  let shadows (k : Il.Ast.clause) (c : Il.Ast.clause) : bool =
+    let DefD (_, args_k, _, prems_k) = k.it in
+    let DefD (_, args_c, _, prems_c) = c.it in
+    Il.Eq.eq_list Il.Eq.eq_arg args_k args_c
+    && (prems_k = [] || Il.Eq.eq_list Il.Eq.eq_prem prems_k prems_c)
   in
-  Util.Lib.List.nub same_clause clauses
+  let keep (kept : Il.Ast.clause list) (c : Il.Ast.clause) : Il.Ast.clause list =
+    match List.find_opt (fun k -> shadows k c) kept with
+    | None -> kept @ [c]
+    | Some k ->
+      let DefD (_, _, exp_k, _) = k.it in
+      let DefD (_, _, exp_c, _) = c.it in
+      if not (Il.Eq.eq_exp exp_k exp_c) then
+        Util.Error.print_warn c.at
+          ("clause dropped: it has the same arguments as the clause at "
+           ^ Util.Source.string_of_region k.at
+           ^ " but a different right-hand side, and can never be selected");
+      kept
+  in
+  List.fold_left keep [] clauses
 
 
 
@@ -3051,7 +3087,6 @@ let prologue : command list =
 
 let create_script (il : script) : _script =
   analysis := analyze_whole_script il;
-  il_env := Il.Env.env_of_script il;
   (* Generate all commands.  Side effects record used arities for each family. *)
   used_prem_arities := [];
   used_exp_arities  := [];
