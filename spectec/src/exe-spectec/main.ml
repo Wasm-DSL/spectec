@@ -72,6 +72,7 @@ type file_kind =
   | Output
 
 let target = ref Check
+let lean_il_json = ref false  (* with target Lean: write the IL as JSON instead of the Lean file *)
 let logging = ref false    (* log execution steps *)
 let in_place = ref false   (* splice patch files in place *)
 let dry = ref false        (* dry run for patching *)
@@ -249,6 +250,8 @@ let argspec = Arg.align (
   "--rocq", Arg.Unit (fun () -> target := Rocq), " Generate Rocq Inductive Definitions (-o main.v [wf.v]: well-formedness lemmas go to wf.v, default main_wf.v)";
   "--rocq-namespace", Arg.Set_string rocq_namespace, " Logical path used by the Rocq well-formedness lemma file to import the main file";
   "--lean", Arg.Unit (fun () -> target := Lean), " Generate Lean definitions";
+  "--lean-il-json", Arg.Unit (fun () -> target := Lean; lean_il_json := true),
+    " Write the IL that --lean translates (after the same passes) as JSON, for the Lean-in-Lean backend in src/backend-lean/lean (-o out.json, default stdout)";
   "--debug", Arg.Unit (fun () -> Backend_interpreter.Debugger.debug := true),
     " Debug interpreter";
   "--unified-vars", Arg.Unit (fun () -> Il2al.Unify.rename := false),
@@ -475,6 +478,20 @@ let () =
         in
         write_file odst coq_code;
         write_file wf_odst wf_code
+      | _ ->
+        prerr_endline "too many output file names";
+        exit 2
+      )
+    | Lean when !lean_il_json ->
+      log "Lean IL JSON Generation...";
+      let json = Backend_lean.Il_json.string_of_script il in
+      (match !odsts with
+      | [] ->
+        print_string json
+      | [odst] ->
+        let oc = Out_channel.open_text odst in
+        Fun.protect (fun () -> Out_channel.output_string oc json)
+          ~finally:(fun () -> Out_channel.close oc)
       | _ ->
         prerr_endline "too many output file names";
         exit 2

@@ -1,6 +1,6 @@
 (library
   (name backend_lean)
-  (libraries il middlend xl pprint backend_interpreter)
-  (modules backend lean_ast render lean_builder lean_utils whole_file_analyses)
+  (libraries el il middlend xl util pprint backend_interpreter)
+  (modules backend lean_ast render lean_builder lean_utils whole_file_analyses il_json)
   (flags (:standard -warn-error -27))
 )
