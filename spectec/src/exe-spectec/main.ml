@@ -249,9 +249,10 @@ let argspec = Arg.align (
     " Generate interpreter";
   "--rocq", Arg.Unit (fun () -> target := Rocq), " Generate Rocq Inductive Definitions (-o main.v [wf.v]: well-formedness lemmas go to wf.v, default main_wf.v)";
   "--rocq-namespace", Arg.Set_string rocq_namespace, " Logical path used by the Rocq well-formedness lemma file to import the main file";
-  "--lean", Arg.Unit (fun () -> target := Lean), " Generate Lean definitions";
+  "--lean", Arg.Unit (fun () -> target := Lean),
+    " Generate Lean definitions (-o out.lean, default stdout) with spectec-lean, the Lean backend in src/backend-lean (built there with `lake build`): $SPECTEC_LEAN, else src/backend-lean/.lake/build/bin/spectec-lean of the source tree this executable is in, else spectec-lean on PATH";
   "--lean-il-json", Arg.Unit (fun () -> target := Lean; lean_il_json := true),
-    " Write the IL that --lean translates (after the same passes) as JSON, for the Lean-in-Lean backend in src/backend-lean (-o out.json, default stdout)";
+    " Write the IL that --lean translates (after the same passes) as JSON instead, the input of spectec-lean (-o out.json, default stdout)";
   "--debug", Arg.Unit (fun () -> Backend_interpreter.Debugger.debug := true),
     " Debug interpreter";
   "--unified-vars", Arg.Unit (fun () -> Il2al.Unify.rename := false),
@@ -285,6 +286,77 @@ let argspec = Arg.align (
 (* Main *)
 
 let log s = if !logging then Printf.printf "== %s\n%!" s
+
+
+(* Lean backend: --lean runs the executable spectec-lean, built from the Lake project in src/backend-lean, on the IL
+   as JSON (Backend_lean.Il_json, the output of --lean-il-json). *)
+
+let spectec_lean = "spectec-lean"
+
+(* The spectec-lean to run (an absolute path), the first of:
+   1. $SPECTEC_LEAN, if set and not empty (if it is not a file: error, exit 2);
+   2. A/src/backend-lean/.lake/build/bin/spectec-lean for the first ancestor A of the directory of this executable
+      that has it: the in-tree build (A is spectec/ for both spectec/spectec of `make exe` and
+      _build/default/src/exe-spectec/main.exe);
+   3. spectec-lean in a directory of $PATH.
+   None found: error, exit 2. *)
+let find_spectec_lean () : string =
+  let absolute p = if Filename.is_relative p then Filename.concat (Sys.getcwd ()) p else p in
+  let is_file p = Sys.file_exists p && not (Sys.is_directory p) in
+  match Sys.getenv_opt "SPECTEC_LEAN" with
+  | Some p when p <> "" ->
+    if is_file p then absolute p else
+    cmd_error ("SPECTEC_LEAN is " ^ p ^ ", which is not a file")
+  | _ ->
+    let rec in_tree dir =
+      let p = List.fold_left Filename.concat dir
+        ["src"; "backend-lean"; ".lake"; "build"; "bin"; spectec_lean] in
+      if is_file p then Some p else
+      let parent = Filename.dirname dir in
+      if parent = dir then None else in_tree parent
+    in
+    let on_path () =
+      String.split_on_char ':' (Option.value (Sys.getenv_opt "PATH") ~default:"")
+      |> List.find_map (fun dir ->
+        let p = Filename.concat (if dir = "" then Filename.current_dir_name else dir) spectec_lean in
+        if is_file p then Some (absolute p) else None)
+    in
+    match in_tree (Filename.dirname (absolute Sys.executable_name)) with
+    | Some p -> p
+    | None ->
+      match on_path () with
+      | Some p -> p
+      | None ->
+        cmd_error ("--lean needs the Lean backend executable " ^ spectec_lean ^ ", which was not found; " ^
+          "build it with `lake build` in src/backend-lean, or set SPECTEC_LEAN to its path")
+
+(* Translates il with spectec-lean: writes the IL JSON to a temporary file, runs `spectec-lean TMP.json [-o odst]`
+   (without odst it prints the Lean file to stdout) with $SPECTEC_ARGV0 = our argv.(0) (the program name it prints in
+   "uncaught exception" lines, as this driver does), and removes the file, also on an exception. Returns spectec's
+   exit code: spectec-lean's 0 (ok), 1 (translation error) or 2 (uncaught exception, usage or I/O error), else 2
+   after a message (e.g. it was killed by a signal). *)
+let run_spectec_lean (il : Il.Ast.script) (odst : string option) : int =
+  let exe = find_spectec_lean () in
+  let json = Backend_lean.Il_json.string_of_script il in
+  let tmp = Filename.temp_file "spectec-il-" ".json" in
+  let status =
+    Fun.protect ~finally:(fun () -> try Sys.remove tmp with Sys_error _ -> ()) (fun () ->
+      Out_channel.with_open_bin tmp (fun oc -> Out_channel.output_string oc json);
+      let args = tmp :: (match odst with None -> [] | Some odst -> ["-o"; odst]) in
+      (* the shell's `NAME=value command` rather than env(1): env would take an executable path that contains '='
+         for another assignment *)
+      let cmd = "SPECTEC_ARGV0=" ^ Filename.quote Sys.argv.(0) ^ " " ^ Filename.quote_command exe args in
+      log ("Running " ^ cmd ^ "...");
+      flush_all ();  (* what we printed so far (e.g. front-end warnings) comes before the output of spectec-lean *)
+      Sys.command cmd
+    )
+  in
+  match status with
+  | 0 | 1 | 2 -> status
+  | _ ->
+    flush_all ();
+    prerr_endline (Sys.argv.(0) ^ ": " ^ exe ^ " failed with exit status " ^ string_of_int status);
+    2
 
 let () =
   Printexc.record_backtrace true;
@@ -498,19 +570,16 @@ let () =
       )
     | Lean ->
       log "Lean Generation...";
-      let lean_ast = Backend_lean.Backend.create_script il in
-      let lean_str = Backend_lean.Render.render_script_to_string lean_ast in
-      (match !odsts with
-      | [] ->
-        print_endline lean_str
-      | [odst] ->
-        let oc = Out_channel.open_text odst in
-        Fun.protect (fun () -> Out_channel.output_string oc lean_str)
-          ~finally:(fun () -> Out_channel.close oc)
-      | _ ->
-        prerr_endline "too many output file names";
-        exit 2
-      )
+      let odst =
+        match !odsts with
+        | [] -> None
+        | [odst] -> Some odst
+        | _ ->
+          prerr_endline "too many output file names";
+          exit 2
+      in
+      let rc = run_spectec_lean il odst in
+      if rc <> 0 then exit rc
     );
     log "Complete."
   with

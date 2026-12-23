@@ -1,6 +1,7 @@
+; The OCaml side of the Lean backend: il_json.ml writes the IL as JSON (`spectec --lean-il-json`); `spectec --lean`
+; passes that JSON to the Lean executable spectec-lean, built from the Lake project in this directory (`lake build`).
 (library
   (name backend_lean)
-  (libraries el il middlend xl util pprint backend_interpreter)
-  (modules backend lean_ast render lean_builder lean_utils whole_file_analyses il_json)
-  (flags (:standard -warn-error -27))
+  (libraries util xl el il middlend backend_interpreter zarith)
+  (modules il_json)
 )
