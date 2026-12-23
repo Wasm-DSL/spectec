@@ -1,0 +1,2646 @@
+== Parsing...
+== Elaboration...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool(bool : bool)
+  ;; test.spectec
+  syntax Bool(true) = nat
+
+
+  ;; test.spectec
+  syntax Bool(false) = text
+
+
+;; test.spectec
+def $testtrue(Bool : Bool($sidef(1))) : Bool(true)
+  ;; test.spectec
+  def $testtrue{b : Bool($sidef(1))}(b) = b
+
+;; test.spectec
+def $testfalse(Bool : Bool($sidef(11))) : Bool(false)
+  ;; test.spectec
+  def $testfalse{b : Bool($sidef(11))}(b) = b
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize(3) = 5
+  ;; test.spectec
+  def $t_totalize(10) = 20
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize2(1) = 2
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = ($t_totalize(n) + $t_totalize2((n + 10)))
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation...
+== Running pass ite...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool(bool : bool)
+  ;; test.spectec
+  syntax Bool(true) = nat
+
+
+  ;; test.spectec
+  syntax Bool(false) = text
+
+
+;; test.spectec
+def $testtrue(Bool : Bool($sidef(1))) : Bool(true)
+  ;; test.spectec
+  def $testtrue{b : Bool($sidef(1))}(b) = b
+
+;; test.spectec
+def $testfalse(Bool : Bool($sidef(11))) : Bool(false)
+  ;; test.spectec
+  def $testfalse{b : Bool($sidef(11))}(b) = b
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize(3) = 5
+  ;; test.spectec
+  def $t_totalize(10) = 20
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize2(1) = 2
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = ($t_totalize(n) + $t_totalize2((n + 10)))
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass ite...
+== Running pass let-intro-mech...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool(bool : bool)
+  ;; test.spectec
+  syntax Bool(true) = nat
+
+
+  ;; test.spectec
+  syntax Bool(false) = text
+
+
+;; test.spectec
+def $testtrue(Bool : Bool($sidef(1))) : Bool(true)
+  ;; test.spectec
+  def $testtrue{b : Bool($sidef(1))}(b) = b
+
+;; test.spectec
+def $testfalse(Bool : Bool($sidef(11))) : Bool(false)
+  ;; test.spectec
+  def $testfalse{b : Bool($sidef(11))}(b) = b
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize(3) = 5
+  ;; test.spectec
+  def $t_totalize(10) = 20
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize2(1) = 2
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = ($t_totalize(n) + $t_totalize2((n + 10)))
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass let-intro-mech...
+== Running pass typefamily-removal...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool{bool : bool}(bool) = 
+  | mk_Bool_0(var_x : nat,)
+    -- if (bool = true)
+  | mk_Bool_1(var_x : text,)
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool(true)) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool(true)}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool(false)) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool(false)}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool($sidef(1))) : Bool(true)
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+
+;; test.spectec
+def $testfalse(Bool : Bool($sidef(11))) : Bool(false)
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize(3) = 5
+  ;; test.spectec
+  def $t_totalize(10) = 20
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize2(1) = 2
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = ($t_totalize(n) + $t_totalize2((n + 10)))
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass typefamily-removal...
+== Running pass remove-indexed-types...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize(3) = 5
+  ;; test.spectec
+  def $t_totalize(10) = 20
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize2(1) = 2
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = ($t_totalize(n) + $t_totalize2((n + 10)))
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass remove-indexed-types...
+== Running pass totalize...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass totalize...
+== Running pass else...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass else...
+== Running pass else-simplification...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass else-simplification...
+== Running pass uncase-removal...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'*{n' <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'*{n' <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i^n{i <- `i*`}) = n
+
+== IL Validation after pass uncase-removal...
+== Running pass sub-expansion...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat}(n, n) = n
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat}(n, n, B_A(n)) = n
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat}(n, m, B_A(m)) = (n + m)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*}(n, [n] ++ n'#1*{n'#1 <- `n'*`}) = true
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'#2*{n'#2 <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i#1^n{i#1 <- `i*`}) = n
+
+== IL Validation after pass sub-expansion...
+== Running pass pattern-simp...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat, n_0 : nat}(n, n_0) = n
+    -- if (n = n_0)
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat, n_1 : nat, n_0 : nat}(n, n_0, B_A(n_1)) = n
+    -- if (n = n_1)
+    -- if (n = n_0)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, m_0 : nat}(n, m, B_A(m_0)) = (n + m)
+    -- if (m = m_0)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*, n_0 : nat}(n, [n_0] ++ n'#1*{n'#1 <- `n'*`}) = true
+    -- if (n = n_0)
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'#2*{n'#2 <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i#1*{i#1 <- `i*`}) = n
+    -- if (n = |`i*`|)
+
+== IL Validation after pass pattern-simp...
+== Running pass sub...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat, n_0 : nat}(n, n_0) = n
+    -- if (n = n_0)
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat, n_1 : nat, n_0 : nat}(n, n_0, B_A(n_1)) = n
+    -- if (n = n_1)
+    -- if (n = n_0)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, m_0 : nat}(n, m, B_A(m_0)) = (n + m)
+    -- if (m = m_0)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*, n_0 : nat}(n, [n_0] ++ n'#1*{n'#1 <- `n'*`}) = true
+    -- if (n = n_0)
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'#2*{n'#2 <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i#1*{i#1 <- `i*`}) = n
+    -- if (n = |`i*`|)
+
+== IL Validation after pass sub...
+== Running pass sideconditions...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- if (|`m**`| = |`n***`|)
+    -- if (`m**` =/= [])
+    -- (if (|`m*`| = |`n**`|))+{`m*` <- `m**`, `n**` <- `n***`}
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+def $sidef(nat : nat) : bool
+  ;; test.spectec
+  def $sidef{n : nat}(n) = true
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+  ;; test.spectec
+  def $sidef{n : nat}(n) = false
+    -- otherwise
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $testtrue(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testtrue{b : nat}(mk_Bool_0_Bool(b,)) = mk_Bool_0_Bool(b,)
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+def $testfalse(Bool : Bool) : Bool
+  ;; test.spectec
+  def $testfalse{b : text}(mk_Bool_1_Bool(b,)) = mk_Bool_1_Bool(b,)
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+def $t_patsimp(nat : nat, nat : nat) : nat
+  ;; test.spectec
+  def $t_patsimp{n : nat, n_0 : nat}(n, n_0) = n
+    -- if (n = n_0)
+  ;; test.spectec
+  def $t_patsimp{n : nat, m : nat}(n, m) = (n + m)
+
+;; test.spectec
+def $t_patsimp2(nat : nat, nat : nat, A : A) : nat
+  ;; test.spectec
+  def $t_patsimp2{n : nat, n_1 : nat, n_0 : nat}(n, n_0, B_A(n_1)) = n
+    -- if (n = n_1)
+    -- if (n = n_0)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, m_0 : nat}(n, m, B_A(m_0)) = (n + m)
+    -- if (m = m_0)
+  ;; test.spectec
+  def $t_patsimp2{n : nat, m : nat, k : nat}(n, m, B_A(k)) = ((n + m) + k)
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.1-75.28
+def $find(nat : nat, nat*) : bool
+  ;; test.spectec:76.1-76.26
+  def $find{n : nat}(n, []) = false
+  ;; test.spectec:77.1-77.27
+  def $find{n : nat, `n'*` : nat*, n_0 : nat}(n, [n_0] ++ n'#1*{n'#1 <- `n'*`}) = true
+    -- if (n = n_0)
+  ;; test.spectec:78.1-78.38
+  def $find{n : nat, n_1 : nat, `n'*` : nat*}(n, [n_1] ++ n'#2*{n'#2 <- `n'*`}) = $find(n, n'*{n' <- `n'*`})
+}
+
+;; test.spectec
+def $len(int*) : nat
+  ;; test.spectec
+  def $len{n : nat, `i*` : int*}(i#1*{i#1 <- `i*`}) = n
+    -- if (n = |`i*`|)
+
+== IL Validation after pass sideconditions...
+== Running pass definition-to-relation...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- if (|`m**`| = |`n***`|)
+    -- if (`m**` =/= [])
+    -- (if (|`m*`| = |`n**`|))+{`m*` <- `m**`, `n**` <- `n***`}
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+relation fun_sidef_before_fun_sidef_case_1: `%`(nat,)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%`(n,)
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+;; test.spectec
+relation fun_sidef: `%%`(nat, bool)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%%`(n, true)
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+  ;; test.spectec
+  rule fun_sidef_case_1{n : nat}:
+    `%%`(n, false)
+    -- ~ fun_sidef_before_fun_sidef_case_1: `%`(n,)
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+relation fun_testtrue: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testtrue_case_0{b : nat}:
+    `%%`(mk_Bool_0_Bool(b,), mk_Bool_0_Bool(b,))
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+relation fun_testfalse: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testfalse_case_0{b : text}:
+    `%%`(mk_Bool_1_Bool(b,), mk_Bool_1_Bool(b,))
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+relation fun_t_patsimp: `%%%`(nat, nat, nat)
+  ;; test.spectec
+  rule fun_t_patsimp_case_0{n : nat, n_0 : nat}:
+    `%%%`(n, n_0, n)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp_case_1{n : nat, m : nat}:
+    `%%%`(n, m, (n + m))
+
+;; test.spectec
+relation fun_t_patsimp2: `%%%%`(nat, nat, A, nat)
+  ;; test.spectec
+  rule fun_t_patsimp2_case_0{n : nat, n_1 : nat, n_0 : nat}:
+    `%%%%`(n, n_0, B_A(n_1), n)
+    -- if (n = n_1)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_1{n : nat, m : nat, m_0 : nat}:
+    `%%%%`(n, m, B_A(m_0), (n + m))
+    -- if (m = m_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_2{n : nat, m : nat, k : nat}:
+    `%%%%`(n, m, B_A(k), ((n + m) + k))
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.6-75.11
+relation fun_find: `%%%`(nat, nat*, bool)
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_0{n : nat}:
+    `%%%`(n, [], false)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_1{n : nat, `n'*` : nat*, n_0 : nat}:
+    `%%%`(n, [n_0] ++ n'#1*{n'#1 <- `n'*`}, true)
+    -- if (n = n_0)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_2{n : nat, n_1 : nat, `n'*` : nat*, var_0 : bool}:
+    `%%%`(n, [n_1] ++ n'#2*{n'#2 <- `n'*`}, var_0)
+    -- fun_find: `%%%`(n, n'*{n' <- `n'*`}, var_0)
+}
+
+;; test.spectec
+relation fun_len: `%%`(int*, nat)
+  ;; test.spectec
+  rule fun_len_case_0{n : nat, `i*` : int*}:
+    `%%`(i#1*{i#1 <- `i*`}, n)
+    -- if (n = |`i*`|)
+
+== IL Validation after pass definition-to-relation...
+== Running pass alias-demut...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule _{`n***` : nat***, `m**` : nat**}:
+    `%|-%`(n*{n <- `n*`}*{`n*` <- `n**`}+{`n**` <- `n***`}, m*{m <- `m*`}+{`m*` <- `m**`})
+    -- if (|`m**`| = |`n***`|)
+    -- if (`m**` =/= [])
+    -- (if (|`m*`| = |`n**`|))+{`m*` <- `m**`, `n**` <- `n***`}
+    -- (if (|n*{n <- `n*`}| = m))*{m <- `m*`, `n*` <- `n**`}+{`m*` <- `m**`, `n**` <- `n***`}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $side(side : side) : side
+  ;; test.spectec
+  def $side{s : side}(s) = s
+
+;; test.spectec
+relation fun_sidef_before_fun_sidef_case_1: `%`(nat,)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%`(n,)
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+;; test.spectec
+relation fun_sidef: `%%`(nat, bool)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%%`(n, true)
+    -- if ($side(Side_side(n,)) = $side(Side_side(n,)))
+    -- wf_side: `%`($side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+  ;; test.spectec
+  rule fun_sidef_case_1{n : nat}:
+    `%%`(n, false)
+    -- ~ fun_sidef_before_fun_sidef_case_1: `%`(n,)
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+relation fun_testtrue: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testtrue_case_0{b : nat}:
+    `%%`(mk_Bool_0_Bool(b,), mk_Bool_0_Bool(b,))
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+relation fun_testfalse: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testfalse_case_0{b : text}:
+    `%%`(mk_Bool_1_Bool(b,), mk_Bool_1_Bool(b,))
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val#2 + iter_val#1)?{iter_val#2 <- $t_totalize(n), iter_val#1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+relation fun_t_patsimp: `%%%`(nat, nat, nat)
+  ;; test.spectec
+  rule fun_t_patsimp_case_0{n : nat, n_0 : nat}:
+    `%%%`(n, n_0, n)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp_case_1{n : nat, m : nat}:
+    `%%%`(n, m, (n + m))
+
+;; test.spectec
+relation fun_t_patsimp2: `%%%%`(nat, nat, A, nat)
+  ;; test.spectec
+  rule fun_t_patsimp2_case_0{n : nat, n_1 : nat, n_0 : nat}:
+    `%%%%`(n, n_0, B_A(n_1), n)
+    -- if (n = n_1)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_1{n : nat, m : nat, m_0 : nat}:
+    `%%%%`(n, m, B_A(m_0), (n + m))
+    -- if (m = m_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_2{n : nat, m : nat, k : nat}:
+    `%%%%`(n, m, B_A(k), ((n + m) + k))
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.6-75.11
+relation fun_find: `%%%`(nat, nat*, bool)
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_0{n : nat}:
+    `%%%`(n, [], false)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_1{n : nat, `n'*` : nat*, n_0 : nat}:
+    `%%%`(n, [n_0] ++ n'#1*{n'#1 <- `n'*`}, true)
+    -- if (n = n_0)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_2{n : nat, n_1 : nat, `n'*` : nat*, var_0 : bool}:
+    `%%%`(n, [n_1] ++ n'#2*{n'#2 <- `n'*`}, var_0)
+    -- fun_find: `%%%`(n, n'*{n' <- `n'*`}, var_0)
+}
+
+;; test.spectec
+relation fun_len: `%%`(int*, nat)
+  ;; test.spectec
+  rule fun_len_case_0{n : nat, `i*` : int*}:
+    `%%`(i#1*{i#1 <- `i*`}, n)
+    -- if (n = |`i*`|)
+
+== IL Validation after pass alias-demut...
+== Running pass improve-ids...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule mk_TestNestedIter{n_lst_lst_lst : nat***, m_lst_lst : nat**}:
+    `%|-%`(n_lst_lst_lst, m_lst_lst)
+    -- if (|m_lst_lst| = |n_lst_lst_lst|)
+    -- if (m_lst_lst =/= [])
+    -- (if (|m_lst| = |n_lst_lst|))+{m_lst <- m_lst_lst, n_lst_lst <- n_lst_lst_lst}
+    -- (if (|n_lst| = m))*{m <- m_lst, n_lst <- n_lst_lst}+{m_lst <- m_lst_lst, n_lst_lst <- n_lst_lst_lst}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $fun_side(v_side : side) : side
+  ;; test.spectec
+  def $fun_side{s : side}(s) = s
+
+;; test.spectec
+relation fun_sidef_before_fun_sidef_case_1: `%`(nat,)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%`(n,)
+    -- if ($fun_side(Side_side(n,)) = $fun_side(Side_side(n,)))
+    -- wf_side: `%`($fun_side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+;; test.spectec
+relation fun_sidef: `%%`(nat, bool)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%%`(n, true)
+    -- if ($fun_side(Side_side(n,)) = $fun_side(Side_side(n,)))
+    -- wf_side: `%`($fun_side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+  ;; test.spectec
+  rule fun_sidef_case_1{n : nat}:
+    `%%`(n, false)
+    -- ~ fun_sidef_before_fun_sidef_case_1: `%`(n,)
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+relation fun_testtrue: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testtrue_case_0{b : nat}:
+    `%%`(mk_Bool_0_Bool(b,), mk_Bool_0_Bool(b,))
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+relation fun_testfalse: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testfalse_case_0{b : text}:
+    `%%`(mk_Bool_1_Bool(b,), mk_Bool_1_Bool(b,))
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val_2 + iter_val_1)?{iter_val_2 <- $t_totalize(n), iter_val_1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+relation fun_t_patsimp: `%%%`(nat, nat, nat)
+  ;; test.spectec
+  rule fun_t_patsimp_case_0{n : nat, n_0 : nat}:
+    `%%%`(n, n_0, n)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp_case_1{n : nat, m : nat}:
+    `%%%`(n, m, (n + m))
+
+;; test.spectec
+relation fun_t_patsimp2: `%%%%`(nat, nat, A, nat)
+  ;; test.spectec
+  rule fun_t_patsimp2_case_0{n : nat, n_1 : nat, n_0 : nat}:
+    `%%%%`(n, n_0, B_A(n_1), n)
+    -- if (n = n_1)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_1{n : nat, m : nat, m_0 : nat}:
+    `%%%%`(n, m, B_A(m_0), (n + m))
+    -- if (m = m_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_2{n : nat, m : nat, k : nat}:
+    `%%%%`(n, m, B_A(k), ((n + m) + k))
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.6-75.11
+relation fun_find: `%%%`(nat, nat*, bool)
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_0{n : nat}:
+    `%%%`(n, [], false)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_1{n : nat, n'_lst : nat*, n_0 : nat}:
+    `%%%`(n, [n_0] ++ n'_lst, true)
+    -- if (n = n_0)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_2{n : nat, n_1 : nat, n'_lst : nat*, var_0 : bool}:
+    `%%%`(n, [n_1] ++ n'_lst, var_0)
+    -- fun_find: `%%%`(n, n'_lst, var_0)
+}
+
+;; test.spectec
+relation fun_len: `%%`(int*, nat)
+  ;; test.spectec
+  rule fun_len_case_0{n : nat, i_lst : int*}:
+    `%%`(i_lst, n)
+    -- if (n = |i_lst|)
+
+== IL Validation after pass improve-ids...
+== Running pass datatype-diet...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule mk_TestNestedIter{n_lst_lst_lst : nat***, m_lst_lst : nat**}:
+    `%|-%`(n_lst_lst_lst, m_lst_lst)
+    -- if (|m_lst_lst| = |n_lst_lst_lst|)
+    -- if (m_lst_lst =/= [])
+    -- (if (|m_lst| = |n_lst_lst|))+{m_lst <- m_lst_lst, n_lst_lst <- n_lst_lst_lst}
+    -- (if (|n_lst| = m))*{m <- m_lst, n_lst <- n_lst_lst}+{m_lst <- m_lst_lst, n_lst_lst <- n_lst_lst_lst}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $fun_side(v_side : side) : side
+  ;; test.spectec
+  def $fun_side{s : side}(s) = s
+
+;; test.spectec
+relation fun_sidef_before_fun_sidef_case_1: `%`(nat,)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%`(n,)
+    -- if ($fun_side(Side_side(n,)) = $fun_side(Side_side(n,)))
+    -- wf_side: `%`($fun_side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+;; test.spectec
+relation fun_sidef: `%%`(nat, bool)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%%`(n, true)
+    -- if ($fun_side(Side_side(n,)) = $fun_side(Side_side(n,)))
+    -- wf_side: `%`($fun_side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+  ;; test.spectec
+  rule fun_sidef_case_1{n : nat}:
+    `%%`(n, false)
+    -- ~ fun_sidef_before_fun_sidef_case_1: `%`(n,)
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+relation fun_testtrue: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testtrue_case_0{b : nat}:
+    `%%`(mk_Bool_0_Bool(b,), mk_Bool_0_Bool(b,))
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+relation fun_testfalse: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testfalse_case_0{b : text}:
+    `%%`(mk_Bool_1_Bool(b,), mk_Bool_1_Bool(b,))
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val_2 + iter_val_1)?{iter_val_2 <- $t_totalize(n), iter_val_1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+relation fun_t_patsimp: `%%%`(nat, nat, nat)
+  ;; test.spectec
+  rule fun_t_patsimp_case_0{n : nat, n_0 : nat}:
+    `%%%`(n, n_0, n)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp_case_1{n : nat, m : nat}:
+    `%%%`(n, m, (n + m))
+
+;; test.spectec
+relation fun_t_patsimp2: `%%%%`(nat, nat, A, nat)
+  ;; test.spectec
+  rule fun_t_patsimp2_case_0{n : nat, n_1 : nat, n_0 : nat}:
+    `%%%%`(n, n_0, B_A(n_1), n)
+    -- if (n = n_1)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_1{n : nat, m : nat, m_0 : nat}:
+    `%%%%`(n, m, B_A(m_0), (n + m))
+    -- if (m = m_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_2{n : nat, m : nat, k : nat}:
+    `%%%%`(n, m, B_A(k), ((n + m) + k))
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.6-75.11
+relation fun_find: `%%%`(nat, nat*, bool)
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_0{n : nat}:
+    `%%%`(n, [], false)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_1{n : nat, n'_lst : nat*, n_0 : nat}:
+    `%%%`(n, [n_0] ++ n'_lst, true)
+    -- if (n = n_0)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_2{n : nat, n_1 : nat, n'_lst : nat*, var_0 : bool}:
+    `%%%`(n, [n_1] ++ n'_lst, var_0)
+    -- fun_find: `%%%`(n, n'_lst, var_0)
+}
+
+;; test.spectec
+relation fun_len: `%%`(int*, nat)
+  ;; test.spectec
+  rule fun_len_case_0{n : nat, i_lst : int*}:
+    `%%`(i_lst, n)
+    -- if (n = |i_lst|)
+
+== IL Validation after pass datatype-diet...
+== Running pass single-pattern-match...
+
+;; test.spectec
+relation HasSize: `%|-%`(nat, nat)
+
+;; test.spectec
+relation TestNestedIter: `%|-%`(nat***, nat**)
+  ;; test.spectec
+  rule mk_TestNestedIter{n_lst_lst_lst : nat***, m_lst_lst : nat**}:
+    `%|-%`(n_lst_lst_lst, m_lst_lst)
+    -- if (|m_lst_lst| = |n_lst_lst_lst|)
+    -- if (m_lst_lst =/= [])
+    -- (if (|m_lst| = |n_lst_lst|))+{m_lst <- m_lst_lst, n_lst_lst <- n_lst_lst_lst}
+    -- (if (|n_lst| = m))*{m <- m_lst, n_lst <- n_lst_lst}+{m_lst <- m_lst_lst, n_lst_lst <- n_lst_lst_lst}
+
+;; test.spectec
+syntax side = 
+  | Side(nat : nat,)
+
+;; test.spectec
+relation wf_side: `%`(side,)
+  ;; test.spectec
+  rule side_case_0{nat : nat}:
+    `%`(Side_side(nat,),)
+    -- if (nat < 10)
+
+;; test.spectec
+def $fun_side(v_side : side) : side
+  ;; test.spectec
+  def $fun_side{s : side}(s) = s
+
+;; test.spectec
+relation fun_sidef_before_fun_sidef_case_1: `%`(nat,)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%`(n,)
+    -- if ($fun_side(Side_side(n,)) = $fun_side(Side_side(n,)))
+    -- wf_side: `%`($fun_side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+;; test.spectec
+relation fun_sidef: `%%`(nat, bool)
+  ;; test.spectec
+  rule fun_sidef_case_0{n : nat}:
+    `%%`(n, true)
+    -- if ($fun_side(Side_side(n,)) = $fun_side(Side_side(n,)))
+    -- wf_side: `%`($fun_side(Side_side(n,)),)
+    -- wf_side: `%`(Side_side(n,),)
+
+  ;; test.spectec
+  rule fun_sidef_case_1{n : nat}:
+    `%%`(n, false)
+    -- ~ fun_sidef_before_fun_sidef_case_1: `%`(n,)
+
+;; test.spectec
+syntax Bool = 
+  | mk_Bool_0(var_x : nat,)
+  | mk_Bool_1(var_x : text,)
+
+;; test.spectec
+relation wf_Bool: `%%`(bool, Bool)
+  ;; test.spectec
+  rule Bool_case_0{bool : bool, var_x : nat}:
+    `%%`(bool, mk_Bool_0_Bool(var_x,))
+    -- if (bool = true)
+
+  ;; test.spectec
+  rule Bool_case_1{bool : bool, var_x : text}:
+    `%%`(bool, mk_Bool_1_Bool(var_x,))
+    -- if (bool = false)
+
+;; test.spectec
+def $proj_Bool_0(var_x : Bool) : nat?
+  ;; test.spectec
+  def $proj_Bool_0{var_x : nat}(mk_Bool_0_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_0{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+def $proj_Bool_1(var_x : Bool) : text?
+  ;; test.spectec
+  def $proj_Bool_1{var_x : text}(mk_Bool_1_Bool(var_x,)) = ?(var_x)
+  ;; test.spectec
+  def $proj_Bool_1{var_x : Bool}(var_x) = ?()
+
+;; test.spectec
+relation fun_testtrue: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testtrue_case_0{b : nat}:
+    `%%`(mk_Bool_0_Bool(b,), mk_Bool_0_Bool(b,))
+    -- wf_Bool: `%%`(true, mk_Bool_0_Bool(b,))
+
+;; test.spectec
+relation fun_testfalse: `%%`(Bool, Bool)
+  ;; test.spectec
+  rule fun_testfalse_case_0{b : text}:
+    `%%`(mk_Bool_1_Bool(b,), mk_Bool_1_Bool(b,))
+    -- wf_Bool: `%%`(false, mk_Bool_1_Bool(b,))
+
+;; test.spectec
+def $t_totalize(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize(3) = ?(5)
+  ;; test.spectec
+  def $t_totalize(10) = ?(20)
+  def $t_totalize{x0 : nat}(x0) = ?()
+    -- otherwise
+
+;; test.spectec
+def $t_totalize2(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize2(1) = ?(2)
+  ;; test.spectec
+  def $t_totalize2{n : nat}(n) = $t_totalize(n)
+
+;; test.spectec
+def $t_totalize3(nat : nat) : nat?
+  ;; test.spectec
+  def $t_totalize3{n : nat}(n) = (iter_val_2 + iter_val_1)?{iter_val_2 <- $t_totalize(n), iter_val_1 <- $t_totalize2((n + 10))}
+
+;; test.spectec
+syntax A = 
+  | B(nat)
+
+;; test.spectec
+relation fun_t_patsimp: `%%%`(nat, nat, nat)
+  ;; test.spectec
+  rule fun_t_patsimp_case_0{n : nat, n_0 : nat}:
+    `%%%`(n, n_0, n)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp_case_1{n : nat, m : nat}:
+    `%%%`(n, m, (n + m))
+
+;; test.spectec
+relation fun_t_patsimp2: `%%%%`(nat, nat, A, nat)
+  ;; test.spectec
+  rule fun_t_patsimp2_case_0{n : nat, n_1 : nat, n_0 : nat}:
+    `%%%%`(n, n_0, B_A(n_1), n)
+    -- if (n = n_1)
+    -- if (n = n_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_1{n : nat, m : nat, m_0 : nat}:
+    `%%%%`(n, m, B_A(m_0), (n + m))
+    -- if (m = m_0)
+
+  ;; test.spectec
+  rule fun_t_patsimp2_case_2{n : nat, m : nat, k : nat}:
+    `%%%%`(n, m, B_A(k), ((n + m) + k))
+
+;; test.spectec
+rec {
+
+;; test.spectec:75.6-75.11
+relation fun_find: `%%%`(nat, nat*, bool)
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_0{n : nat}:
+    `%%%`(n, [], false)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_1{n : nat, n'_lst : nat*, n_0 : nat}:
+    `%%%`(n, [n_0] ++ n'_lst, true)
+    -- if (n = n_0)
+
+  ;; test.spectec:75.6-75.11
+  rule fun_find_case_2{n : nat, n_1 : nat, n'_lst : nat*, var_0 : bool}:
+    `%%%`(n, [n_1] ++ n'_lst, var_0)
+    -- fun_find: `%%%`(n, n'_lst, var_0)
+}
+
+;; test.spectec
+relation fun_len: `%%`(int*, nat)
+  ;; test.spectec
+  rule fun_len_case_0{n : nat, i_lst : int*}:
+    `%%`(i_lst, n)
+    -- if (n = |i_lst|)
+
+== IL Validation after pass single-pattern-match...
+== Complete.
