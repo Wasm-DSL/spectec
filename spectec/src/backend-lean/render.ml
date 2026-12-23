@@ -165,7 +165,8 @@ and render_term (term : term) : document =
          ∀ has even lower precedence (extends right), so `∀ x ∈ S, P → Q` parses
          as `∀ x ∈ S, (P → Q)` rather than `(∀ x ∈ S, P) → Q`. *)
       let t1_str = match t1 with
-        | BinaryInfixFunApp (_, Ident "↔", _)
+        | BinaryInfixFunApp (_, Ident ("↔" | "→"), _)
+        | FunType _
         | BoundedForall _ ->
           string "(" ^^ render_term t1 ^^ string ")"
         | _ -> render_term t1
@@ -351,7 +352,7 @@ and render_term (term : term) : document =
 
   | Not term ->
       string "¬ "
-      ^^ render_term term
+      ^^ string "(" ^^ render_term term ^^ string ")"
 
   | Premises lines_terms ->
       (* Each premise on its own line followed by →, then the conclusion

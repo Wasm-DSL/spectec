@@ -1146,56 +1146,17 @@ let make_omap_def (n : int) : command =
     body;
   })
 
+(* Used in create_iter_prem; represents one participant of iteration *)
+type iter_component_il = {
+  id : id;
+  exp : exp;
+}
+type iter_component_lean = {
+  iteration_variable : string;
+  iteration_variable_typ : term;
+  collection_being_ranged_over : term;
+}
 
-(*
-  create_prem and create_iter_prem are mutually recursive:
-    create_prem dispatches IterPr to create_iter_prem
-    create_iter_prem calls create_prem on (possibly renamed) sub-premises
-
-  ── create_prem ────────────────────────────────────────────────────────────
-  Translates an IL premise into a Lean term (always a Prop-valued expression).
-
-  ── create_iter_prem ───────────────────────────────────────────────────────
-  Translates IterPr(p, iterexp) into a kernel-safe BoundedForall term.
-
-  IterPr(p, (iter, id_exp_list)) means:
-    "premise p holds for every simultaneous assignment of variables id_i to
-     elements drawn in parallel from their respective collections."
-
-  We use ∀ x ∈ xs, P x rather than inductive Forall/Forall₂ because the
-  inductive form breaks Lean's positivity checker inside mutual inductive
-  blocks (see PR #192 discussion, Lean issue leanprover/lean4#1964).
-
-  ARITY 0 — no iteration variables, emit the premise directly:
-    IterPr(IfPr(x == y), (List, []))
-    →  x == y
-
-  ARITY 1 — single collection, emit ∀ var ∈ collection, body:
-    IterPr(RulePr("TypeOk", VarE "t"), (List, [("t", VarE "ts")]))
-    →  ∀ t ∈ ts, TypeOk (t)
-
-    No renaming needed: the prem body already uses "t" as the element
-    variable, and BoundedForall binds "t" exactly.
-
-  ARITY ≥ 2 — zip all collections, bind one tuple variable, project each:
-    IterPr(
-      RulePr("Pair_ok", (Infix Arg |- Arg), TupE [VarE "v_n"; VarE "v_m"]),
-      (List, [("v_m", VarE "m_lst"); ("v_n", VarE "n_lst")])
-    )
-    →  ∀ __iter_tuple ∈ m_lst |>.zip (n_lst),
-         Pair_ok (__iter_tuple.2) (__iter_tuple.1)
-
-  Algorithm for arity ≥ 2:
-    1. Build zipped collection: m_lst |>.zip (n_lst)
-    2. create_prem on the UNCHANGED prem → Lean term with Ident "v_n", Ident "v_m"
-    3. Substitute: "v_m" (i=0) → __iter_tuple.1, "v_n" (i=1) → __iter_tuple.2
-       — this is safe (no capture) because subst_lean_term drops a name from
-       the active substitution as soon as it descends into a binder that
-       rebinds it (see subst_lean_term's BoundedForall/Lambda cases).
-    4. Wrap in BoundedForall { var = "__iter_tuple"; collection = m_lst |>.zip (n_lst); body }
-
-  For Opt iteration the option is converted to a list via Option.toList.
-*)
 let rec create_prem (p : Il.Ast.prem) : term = match p.it with
   | RulePr (
     (id : Il.Ast.id),
@@ -1248,115 +1209,195 @@ let rec create_prem (p : Il.Ast.prem) : term = match p.it with
   | NegPr (inner_prem) ->
       Not (create_prem inner_prem)
   | ElsePr -> failwith "create_prem: ElsePr should have been filtered out by filter_else_prems"
-  | LetPr _  -> failwith "LetPr should have been handled separately"
+  | LetPr _ -> failwith "LetPr should have been handled separately"
 
-(*
-  create_iter_prem — see the large comment block above create_prem for full docs.
-*)
 and create_iter_prem
+  (*
+    An iterated premise is something like
+  
+    Forall (fun (i : Nat) -> )
+  *)
   (prem       : Il.Ast.prem)
+  (*
+    IfPr (
+      CmpE (
+        `LtOp,
+        `NatT,
+        VarE "n",
+        VarE "i"
+      )
+    )
+  *)
   (iterexp    : Il.Ast.iterexp)
+  (*
+    (
+      ListN (VarE "k", Some "i"),
+      [
+        ("n", VarE "n_lst")
+      ]
+    )
+  *)
   : term =
 
   let (
-    iter,           (* List *)
-    id_exp_list
+    iter_variant,         (* ListN (VarE "k", Some "i") *)
+    iter_items            (*
+                            [
+                              ("n", VarE "n_lst")
+                            ] 
+                          *)
   ) = iterexp in
 
-  (* Wrap a collection term in Option.toList if this is an Opt iteration.
-  e.g. for IterPr(p, (Opt, [("x", opt_exp)])):
-    opt_exp : Option α  →  Option.toList opt_exp : List α *)
-  let to_list_if_opt (t : term) : term =
-    match iter with
-    | Opt ->
-        FunApp (
-          DotProj (Ident "Option", Ident "toList"),
-          NonEmptyList.from_list_unsafe [Term t]
+  (* Just for tidiness, package into record syntax *)
+  let iter_components_il : iter_component_il list =
+    List.map (fun (id, exp) -> {id; exp}) iter_items
+  in
+
+  (* Generated name for iteration target *)
+  let elem_name (id : Il.Ast.id) : string = id.it ^ "_elem" in
+
+  (*
+  Each "iteration component" corresponds to one iteration variable, its type,
+  and the term over which it ranges.
+
+  If there is only one iter component, it means this iterated premise has an
+  arity of 1, etc.
+
+  If there are 3 iter components, it means this iterated premise walks in
+  lockstep over 3 lists with a predicate that involves all three.
+  *)
+  let iter_components : iter_component_lean list =
+    
+    (* (binder name, element type term, collection term) *)
+    (*
+      ("n_elem", Ident "Nat", Ident "n_lst")
+    *)
+    
+    (* Wrap a collection term in Option.toList if this is an Opt iteration.
+    e.g. for IterPr(p, (Opt, [("x", opt_exp)])):
+      opt_exp : Option α  →  Option.toList opt_exp : List α *)
+    let to_list_if_opt (t : term) : term =
+      match iter_variant with
+      | Opt ->
+          FunApp (
+            DotProj (Ident "Option", Ident "toList"),
+            NonEmptyList.from_list_unsafe [Term t]
+          )
+      | _ -> t
+    in
+
+    (* Every real collection's IL type annotation is `IterT (elem_typ, _)`
+    (List/List1/ListN/Opt all wrap their element type this way) -- read
+    `elem_typ` off it and convert to a Lean type term. *)
+    let elem_typ_of (e : Il.Ast.exp) : term =
+      match e.note.it with
+      | IterT (t, _) -> create_typ t
+      | _ -> failwith "create_iter_prem: expected an iterated collection type"
+    in
+
+    let supporting_iterations : iter_component_lean option =
+      match iter_variant with
+      | ListN (
+        n_exp, (* VarE "k" *)
+        maybe_idx (* Some "i" *)
+      ) ->
+        let idx = match maybe_idx with
+        | Some idx -> idx.it
+        | None -> "_"
+        in
+        Some {
+          iteration_variable = idx; (* "i" *)
+          iteration_variable_typ = Ident "Nat";
+          collection_being_ranged_over =
+            (* List.range k *)
+            FunApp (
+              DotProj (Ident "List", Ident "range"),
+              NonEmptyList.from_list_unsafe [Term (create_exp n_exp)]
+            );
+        }
+      | _ -> None
+    in
+
+    let create_iter_data
+      (c : iter_component_il)
+      :
+      iter_component_lean
+      =
+      {
+        iteration_variable = elem_name c.id; (* "n_elem" *)
+        iteration_variable_typ = elem_typ_of c.exp; (* Ident "Nat" *)
+        collection_being_ranged_over = to_list_if_opt (create_exp c.exp) (* Ident "n_lst" *)
+      }
+    in
+
+    (Option.to_list supporting_iterations)
+    @
+    (List.map create_iter_data iter_components_il)
+    
+    (* List.map
+        (fun (
+            id, (* "n" *)
+            e   (* VarE "n_lst" *)
+          ) -> (
+            elem_name id,                   (* "n_elem" *)
+            elem_typ_of e,                  (* Ident "Nat" *)
+            to_list_if_opt (create_exp e)   (* Ident "n_lst" *)
+          )
         )
-    | _ -> t
+        id_exp_list *)
   in
 
-  (* Every real collection's IL type annotation is `IterT (elem_typ, _)`
-     (List/List1/ListN/Opt all wrap their element type this way) -- read
-     `elem_typ` off it and convert to a Lean type term. *)
-  let elem_typ_of (e : Il.Ast.exp) : term =
-    match e.note.it with
-    | IterT (t, _) -> create_typ t
-    | _ -> failwith "create_iter_prem: expected an iterated collection type"
-  in
+  let typed_binder (c : iter_component_lean) : fun_binder =
+    (* (n_elem : Nat) *)
 
-  let typed_binder (name : string) (typ : term) : fun_binder =
     BracketedBinder_FB (
-      ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH name], typ)
+      ExplicitParam (
+        NonEmptyList.from_list_unsafe [Ident_IOH c.iteration_variable],
+        c.iteration_variable_typ
+      )
     )
   in
 
-  (* Renamed Lean identifier for a real collection's element, shared by
-     `entries` (the binder's name) and `substs` (the rewrite target) below,
-     so the two can never drift out of sync with each other. Always renamed
-     to avoid colliding with its own collection variable's name (e.g.
-     {v_expr <- v_expr}). *)
-  let elem_name (id : Il.Ast.id) : string = id.it ^ "_elem" in
-
-  (* One entry per lambda parameter, in the exact positional order used
-     throughout: the synthetic index first (if `iter` supplies one), then
-     each real collection in its original order. Each entry already carries
-     its FINAL Lean binder name: the index keeps its author-chosen name
-     (its "collection" is always a freshly-built `List.range n_exp` term,
-     never a bare reference to a variable literally named `idx`, so unlike a
-     real collection it can never collide with its own collection reference,
-     and there's nothing to rename it against), while each real collection's
-     element is `elem_name`-renamed. The index is always typed Nat, since
-     List.range's element type is Nat unconditionally and there's no `.note`
-     to consult for a binder that isn't drawn from a real collection. *)
-  let entries : (string * term * term) list =   (* (binder name, collection term, element type term) *)
-    (match iter with
-     | ListN (n_exp, Some idx) ->
-         [(idx.it,
-           FunApp (
-             DotProj (Ident "List", Ident "range"),
-             NonEmptyList.from_list_unsafe [Term (create_exp n_exp)]
-           ),
-           Ident "Nat")]
-     | _ -> [])
-    @ List.map
-        (fun (id, e) -> (elem_name id, to_list_if_opt (create_exp e), elem_typ_of e))
-        id_exp_list
+  (* Rename code properly with "_elem" *)
+  let substs = List.map (fun c -> (c.id.it, Ident (elem_name c.id))) iter_components_il in
+  let body =
+    (*
+      IfPr (
+        CmpE (
+          `LtOp,
+          `NatT,
+          VarE "n_elem",
+          VarE "i"
+        )
+      )
+    *)
+    subst_lean_term substs (create_prem prem)
   in
 
-  let params_of (entries : (string * term * term) list) : fun_binder list =
-    List.map (fun (name, _, typ) -> typed_binder name typ) entries
-  in
-  let colls_of (entries : (string * term * term) list) : term list =
-    List.map (fun (_, coll, _) -> coll) entries
-  in
-
-  (* Renaming happens only for real elements -- the index, when present, is
-     deliberately excluded (see `entries` above), so it keeps its
-     author-chosen name in the generated Lean, exactly like create_iter_exp. *)
-  let substs = List.map (fun (id, _) -> (id.it, Ident (elem_name id))) id_exp_list in
-  let body = subst_lean_term substs (create_prem prem) in
-
-  match entries with
+  match iter_components with
 
   (* ── Arity 0: degenerate — no iteration, emit premise directly ───────── *)
   | [] ->
       body
 
   (* ── Arity 1 ─────────────────────────────────────────────────────────── *)
-  | [(name, coll_term, typ)] ->
-      (*
-        Emit:  Forall (fun (id_elem : T) => body) collection
-      *)
+  | [c] ->
       used_prem_arities := 1 :: !used_prem_arities;
+
+      (*
+        Forall (fun (n_elem : Nat) => body) collection
+      *)
       FunApp (
         Ident (forall_with_arity 1),
         NonEmptyList.from_list_unsafe [
           Term (Lambda {
-            params = NonEmptyList.from_list_unsafe [typed_binder name typ];
+            params = NonEmptyList.from_list_unsafe [
+              typed_binder
+              c
+            ];
             body;
           });
-          Term coll_term;
+          Term c.collection_being_ranged_over;
         ]
       )
 
@@ -1369,15 +1410,21 @@ and create_iter_prem
         list, so they're guaranteed equal in length by construction -- no
         length check needed, there's no way for them to diverge.
       *)
-      let arity = List.length entries in
+      let arity = List.length iter_components in
       used_prem_arities := arity :: !used_prem_arities;
       let lambda = Lambda {
-        params = NonEmptyList.from_list_unsafe (params_of entries);
+        params = NonEmptyList.from_list_unsafe (
+          List.map typed_binder iter_components
+        );
         body;
       } in
       FunApp (
         Ident (forall_with_arity arity),
-        NonEmptyList.from_list_unsafe (Term lambda :: List.map (fun c -> Term c) (colls_of entries))
+        NonEmptyList.from_list_unsafe (
+          Term lambda 
+          ::
+          List.map (fun c -> Term c.collection_being_ranged_over) iter_components
+        )
       )
 
 
