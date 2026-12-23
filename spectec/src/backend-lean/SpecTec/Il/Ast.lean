@@ -4,7 +4,8 @@ pass, input of the backends).
 
 Conventions: OCaml type `foo` becomes `Foo`, constructors keep their OCaml names.
 * A phrase type that takes part in recursion (`typ`, `exp`, `path`, `sym`, `arg`, `param`, `prem`, `def`) is a
-  single-constructor inductive `Foo.mk (it : Foo') (at_ : Region) [(note : Typ)]` with accessors `.it`, `.at_`, `.note`.
+  single-constructor inductive `Foo.mk (it : Foo') (at_ : Region) [(note : Typ)]` with accessors `.it`, `.at_`, `.note`
+  (those that the backend uses).
   Anonymous-constructor syntax `⟨it, at_⟩` / `⟨it, at_, note⟩` builds and matches them.
 * Non-recursive phrase types (`deftyp`, `inst`, `rule`, `clause`, `prod`, `hintdef`) are `Phrase Foo'`.
 * Tuple types stay tuples, so OCaml patterns carry over literally: `(atom, (t, qs, prems), hints)`.
@@ -35,20 +36,20 @@ abbrev Mixop := Mixop.Mixop Unit
 abbrev Numtyp := Num.Typ
 /-- OCaml: `optyp = [Bool.typ | Num.typ]`. -/
 inductive Optyp | bool (t : Bool.Typ) | num (t : Num.Typ)
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 /-- OCaml: `unop = [Bool.unop | Num.unop]`. -/
 inductive Unop | bool (op : Bool.Unop) | num (op : Num.Unop)
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 /-- OCaml: `binop = [Bool.binop | Num.binop]`. -/
 inductive Binop | bool (op : Bool.Binop) | num (op : Num.Binop)
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 /-- OCaml: `cmpop = [Bool.cmpop | Num.cmpop]`. -/
 inductive Cmpop | bool (op : Bool.Cmpop) | num (op : Num.Cmpop)
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 
 /-- OCaml: `check = Unchecked | Checked` (the flag on `CaseE` and `StrE`). -/
 inductive Check | Unchecked | Checked
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 
 /-- The expression of a hint: an EL expression in the OCaml; here only `BoolE b` is kept (`Other` holds the text
 `El.Print.string_of_exp` gives for any other expression), because the Lean backend only ever asks whether a hint
@@ -56,13 +57,12 @@ expression is `BoolE true` (deviation from the OCaml type: there is no EL AST in
 inductive HintExp where
   | BoolE (b : Bool)
   | Other (s : String)
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 
 /-- OCaml: `hint = {hintid : id; hintexp : El.Ast.exp}` (`hintexp` reduced to `HintExp`, see above). -/
 structure Hint where
   hintid : Ident
   hintexp : HintExp
-  deriving Repr, Inhabited
 
 /-! ## Iteration, types, expressions, paths, grammar symbols, arguments (one recursive knot) -/
 
@@ -255,51 +255,20 @@ def Exp.it : Exp → Exp' | .mk it _ _ => it
 def Exp.at_ : Exp → Region | .mk _ at_ _ => at_
 def Exp.note : Exp → Typ | .mk _ _ note => note
 def Path.it : Path → Path' | .mk it _ _ => it
-def Path.at_ : Path → Region | .mk _ at_ _ => at_
 def Path.note : Path → Typ | .mk _ _ note => note
 def Sym.it : Sym → Sym' | .mk it _ => it
-def Sym.at_ : Sym → Region | .mk _ at_ => at_
 def Arg.it : Arg → Arg' | .mk it _ => it
-def Arg.at_ : Arg → Region | .mk _ at_ => at_
 def Param.it : Param → Param' | .mk it _ => it
 def Param.at_ : Param → Region | .mk _ at_ => at_
 def Prem.it : Prem → Prem' | .mk it _ => it
-def Prem.at_ : Prem → Region | .mk _ at_ => at_
 def Def.it : Def → Def' | .mk it _ => it
 def Def.at_ : Def → Region | .mk _ at_ => at_
 
-/-! ## Structural equality (OCaml's polymorphic `=`, which also compares regions and notes).
-The semantic equality that ignores regions and notes is `SpecTec.Il.Eq`. -/
-
+/-! ## `Inhabited` instances (OCaml's polymorphic `=`, which also compares regions and notes, is `Il.AstBEq`; the
+semantic equality that ignores regions and notes is `SpecTec.Il.Eq`) -/
 
 instance : Inhabited Typ := ⟨.mk .BoolT no_region⟩
 instance : Inhabited Exp := ⟨.mk (.BoolE false) no_region default⟩
-instance : Inhabited Path := ⟨.mk .RootP no_region default⟩
-instance : Inhabited Sym := ⟨.mk .EpsG no_region⟩
-instance : Inhabited Arg := ⟨.mk (.ExpA default) no_region⟩
-instance : Inhabited Param := ⟨.mk (.TypP default) no_region⟩
-instance : Inhabited Prem := ⟨.mk .ElsePr no_region⟩
-instance : Inhabited Def := ⟨.mk (.RecD []) no_region⟩
-instance : Inhabited Iter := ⟨.List⟩
-instance : Inhabited Typ' := ⟨.BoolT⟩
-instance : Inhabited Exp' := ⟨.BoolE false⟩
-instance : Inhabited Path' := ⟨.RootP⟩
-instance : Inhabited Sym' := ⟨.EpsG⟩
-instance : Inhabited Arg' := ⟨.ExpA default⟩
-instance : Inhabited Param' := ⟨.TypP default⟩
-instance : Inhabited Prem' := ⟨.ElsePr⟩
-instance : Inhabited Def' := ⟨.RecD []⟩
-instance : Inhabited Deftyp' := ⟨.AliasT default⟩
-instance : Inhabited Inst' := ⟨.InstD [] [] default⟩
-instance : Inhabited Rule' := ⟨.RuleD default [] default default []⟩
 instance : Inhabited Clause' := ⟨.DefD [] [] default []⟩
-instance : Inhabited Prod' := ⟨.ProdD [] default default []⟩
-instance : Inhabited Hintdef' := ⟨.TypH default []⟩
-
-/-! ## Sanity lemmas -/
-
-theorem Exp.eta (e : Exp) : Exp.mk e.it e.at_ e.note = e := by cases e; rfl
-theorem Typ.eta (t : Typ) : Typ.mk t.it t.at_ = t := by cases t; rfl
-theorem Def.eta (d : Def) : Def.mk d.it d.at_ = d := by cases d; rfl
 
 end SpecTec.Il.Ast

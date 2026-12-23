@@ -7,7 +7,7 @@ OCaml evaluation order is kept where it decides which exception is raised first 
 
 Deviations
 * `make_proj` is structural on `n`; OCaml diverges for `n = 0` (it recurses on `n - 1` forever), Lean returns
-  `base`. Unreachable: the only caller (`make_forall_def`) passes `n ≥ 2`. Lemma `make_proj_one` / `_last`.
+  `base`. Unreachable: the only caller (`make_forall_def`) passes `n ≥ 2`.
 * `create_prem`'s local `create_exp_as_prop` and `create_iter_prem`'s local helpers (`elem_name`, `to_list_if_opt`,
   `elem_typ_of`, `create_iter_data`, `typed_binder`) are top-level functions with the same names; the OCaml record
   types `iter_component_il` / `iter_component_lean` are the structures `Iter_component_il` / `Iter_component_lean`.
@@ -16,11 +16,10 @@ Deviations
 import SpecTec.Backend.Lean.Backend.Exp
 
 namespace SpecTec.Backend.Lean.Backend
-open SpecTec.Util.Source SpecTec.Util.Monad SpecTec.Util.Lib
-open SpecTec.Util.Error (Exn Result failwith assert_)
+open SpecTec.Util.Lib
+open SpecTec.Util.Error (Result failwith assert_)
 open SpecTec.Il.Ast
 open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder SpecTec.Backend.Lean.Lean_utils
-open SpecTec.Backend.Lean.Whole_file_analyses
 
 /-! ## IterPr helpers -/
 
@@ -62,7 +61,7 @@ def make_forall_def (n : Nat) : Result Command := do
   let p_type := indices.foldr (fun i acc => Term.FunType (.Ident (type_var i)) acc) .Prop_
   -- {α₁ α₂ … αN : Type}
   let tvs ← NonEmptyList.from_list_unsafe (indices.map (fun i => _Ident_or_hole.Ident_IOH (type_var i)))
-  let type_binder : _Params := .BracketedBinder (.ImplicitParam tvs (.Type_ none))
+  let type_binder : _Params := .BracketedBinder (.ImplicitParam tvs .Type_)
   -- (P : α₁ → … → αN → Prop)
   let p_binder : _Params := .BracketedBinder (.ExplicitParam ⟨.Ident_IOH "P", []⟩ p_type)
   -- (xs₁ : List α₁) … (xsN : List αN)
@@ -88,7 +87,7 @@ def make_map_like_def (container : String) (name : String) (n : Nat) (loc : Stri
   -- {α₁ ... αN β : Type}
   let tvs ← NonEmptyList.from_list_unsafe
     (indices.map (fun i => _Ident_or_hole.Ident_IOH (type_var i)) ++ [.Ident_IOH "β"])
-  let type_binder : _Params := .BracketedBinder (.ImplicitParam tvs (.Type_ none))
+  let type_binder : _Params := .BracketedBinder (.ImplicitParam tvs .Type_)
   -- f : α₁ → ... → αN → β
   let f_type := indices.foldr (fun i acc => Term.FunType (.Ident (type_var i)) acc) (.Ident "β")
   let f_binder : _Params := .BracketedBinder (.ExplicitParam ⟨.Ident_IOH "f", []⟩ f_type)
@@ -281,7 +280,7 @@ def prepend_let_prem (ctx : Ctx) (p : Prem) (next : Term) : GenM Term :=
   | ⟨.LetPr _ exp1 exp2, _⟩ => do
     let value ← create_exp ctx exp2
     let pat ← create_exp ctx exp1
-    pure (.Let [] (.LetPatDecl { pat := pat, type_ := none, value := value }) next)
+    pure (.Let (.LetPatDecl { pat := pat, type_ := none, value := value }) next)
   | _ => failwith "create_let_prems: expected only LetPr"
 
 /-- OCaml: `prepend_let_prems` (backend.ml:1468): `List.fold_right prepend_let_prem prems next` (the last
@@ -299,41 +298,5 @@ def append_prems_to_term (ctx : Ctx) (term : Term) (prems : List Prem) : GenM Te
     let prems_as_terms ← other_prems.mapM (fun p => create_prem ctx p)
     let chain ← (create_curried_func (prems_as_terms ++ [term]) : GenM Term)
     prepend_let_prems ctx let_prems chain
-
-/-! ## Sanity lemmas -/
-
-theorem forall_with_arity_one : forall_with_arity 1 = "Forall" := rfl
-example : forall_with_arity 2 = "Forall₂" := by decide
-
-theorem make_proj_one (i : Nat) (b : Term) : make_proj i 1 b = b := rfl
-
-/-- The last component of a left-nested tuple is always `.2`. -/
-theorem make_proj_last (n : Nat) (b : Term) : make_proj (n + 1) (n + 2) b = .DotProj b (.Ident "2") := by
-  simp [make_proj]
-
-/-- A non-last component recurses into the left sub-tuple. -/
-theorem make_proj_step (i n : Nat) (b : Term) (h : i ≠ n + 1) :
-    make_proj i (n + 2) b = make_proj i (n + 1) (.DotProj b (.Ident "1")) := by
-  simp [make_proj, h]
-
-example : make_proj 0 3 (.Ident "t") = .DotProj (.DotProj (.Ident "t") (.Ident "1")) (.Ident "1") := rfl
-
-/-- `filter_else_prems` removes exactly the `ElsePr`s. -/
-theorem filter_else_prems_mem (p : Prem) (ps : List Prem) :
-    p ∈ filter_else_prems ps ↔ p ∈ ps ∧ p.it ≠ .ElsePr := by
-  rcases p with ⟨it, at_⟩
-  cases it <;> simp [filter_else_prems, Prem.it]
-
-/-- `separate_out_let_prems_in_order` is an order-preserving partition. -/
-theorem separate_out_let_prems_in_order_eq (ps : List Prem) :
-    separate_out_let_prems_in_order ps = (ps.filter is_let_prem, ps.filter (fun p => !is_let_prem p)) := by
-  simp [separate_out_let_prems_in_order, List.partition_eq_filter_filter, Function.comp_def]
-
-/-- Without premises (after dropping `ElsePr`), a body is unchanged. -/
-theorem append_prems_to_term_nil (ctx : Ctx) (t : Term) (u : Usage) :
-    (append_prems_to_term ctx t []).run u = (.ok t, u) := rfl
-
-theorem make_left_zip_two (a b : Term) :
-    make_left_zip [a, b] = .ok (.FunApp (.RightPipelineField a (.Ident "zip")) ⟨.Term b, []⟩) := rfl
 
 end SpecTec.Backend.Lean.Backend

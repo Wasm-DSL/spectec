@@ -14,10 +14,7 @@ open SpecTec.Util.Source
 structure Info where
   def_ : String
   case_ : String
-  deriving DecidableEq, Repr, Hashable, Ord, Inhabited
-
-/-- OCaml: `Atom.info def`. -/
-def info (def_ : String) : Info := { def_ := def_, case_ := "" }
+  deriving DecidableEq
 
 inductive Atom' where
   | Atom (id : String)
@@ -93,7 +90,7 @@ inductive Atom' where
   | RBrack
   | LBrace
   | RBrace
-  deriving DecidableEq, Repr, Hashable, Inhabited
+  deriving DecidableEq
 
 abbrev Atom := NotePhrase Atom' Info
 
@@ -188,32 +185,6 @@ def compare' (a b : Atom') : Ordering :=
 /-- OCaml: `Atom.compare`. -/
 def compare (atom1 atom2 : Atom) : Ordering := compare' atom1.it atom2.it
 
-def is_sub (atom : Atom) : Bool :=
-  match atom.it with
-  | .Atom id => id != "" && id.back == '_'
-  | .ArrowSub | .Arrow2Sub | .ColonSub | .EqualSub | .EquivSub | .ApproxSub | .SimSub
-  | .SqArrowSub | .SqArrowStarSub | .PrecSub | .SuccSub
-  | .TurnstileSub | .TilesturnSub => true
-  | _ => false
-
-def sub (atom1 atom2 : Atom) : Bool :=
-  match atom1.it, atom2.it with
-  | .Atom id1, .Atom id2 => id1 == id2 ++ "_"
-  | .ArrowSub, .Arrow
-  | .Arrow2Sub, .Arrow2
-  | .ColonSub, .Colon
-  | .EqualSub, .Equal
-  | .EquivSub, .Equiv
-  | .ApproxSub, .Approx
-  | .SimSub, .Sim
-  | .SqArrowSub, .SqArrow
-  | .SqArrowStarSub, .SqArrowStar
-  | .PrecSub, .Prec
-  | .SuccSub, .Succ
-  | .TurnstileSub, .Turnstile
-  | .TilesturnSub, .Tilesturn => true
-  | _, _ => false
-
 /-- OCaml: `Atom.to_string` (concrete syntax of the atom). -/
 def to_string' : Atom' → String
   | .Atom id => id
@@ -290,95 +261,5 @@ def to_string' : Atom' → String
   | .RBrack => "]"
   | .RBrace => "}"
 def to_string (atom : Atom) : String := to_string' atom.it
-
-/-- OCaml: `Atom.name` (mostly the LaTeX macro name). -/
-def name' : Atom' → String
-  | .Atom id => id
-  | .Infinity => "infty"
-  | .Bot => "bot"
-  | .Top => "top"
-  | .Dot => "dot"
-  | .Dot2 => "dotdot"
-  | .Dot3 => "dots"
-  | .Semicolon => "semicolon"
-  | .Slash => "slash"
-  | .Backslash => "setminus"
-  | .Mem => "in"
-  | .NotMem => "notin"
-  | .Arrow => "arrow"
-  | .Arrow2 => "darrow"
-  | .ArrowSub => "arrow_"
-  | .Arrow2Sub => "darrow_"
-  | .Colon => "colon"
-  | .ColonSub => "colon_"
-  | .Sub => "sub"
-  | .Sup => "sup"
-  | .Assign => "assign"
-  | .Equal => "eq"
-  | .EqualSub => "eq_"
-  | .NotEqual => "neq"
-  | .Less => "lt"
-  | .Greater => "gt"
-  | .LessEqual => "leq"
-  | .GreaterEqual => "geq"
-  | .Equiv => "equiv"
-  | .EquivSub => "equiv_"
-  | .Approx => "approx"
-  | .ApproxSub => "approx_"
-  | .Sim => "sim"
-  | .SimSub => "sim_"
-  | .SqArrow => "sqarrow"
-  | .SqArrowSub => "sqarrow_"
-  | .SqArrowStar => "sqarrowstar"
-  | .SqArrowStarSub => "sqarrowstar_"
-  | .Prec => "prec"
-  | .Succ => "succ"
-  | .PrecSub => "prec_"
-  | .SuccSub => "succ_"
-  | .Tilesturn => "dashv"
-  | .Turnstile => "vdash"
-  | .TilesturnSub => "dashv_"
-  | .TurnstileSub => "vdash_"
-  | .Quest => "quest"
-  | .Star => "ast"
-  | .Iter => "iter"
-  | .Plus => "plus"
-  | .Minus => "minus"
-  | .PlusMinus => "plusminus"
-  | .MinusPlus => "minusplus"
-  | .Times => "times"
-  | .Not => "not"
-  | .And => "and"
-  | .Or => "or"
-  | .Comma => "comma"
-  | .Cat => "cat"
-  | .Bar => "bar"
-  | .BigAnd => "bigand"
-  | .BigOr => "bigor"
-  | .BigForall => "forall"
-  | .BigExists => "exists"
-  | .BigAdd => "bigadd"
-  | .BigMul => "bigmul"
-  | .BigCat => "bigcat"
-  | .LParen => "lparen"
-  | .LBrack => "lbrack"
-  | .LBrace => "lbrace"
-  | .RParen => "rparen"
-  | .RBrack => "rbrack"
-  | .RBrace => "rbrace"
-def name (atom : Atom) : String := name' atom.it
-
-/-! ## Sanity lemmas -/
-
-theorem eq_refl (a : Atom) : eq a a = true := by simp [eq]
-theorem eq_symm (a b : Atom) : eq a b = eq b a := by unfold eq; exact BEq.comm
-theorem eq_trans (a b c : Atom) : eq a b = true → eq b c = true → eq a c = true := by
-  simp only [eq, beq_iff_eq]; intro h1 h2; exact h1.trans h2
-/-- `eq` ignores region and info. -/
-theorem eq_iff (a b : Atom) : eq a b = true ↔ a.it = b.it := by simp [eq]
-theorem compare'_refl (a : Atom') : compare' a a = .eq := by
-  cases a <;> first
-    | exact (Std.ReflCmp.compare_self (cmp := (Ord.compare : String → String → Ordering)))
-    | exact (Std.ReflCmp.compare_self (cmp := (Ord.compare : Nat → Nat → Ordering)))
 
 end SpecTec.Xl.Atom

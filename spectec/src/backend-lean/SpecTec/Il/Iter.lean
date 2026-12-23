@@ -1,7 +1,8 @@
 /-
 Port of `spectec/src/il/iter.ml` (the visitor functor of the IL: `Iter.Arg`, `Iter.Skip`, `Iter.Make`).
 
-Every OCaml definition is ported (clause order and visiting order kept); sanity lemmas at the end.
+The OCaml definitions that spectec-lean uses are ported (clause order and visiting order kept); the others and the
+sanity lemmas are pruned (see commit 5988846b5).
 Clients in the OCaml: `frontend/elab.ml` (quantifier inference: the order of the inferred binders is the visiting
 order), `middlend/{elsesimp,uncaseremoval,deftorel}.ml`, `backend-lean/whole_file_analyses.ml`.
 
@@ -22,8 +23,7 @@ Design (representation choices; behaviour and effect order are the OCaml ones):
     `iterexp_enter`  (the scopes are entered; OCaml `old_scopes = List.map …`),
     <body>           (the caller visits the body: `exp X e1` / `sym X g1` / `prem X pr1`),
     `iterexp_exit`   (binder ids, then scopes left in reverse order),
-    `iterexp_tail`   (the `ListN` length expression and the domain expressions);
-  `iterexp X f body ie` is the OCaml function for clients (after the knot, with `exp X` as its expression visitor).
+    `iterexp_tail`   (the `ListN` length expression and the domain expressions).
 * `typ ?quants ?prems t` visits `params quants; list prem prems` at the END of a `TupT` (only).  `params` and `prem`
   are not in the strongly connected component of `typ` in the Lean AST, so the knot function `typ_k k t` takes the
   continuation `k : m Unit` that does this (= `params X quants *> prems X prems`); `typ X t` is `typ_k X (pure ())`
@@ -33,7 +33,7 @@ Design (representation choices; behaviour and effect order are the OCaml ones):
   `VarT`, `IterT` components … : they are silently lost for any non-`TupT` field / case type).
 * Names: `def` is a Lean keyword (`def_`), the structure `Arg` shadows `SpecTec.Il.Ast.Arg` inside this namespace
   (the IL argument type is written `Ast.Arg`).
-* `bool`, `num`, `text`, `unop`, `binop`, `cmpop`, `dots`, `numtyp`, `optyp` are no-ops (`pure ()`); `num (`Nat (Z.of_int n))` of `NumG`
+* `bool`, `num`, `text`, `unop`, `binop`, `cmpop`, `numtyp`, `optyp` are no-ops (`pure ()`); `num (`Nat (Z.of_int n))` of `NumG`
   builds a value that is ignored.
 * Lists of AST nodes inside `exp` / `sym` are traversed with `xs.attach.forM (fun ⟨x, _⟩ => …)` so that well-founded recursion sees `x ∈ xs` (see
   `Il/Walk.lean`).
@@ -45,7 +45,6 @@ import SpecTec.Xl.Num
 import SpecTec.Il.AstBEq
 
 namespace SpecTec.Il.Iter
-open SpecTec.Util.Source
 open SpecTec.Util.Error
 open SpecTec.Il
 
@@ -144,8 +143,6 @@ def binop (_op : Ast.Binop) : m Unit := pure ()
 /-- OCaml: `let cmpop _op = ()`. -/
 def cmpop (_op : Ast.Cmpop) : m Unit := pure ()
 
-/-- OCaml: `and dots _ = ()`. -/
-def dots {α : Type} (_ : α) : m Unit := pure ()
 /-- OCaml: `and numtyp _nt = ()`. -/
 def numtyp (_nt : Ast.Numtyp) : m Unit := pure ()
 /-- OCaml: `and optyp = function #Bool.typ -> () | #Num.typ as nt -> numtyp nt`. -/
@@ -388,19 +385,6 @@ end
 /-- OCaml: `typ` with the default `?quants = []` and `?prems = []`. -/
 def typ (t : Ast.Typ) : m Unit := typ_k X (pure ()) t
 
-/-- OCaml: `iterexp f body (it, xes)` (iter.ml:102-116), for a body visited by `f`: enter the scopes, visit the body,
-visit the binder ids, leave the scopes, visit the `ListN` length and the domain expressions. -/
-def iterexp {α : Type} (f : α → m Unit) (body : α) (ie : Ast.Iterexp) : m Unit := do
-  let (xts, old_scopes) ← iterexp_enter X ie
-  f body
-  iterexp_exit X ie xts old_scopes
-  iterexp_tail X ie
-
-/-- OCaml: `expfield (at, e) = atom at; exp e` (inlined in `exp` above). -/
-def expfield (ef : Ast.Atom × Ast.Exp) : m Unit := do
-  atom X ef.1
-  exp X ef.2
-
 /-! ### Parameters and premises -/
 
 mutual
@@ -572,69 +556,5 @@ def def_ (d : Ast.Def) : m Unit := do
 termination_by sizeOf d
 
 end Make
-
-/-! ## Sanity lemmas (no OCaml counterpart) -/
-
-section Sanity
-variable {m : Type → Type} [Monad m] [MonadExcept Exn m] {σ : Type} (X : Arg m σ)
-
-/-- `iter` of `?`, `*`, `+` visits nothing. -/
-theorem iter_Opt : iter (m := m) .Opt = pure () := rfl
-theorem iter_List : iter (m := m) .List = pure () := rfl
-theorem iter_List1 : iter (m := m) .List1 = pure () := rfl
-
-/-- `iter (ListN _)` is the `assert false` of iter.ml:100, whatever the visitor. -/
-theorem iter_ListN (e : Ast.Exp) (xo : Option Ast.Ident) :
-    iter (m := m) (.ListN e xo) = throw (Exn.assert_failure "src/il/iter.ml:100:15") := rfl
-
-/-- The node hook of a variable expression is called first, then `visit_varid`; notes are not visited. -/
-theorem exp_VarE (x : Ast.Ident) (at_ : Region) (note : Ast.Typ) :
-    exp X ⟨.VarE x, at_, note⟩ = (X.visit_exp ⟨.VarE x, at_, note⟩ >>= fun _ => X.visit_varid x) := by
-  rw [exp]; rfl
-
-/-- Pre-order, left to right: `BinE` visits the node, the operator, the two operands in this order. -/
-theorem exp_BinE [LawfulMonad m] (op : Ast.Binop) (ot : Ast.Optyp) (e1 e2 : Ast.Exp) (at_ : Region)
-    (note : Ast.Typ) :
-    exp X ⟨.BinE op ot e1 e2, at_, note⟩ =
-      (X.visit_exp ⟨.BinE op ot e1 e2, at_, note⟩ >>= fun _ => exp X e1 >>= fun _ => exp X e2) := by
-  rw [exp]
-  cases ot <;> simp [binop, optyp, numtyp]
-
-/-- The quants / prems of a `typfield` / `typcase` are visited at the end of a `TupT`, after the node hook
-(`TupT []`: `params quants; list prem prems`). -/
-theorem typ_qp_TupT_nil (qs : List Ast.Quant) (ps : List Ast.Prem) (at_ : Region) :
-    typ_qp X qs ps ⟨.TupT [], at_⟩ =
-      (X.visit_typ ⟨.TupT [], at_⟩ >>= fun _ => params X qs >>= fun _ => prems X ps) := by
-  unfold typ_qp; rw [typ_k, typ_tup]
-
-/-- ... and silently DROPPED for every other type (here `bool`): iter.ml:125-138. -/
-theorem typ_qp_BoolT (qs : List Ast.Quant) (ps : List Ast.Prem) (at_ : Region) :
-    typ_qp X qs ps ⟨.BoolT, at_⟩ = (X.visit_typ ⟨.BoolT, at_⟩ >>= fun _ => pure ()) := by
-  unfold typ_qp; rw [typ_k]
-
-/-- A type with a definite iteration `t^e` fails (after visiting `t`): `Il.Valid` forbids it, the visitor does not. -/
-theorem typ_IterT_ListN (t : Ast.Typ) (e : Ast.Exp) (xo : Option Ast.Ident) (at_ : Region) :
-    typ X ⟨.IterT t (.ListN e xo), at_⟩ =
-      (X.visit_typ ⟨.IterT t (.ListN e xo), at_⟩ >>= fun _ => typ X t >>= fun _ =>
-        throw (Exn.assert_failure "src/il/iter.ml:100:15")) := by
-  unfold typ; rw [typ_k]; rfl
-
-/-- A one-component tuple `(x : t)`: the component type, then the scope of `x` is entered and `x` visited, then
-`visit_typ` sees the SYNTHESISED empty tail `TupT [] $ t.at` (the region of the component, not of the tuple), then the
-quants / prems, and the scope is left last (iter.ml:131-137). -/
-theorem typ_qp_TupT_single [LawfulMonad m] (qs : List Ast.Quant) (ps : List Ast.Prem) (x : Ast.Ident) (t : Ast.Typ)
-    (at_ : Region) :
-    typ_qp X qs ps ⟨.TupT [(x, t)], at_⟩ =
-      (do X.visit_typ ⟨.TupT [(x, t)], at_⟩
-          typ X t
-          let s ← X.scope_enter x t
-          X.visit_varid x
-          X.visit_typ ⟨.TupT [], t.at_⟩
-          params X qs
-          prems X ps
-          X.scope_exit x s) := by
-  unfold typ_qp typ; rw [typ_k, typ_tup, typ_tup]; simp [varid]
-
-end Sanity
 
 end SpecTec.Il.Iter

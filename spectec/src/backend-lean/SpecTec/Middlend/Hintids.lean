@@ -28,11 +28,4 @@ def axiom_hint_id : String := "axiom"
 renders a `DecD` carrying this hint as an `opaque` (backend.ml:1731, `get_top_level_construct_type`). -/
 def builtin_hint_id : String := "builtin"
 
-/-! ## Sanity lemmas -/
-
-/-- The hint ids that the backend tests for are pairwise distinct (so a hint is never mistaken for another). -/
-theorem hint_ids_distinct :
-    [projection_hint_id, type_family_hint_id, wf_func_id, wf_rel_id, axiom_hint_id, builtin_hint_id].Nodup := by
-  decide
-
 end SpecTec.Middlend.Hintids

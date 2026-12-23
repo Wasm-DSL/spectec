@@ -20,23 +20,14 @@ Lean's `wf_preprocess` machinery supplies `x ∈ xs` for the list combinators; t
 extension below close the remaining goals for projections of pairs. Rules of thumb:
 * destructuring lambdas (`fun (a, e) => …`, `fun ⟨a, e⟩ => …`) lose the membership fact: use `.1` / `.2`;
 * `Option.map` / `Option.bind` have no `wf_preprocess` support: use `match`;
-* `List.zip`, `List.iteri`-style index juggling, or recursion on freshly built terms need a manual `decreasing_by`,
-  or (if the function is monadic) `partial_fixpoint` in `PartialM`.
+* `List.zip`, `List.iteri`-style index juggling, or recursion on freshly built terms need a manual `decreasing_by`.
 -/
 namespace SpecTec.Util.Wf
-
-theorem sizeOf_fst_lt_of_mem {α β} [SizeOf α] [SizeOf β] {x : α × β} {xs : List (α × β)} (h : x ∈ xs) :
-    sizeOf x.1 < sizeOf xs := by
-  have := List.sizeOf_lt_of_mem h
-  cases x; simp at this ⊢; omega
 
 theorem sizeOf_snd_lt_of_mem {α β} [SizeOf α] [SizeOf β] {x : α × β} {xs : List (α × β)} (h : x ∈ xs) :
     sizeOf x.2 < sizeOf xs := by
   have := List.sizeOf_lt_of_mem h
   cases x; simp at this ⊢; omega
-
-theorem sizeOf_lt_of_mem_array {α} [SizeOf α] {x : α} {xs : Array α} (h : x ∈ xs) : sizeOf x < sizeOf xs :=
-  Array.sizeOf_lt_of_mem h
 
 /-- For components of nested tuples (`x.2.1`, `x.2.2`, …): chain these with `omega` in a local `decreasing_by`
 (`have := sizeOf_snd_lt x; have := sizeOf_fst_lt x.2; omega`). -/
@@ -50,6 +41,3 @@ end SpecTec.Util.Wf
 open SpecTec.Util.Wf in
 macro_rules
   | `(tactic| decreasing_trivial) => `(tactic| (have := sizeOf_snd_lt_of_mem ‹_ ∈ _›; omega))
-open SpecTec.Util.Wf in
-macro_rules
-  | `(tactic| decreasing_trivial) => `(tactic| (have := sizeOf_fst_lt_of_mem ‹_ ∈ _›; omega))

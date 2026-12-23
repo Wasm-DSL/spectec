@@ -21,10 +21,10 @@ import SpecTec.Il.Eq
 import SpecTec.Middlend.Hintids
 
 namespace SpecTec.Backend.Lean.Backend
-open SpecTec.Util.Source SpecTec.Util.Monad SpecTec.Util.Lib
-open SpecTec.Util.Error (Exn Result failwith)
+open SpecTec.Util.Source SpecTec.Util.Lib
+open SpecTec.Util.Error (Result failwith)
 open SpecTec.Il.Ast
-open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder SpecTec.Backend.Lean.Lean_utils
+open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder
 open SpecTec.Backend.Lean.Whole_file_analyses
 
 /-- The binder names of `create_typcase` (OCaml: the `counts`/`seen` hash tables of backend.ml:1559-1572): a name
@@ -80,7 +80,6 @@ the OCaml prints and `Main.lean` prints them. -/
 structure Warning where
   at_ : Region
   msg : String
-  deriving DecidableEq, Repr, Inhabited
 
 /-- OCaml: the local `shadows` of `remove_overlapping_clauses` (backend.ml:1672): `k` shadows `c` iff their arguments
 are equal (`Il.Eq.eq_arg`) and `k` has no premises or the same premises (`Il.Eq.eq_prem`) as `c`. -/
@@ -141,7 +140,7 @@ inductive Top_level_construct_type where
   | MutualConstruct             -- RecD: `mutual ... end`
   | GrammarConstruct            -- GramD -- create_def emits no command
   | HintConstruct               -- HintD -- carries no code-gen information
-  deriving DecidableEq, Repr, Inhabited
+  deriving DecidableEq
 
 /-- OCaml: `get_top_level_construct_type` (backend.ml:1718): the single classifier (case order matters). -/
 def get_top_level_construct_type (ctx : Ctx) (def_ : Def) : Top_level_construct_type :=
@@ -194,13 +193,13 @@ def create_abbrev_construct (ctx : Ctx) (def_ : Def) : Result (List Command) :=
   match def_ with
   | ⟨.TypD id _params [⟨.InstD _quants _args ⟨.AliasT t, _⟩, _⟩], _⟩ => do
     let body ← create_typ t
-    pure [.Abbrev (.AbbrevAsgn (commented_modifier ctx def_) id.it ([], some (.Type_ none)) body)]
+    pure [.Abbrev (.AbbrevAsgn (commented_modifier ctx def_) id.it ([], some .Type_) body)]
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed AbbrevConstruct"
 
 /-- OCaml: the local `create_typ_binder` of `create_inductive_type_construct` (backend.ml:1785): `(X : Type)`. -/
 def create_typ_binder (quant : Quant) : Result _Params :=
   match quant with
-  | ⟨.TypP id, _⟩ => pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ (.Type_ none)))
+  | ⟨.TypP id, _⟩ => pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ .Type_))
   | _ => failwith "only TypP should be here"
 
 /-- OCaml: `create_inductive_type_construct` (backend.ml:1780). -/
@@ -215,7 +214,7 @@ def create_inductive_type_construct (ctx : Ctx) (def_ : Def) : GenM (List Comman
     let binders ← (params.mapM create_typ_binder : Result (List _Params))
     pure (.Inductive {
       modifier := commented_modifier ctx def_, id := id.it,
-      signature := (binders, some (.Type_ none)), cases := cases, deriving_ := deriving_ } :: deceq)
+      signature := (binders, some .Type_), cases := cases, deriving_ := deriving_ } :: deceq)
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed InductiveTypeConstruct"
 
 /-- OCaml: the local `create_struct_field` of `create_structure_construct` (backend.ml:1814). -/
@@ -320,7 +319,7 @@ def create_wf_lemma_theorem_construct (ctx : Ctx) (def_ : Def) : GenM (List Comm
       | ⟨.ExpP id typ, _⟩ => do
         let ty ← create_typ typ
         pure (_Params.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ ty))
-      | ⟨.TypP id, _⟩ => pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ (.Type_ none)))
+      | ⟨.TypP id, _⟩ => pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ .Type_))
       | ⟨.DefP id params typ, _⟩ => defp_binder id params typ
       | _ => failwith "only ExpP, TypP, and DefP should be here") : GenM (List _Params))
     let signature : Decl_sig := (binders, .Premises prems)
@@ -361,7 +360,7 @@ def create_relations_inductive_case (ctx : Ctx) (rule : Rule) (rel_id : SpecTec.
       | ⟨.ExpP id typ, _⟩ => do
         let ty ← create_typ typ
         pure (some (_Params.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ ty)))
-      | ⟨.TypP id, _⟩ => pure (some (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ (.Type_ none))))
+      | ⟨.TypP id, _⟩ => pure (some (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ .Type_)))
       | ⟨.DefP _ _ _, _⟩ => pure none
       | _ => failwith "only ExpP should be here") : GenM (List _Params))
     let exp_with_rel_id_prepended : Term ← do
@@ -393,7 +392,7 @@ def create_inductive_relation_construct (ctx : Ctx) (def_ : Def) : GenM (List Co
         let b ← defp_binder id params typ
         pure [b]
       | ⟨.TypP t, _⟩ =>
-        let explicit : _Params := .BracketedBinder (.ExplicitParam ⟨.Ident_IOH t.it, []⟩ (.Type_ none))
+        let explicit : _Params := .BracketedBinder (.ExplicitParam ⟨.Ident_IOH t.it, []⟩ .Type_)
         let beq : List _Params :=
           if typp_names_needing_beq.contains t.it then
             [.BracketedBinder (.InstanceParam (.FunApp (.Ident "BEq") ⟨.Term (.Ident t.it), []⟩))]
@@ -414,32 +413,6 @@ def create_inductive_relation_construct (ctx : Ctx) (def_ : Def) : GenM (List Co
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed InductiveRelationConstruct"
 
 /-! ## Sanity lemmas -/
-
-example : dedup_binder_names ["_", "x", "_", "y", "x", "_"] = ["__0", "x_0", "__1", "y", "x_1", "__2"] := by decide
-
-/-- Names that occur once are kept unchanged. -/
-theorem dedup_binder_names_nodup (ids : List String) (h : ids.Nodup) : dedup_binder_names ids = ids := by
-  unfold dedup_binder_names
-  suffices ∀ seen (l : List String), (∀ x ∈ l, ids.count x ≤ 1) → dedup_binder_names.go ids seen l = l by
-    exact this [] ids (fun x _ => List.nodup_iff_count.mp h x)
-  intro seen l hl
-  induction l generalizing seen with
-  | nil => rfl
-  | cons x xs ih =>
-    have hx := hl x (by simp)
-    simp only [dedup_binder_names.go, show ¬ (ids.count x > 1) by omega, ite_false]
-    rw [ih seen (fun y hy => hl y (by simp [hy]))]
-
-/-- The classifier never says `MutualConstruct` for anything but a `RecD`. -/
-theorem get_top_level_construct_type_mutual (ctx : Ctx) (d : Def)
-    (h : get_top_level_construct_type ctx d = .MutualConstruct) : ∃ ds at_, d = ⟨.RecD ds, at_⟩ := by
-  unfold get_top_level_construct_type at h
-  split at h <;> (try split at h) <;> (try split at h) <;> simp_all
-
-/-- A `DecD` without clauses is always rendered as an `opaque`. -/
-theorem get_top_level_construct_type_decd_nil (ctx : Ctx) (id : SpecTec.Il.Ast.Ident) ps t at_ :
-    get_top_level_construct_type ctx ⟨.DecD id ps t [], at_⟩ = .OpaqueConstruct := by
-  simp [get_top_level_construct_type]
 
 /-- `keep` either leaves the kept clauses alone, or appends `c`, which no kept clause shadows. -/
 theorem keep_fst (acc : List Clause × List Warning) (c : Clause) :

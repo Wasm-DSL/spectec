@@ -35,10 +35,10 @@ import SpecTec.Il.Walk
 import SpecTec.Util.OCaml
 
 namespace SpecTec.Backend.Lean.Backend
-open SpecTec.Util.Source SpecTec.Util.Monad SpecTec.Util.Lib SpecTec.Util.OCaml
+open SpecTec.Util.Monad SpecTec.Util.OCaml
 open SpecTec.Util.Error (Exn Result failwith)
 open SpecTec.Il.Ast
-open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder SpecTec.Backend.Lean.Lean_utils
+open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder
 open SpecTec.Backend.Lean.Whole_file_analyses
 
 /-! ## State and lifts (no OCaml counterpart) -/
@@ -64,7 +64,7 @@ def params_as_binders (ctx : Ctx) (typp_names_needing_beq typp_names_needing_inh
     (params : List Param) : Result (List _Params) := do
   let bss ← params.mapM (fun p => match p with
     | ⟨.TypP t, _⟩ =>
-      let explicit : _Params := .BracketedBinder (.ExplicitParam ⟨.Ident_IOH t.it, []⟩ (.Type_ none))
+      let explicit : _Params := .BracketedBinder (.ExplicitParam ⟨.Ident_IOH t.it, []⟩ .Type_)
       let beq : List _Params :=
         if typp_names_needing_beq.contains t.it then
           [.BracketedBinder (.InstanceParam (.FunApp (.Ident "BEq") ⟨.Term (.Ident t.it), []⟩))]
@@ -245,7 +245,7 @@ def create_opaque_construct (ctx : Ctx) (def_ : Def) : Result (List Command) :=
     -- `(List.map … params, create_typ typ)`: tuple right to left
     let t ← create_typ typ
     let binders ← params.mapM (fun p => match p with
-      | ⟨.TypP t, _⟩ => pure (_Params.BracketedBinder (.ExplicitParam ⟨.Ident_IOH t.it, []⟩ (.Type_ none)))
+      | ⟨.TypP t, _⟩ => pure (_Params.BracketedBinder (.ExplicitParam ⟨.Ident_IOH t.it, []⟩ .Type_))
       | ⟨.ExpP id typ, _⟩ => do
         let ty ← create_typ typ
         pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ ty))
@@ -372,45 +372,5 @@ def create_script (il : Script) (print_cfg : SpecTec.Il.Print.Config := {}) : Ex
     match r with
     | .error e => (.error e, st.warnings)
     | .ok generated => (assemble_script st.usage generated.flatten, st.warnings)
-
-/-! ## Sanity lemmas -/
-
-/-- Import law: the `ExtendedDeriveDecEq` import is present exactly when some `derive_deceq` was recorded. -/
-theorem assemble_script_imports (u : Usage) (g : List Command) (s : _Script) (h : assemble_script u g = .ok s) :
-    s.imports = (if u.used_derive_deceq then ["ExtendedDeriveDecEq"] else []) := by
-  unfold assemble_script at h
-  cases h1 : List.mapM make_forall_def (sort_uniq_nat u.used_prem_arities) <;>
-  cases h2 : List.mapM make_map_def (sort_uniq_nat u.used_exp_arities) <;>
-  cases h3 : List.mapM make_omap_def (sort_uniq_nat u.used_opt_arities) <;>
-  simp only [h1, h2, h3, bind, Except.bind, pure, Except.pure, reduceCtorEq, Except.ok.injEq] at h <;>
-  (try subst h) <;> rfl
-
-/-- `sort_uniq_nat` keeps exactly the recorded arities (so every arity used during generation gets its helper
-definition, and no other). -/
-theorem sort_uniq_nat_mem (l : List Nat) (x : Nat) : x ∈ sort_uniq_nat l ↔ x ∈ l := by
-  simp [sort_uniq_nat, List.mem_eraseDups, List.mem_mergeSort]
-
-/-- The prologue always comes first. -/
-theorem assemble_script_prologue (u : Usage) (g : List Command) (s : _Script) (h : assemble_script u g = .ok s) :
-    ∃ rest, s.commands = prologue ++ rest := by
-  unfold assemble_script at h
-  cases h1 : List.mapM make_forall_def (sort_uniq_nat u.used_prem_arities) <;>
-  cases h2 : List.mapM make_map_def (sort_uniq_nat u.used_exp_arities) <;>
-  cases h3 : List.mapM make_omap_def (sort_uniq_nat u.used_opt_arities) <;>
-  simp only [h1, h2, h3, bind, Except.bind, pure, Except.pure, reduceCtorEq, Except.ok.injEq] at h <;>
-  (try subst h) <;> exact ⟨_, by simp only [List.append_assoc]; rfl⟩
-
-/-- Hints, grammars and type families produce no command. -/
-theorem create_def_hint (ctx : Ctx) (h : Hintdef) (at_ : Region) (s : St) :
-    (create_def ctx ⟨.HintD h, at_⟩).run.run s = (.ok [], s) := by
-  rw [create_def]
-  simp [get_top_level_construct_type]
-  rfl
-
-theorem is_passthrough_arg_iff (ctx : Ctx) (a : Arg) (b : Bool) (h : is_deconstruction ctx a = .ok b) :
-    is_passthrough_arg a = !b := by
-  unfold is_deconstruction at h
-  split at h <;> simp_all [is_passthrough_arg, failwith, throw, throwThe, MonadExceptOf.throw] <;>
-    (try (cases h; rfl)) <;> (try (subst h; rfl))
 
 end SpecTec.Backend.Lean.Backend

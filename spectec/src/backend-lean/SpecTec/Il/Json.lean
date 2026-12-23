@@ -114,11 +114,11 @@ deriving instance FromJson for Bool.Typ, Bool.Unop, Bool.Binop, Bool.Cmpop
 deriving instance FromJson for Num.Typ, Num.Unop, Num.Binop, Num.Cmpop
 deriving instance FromJson for Mixop.Mixop
 deriving instance FromJson for Optyp, Unop, Binop, Cmpop, Check, HintExp, Hint
-deriving instance FromJson for Iter, Typ, Typ', Exp, Exp', Path, Path', Sym, Sym', Arg, Arg'
-deriving instance FromJson for Param, Param'
-deriving instance FromJson for Prem, Prem'
+deriving instance FromJson for Iter, Typ, Exp, Sym, Arg
+deriving instance FromJson for Param
+deriving instance FromJson for Prem
 deriving instance FromJson for Deftyp', Inst', Rule', Clause', Prod', Hintdef'
-deriving instance FromJson for Def, Def'
+deriving instance FromJson for Def
 
 /-! ## Top level -/
 

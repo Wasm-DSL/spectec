@@ -2,7 +2,8 @@
 Port of `spectec/src/backend-lean/whole_file_analyses.ml` (the whole-script pre-pass of the Lean backend: type-class
 need inference, name tables, hint index, deriving categories).
 
-Every OCaml top-level definition is ported or listed as NOT PORTED (clause order kept); sanity lemmas at the end.
+Every OCaml top-level definition that spectec-lean uses is ported (clause order kept); `ids_with_hint` and
+`initial_analysis` (unused) and the sanity lemmas are pruned (see commit 5988846b5), the global `analysis` is NOT PORTED.
 
 Design (representation choices; behaviour, error text and effect order are the OCaml ones):
 * All analyses are PURE or in `Result` (they can only raise): `Failure "CompE types don't match!"`, the `assert false`
@@ -16,8 +17,8 @@ Design (representation choices; behaviour, error text and effect order are the O
   `mem_assoc` (string equality coincides with `compare = 0`).  `List.sort_uniq String.compare` is `sort_uniq_string`
   (stable merge sort by byte order, then adjacent duplicates removed; Lean's `String` order is the code-point order,
   which for UTF-8 is the byte order).
-* `Hint_index = Map.Make(String)` is `Std.TreeMap String (List Hint)` (ordered, so `ids_with_hint` iterates in the
-  same order); the `Hashtbl` counters of `gather_colliding_relation_case_names` are `List.count` (the table is local
+* `Hint_index = Map.Make(String)` is `Std.TreeMap String (List Hint)` (ordered, as the OCaml map); the `Hashtbl`
+  counters of `gather_colliding_relation_case_names` are `List.count` (the table is local
   and never iterated).
 * `Il.Walk.collector` clients: the OCaml collectors have result type `string list`; the phase-2 (propagation)
   collector of `analyze_typp_needs` uses the result type `Sub typp_names` = `{l : List String // l ⊆ typp_names}`
@@ -29,20 +30,19 @@ Design (representation choices; behaviour, error text and effect order are the O
   The OCaml polymorphic `e1.note.it <> e2.note.it` on `typ'` (it compares the regions inside the `id` phrases) is
   `!beq_typ' ..` (`Il.AstBEq`: OCaml's `=` incl. regions and IEEE float equality).
 * The OCaml global `analysis : whole_script_analysis ref` is NOT a global: `analyze_whole_script` returns the record
-  and backend functions take it as an argument.  `initial_analysis` is the initial value of the ref.
+  and backend functions take it as an argument.
 * `analyze_whole_script` fills the record right to left in the order of the TYPE declaration (OCaml evaluates the
   fields of a record expression that way), so when several analyses raise, the error is the OCaml one:
   deriving_categories, hints, colliding_relation_case_names, defs_needing_catchall, defs_needing_inhabited,
   defs_needing_beq, alias_to_variant_map, variant_type_names, types_needing_append_instances.
-* Dead code kept (faithful port): `defs_needing_catchall` (nobody reads it, but it can still raise),
-  `ids_with_hint`.
+* Dead code kept (faithful port): `gather_defs_needing_catchall` runs because it can raise, but nobody reads its
+  result, so the record has no field `defs_needing_catchall`.
 -/
 import Std.Data.TreeMap
 import SpecTec.Util.Source
 import SpecTec.Util.Error
 import SpecTec.Util.OCaml
 import SpecTec.Util.Monad
-import SpecTec.Util.Wf
 import SpecTec.Il.Ast
 import SpecTec.Il.AstBEq
 import SpecTec.Il.Walk
@@ -54,7 +54,6 @@ set_option linter.unusedVariables false   -- `h` of `match h :` is used only by 
 set_option linter.unusedSimpArgs false
 
 namespace SpecTec.Backend.Lean.Whole_file_analyses
-open SpecTec.Util.Source
 open SpecTec.Util.Error
 open SpecTec.Util.Monad
 open SpecTec.Util.OCaml
@@ -428,7 +427,6 @@ theorem update_measure (decs : List (String × (List Param × DefBody))) (name :
   · simpa [has_need] using hxn
   · simp [has_need, hlook, hx]
 
-
 /-- One step of the fold: no change, or a strict decrease of the measure. -/
 theorem one_step_def_dec (decs : List (String × (List Param × DefBody))) (pm : List (String × List Param))
     (acc acc' : List (String × List String)) (ch ch' : Bool) (d : String × (List Param × DefBody))
@@ -464,7 +462,6 @@ theorem one_step_def_dec (decs : List (String × (List Param × DefBody))) (pm :
         · rw [mem_sort_uniq]; apply List.mem_append_right; rw [← hadd]; exact hx
         · intro hxc; simp [hxc] at hx2
         · exact hxt
-
 
 /-- The invariant of the fold of `one_step`: the measure never grows, and a reported change is a strict decrease. -/
 def StepRel (decs : List (String × (List Param × DefBody))) (s t : List (String × List String) × Bool) : Prop :=
@@ -765,11 +762,6 @@ def get_hint (index : t) (hint_id : String) (target_id : String) : Option Hint :
 def has_hint (index : t) (hint_id : String) (target_id : String) : Bool :=
   (get_hint index hint_id target_id).isSome
 
-/-- OCaml: `ids_with_hint index hint_id` (unused in the OCaml): ids carrying a hint with that hintid, sorted. -/
-def ids_with_hint (index : t) (hint_id : String) : List String :=
-  sort_uniq_string (index.foldl (fun acc id hints =>
-    if hints.any (fun (h : Hint) => h.hintid.it == hint_id) then id :: acc else acc) [])
-
 end Hint_index
 
 /-- OCaml: `gather_hints` (:728): index every `HintD` (also inside `RecD`) by the id it was declared against
@@ -792,7 +784,6 @@ inductive Deriving_category where
   | PolymorphicDataCategory
   | SelfNestedDataCategory
   | MutualGroupDataCategory
-  deriving DecidableEq, Repr, Inhabited
 
 mutual
 /-- OCaml: `typ_nests_self_ref` (:811): a self reference under an `IterT` or under a `VarT` with type arguments. -/
@@ -976,8 +967,6 @@ structure Whole_script_analysis where
   defs_needing_beq : List (String × List String)
   /-- function names → TypP names that need `[Inhabited X]` -/
   defs_needing_inhabited : List (String × List String)
-  /-- DEAD in the OCaml: names of functions that would need a `| _ => Inhabited.default` arm -/
-  defs_needing_catchall : List String
   /-- relation id → its rule-case ids that collide with a same-named case of a sibling relation in the same
   `mutual` block -/
   colliding_relation_case_names : List (String × List String)
@@ -995,161 +984,16 @@ def analyze_whole_script (il : Script) : Result Whole_script_analysis := do
   let hints := gather_hints il
   let colliding_relation_case_names := gather_colliding_relation_case_names il
   let proj_names := gather_projection_func_names il
-  let defs_needing_catchall ← gather_defs_needing_catchall il proj_names
+  let _ ← gather_defs_needing_catchall il proj_names   -- the OCaml field `defs_needing_catchall`: never read
   let defs_needing_inhabited ← gather_defs_needing_inhabited il
   let defs_needing_beq ← gather_defs_needing_beq il
   let alias_to_variant_map := gather_alias_to_variant_map il variant_type_names
   let types_needing_append_instances ← gather_types_that_need_append_instances il
   pure { types_needing_append_instances, variant_type_names, alias_to_variant_map, defs_needing_beq,
-         defs_needing_inhabited, defs_needing_catchall, colliding_relation_case_names, hints,
+         defs_needing_inhabited, colliding_relation_case_names, hints,
          deriving_categories }
 
-/-- The initial value of OCaml's global `analysis` ref (:1054); the port has no global (see the file header). -/
-def initial_analysis : Whole_script_analysis where
-  types_needing_append_instances := []
-  variant_type_names := []
-  alias_to_variant_map := []
-  defs_needing_beq := []
-  defs_needing_inhabited := []
-  defs_needing_catchall := []
-  colliding_relation_case_names := []
-  hints := Hint_index.empty
-  deriving_categories := []
-
 -- NOT PORTED: `let analysis : whole_script_analysis ref` (global mutable cell, written by `Backend.create_script`):
--- the analysis is passed explicitly (see the file header); `initial_analysis` is its initial value.
-
-/-! ## Sanity lemmas -/
-
-/-- `flatten_defs` removes every `RecD` wrapper (no OCaml counterpart). -/
-theorem flatten_defs_not_rec : ∀ (il : List Def) (d : Def), d ∈ flatten_defs il → ∀ ds, d.it ≠ .RecD ds := by
-  intro il
-  induction il using flatten_defs.induct with
-  | case1 => intro d hd; simp [flatten_defs] at hd
-  | case2 d ds ihd ihds =>
-    intro x hx ds'
-    obtain ⟨it, at_⟩ := d
-    cases it with
-    | RecD defs =>
-      simp only [flatten_defs, List.mem_append] at hx
-      rcases hx with hx | hx
-      · exact ihd x hx ds'
-      · exact ihds x hx ds'
-    | _ =>
-      simp only [flatten_defs, List.mem_append] at hx
-      rcases hx with hx | hx
-      · simp at hx; subst hx; simp [Def.it]
-      · exact ihds x hx ds'
-
-/-- Without `RecD`, `flatten_defs` is the identity. -/
-theorem flatten_defs_of_nonrec (il : List Def) (h : ∀ d ∈ il, ∀ ds, d.it ≠ .RecD ds) :
-    flatten_defs il = il := by
-  induction il with
-  | nil => simp [flatten_defs]
-  | cons d ds ih =>
-    obtain ⟨it, at_⟩ := d
-    have hd := h ⟨it, at_⟩ (List.mem_cons_self ..)
-    have hds := ih (fun d hd' => h d (List.mem_cons_of_mem _ hd'))
-    cases it with
-    | RecD defs => exact absurd rfl (hd defs)
-    | _ => simp only [flatten_defs, hds]; rfl
-
-/-- A resolved alias lands on a variant type name. -/
-theorem resolve_alias_mem (raw : List (String × String)) (vn : List String) :
-    ∀ (name : String) (visited : List String) (v : String), resolve_alias raw vn name visited = some v → v ∈ vn := by
-  intro name visited
-  induction name, visited using resolve_alias.induct raw vn with
-  | case1 name visited h => intro v hv; rw [resolve_alias, dif_pos h] at hv; simp at hv
-  | case2 name visited h1 h2 =>
-    intro v hv
-    rw [resolve_alias, dif_neg h1, if_pos h2] at hv
-    cases hv; exact List.contains_iff_mem.mp h2
-  | case3 name visited h1 h2 u hl ih =>
-    intro v hv
-    rw [resolve_alias, dif_neg h1, if_neg h2] at hv
-    split at hv
-    · rename_i u' heq
-      rw [hl] at heq; cases heq
-      exact ih v hv
-    · rename_i heq; rw [hl] at heq; cases heq
-  | case4 name visited h1 h2 hl =>
-    intro v hv
-    rw [resolve_alias, dif_neg h1, if_neg h2] at hv
-    split at hv
-    · rename_i u' heq; rw [hl] at heq; cases heq
-    · simp at hv
-
-/-- Every value of the alias map is a variant type name. -/
-theorem gather_alias_to_variant_map_mem (il : Script) (vn : List String) :
-    ∀ p ∈ gather_alias_to_variant_map il vn, p.2 ∈ vn := by
-  intro p hp
-  unfold gather_alias_to_variant_map at hp
-  obtain ⟨a, _, ha⟩ := List.mem_filterMap.mp hp
-  split at ha
-  · rename_i v hv
-    cases ha
-    exact resolve_alias_mem _ _ _ _ _ hv
-  · simp at ha
-
-/-- The fixpoint keeps the initial bad set. -/
-theorem deriving_fixpoint_mono (shapes : List (String × List Quant × Deriving_shape)) :
-    ∀ bad x, x ∈ bad → x ∈ deriving_fixpoint shapes bad := by
-  intro bad
-  induction bad using deriving_fixpoint.induct shapes with
-  | case1 b h => intro x hx; rw [deriving_fixpoint]; simp [h, hx]
-  | case2 b h ih =>
-    intro x hx
-    rw [deriving_fixpoint]; simp only [h, dite_false]
-    apply ih
-    rw [mem_sort_uniq]; exact List.mem_append_left _ hx
-
-/-- The result of `deriving_fixpoint` is closed: no shape adds a further bad id. -/
-theorem deriving_fixpoint_closed (shapes : List (String × List Quant × Deriving_shape)) :
-    ∀ bad, deriving_additions shapes (deriving_fixpoint shapes bad) = [] := by
-  intro bad
-  induction bad using deriving_fixpoint.induct shapes with
-  | case1 b h => rw [deriving_fixpoint]; simp [h]
-  | case2 b h ih => rw [deriving_fixpoint]; simp only [h, dite_false]; exact ih
-
-/-- Without type-family hints the (dead) catch-all analysis is empty and cannot raise. -/
-theorem gather_defs_needing_catchall_no_tf (il : Script) (proj : List String)
-    (h : gather_type_family_type_names il = []) : gather_defs_needing_catchall il proj = .ok [] := by
-  simp [gather_defs_needing_catchall, h, pure, Except.pure]
-
-/-- A wf-lemma relation has no deriving shape (so it never gets a `deriving` clause). -/
-theorem shape_of_def_wf (hints : Hint_index.t) (id : Ident) (ps : List Param) (m : Mixop) (t : Typ)
-    (rs : List Rule) (at_ : Region) (h : Hint_index.has_hint hints wf_rel_id id.it = true) :
-    shape_of_def hints ⟨.RelD id ps m t rs, at_⟩ = none := by
-  simp [shape_of_def, Def.it, h]
-
-/-- No functions, no needs. -/
-theorem analyze_typp_needs_nil (detect : List String → Exp → List String) :
-    analyze_typp_needs [] detect = .ok [] := by
-  simp [analyze_typp_needs, map_over_decs, map_over_rels, flatten_defs, fixpoint, one_step, pure, Except.pure]
-
-/-- The empty index has no hints. -/
-theorem Hint_index.hints_of_empty (id : String) : Hint_index.hints_of Hint_index.empty id = [] := by
-  simp [Hint_index.hints_of, Hint_index.empty]
-
-/-- `add_many` appends to the hints of the id (declaration order). -/
-theorem Hint_index.hints_of_add_many (id : String) (hs : List Hint) (idx : Hint_index.t) :
-    Hint_index.hints_of (Hint_index.add_many id hs idx) id = Hint_index.hints_of idx id ++ hs := by
-  unfold Hint_index.add_many Hint_index.hints_of
-  cases h : idx.get? id <;> simp [h]
-
-/-- No hint in the empty index. -/
-theorem Hint_index.has_hint_empty (h id : String) : Hint_index.has_hint Hint_index.empty h id = false := by
-  simp [Hint_index.has_hint, Hint_index.get_hint, Hint_index.hints_of_empty]
-
-/-- The hint index of the empty script. -/
-theorem gather_hints_nil : gather_hints [] = Hint_index.empty := by
-  simp [gather_hints, flatten_defs]
-
-/-- The deriving categories of the empty script. -/
-theorem gather_deriving_categories_nil : gather_deriving_categories [] = [] := by
-  simp [gather_deriving_categories, gather_hints_nil, flatten_defs, gather_mutual_group_data_ids,
-    deriving_fixpoint, deriving_additions, sort_uniq_string, dedup_adj]
-
-example : sort_uniq_string ["b", "a", "b", "c", "a"] = ["a", "b", "c"] := by native_decide
+-- the analysis is passed explicitly (see the file header).
 
 end SpecTec.Backend.Lean.Whole_file_analyses

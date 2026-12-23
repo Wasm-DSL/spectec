@@ -18,8 +18,8 @@ Effects
 Deviations (no behavioural difference)
 * `create_upd_exp` (backend.ml:740-854): the OCaml flattens the path first and translates the segment expressions
   later, inside `go` (not structural in Lean). Here the mutual block builds the SAME segment list with each segment
-  expression replaced by its not-yet-run translation action (`flatten_path_actions`, lemma
-  `flatten_path_actions_eq`); `go` (`upd_go`, defined before the block) runs those actions exactly where the OCaml
+  expression replaced by its not-yet-run translation action (`flatten_path_actions`); `go` (`upd_go`, defined
+  before the block) runs those actions exactly where the OCaml
   calls `create_exp`, so the order of effects and exceptions is unchanged. The local `counter` ref is threaded as an
   argument (`go` has one recursive call per level, `fresh ()` happens before it).
 * `create_iter`'s local `create_zip` and `typed_binder_for_collection` / `typed_binder_for_index` and `create_typ`'s
@@ -64,7 +64,6 @@ structure Usage where
   used_exp_arities : List Nat := []
   used_opt_arities : List Nat := []
   used_prem_arities : List Nat := []
-  deriving Inhabited, Repr, DecidableEq
 
 /-- The generation monad: may raise, records usage. -/
 abbrev GenM := ResultS Usage
@@ -254,26 +253,11 @@ def create_cmpop_bool (op : Cmpop) : Term :=
   | .num .LeOp => .Ident "≤"
   | .num .GeOp => .Ident "≥"
 
-/-- OCaml: `create_optyp` (backend.ml:227; unused in the OCaml). -/
-def create_optyp (t : Optyp) : Term :=
-  match t with
-  | .bool .BoolT => .Ident "Bool"
-  | .num .NatT => .Ident "Nat"
-  | .num .IntT => .Ident "Int"
-  | .num .RatT => .Ident "Rat"
-  | .num .RealT => .Ident "Real"
-
 /-- OCaml: `create_atom` (backend.ml:235). -/
 def create_atom (a : Atom) : Result String :=
   match a.it with
   | .Atom s => pure s
   | _ => failwith "expected Atom"
-
-/-- OCaml: `type path_seg` (backend.ml:241). -/
-inductive Path_seg where
-  | DotSeg (a : Atom)
-  | IdxSeg (e : Exp)
-  | SliceSeg (e1 e2 : Exp)
 
 /-- OCaml: `subscript_of_int` (backend.ml:247): each decimal digit `d` becomes U+2080+d. -/
 def subscript_of_int (n : Nat) : String :=
@@ -368,13 +352,6 @@ def upd_go (operation_on_old_val : Term → GenM Term) (prev : Term) (segs : Lis
     let old_slice : Term := .FunApp (.DotProj drop_e1 (.Ident "take")) ⟨.Term e2_t, []⟩
     let new_middle ← upd_go operation_on_old_val old_slice rest counter
     pure (.FunApp (.Ident "splice") ⟨.Term prev, [.Term new_middle, .Term e1_t]⟩)
-
-/-- OCaml: the local `flatten_path` of `create_upd_exp` (backend.ml:747). -/
-def flatten_path : Path → List Path_seg
-  | ⟨.RootP, _, _⟩ => []
-  | ⟨.DotP p' a, _, _⟩ => flatten_path p' ++ [.DotSeg a]
-  | ⟨.IdxP p' e, _, _⟩ => flatten_path p' ++ [.IdxSeg e]
-  | ⟨.SliceP p' e1 e2, _, _⟩ => flatten_path p' ++ [.SliceSeg e1 e2]
 
 /-! ## Expressions (OCaml: `let rec create_exp … and create_iter … and create_arg … and create_upd_exp …`) -/
 
@@ -604,8 +581,8 @@ def create_arg (ctx : Ctx) (arg : Arg) : GenM Term :=
   | ⟨.GramA _, _⟩ => failwith "not implemented yet"
 termination_by sizeOf arg
 
-/-- `flatten_path` with each segment expression replaced by its translation action (no OCaml counterpart; lemma
-`flatten_path_actions_eq`). -/
+/-- OCaml's `flatten_path` with each segment expression replaced by its translation action (no OCaml
+counterpart). -/
 def flatten_path_actions (ctx : Ctx) (p : Path) : List Seg_action :=
   match p with
   | ⟨.RootP, _, _⟩ => []
@@ -625,67 +602,5 @@ decreasing_by
   all_goals simp_wf
   all_goals (cases p; cases root; simp; omega)
 end
-
-/-! ## Sanity lemmas -/
-
-/-- The segment actions are the OCaml `flatten_path` with each expression replaced by its translation. -/
-def seg_action (ctx : Ctx) : Path_seg → Seg_action
-  | .DotSeg a => .DotSeg a
-  | .IdxSeg e => .IdxSeg (create_exp ctx e)
-  | .SliceSeg e1 e2 => .SliceSeg (create_exp ctx e1) (create_exp ctx e2)
-
-theorem flatten_path_actions_eq (ctx : Ctx) (p : Path) :
-    flatten_path_actions ctx p = (flatten_path p).map (seg_action ctx) := by
-  match p with
-  | ⟨.RootP, _, _⟩ => simp [flatten_path_actions, flatten_path]
-  | ⟨.DotP p' a, _, _⟩ =>
-    rw [flatten_path_actions, flatten_path, flatten_path_actions_eq ctx p']; simp [seg_action]
-  | ⟨.IdxP p' e, _, _⟩ =>
-    rw [flatten_path_actions, flatten_path, flatten_path_actions_eq ctx p']; simp [seg_action]
-  | ⟨.SliceP p' e1 e2, _, _⟩ =>
-    rw [flatten_path_actions, flatten_path, flatten_path_actions_eq ctx p']; simp [seg_action]
-
-/-- `mixop_to_id` returns a non-empty identifier made of `[A-Za-z0-9_]` only. -/
-theorem mixop_to_id_ok (m : Mixop) (s : String) (h : mixop_to_id m = .ok s) :
-    s ≠ "" ∧ s.toList.all lean_id_char = true := by
-  unfold mixop_to_id at h
-  dsimp only at h
-  split at h
-  · simp [failwith, throw, throwThe, MonadExceptOf.throw] at h
-  · rename_i hne
-    simp only [pure, Except.pure, Except.ok.injEq] at h
-    subst h
-    refine ⟨hne, ?_⟩
-    simp [List.all_filter]
-
-theorem map_name_of_arity_one : map_name_of_arity 1 = "Map" := rfl
-theorem omap_name_of_arity_one : omap_name_of_arity 1 = "OMap" := rfl
-example : map_name_of_arity 12 = "Map₁₂" := by decide
-
-/-- `deceq_commands_for` sets `used_derive_deceq` exactly when it emits a command, and changes nothing else. -/
-theorem deceq_commands_for_run (names : List String) (d : _Deriving) (u : Usage) :
-    (deceq_commands_for names d).run u =
-      if d.derive_deceq ∧ names ≠ [] then
-        (.ok [.DeriveDeceq ⟨names.head!, []⟩], { u with used_derive_deceq := true })
-      else (.ok [], u) := by
-  unfold deceq_commands_for
-  cases hd : d.derive_deceq <;> cases names <;> simp <;> rfl
-
-/-- The type of a list iteration is `List`, whatever the kind of list iteration. -/
-theorem create_iter_typ_list (t : Typ) (iter : Iter) (h : iter ≠ .Opt) :
-    create_iter_typ iter t = (do let t' ← create_typ t; pure (.FunApp (.Ident "List") ⟨.Term t', []⟩)) := by
-  cases iter <;> simp_all [create_iter_typ]
-
-theorem create_curried_func_singleton (t : Term) : create_curried_func [t] = .ok t := rfl
-
-theorem create_curried_func_ne_nil (ts : List Term) (h : ts ≠ []) : ∃ r, create_curried_func ts = .ok r := by
-  induction ts with
-  | nil => exact absurd rfl h
-  | cons t ts ih =>
-    cases ts with
-    | nil => exact ⟨t, rfl⟩
-    | cons t' ts' =>
-      obtain ⟨r, hr⟩ := ih (by simp)
-      exact ⟨.FunType t r, by simp [create_curried_func, hr]; rfl⟩
 
 end SpecTec.Backend.Lean.Backend

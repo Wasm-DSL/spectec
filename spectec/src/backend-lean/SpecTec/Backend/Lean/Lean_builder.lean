@@ -17,10 +17,8 @@ open SpecTec.Backend.Lean.Lean_ast
 /-- OCaml `empty_modifier`. -/
 def empty_modifier : Decl_modifier := {
   comment := none
-  visibility := none
   noncomputable_ := false
   unsafe_ := false
-  recursion_modifer := none
 }
 
 /-- OCaml `simple_lambda param body`: `fun param => body`. -/
@@ -93,13 +91,13 @@ def splice : Command :=
          (.FunApp (.Ident "List") ⟨.Term (.Ident "α"), []⟩)),
        .BracketedBinder (.ExplicitParam ⟨.Ident_IOH "insertion_index", []⟩ (.Ident "Nat")) ],
      some (.FunApp (.Ident "List") ⟨.Term (.Ident "α"), []⟩))
-    (.Let [] (.LetPatDecl {
+    (.Let (.LetPatDecl {
         pat := .Ident "capped_insertion_index"
         type_ := none
         value := .FunApp (.DotProj (.Ident "Min") (.Ident "min")) ⟨
           .Term (.Ident "insertion_index"),
           [.Term (.DotProj (.Ident "orig") (.Ident "length"))]⟩ })
-      (.Let [] (.LetPatDecl {
+      (.Let (.LetPatDecl {
           pat := .Ident "capped_payload_length"
           type_ := none
           value := .FunApp (.DotProj (.Ident "Min") (.Ident "min")) ⟨
@@ -120,17 +118,5 @@ def splice : Command :=
             .Term (.BinaryInfixFunApp
               (.Term (.Ident "capped_insertion_index")) (.Ident "+") (.Term (.Ident "capped_payload_length"))),
             []⟩))))))
-
-/-! ## Sanity lemmas (no OCaml counterpart) -/
-
-theorem simple_lambda_eq (p : Ident) (b : Term) : simple_lambda p b = .Lambda ⟨.Ident_FB p, []⟩ b := rfl
-
-/-- The four prologue commands are plain definitions without modifiers. -/
-theorem prologue_defs_have_empty_modifier :
-    (match rat_to_nat, list_ap, option_ap, splice with
-     | .Def (.DefAsgn m1 _ _ _), .Def (.DefAsgn m2 _ _ _), .Def (.DefAsgn m3 _ _ _), .Def (.DefAsgn m4 _ _ _) =>
-         m1 = empty_modifier ∧ m2 = empty_modifier ∧ m3 = empty_modifier ∧ m4 = empty_modifier
-     | _, _, _, _ => False) := by
-  simp [rat_to_nat, list_ap, option_ap, splice]
 
 end SpecTec.Backend.Lean.Lean_builder

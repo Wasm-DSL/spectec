@@ -1,16 +1,18 @@
 /-
 Port of `spectec/src/backend-lean/render.ml`: `Lean_ast` → PPrint document → text, byte-exact.
 
-Every top-level definition of render.ml has a counterpart of the same name or a NOT PORTED line.
+Every top-level definition of render.ml has a counterpart of the same name, except the renderers of the parts of
+lean_ast.ml that the backend never builds (pruned from `Lean_ast`: `render_level`, `render_let_opt`,
+`render_let_config_item`, `render__slice_bounds`, `render__def_case`).
 
 How the file is organised (deviation in ORDER only: Lean needs definitions before their uses)
 * OCaml's single `let rec render_command … and …` group is split into (1) the mutual block of the functions that
-  recurse through `Term` (`render_term`, `render_argument`, `render_struct_inst_field`, `render__slice_bounds`,
-  `render_fun_binder`, `render_bracketed_binder`, `render_tactic_seq`, `render_tactic`, plus the helpers below), then
+  recurse through `Term` (`render_term`, `render_argument`, `render_struct_inst_field`, `render_fun_binder`,
+  `render_bracketed_binder`, `render_tactic_seq`, `render_tactic`, plus the helpers below), then
   (2) the remaining functions (`render_num`, `render_id`, `render_decl_modifier`, … `render_command`, `render__script`),
   in the order of render.ml where possible.
-* `render_num`, `render__index_type`, `render_level`, `render_let_opt`, `render_let_config_item`,
-  `render_struct_inst_l_val`, `render__ident_or_hole`, `render_id` do not mention `Term`: they come BEFORE the block.
+* `render_num`, `render__index_type`, `render_struct_inst_l_val`, `render__ident_or_hole`, `render_id` do not mention
+  `Term`: they come BEFORE the block.
 * Helpers with no OCaml counterpart (names end in the OCaml lambda they stand for): `render_arguments`
   (`List.map render_argument (NonEmptyList.to_list args)`), `render_fun_binders` (same for `fun_binder`),
   `render_case` (the lambda of the `Match` branch), `render_let_decl` (the `LetPatDecl` match of the `Let` branch),
@@ -24,40 +26,40 @@ renders as an empty indented block. The exception is reproduced by the entry poi
 (`Result String`): it first checks `has_empty_premises` (a traversal of the whole script, no OCaml counterpart) and
 throws `Exn.invalid_argument "option is None"` exactly when OCaml's renderer would have raised (any `Premises []`
 anywhere in the script makes the OCaml run raise; which one is irrelevant as the exception carries no position).
-Lemmas: `render_premise_lines_snoc` (for non-empty lists the lines are those of the OCaml: `map render_premise ps @ [conclusion]`).
 
 Everything else is as in the OCaml, bug for bug: no escaping
-in `Text`/doc comments/`«»`, double spaces in `opaque X  : T`, `intros ;`, `DefCases` without space after `|`, …
+in `Text`/doc comments/`«»`, double spaces in `opaque X  : T`, `intros ;`, …
 (Since the OCaml commit c9516fbc6 "fix S3", the operand of `Not` is always parenthesised, and the left-hand side of a
 `FunType` is also parenthesised when it is a `→` application or a `FunType`.)
 The hole-free `pretty 1.0 80` is `Doc.pretty` (width/ribbon provably irrelevant, Doc.lean).
 `strip_trailing_whitespace_per_line` / `normalize_trailing_newline` (render.ml:681-704) are ported in `Doc.lean`.
 -/
 import SpecTec.Util.Lib
-import SpecTec.Util.Zarith
+import SpecTec.Util.OCamlFloat
 import SpecTec.Util.Wf
 import SpecTec.Util.Error
 import SpecTec.Xl.Num
 import SpecTec.Backend.Lean.Lean_ast
 import SpecTec.Backend.Lean.Doc
-import SpecTec.Backend.Lean.Lean_builder
 
 namespace SpecTec.Backend.Lean.Render
-open SpecTec.Util.Lib SpecTec.Util.Error SpecTec.Util.Zarith SpecTec.Xl.Num
+open SpecTec.Util.Lib SpecTec.Util.Error
+open SpecTec.Util.OCamlFloat (format_g)
 open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Doc
 
 /-! ## Leaves (no `Term` inside) -/
 
-/-- OCaml `render_num` (render.ml:103-112). `Z.to_string` is `toString`, `%.17g` is `format_g 17`. -/
+/-- OCaml `render_num` (render.ml:103-112). Zarith's `Z.to_string` is `toString` on `Int`, `Z.zero` is `0`,
+`Z.abs i` is `(i.natAbs : Int)`; `%.17g` is `OCamlFloat.format_g 17`. -/
 def render_num (num : _Numtype) : Document :=
   match num with
-  | .LeanNat n => string (Z.to_string (Int.ofNat n))
+  | .LeanNat n => string (toString (Int.ofNat n))
   | .LeanInt i =>
-    if i ≥ Z.zero then
-      string (Z.to_string i)
+    if i ≥ 0 then
+      string (toString i)
     else
-      string ("-" ++ Z.to_string (Z.abs i))
-  | .LeanRat q => string (Z.to_string q.num ++ "/" ++ Z.to_string (Int.ofNat q.den))
+      string ("-" ++ toString (i.natAbs : Int))
+  | .LeanRat q => string (toString q.num ++ "/" ++ toString (Int.ofNat q.den))
   | .LeanReal r => string (format_g 17 r)
 
 /-- OCaml `render_id` (render.ml:151-156; the `TODO: adapt more properly` list is kept as is). -/
@@ -72,42 +74,16 @@ def render_id (a : String) : Document :=
 def render_struct_inst_l_val (silv : Struct_inst_l_val) : Document :=
   match silv with
   | .Ident_SILV id => render_id id
-  | .Num_SILV i => string (toString i)
 
 /-- OCaml `render__index_type`. -/
 def render__index_type (index_type : _Index_type) : Document :=
   match index_type with
-  | .Plain => string ""
-  | .Option => string "?"
   | .Unsafe => string "!"
-
-/-- OCaml `render_level`. -/
-def render_level (level : Level) : Document :=
-  match level with
-  | .LevelLit n => string (toString n)
-  | .LevelVar id => render_id id
-
-/-- OCaml `render_let_opt`. -/
-def render_let_opt (opt : Let_opt) : Document :=
-  match opt with
-  | .Nondep => string "nondep"
-  | .PostponeValue => string "postponeValue"
-  | .UsedOnly => string "usedOnly"
-  | .Zeta => string "zeta"
-  | .Generalize => string "generalize"
-
-/-- OCaml `render_let_config_item` (note: `LetOptEq`'s name is NOT passed through `render_id`). -/
-def render_let_config_item (item : Let_config_item) : Document :=
-  match item with
-  | .LetOptPos opt => string " +" ^^ render_let_opt opt
-  | .LetOptNeg opt => string " -" ^^ render_let_opt opt
-  | .LetOptEq id => string " (eq := " ^^ string id ^^ string ")"
 
 /-- OCaml `render__ident_or_hole`. -/
 def render__ident_or_hole (ioh : _Ident_or_hole) : Document :=
   match ioh with
   | .Ident_IOH ident => render_id ident
-  | .Hole_IOH _ => string "_"
 
 /-- Local helper of `render_term`/`render_bracketed_binder`:
 `separate (string " ") (List.map render__ident_or_hole (NonEmptyList.to_list idents))`. -/
@@ -151,21 +127,12 @@ decreasing_by
 /-- OCaml `render_struct_inst_field`. -/
 def render_struct_inst_field (sif : Struct_inst_field) : Document :=
   match sif with
-  | .Ident_SIF id => render_id id
   | .AssignedField l_val is_private term =>
     let l_val_str := render_struct_inst_l_val l_val
     let privacy_str := if is_private then string "private " else string ""
     let term_str := render_term term
     group (privacy_str ^^ l_val_str ^^ string " := " ^^ term_str)
 termination_by sizeOf sif
-
-/-- OCaml `render__slice_bounds`. -/
-def render__slice_bounds (bounds : _Slice_bounds) : Document :=
-  match bounds with
-  | .SliceFrom e => string (toString (0 : Int)) ^^ string " : " ^^ render_term e
-  | .SliceTo e => render_term e ^^ string " : _"
-  | .SliceBetween e1 e2 => render_term e1 ^^ string " : " ^^ render_term e2
-termination_by sizeOf bounds
 
 /-- OCaml `render_fun_binder`. -/
 def render_fun_binder (binder : Fun_binder) : Document :=
@@ -191,11 +158,6 @@ def render_bracketed_binder (binder : Bracketed_binder) : Document :=
     let idents_str := render_ident_or_holes idents
     let term_str := render_term term
     string "(" ^^ idents_str ^^ string " : " ^^ term_str ^^ string ")"
-  | .OptAutoParam idents term1 term2 =>
-    let idents_str := render_ident_or_holes idents
-    let term1_str := render_term term1
-    let term2_str := render_term term2
-    string "(" ^^ idents_str ^^ string " : " ^^ term1_str ^^ string " := " ^^ term2_str ^^ string ")"
   | .ImplicitParam idents term =>
     let idents_str := render_ident_or_holes idents
     let term_str := render_term term
@@ -227,7 +189,7 @@ def render_let_decl (let_decl : Let_decl) : Document :=
 termination_by sizeOf let_decl
 
 /-- `List.map render_premise premises @ [render_term conclusion]` where `(premises, conclusion) = split_last lines`,
-for a NON-EMPTY `lines` (see the file header for `[]`; lemma `render_premise_lines_snoc`). -/
+for a NON-EMPTY `lines` (see the file header for `[]`). -/
 def render_premise_lines (lines : List Term) : List Document :=
   match lines with
   | [] => []
@@ -257,11 +219,7 @@ def render_term (term : Term) : Document :=
 
   | .Ident id => render_id id
 
-  | .Sort_ level => (string "Sort ") ^^ (render_level level)
-
-  | .Type_ none => string "Type"
-
-  | .Type_ (some level) => (string "Type ") ^^ (render_level level)
+  | .Type_ => string "Type"
 
   | .Prop_ => string "Prop"
 
@@ -270,10 +228,6 @@ def render_term (term : Term) : Document :=
   | .FunApp t1 args =>
       let args_str := separate (string " ") (render_arguments args)
       (render_term t1) ^^ string " " ^^ args_str
-
-  | .FunAppEllipsis t1 args =>
-      let args_str := separate (string " ") (args.map (fun a => render_argument a))
-      (render_term t1) ^^ string " " ^^ args_str ^^ string " ..."
 
   | .Num num => render_num num
 
@@ -327,16 +281,6 @@ def render_term (term : Term) : Document :=
       ^^ index_str
       ^^ string "]"
       ^^ index_type_str
-
-  | .Slice collection bounds =>
-      let collection_str := render_term collection
-      let bounds_str := render__slice_bounds bounds
-      string "["
-      ^^ collection_str
-      ^^ string "["
-      ^^ bounds_str
-      ^^ string "]"
-      ^^ string "]"
 
   | .UpdateStruct struct_to_update fields_to_update =>
       let struct_to_update_str := render_term struct_to_update
@@ -408,11 +352,9 @@ def render_term (term : Term) : Document :=
       -- Each premise on its own line followed by →, then the conclusion (the last element).
       nest 2 (hardline ^^ separate hardline (render_premise_lines lines_terms))
 
-  | .Let let_config let_decl body =>
-      let config_doc :=
-        (let_config.map render_let_config_item).foldl cat empty
+  | .Let let_decl body =>
       let decl_doc := render_let_decl let_decl
-      string "let" ^^ config_doc ^^ decl_doc ^^ hardline ^^ render_term body
+      string "let" ^^ decl_doc ^^ hardline ^^ render_term body
 
   | .Sorry => string "sorry"
 termination_by sizeOf term
@@ -447,8 +389,6 @@ end
 /-- OCaml `render_params`. -/
 def render_params (param : _Params) : Document :=
   match param with
-  | .Ident_P ident => render_id ident
-  | .Hole_P _ => string "_"
   | .BracketedBinder binder => render_bracketed_binder binder
 
 /-- OCaml `render_decl_sig` (NO leading space: callers add one, so an empty parameter list gives a double space). -/
@@ -477,32 +417,13 @@ def render_decl_modifier (modifier : Decl_modifier) : Document :=
     | some c => string "/- " ^^ string c ^^ string " -/" ^^ hardline
     | none => empty
   let flag_parts : List Document := [
-    (match modifier.visibility with
-      | some .Private => some (string "private")
-      | some .Protected => some (string "protected")
-      | some .Public => some (string "public")
-      | none => none),
     (if modifier.noncomputable_ then some (string "noncomputable") else none),
-    (if modifier.unsafe_ then some (string "unsafe") else none),
-    (match modifier.recursion_modifer with
-      | some .Partial => some (string "partial")
-      | some .NonRec => some (string "nonrec")
-      | none => none)
+    (if modifier.unsafe_ then some (string "unsafe") else none)
   ].filterMap id
   let flags_doc := match flag_parts with
     | [] => empty
     | _ => separate space flag_parts ^^ space
   comment_doc ^^ flags_doc
-
-/-- OCaml `render__def_case` (no space after `|`). -/
-def render__def_case (case : _Def_case) : Document :=
-  let (pattern, body) := case
-  let pattern_str := render_term pattern
-  let body_str := render_term body
-  string "|"
-  ^^ pattern_str
-  ^^ string " => "
-  ^^ body_str
 
 /-- OCaml `render__def`. -/
 def render__def (def_ : _Def) : Document :=
@@ -518,16 +439,6 @@ def render__def (def_ : _Def) : Document :=
     ^^ decl_sig_str
     ^^ string " :="
     ^^ nest 2 (hardline ^^ term_str)
-  | .DefCases modifier id signature body =>
-    let modifier_str := render_decl_modifier modifier
-    let id_str := render_id id
-    let decl_sig_str := render_opt_decl_sig signature
-    let cases_str := separate hardline (body.map render__def_case)
-    modifier_str
-    ^^ string "def "
-    ^^ id_str
-    ^^ decl_sig_str
-    ^^ nest 2 (hardline ^^ cases_str)
   | .DefStruct modifier id signature body =>
     let modifier_str := render_decl_modifier modifier
     let id_str := render_id id
@@ -572,7 +483,7 @@ def render__inductive (ind : _Inductive) : Document :=
   ^^ hardline
   ^^ deriving_str
 
-/-- OCaml `render__abbrev` (`AbbrevCases`: no separator before the first case, as in the OCaml). -/
+/-- OCaml `render__abbrev`. -/
 def render__abbrev (ab : _Abbrev) : Document :=
   match ab with
   | .AbbrevAsgn modifier id signature body =>
@@ -586,16 +497,6 @@ def render__abbrev (ab : _Abbrev) : Document :=
     ^^ decl_sig_str
     ^^ string " := "
     ^^ term_str
-  | .AbbrevCases modifier id signature body =>
-    let modifier_str := render_decl_modifier modifier
-    let id_str := render_id id
-    let decl_sig_str := render_opt_decl_sig signature
-    let cases_str := separate hardline (body.map render__def_case)
-    modifier_str
-    ^^ string "abbrev "
-    ^^ id_str
-    ^^ decl_sig_str
-    ^^ cases_str
 
 /-- OCaml `render_struct_field`. -/
 def render_struct_field (sf : Struct_field) : Document :=
@@ -739,11 +640,10 @@ def term_has_empty_premises (t : Term) : Bool :=
   match t with
   | .Premises [] => true
   | .Premises lines => lines.any (fun l => term_has_empty_premises l)
-  | .Hole _ | .Ident _ | .Sort_ _ | .Type_ _ | .Prop_ | .Num _ | .Text _ | .AnonymousApp | .Sorry => false
+  | .Hole _ | .Ident _ | .Type_ | .Prop_ | .Num _ | .Text _ | .AnonymousApp | .Sorry => false
   | .FunType a b => term_has_empty_premises a || term_has_empty_premises b
   | .ProdType a b => term_has_empty_premises a || term_has_empty_premises b
   | .FunApp f args => term_has_empty_premises f || arguments_have_empty_premises args
-  | .FunAppEllipsis f args => term_has_empty_premises f || args.any (fun a => argument_has_empty_premises a)
   | .BinaryInfixFunApp a1 op a2 =>
       argument_has_empty_premises a1 || term_has_empty_premises op || argument_has_empty_premises a2
   | .Tuple ts => ts.any (fun l => term_has_empty_premises l)
@@ -754,7 +654,6 @@ def term_has_empty_premises (t : Term) : Bool :=
       (match ann with | none => false | some a => term_has_empty_premises a)
   | .List ts => ts.any (fun l => term_has_empty_premises l)
   | .Index c i _ => term_has_empty_premises c || term_has_empty_premises i
-  | .Slice c b => term_has_empty_premises c || bounds_have_empty_premises b
   | .UpdateStruct s fs => term_has_empty_premises s || fs.any (fun f => sif_has_empty_premises f)
   | .Lambda ps body => fun_binders_have_empty_premises ps || term_has_empty_premises body
   | .IfThenElse c t e => term_has_empty_premises c || term_has_empty_premises t || term_has_empty_premises e
@@ -764,7 +663,7 @@ def term_has_empty_premises (t : Term) : Bool :=
   | .RightPipelineField a b => term_has_empty_premises a || term_has_empty_premises b
   | .BoundedForall _ c b => term_has_empty_premises c || term_has_empty_premises b
   | .Not a => term_has_empty_premises a
-  | .Let _ d body => let_decl_has_empty_premises d || term_has_empty_premises body
+  | .Let d body => let_decl_has_empty_premises d || term_has_empty_premises body
 termination_by sizeOf t
 
 def argument_has_empty_premises (a : Argument) : Bool :=
@@ -782,16 +681,8 @@ decreasing_by
 
 def sif_has_empty_premises (f : Struct_inst_field) : Bool :=
   match f with
-  | .Ident_SIF _ => false
   | .AssignedField _ _ term => term_has_empty_premises term
 termination_by sizeOf f
-
-def bounds_have_empty_premises (b : _Slice_bounds) : Bool :=
-  match b with
-  | .SliceFrom e => term_has_empty_premises e
-  | .SliceTo e => term_has_empty_premises e
-  | .SliceBetween e1 e2 => term_has_empty_premises e1 || term_has_empty_premises e2
-termination_by sizeOf b
 
 def fun_binder_has_empty_premises (b : Fun_binder) : Bool :=
   match b with
@@ -811,7 +702,6 @@ decreasing_by
 def bracketed_binder_has_empty_premises (b : Bracketed_binder) : Bool :=
   match b with
   | .ExplicitParam _ t => term_has_empty_premises t
-  | .OptAutoParam _ t1 t2 => term_has_empty_premises t1 || term_has_empty_premises t2
   | .ImplicitParam _ t => term_has_empty_premises t
   | .InstanceParam t => term_has_empty_premises t
 termination_by sizeOf b
@@ -847,7 +737,6 @@ end
 
 def params_have_empty_premises : _Params → Bool
   | .BracketedBinder b => bracketed_binder_has_empty_premises b
-  | _ => false
 
 def opt_decl_sig_has_empty_premises (s : Opt_decl_sig) : Bool :=
   s.1.any params_have_empty_premises || (match s.2 with | none => false | some t => term_has_empty_premises t)
@@ -857,14 +746,10 @@ def decl_sig_has_empty_premises (s : Decl_sig) : Bool :=
 
 def def_has_empty_premises : _Def → Bool
   | .DefAsgn _ _ s b => opt_decl_sig_has_empty_premises s || term_has_empty_premises b
-  | .DefCases _ _ s cs =>
-    opt_decl_sig_has_empty_premises s || cs.any (fun c => term_has_empty_premises c.1 || term_has_empty_premises c.2)
   | .DefStruct _ _ s fs => opt_decl_sig_has_empty_premises s || fs.any sif_has_empty_premises
 
 def abbrev_has_empty_premises : _Abbrev → Bool
   | .AbbrevAsgn _ _ s b => opt_decl_sig_has_empty_premises s || term_has_empty_premises b
-  | .AbbrevCases _ _ s cs =>
-    opt_decl_sig_has_empty_premises s || cs.any (fun c => term_has_empty_premises c.1 || term_has_empty_premises c.2)
 
 def inductive_has_empty_premises (i : _Inductive) : Bool :=
   opt_decl_sig_has_empty_premises i.signature || i.cases.any (fun c => opt_decl_sig_has_empty_premises c.signature)
@@ -903,170 +788,5 @@ a `Premises []` (see the file header). -/
 def render_script_to_string (script : _Script) : Result String :=
   if has_empty_premises script then invalid_arg "option is None"
   else pure (finalize (render__script script))
-
-/-- The total part of `render_script_to_string`, for scripts without `Premises []`. -/
-def render_script_to_string' (script : _Script) : String := finalize (render__script script)
-
-
-/-! ## Sanity lemmas (no OCaml counterpart) -/
-
-/-- The seven escaped keywords are always quoted (`render_id` never returns one bare). -/
-theorem render_id_keywords :
-    render_id "mut" = string "«mut»" ∧ render_id "local" = string "«local»" ∧ render_id "export" = string "«export»" ∧
-    render_id "import" = string "«import»" ∧ render_id "catch" = string "«catch»" ∧
-    render_id "syntax" = string "«syntax»" ∧ render_id "at" = string "«at»" := by
-  decide
-
-/-- The two renamings, and the (OCaml-faithful) collision: `rec` and `rec_`, `bool` and `nat_of_bool` render alike. -/
-theorem render_id_renames :
-    render_id "rec" = render_id "rec_" ∧ render_id "bool" = render_id "nat_of_bool" := by
-  decide
-
-/-- Every other identifier is rendered verbatim, when it is not one of the special names. -/
-theorem render_id_other (a : String)
-    (h1 : a ≠ "rec") (h2 : a ≠ "bool") (h3 : a ≠ "mut") (h4 : a ≠ "local") (h5 : a ≠ "export")
-    (h6 : a ≠ "import") (h7 : a ≠ "catch") (h8 : a ≠ "syntax") (h9 : a ≠ "at") :
-    render_id a = string a := by
-  unfold render_id
-  split <;> simp_all
-
-/-- `render_id` is the identity on names that need no escaping, as far as the rendered text goes. -/
-theorem render_render_id_other (a : String) (i : Nat)
-    (h1 : a ≠ "rec") (h2 : a ≠ "bool") (h3 : a ≠ "mut") (h4 : a ≠ "local") (h5 : a ≠ "export")
-    (h6 : a ≠ "import") (h7 : a ≠ "catch") (h8 : a ≠ "syntax") (h9 : a ≠ "at") :
-    render (render_id a) i = a := by
-  rw [render_id_other a h1 h2 h3 h4 h5 h6 h7 h8 h9, render_string]
-
-/-- For a negative integer the OCaml's `"-" ^ Z.to_string (Z.abs i)` is `Z.to_string i`. -/
-theorem neg_to_string (i : Int) (h : ¬ i ≥ Z.zero) : "-" ++ Z.to_string (Z.abs i) = Z.to_string i := by
-  cases i with
-  | ofNat n => exact absurd (by simp [Z.zero]) h
-  | negSucc m => simp [Z.to_string, Z.abs, Int.repr]; rfl
-
-/-- `LeanInt` negative branch is `Z.to_string` (the branch of the OCaml is redundant). -/
-theorem render_num_leanInt (i : Int) : render_num (.LeanInt i) = string (Z.to_string i) := by
-  by_cases h : i ≥ Z.zero
-  · simp [render_num, h]
-  · simp [render_num, h, neg_to_string i h]
-
-/-- `Premises` is the only constructor whose rendering of an identifier-free argument list is a block of lines;
-for a non-empty list the lines are exactly those of the OCaml (`map render_premise premises @ [conclusion]`). -/
-theorem render_premise_lines_snoc (ps : List Term) (c : Term) :
-    render_premise_lines (ps ++ [c]) = ps.map (fun p => render_premise p (render_term p)) ++ [render_term c] := by
-  induction ps with
-  | nil => simp [render_premise_lines]
-  | cons p rest ih =>
-    cases rest with
-    | nil => simp [render_premise_lines]
-    | cons q qs =>
-      simp only [List.cons_append, render_premise_lines] at ih ⊢
-      rw [ih]
-      simp
-
-/-- One line per premise plus the conclusion. -/
-theorem render_premise_lines_length (lines : List Term) : (render_premise_lines lines).length = lines.length := by
-  induction lines with
-  | nil => simp [render_premise_lines]
-  | cons p rest ih =>
-    cases rest with
-    | nil => simp [render_premise_lines]
-    | cons q qs => simp only [render_premise_lines, List.length_cons] at ih ⊢; rw [ih]
-
-/-- `Premises []` renders as an empty indented block (the OCaml raises: see `render_script_to_string_error`). -/
-theorem render_premise_lines_nil : render_premise_lines [] = [] := by
-  simp [render_premise_lines]
-
-/-- A plain identifier argument is not parenthesised. -/
-theorem render_argument_ident (x : Ident) : render_argument (.Term (.Ident x)) = render_id x := by
-  simp [render_argument, render_term]
-
-/-- The operand of `Not` is always parenthesised (since the OCaml commit c9516fbc6; before, it never was). -/
-theorem render_not (t : Term) (i : Nat) :
-    render (render_term (.Not t)) i = "¬ " ++ "(" ++ render (render_term t) i ++ ")" := by
-  rw [render_term]
-  simp only [render_cat, render_string, String.append_assoc]
-
-/-- `Sorry` renders as `sorry`. -/
-theorem render_sorry (i : Nat) : render (render_term .Sorry) i = "sorry" := by
-  rw [render_term]
-  simp [render_string]
-
-/-- `Text` is not escaped. -/
-theorem render_text_noescape (s : String) (i : Nat) :
-    render (render_term (.Text s)) i = "\"" ++ s ++ "\"" := by
-  rw [render_term]
-  simp [render_cat, render_string, String.append_assoc]
-
-/-- A `Tuple` is parenthesised and comma-separated; the empty tuple is `()`. -/
-theorem render_tuple_nil (i : Nat) : render (render_term (.Tuple [])) i = "()" := by
-  rw [render_term]
-  simp [render_cat, render_string, separate_nil, render_empty]
-
-/-- A `List` of one element is `[x]` (no space, no parentheses). -/
-theorem render_list_singleton (t : Term) (i : Nat) :
-    render (render_term (.List [t])) i = "[" ++ render (render_term t) i ++ "]" := by
-  rw [render_term]
-  simp [render_cat, render_string, separate_singleton, String.append_assoc]
-
-/-- `AnonymousApp` is `(· ·)`. -/
-theorem render_anonymousApp (i : Nat) : render (render_term .AnonymousApp) i = "(· ·)" := by
-  rw [render_term]; simp [render_string]
-
-/-- Without a `Premises []` anywhere, `render_script_to_string` succeeds with the finalized document. -/
-theorem render_script_to_string_ok (script : _Script) (h : has_empty_premises script = false) :
-    render_script_to_string script = .ok (finalize (render__script script)) := by
-  simp [render_script_to_string, h]; rfl
-
-/-- With a `Premises []`, it raises `Invalid_argument "option is None"` (the exception of `Util.Lib.List.split_last`). -/
-theorem render_script_to_string_error (script : _Script) (h : has_empty_premises script = true) :
-    render_script_to_string script = .error (.invalid_argument "option is None") := by
-  simp [render_script_to_string, h, invalid_arg, throw, throwThe, MonadExceptOf.throw]
-
-/-- An empty script is the text `"\n"` (also the empty-document case of `normalize_trailing_newline`). -/
-theorem render_script_to_string_empty : render_script_to_string ⟨[], []⟩ = .ok "\n" := by
-  rw [render_script_to_string_ok _ rfl]
-  exact congrArg Except.ok finalize_empty
-
-/-- Whatever the script, a successful rendering ends in exactly the newline added by `normalize_trailing_newline`. -/
-theorem render_script_to_string_getLast (script : _Script) (r : String)
-    (h : render_script_to_string script = .ok r) : r.toList.getLast? = some '\n' := by
-  unfold render_script_to_string at h
-  split at h
-  · simp [invalid_arg, throw, throwThe, MonadExceptOf.throw] at h
-  · simp [pure, Except.pure] at h
-    subst h
-    exact finalize_getLast _
-
-/-- `render_script_to_string` is idempotent on the post-processing: a second `normalize_trailing_newline` changes nothing. -/
-theorem render_script_to_string_normalized (script : _Script) (r : String)
-    (h : render_script_to_string script = .ok r) : normalize_trailing_newline r = r := by
-  unfold render_script_to_string at h
-  split at h
-  · simp [invalid_arg, throw, throwThe, MonadExceptOf.throw] at h
-  · simp [pure, Except.pure] at h
-    subst h
-    exact finalize_idem_normalize _
-
-/-- The empty script has no empty premises; neither has any list of commands that is empty. -/
-theorem has_empty_premises_nil (imports : _Imports) : has_empty_premises ⟨imports, []⟩ = false := rfl
-
-/-- `Premises []` is detected at top level of a term. -/
-theorem term_has_empty_premises_nil : term_has_empty_premises (.Premises []) = true := by
-  rw [term_has_empty_premises]
-
-/-- A tuple in argument position gets a second pair of parentheses (`f ((a, b))`). -/
-theorem render_argument_tuple (ts : List Term) (i : Nat) :
-    render (render_argument (.Term (.Tuple ts))) i = "(" ++ render (render_term (.Tuple ts)) i ++ ")" := by
-  rw [render_argument]
-  simp [render_cat, render_string, String.append_assoc]
-  all_goals (intros; contradiction)
-
-/-- A `Premises []` nested as the conclusion of a non-empty `Premises` is still detected (OCaml raises
-while rendering the inner node). -/
-theorem term_has_empty_premises_nested (t : Term) :
-    term_has_empty_premises (.Premises [t, .Premises []]) = true := by
-  rw [term_has_empty_premises]
-  · simp [List.any, term_has_empty_premises_nil]
-  · simp
 
 end SpecTec.Backend.Lean.Render

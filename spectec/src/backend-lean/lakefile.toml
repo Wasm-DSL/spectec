@@ -6,7 +6,8 @@ defaultTargets = ["spectec-lean"]
 # developed and tested with). That is independent of the Lean version the GENERATED files target: they are checked
 # with the toolchain of spectec/test-lean/test-environment (v4.32.0), a separate Lake project.
 
-# The Lean backend of SpecTec, written in Lean (port of the OCaml backend, the *.ml files of this directory), and the parts of the IL it needs.
+# The Lean backend of SpecTec, written in Lean (a port of the OCaml backend, whose last version is at commit
+# 2de84414c), and the parts of the IL it needs.
 [[lean_lib]]
 name = "SpecTec"
 globs = ["SpecTec.+"]

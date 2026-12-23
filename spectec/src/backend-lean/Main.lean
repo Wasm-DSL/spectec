@@ -87,9 +87,6 @@ def handle (argv0 : String) : Exn → IO UInt32
     (← IO.getStdout).flush
     SpecTec.Util.Error.print_error at_ msg
     pure 1
-  | .sys_error msg => do
-    eprintln_flush msg
-    pure 2
   | e => do
     eprintln_flush (argv0 ++ ": uncaught exception " ++ uncaught_exception_string e)
     pure 2

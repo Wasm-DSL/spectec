@@ -15,7 +15,6 @@ fixed by the declarations in `Il/Ast.lean`. Hand-written instances, one per hand
 * `Phrase α`: `[it, region]`; `NotePhrase α β`: `[it, region, note]`; `Atom.Info`: `[def, case]`;
 * `Num.Num`: `{"Nat": n}`, `{"Int": i}`, `{"Rat": [num, den]}`, `{"Real": "<16 lowercase hex digits of the bits>"}`.
 -/
-import Lean.Data.Json
 import SpecTec.Il.Json
 
 namespace SpecTec.Test.IlToJson
@@ -80,11 +79,11 @@ deriving instance ToJson for Bool.Typ, Bool.Unop, Bool.Binop, Bool.Cmpop
 deriving instance ToJson for Num.Typ, Num.Unop, Num.Binop, Num.Cmpop
 deriving instance ToJson for Mixop.Mixop
 deriving instance ToJson for Optyp, Unop, Binop, Cmpop, Check, HintExp, Hint
-deriving instance ToJson for Iter, Typ, Typ', Exp, Exp', Path, Path', Sym, Sym', Arg, Arg'
-deriving instance ToJson for Param, Param'
-deriving instance ToJson for Prem, Prem'
+deriving instance ToJson for Iter, Typ, Exp, Sym, Arg
+deriving instance ToJson for Param
+deriving instance ToJson for Prem
 deriving instance ToJson for Deftyp', Inst', Rule', Clause', Prod', Hintdef'
-deriving instance ToJson for Def, Def'
+deriving instance ToJson for Def
 
 /-! ## Top level -/
 
