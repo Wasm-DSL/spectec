@@ -1,9 +1,10 @@
 /-
-Port of `spectec/src/backend-lean/backend.ml`, part 3 of 4: from `create_typcase` to
-`create_inductive_relation_construct` (constructors of inductive types, duplicate-clause removal, the top-level
-classification, comments, abbreviations, inductive types, structures, well-formedness theorems, inductive relations).
+Part 3 of the backend (see `Backend.lean`): OCaml `backend.ml` from `create_typcase` to
+`create_inductive_relation_construct`, i.e. constructors of inductive types, the removal of overlapping function
+clauses (with lemmas about it), the top-level classification, comments, abbreviations, inductive types, structures,
+well-formedness theorems and inductive relations.
 
-Effects: as in `Backend/Exp.lean`. `remove_overlapping_clauses` is pure: no IL evaluation (the OCaml global
+Effects: as in `Exp.lean`. `remove_overlapping_clauses` is pure: no IL evaluation (the OCaml global
 `il_env` and the use of `Il.Eval` are gone); the warnings that the OCaml prints on stderr while it runs are returned
 with its result (`Warning`), and `create_def_construct` collects them in the state of `create_script`.
 
@@ -16,9 +17,9 @@ Deviations
 * `create_wf_lemma_theorem_construct`: OCaml `h.hintexp.it = BoolE true` (an EL expression) is
   `h.hintexp == .BoolE true` (`Il.Ast.HintExp`: the JSON keeps exactly this much of a hint expression).
 -/
-import SpecTec.Backend.Lean.Backend.Prem
-import SpecTec.Il.Eq
-import SpecTec.Middlend.Hintids
+import SpecTec.Backend.Lean.Prem
+import SpecTec.Backend.Lean.Il_eq
+import SpecTec.Backend.Lean.Util
 
 namespace SpecTec.Backend.Lean.Backend
 open SpecTec.Util.Source SpecTec.Util.Lib
@@ -27,7 +28,7 @@ open SpecTec.Il.Ast
 open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder
 open SpecTec.Backend.Lean.Whole_file_analyses
 
-/-- The binder names of `create_typcase` (OCaml: the `counts`/`seen` hash tables of backend.ml:1559-1572): a name
+/-- The binder names of `create_typcase` (OCaml: the `counts`/`seen` hash tables): a name
 that occurs more than once becomes `name_0`, `name_1`, … in order of occurrence. -/
 def dedup_binder_names (ids : List String) : List String :=
   go [] ids
@@ -40,7 +41,7 @@ where
         (x ++ "_" ++ toString k) :: go ((x, k + 1) :: seen) xs
       else x :: go seen xs
 
-/-- OCaml: the local `name_of_typ` of `create_typcase` (backend.ml:1580): the binder name of a single unnamed
+/-- OCaml: the local `name_of_typ` of `create_typcase`: the binder name of a single unnamed
 payload (`v_` + this). -/
 def name_of_typ (t : Typ) : String :=
   match t with
@@ -52,7 +53,7 @@ def name_of_typ (t : Typ) : String :=
   | ⟨.IterT t' _, _⟩ => name_of_typ t'
 termination_by sizeOf t
 
-/-- OCaml: `create_typcase parent_type parent_params typcase` (backend.ml:1496), e.g.
+/-- OCaml: `create_typcase parent_type parent_params typcase`, e.g.
 `| mk_vec (X_lst : List X) (v_n : n) : vec X`. Case quantifiers, premises and hints are dropped (the job of
 Undep's `wf_X` relations). -/
 def create_typcase (parent_type : SpecTec.Il.Ast.Ident) (parent_params : List Quant) (typcase : Typcase) :
@@ -81,7 +82,7 @@ structure Warning where
   at_ : Region
   msg : String
 
-/-- OCaml: the local `shadows` of `remove_overlapping_clauses` (backend.ml:1672): `k` shadows `c` iff their arguments
+/-- OCaml: the local `shadows` of `remove_overlapping_clauses`: `k` shadows `c` iff their arguments
 are equal (`Il.Eq.eq_arg`) and `k` has no premises or the same premises (`Il.Eq.eq_prem`) as `c`. -/
 def shadows (k c : Clause) : Bool :=
   let ⟨.DefD _ args_k _ prems_k, _⟩ := k
@@ -90,12 +91,12 @@ def shadows (k c : Clause) : Bool :=
     && (prems_k.isEmpty || SpecTec.Il.Eq.eq_list SpecTec.Il.Eq.eq_prem prems_k prems_c)
 
 /-- The text of the warning for a clause dropped because `k` shadows it with a different right-hand side (no OCaml
-counterpart as a function: the message of backend.ml:1686-1688). -/
+counterpart as a function: the message `remove_overlapping_clauses` prints). -/
 def clause_dropped_msg (k : Clause) : String :=
   "clause dropped: it has the same arguments as the clause at " ++ string_of_region k.at_
     ++ " but a different right-hand side, and can never be selected"
 
-/-- OCaml: the local `keep` of `remove_overlapping_clauses` (backend.ml:1678), on the pair (kept clauses, warnings
+/-- OCaml: the local `keep` of `remove_overlapping_clauses`, on the pair (kept clauses, warnings
 printed so far): `c` is kept iff no kept clause shadows it; when one does (the first, `List.find_opt`) and their
 right-hand sides are not equal (`Il.Eq.eq_exp`), the OCaml prints a warning. -/
 def keep (acc : List Clause × List Warning) (c : Clause) : List Clause × List Warning :=
@@ -107,7 +108,7 @@ def keep (acc : List Clause × List Warning) (c : Clause) : List Clause × List 
     if !(SpecTec.Il.Eq.eq_exp exp_k exp_c) then (acc.1, acc.2 ++ [{ at_ := c.at_, msg := clause_dropped_msg k }])
     else acc
 
-/-- OCaml: `remove_overlapping_clauses` (backend.ml:1671): drop the clauses of a function definition that can never be
+/-- OCaml: `remove_overlapping_clauses`: drop the clauses of a function definition that can never be
 selected. Function clauses are tried in order, the first match wins and a failing premise falls through; so a clause
 whose arguments equal those of an earlier clause that has no premises, or the same premises, can never be selected.
 The clauses are processed in order and a clause is dropped iff an earlier KEPT clause shadows it (`shadows`).
@@ -127,7 +128,7 @@ others without a warning; this rule does not cover that. -/
 def remove_overlapping_clauses (clauses : List Clause) : List Clause × List Warning :=
   clauses.foldl keep ([], [])
 
-/-- OCaml: `type top_level_construct_type` (backend.ml:1705): what `create_def` renders a definition as. -/
+/-- OCaml: `type top_level_construct_type`: what `create_def` renders a definition as. -/
 inductive Top_level_construct_type where
   | AbbrevConstruct             -- TypD -> AliasT:     `abbrev X := ...`
   | InductiveTypeConstruct      -- TypD -> VariantT:   `inductive X where ...`
@@ -142,7 +143,7 @@ inductive Top_level_construct_type where
   | HintConstruct               -- HintD -- carries no code-gen information
   deriving DecidableEq
 
-/-- OCaml: `get_top_level_construct_type` (backend.ml:1718): the single classifier (case order matters). -/
+/-- OCaml: `get_top_level_construct_type`: the single classifier (case order matters). -/
 def get_top_level_construct_type (ctx : Ctx) (def_ : Def) : Top_level_construct_type :=
   match def_ with
   | ⟨.TypD _ _ [⟨.InstD _ _ ⟨.AliasT _, _⟩, _⟩], _⟩ => .AbbrevConstruct
@@ -165,7 +166,7 @@ def get_top_level_construct_type (ctx : Ctx) (def_ : Def) : Top_level_construct_
   | ⟨.HintD _, _⟩ => .HintConstruct
   | ⟨.GramD _ _ _ _, _⟩ => .GrammarConstruct
 
-/-- OCaml: `comment_desc_def` (backend.ml:1742): a short label of the construct (as the Rocq backend's). -/
+/-- OCaml: `comment_desc_def`: a short label of the construct (as the Rocq backend's). -/
 def comment_desc_def (ctx : Ctx) (def_ : Def) : String :=
   match get_top_level_construct_type ctx def_ with
   | .AbbrevConstruct => "Type Alias Definition"
@@ -180,7 +181,7 @@ def comment_desc_def (ctx : Ctx) (def_ : Def) : String :=
   | .GrammarConstruct => "Grammar Production Definition"
   | .HintConstruct => "Hint Definition"
 
-/-- OCaml: `create_comment` (backend.ml:1763): `"<desc> at: <region>"`. -/
+/-- OCaml: `create_comment`: `"<desc> at: <region>"`. -/
 def create_comment (ctx : Ctx) (def_ : Def) : Option Doc_comment :=
   some (comment_desc_def ctx def_ ++ " at: " ++ string_of_region def_.at_)
 
@@ -188,7 +189,7 @@ def create_comment (ctx : Ctx) (def_ : Def) : Option Doc_comment :=
 def commented_modifier (ctx : Ctx) (def_ : Def) : Decl_modifier :=
   { empty_modifier with comment := create_comment ctx def_ }
 
-/-- OCaml: `create_abbrev_construct` (backend.ml:1766): `abbrev X : Type := t` (TypD params ignored). -/
+/-- OCaml: `create_abbrev_construct`: `abbrev X : Type := t` (TypD params ignored). -/
 def create_abbrev_construct (ctx : Ctx) (def_ : Def) : Result (List Command) :=
   match def_ with
   | ⟨.TypD id _params [⟨.InstD _quants _args ⟨.AliasT t, _⟩, _⟩], _⟩ => do
@@ -196,13 +197,13 @@ def create_abbrev_construct (ctx : Ctx) (def_ : Def) : Result (List Command) :=
     pure [.Abbrev (.AbbrevAsgn (commented_modifier ctx def_) id.it ([], some .Type_) body)]
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed AbbrevConstruct"
 
-/-- OCaml: the local `create_typ_binder` of `create_inductive_type_construct` (backend.ml:1785): `(X : Type)`. -/
+/-- OCaml: the local `create_typ_binder` of `create_inductive_type_construct`: `(X : Type)`. -/
 def create_typ_binder (quant : Quant) : Result _Params :=
   match quant with
   | ⟨.TypP id, _⟩ => pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ .Type_))
   | _ => failwith "only TypP should be here"
 
-/-- OCaml: `create_inductive_type_construct` (backend.ml:1780). -/
+/-- OCaml: `create_inductive_type_construct`. -/
 def create_inductive_type_construct (ctx : Ctx) (def_ : Def) : GenM (List Command) :=
   match def_ with
   | ⟨.TypD id params [⟨.InstD _quants _args ⟨.VariantT ts, _⟩, _⟩], _⟩ => do
@@ -217,19 +218,19 @@ def create_inductive_type_construct (ctx : Ctx) (def_ : Def) : GenM (List Comman
       signature := (binders, some .Type_), cases := cases, deriving_ := deriving_ } :: deceq)
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed InductiveTypeConstruct"
 
-/-- OCaml: the local `create_struct_field` of `create_structure_construct` (backend.ml:1814). -/
+/-- OCaml: the local `create_struct_field` of `create_structure_construct`. -/
 def create_struct_field (typfield : Typfield) : Result Struct_field := do
   let ty ← create_typ typfield.2.1.1
   pure (.StructSimpleBinder empty_modifier (SpecTec.Xl.Atom.to_string typfield.1) ([], some ty))
 
-/-- OCaml: the local `is_composable_field_type` of `create_structure_construct` (backend.ml:1862). -/
+/-- OCaml: the local `is_composable_field_type` of `create_structure_construct`. -/
 def is_composable_field_type (ctx : Ctx) (typ : Typ) : Bool :=
   match typ with
   | ⟨.IterT _ _, _⟩ => true
   | ⟨.VarT id [], _⟩ => ctx.analysis.types_needing_append_instances.contains id.it
   | _ => false
 
-/-- OCaml: the local `append_term_for` of `create_structure_construct` (backend.ml:1886). Option fields:
+/-- OCaml: the local `append_term_for` of `create_structure_construct`. Option fields:
 `Option.orElse a (fun _ => b)` (LEFT-biased, although the OCaml comment says "b overrides a"). -/
 def append_term_for (typ : Typ) (a b : Term) : Result Term :=
   match typ with
@@ -239,7 +240,7 @@ def append_term_for (typ : Typ) (a b : Term) : Result Term :=
   | ⟨.VarT _ _, _⟩ => pure (.BinaryInfixFunApp (.Term a) (.Ident "++") (.Term b))    -- nested composable struct
   | _ => failwith "unreachable — is_composable_field_type already checked"
 
-/-- OCaml: the local `create_appended_field` of `create_structure_construct` (backend.ml:1882). Record fields
+/-- OCaml: the local `create_appended_field` of `create_structure_construct`. Record fields
 right to left: `term` before `l_val`. -/
 def create_appended_field (typfield : Typfield) : Result Struct_inst_field := do
   let field_name := SpecTec.Xl.Atom.to_string typfield.1
@@ -248,7 +249,7 @@ def create_appended_field (typfield : Typfield) : Result Struct_inst_field := do
   let l ← create_atom typfield.1
   pure (.AssignedField (.Ident_SILV l) false t)
 
-/-- OCaml: `create_structure_construct` (backend.ml:1810): `structure X where MKX :: F : T …` (+ deriving, maybe
+/-- OCaml: `create_structure_construct`: `structure X where MKX :: F : T …` (+ deriving, maybe
 `derive_deceq`, and for records used with `++`: `def append_X` + `instance : Append X`). -/
 def create_structure_construct (ctx : Ctx) (def_ : Def) : GenM (List Command) :=
   match def_ with
@@ -282,21 +283,20 @@ def create_structure_construct (ctx : Ctx) (def_ : Def) : GenM (List Command) :=
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed StructureConstruct"
 
 /-- OCaml: the parameter-type list `List.map (fun p -> match p.it with ExpP (_, typ) -> create_typ typ | _ ->
-failwith "only ExpP should be here") params` of a `DefP` binder (backend.ml:2043, 2119, 2439, 2926). -/
+failwith "only ExpP should be here") params` of a `DefP` binder. -/
 def defp_param_types (params : List Param) : Result (List Term) :=
   params.mapM (fun p => match p with
     | ⟨.ExpP _ typ, _⟩ => create_typ typ
     | _ => failwith "only ExpP should be here")
 
-/-- The binder `(f : T₁ → … → t)` of a `DefP` (no OCaml counterpart as a name; backend.ml:2042-2050 and the three
-other copies). `create_curried_func (param_types @ [create_typ typ])`: the parameter types first. -/
+/-- The binder `(f : T₁ → … → t)` of a `DefP` (no OCaml counterpart as a name: four copies of the same code in the OCaml). `create_curried_func (param_types @ [create_typ typ])`: the parameter types first. -/
 def defp_binder (id : SpecTec.Il.Ast.Ident) (params : List Param) (typ : Typ) : Result _Params := do
   let param_types ← defp_param_types params
   let t ← create_typ typ
   let f ← create_curried_func (param_types ++ [t])
   pure (.BracketedBinder (.ExplicitParam ⟨.Ident_IOH id.it, []⟩ f))
 
-/-- OCaml: `create_wf_lemma_theorem_construct` (backend.ml:1971): the Undep hack of a lemma smuggled in as a
+/-- OCaml: `create_wf_lemma_theorem_construct`: the Undep hack of a lemma smuggled in as a
 relation: `theorem fzero_is_wf (v_N : N) (ret_val : fN) : ret_val = (fzero v_N) → wf_fN v_N ret_val := sorry`
 (or an `axiom` when a wf hint says `true`). -/
 def create_wf_lemma_theorem_construct (ctx : Ctx) (def_ : Def) : GenM (List Command) :=
@@ -329,7 +329,7 @@ def create_wf_lemma_theorem_construct (ctx : Ctx) (def_ : Def) : GenM (List Comm
       proof := .Sorry }]
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed WfLemmaTheoremConstruct"
 
-/-- OCaml: the local `create_relations_inductive_type` of `create_inductive_relation_construct` (backend.ml:2153):
+/-- OCaml: the local `create_relations_inductive_type` of `create_inductive_relation_construct`:
 `List Nat → Nat → Prop`. -/
 def create_relations_inductive_type (typ : Typ) : Result Term :=
   match typ with
@@ -341,12 +341,12 @@ def create_relations_inductive_type (typ : Typ) : Result Term :=
     let t ← create_typ typ
     pure (.FunType t (.Ident "Prop"))
 
-/-- OCaml: the local `quant_id` of `create_relations_inductive_case` (backend.ml:2192). -/
+/-- OCaml: the local `quant_id` of `create_relations_inductive_case`. -/
 def quant_id (q : Quant) : String :=
   match q with
   | ⟨.ExpP id _, _⟩ | ⟨.TypP id, _⟩ | ⟨.DefP id _ _, _⟩ | ⟨.GramP id _ _, _⟩ => id.it
 
-/-- OCaml: the local `create_relations_inductive_case` (backend.ml:2164), e.g.
+/-- OCaml: the local `create_relations_inductive_case`, e.g.
 `| fun_sum_case_1 (v_n : Nat) (n'_lst : List Nat) (var_0 : Nat) : fun_sum n'_lst var_0 → fun_sum ([v_n] ++ n'_lst)
 (v_n + var_0)`. -/
 def create_relations_inductive_case (ctx : Ctx) (rule : Rule) (rel_id : SpecTec.Il.Ast.Ident)
@@ -380,7 +380,7 @@ def create_relations_inductive_case (ctx : Ctx) (rule : Rule) (rel_id : SpecTec.
     let case_id := if this_rel_collisions.contains id.it then rel_id.it ++ "_" ++ id.it else id.it
     pure { modifier := empty_modifier, id := case_id, signature := (params_from_args, some concl) }
 
-/-- OCaml: `create_inductive_relation_construct` (backend.ml:2081):
+/-- OCaml: `create_inductive_relation_construct`:
 `inductive R (X : Type) [BEq X] [Inhabited X] (f : A → B) : T1 → … → Tn → Prop where …`. -/
 def create_inductive_relation_construct (ctx : Ctx) (def_ : Def) : GenM (List Command) :=
   match def_ with

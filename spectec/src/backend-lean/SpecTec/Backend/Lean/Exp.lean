@@ -1,13 +1,13 @@
 /-
-Port of `spectec/src/backend-lean/backend.ml`, part 1 of 4: from the start of the file to `create_upd_exp` (types,
-constructor names, deriving clauses, expressions, iterations, record/list updates). Parts 2-4: `Backend/Prem.lean`
-(`make_left_zip` to `append_prems_to_term`), `Backend/Types.lean` (`create_typcase` to
+Part 1 of the backend (see `Backend.lean`): OCaml `backend.ml` from its start to `create_upd_exp`, i.e. the context
+and state of the translation, types, constructor names, deriving clauses, expressions, iterations, record and list
+updates. Parts 2-4: `Prem.lean` (`make_left_zip` to `append_prems_to_term`), `Types.lean` (`create_typcase` to
 `create_inductive_relation_construct`), `Backend.lean` (`create_def_construct` to `create_script`).
 
 Effects
-* The OCaml globals `analysis` (whole_file_analyses.ml) and `Il.Print.print_notes` (only used in failure messages)
+* The OCaml globals `analysis` (`Whole_file_analyses`) and `Il.Print.print_notes` (only used in failure messages)
   are the read-only context `Ctx`, passed explicitly. (The OCaml global `il_env` is gone: the backend no longer
-  evaluates IL expressions, see `remove_overlapping_clauses` in `Backend/Types.lean`.)
+  evaluates IL expressions, see `remove_overlapping_clauses` in `Types.lean`.)
 * The OCaml global refs `used_derive_deceq`, `used_exp_arities`, `used_opt_arities` (this file) and
   `used_prem_arities` (Prem.lean) are the fields of the state record `Usage`; code that records them runs in
   `GenM = ResultS Usage`. Pure code that can only raise is in `Result` (lifted automatically).
@@ -16,7 +16,7 @@ Effects
   The recorded arities are only ever used as sets (`List.sort_uniq`), so their order is not observable.
 
 Deviations (no behavioural difference)
-* `create_upd_exp` (backend.ml:740-854): the OCaml flattens the path first and translates the segment expressions
+* `create_upd_exp`: the OCaml flattens the path first and translates the segment expressions
   later, inside `go` (not structural in Lean). Here the mutual block builds the SAME segment list with each segment
   expression replaced by its not-yet-run translation action (`flatten_path_actions`); `go` (`upd_go`, defined
   before the block) runs those actions exactly where the OCaml
@@ -28,15 +28,9 @@ Deviations (no behavioural difference)
 * `Backend_interpreter.Interpreter.builtin_hint_id` and `Middlend.Deftorel.axiom_hint_id` (used in Types.lean) are
   `SpecTec.Middlend.Hintids.builtin_hint_id` / `axiom_hint_id` (checked against the OCaml values by `Main.lean`).
 -/
-import SpecTec.Util.Source
-import SpecTec.Util.Error
-import SpecTec.Util.Monad
-import SpecTec.Util.Lib
-import SpecTec.Util.Wf
-import SpecTec.Xl.Mixop
-import SpecTec.Xl.Atom
 import SpecTec.Il.Ast
-import SpecTec.Il.Print
+import SpecTec.Backend.Lean.Util
+import SpecTec.Backend.Lean.Il_print
 import SpecTec.Backend.Lean.Lean_ast
 import SpecTec.Backend.Lean.Lean_builder
 import SpecTec.Backend.Lean.Lean_utils
@@ -57,8 +51,8 @@ structure Ctx where
   analysis : Whole_script_analysis
   print_cfg : SpecTec.Il.Print.Config := {}
 
-/-- The OCaml global refs `used_derive_deceq` (backend.ml:164), `used_exp_arities` (259), `used_opt_arities` (265)
-and `used_prem_arities` (947); all reset by `create_script`. -/
+/-- The OCaml global refs `used_derive_deceq`, `used_exp_arities`, `used_opt_arities`
+and `used_prem_arities`; all reset by `create_script`. -/
 structure Usage where
   used_derive_deceq : Bool := false
   used_exp_arities : List Nat := []
@@ -74,7 +68,7 @@ def error {m : Type → Type} {α : Type} [MonadExcept Exn m] (at_ : Region) (ms
 
 -- NOT PORTED: `module NonEmptyList = Util.Lib.NonEmptyList` (Lean: `NonEmptyList` from `Util.Lib`).
 
-/-- OCaml: `create_curried_func` (backend.ml:34). -/
+/-- OCaml: `create_curried_func`. -/
 def create_curried_func : List Term → Result Term
   | [] => failwith "create_curried_func: empty term_chain"
   | [t] => pure t
@@ -82,7 +76,7 @@ def create_curried_func : List Term → Result Term
     let r ← create_curried_func ts
     pure (.FunType t r)
 
-/-- OCaml: `create_numtyp` (backend.ml:40). -/
+/-- OCaml: `create_numtyp`. -/
 def create_numtyp (nt : Numtyp) : Term :=
   match nt with
   | .NatT => .Ident "Nat"
@@ -90,7 +84,7 @@ def create_numtyp (nt : Numtyp) : Term :=
   | .RatT => .Ident "Rat"   -- no stdlib Rat in Lean 4, needs import
   | .RealT => .Ident "Real" -- same
 
-/-- OCaml: the local `construct_prod` of `create_typ` (backend.ml:72). -/
+/-- OCaml: the local `construct_prod` of `create_typ`. -/
 def construct_prod : List Term → Result Term
   | [] => failwith "should have been handled by earlier case"
   | [t] => pure t
@@ -99,7 +93,7 @@ def construct_prod : List Term → Result Term
     pure (.ProdType t r)
 
 mutual
-/-- OCaml: `create_iter_typ` (backend.ml:48). -/
+/-- OCaml: `create_iter_typ`. -/
 def create_iter_typ (iter : Iter) (t : Typ) : Result Term :=
   match iter with
   | .Opt => do let t' ← create_typ t; pure (.FunApp (.Ident "Option") ⟨.Term t', []⟩)
@@ -108,7 +102,7 @@ def create_iter_typ (iter : Iter) (t : Typ) : Result Term :=
   | .ListN _ _ => do let t' ← create_typ t; pure (.FunApp (.Ident "List") ⟨.Term t', []⟩)
 termination_by 2 * sizeOf t + 1
 
-/-- OCaml: `create_typ` (backend.ml:55). -/
+/-- OCaml: `create_typ`. -/
 def create_typ (t : Typ) : Result Term :=
   match t with
   | ⟨.VarT id [], _⟩ => pure (.Ident id.it)
@@ -138,11 +132,11 @@ decreasing_by
     | (have := SpecTec.Util.Wf.sizeOf_snd_lt_of_mem ‹_ ∈ id_typ_list›; omega)
 end
 
-/-- OCaml: `lean_id_char` (backend.ml:82). -/
+/-- OCaml: `lean_id_char`. -/
 def lean_id_char (c : Char) : Bool :=
   ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z') || ('0' ≤ c && c ≤ '9') || c == '_'
 
-/-- OCaml: `mixop_to_id` (backend.ml:87). Bracket atoms ({}, [], ()) are valid SpecTec mixop delimiters but not
+/-- OCaml: `mixop_to_id`. Bracket atoms ({}, [], ()) are valid SpecTec mixop delimiters but not
 Lean identifiers. Strip them; the enclosed arguments become explicit constructor parameters instead.
 (OCaml filters bytes; a non-ASCII character's bytes are all ≥ 0x80 and never pass, as the character does here.) -/
 def mixop_to_id (m : Mixop) : Result String :=
@@ -151,7 +145,7 @@ def mixop_to_id (m : Mixop) : Result String :=
   if id = "" then failwith ("mixop_to_id: empty Lean identifier from mixop \"" ++ raw ++ "\"")
   else pure id
 
-/-- OCaml: `create_inductive_type_with_params_applied` (backend.ml:93). -/
+/-- OCaml: `create_inductive_type_with_params_applied`. -/
 def create_inductive_type_with_params_applied (parent_type : SpecTec.Il.Ast.Ident) (params : List Quant) :
     Result Term :=
   match params with
@@ -165,30 +159,30 @@ def create_inductive_type_with_params_applied (parent_type : SpecTec.Il.Ast.Iden
       pure (.FunApp (.Ident parent_type.it) nel)
     else failwith "all params of a typecase should be TypP"
 
-/-- OCaml: `standard_deriving` (backend.ml:110). -/
+/-- OCaml: `standard_deriving`. -/
 def standard_deriving : _Deriving := { deriving_ := ["Inhabited", "BEq"], derive_deceq := true }
-/-- OCaml: `extended_eq_deriving` (backend.ml:114). -/
+/-- OCaml: `extended_eq_deriving`. -/
 def extended_eq_deriving : _Deriving :=
   { deriving_ := ["Inhabited", "BEq", "DecidableEq", "ReflBEq", "LawfulBEq"], derive_deceq := false }
-/-- OCaml: `empty_deriving` (backend.ml:118). -/
+/-- OCaml: `empty_deriving`. -/
 def empty_deriving : _Deriving := { deriving_ := [], derive_deceq := false }
 
-/-- OCaml: `deriving_for_category` (backend.ml:130): the `deriving` clause for each category. -/
+/-- OCaml: `deriving_for_category`: the `deriving` clause for each category. -/
 def deriving_for_category (category : Deriving_category) : _Deriving :=
   match category with
   | .RelationCategory => empty_deriving
   | .PlainDataCategory | .PolymorphicDataCategory => extended_eq_deriving
   | .SelfNestedDataCategory | .MutualGroupDataCategory => standard_deriving
 
-/-- OCaml: `deriving_of_id` (backend.ml:143): the precomputed category of `id`, as a `deriving` clause. -/
+/-- OCaml: `deriving_of_id`: the precomputed category of `id`, as a `deriving` clause. -/
 def deriving_of_id (ctx : Ctx) (id : SpecTec.Il.Ast.Ident) : Result _Deriving :=
   match ctx.analysis.deriving_categories.lookup id.it with
   | some category => pure (deriving_for_category category)
   | none => failwith ("deriving_of_id: " ++ id.it ++ " missing from whole-script deriving-category analysis")
 
--- `used_derive_deceq : bool ref` (backend.ml:164): the field `Usage.used_derive_deceq`.
+-- `used_derive_deceq : bool ref`: the field `Usage.used_derive_deceq`.
 
-/-- OCaml: `deceq_commands_for` (backend.ml:166): the trailing `DeriveDeceq` command for a type or mutual group,
+/-- OCaml: `deceq_commands_for`: the trailing `DeriveDeceq` command for a type or mutual group,
 if `deriving` calls for one; sets `used_derive_deceq`. -/
 def deceq_commands_for (names : List String) (deriving_ : _Deriving) : GenM (List Command) :=
   if !deriving_.derive_deceq then pure []
@@ -198,14 +192,14 @@ def deceq_commands_for (names : List String) (deriving_ : _Deriving) : GenM (Lis
       modify (fun u => { u with used_derive_deceq := true })
       pure [.DeriveDeceq ⟨representative, []⟩]
 
-/-- OCaml: `create_unop_bool` (backend.ml:174). -/
+/-- OCaml: `create_unop_bool`. -/
 def create_unop_bool (op : Unop) : Result Term :=
   match op with
   | .num .PlusOp => failwith "This should never be triggered, since we want to just write a plain number. create_exp should have a special case for `PlusOp."
   | .num .MinusOp => pure (.Ident "-")
   | .bool .NotOp => pure (.Ident "!")
 
-/-- OCaml: `create_binop_bool` (backend.ml:183). -/
+/-- OCaml: `create_binop_bool`. -/
 def create_binop_bool (op : Binop) : Term :=
   match op with
   | .bool .AndOp => .Ident "&&"
@@ -219,7 +213,7 @@ def create_binop_bool (op : Binop) : Term :=
   | .num .ModOp => .Ident "%"
   | .num .PowOp => .Ident "^"
 
-/-- OCaml: `create_binop_prop` (backend.ml:196). -/
+/-- OCaml: `create_binop_prop`. -/
 def create_binop_prop (op : Binop) : Term :=
   match op with
   | .bool .AndOp => .Ident "∧"
@@ -233,7 +227,7 @@ def create_binop_prop (op : Binop) : Term :=
   | .num .ModOp => .Ident "%"
   | .num .PowOp => .Ident "^"
 
-/-- OCaml: `create_cmpop_prop` (backend.ml:209). -/
+/-- OCaml: `create_cmpop_prop`. -/
 def create_cmpop_prop (op : Cmpop) : Term :=
   match op with
   | .bool .EqOp => .Ident "="
@@ -243,7 +237,7 @@ def create_cmpop_prop (op : Cmpop) : Term :=
   | .num .LeOp => .Ident "≤"
   | .num .GeOp => .Ident "≥"
 
-/-- OCaml: `create_cmpop_bool` (backend.ml:218). -/
+/-- OCaml: `create_cmpop_bool`. -/
 def create_cmpop_bool (op : Cmpop) : Term :=
   match op with
   | .bool .EqOp => .Ident "=="
@@ -253,13 +247,13 @@ def create_cmpop_bool (op : Cmpop) : Term :=
   | .num .LeOp => .Ident "≤"
   | .num .GeOp => .Ident "≥"
 
-/-- OCaml: `create_atom` (backend.ml:235). -/
+/-- OCaml: `create_atom`. -/
 def create_atom (a : Atom) : Result String :=
   match a.it with
   | .Atom s => pure s
   | _ => failwith "expected Atom"
 
-/-- OCaml: `subscript_of_int` (backend.ml:247): each decimal digit `d` becomes U+2080+d. -/
+/-- OCaml: `subscript_of_int`: each decimal digit `d` becomes U+2080+d. -/
 def subscript_of_int (n : Nat) : String :=
   let sub_digit : Char → String := fun c =>
     match c with
@@ -268,24 +262,24 @@ def subscript_of_int (n : Nat) : String :=
     | c => String.singleton c
   String.join ((toString n).toList.map sub_digit)
 
-/-- OCaml: `map_name_of_arity` (backend.ml:255). -/
+/-- OCaml: `map_name_of_arity`. -/
 def map_name_of_arity (n : Nat) : String :=
   if n = 1 then "Map" else "Map" ++ subscript_of_int n
 
--- `used_exp_arities : int list ref` (backend.ml:259): the field `Usage.used_exp_arities`.
+-- `used_exp_arities : int list ref`: the field `Usage.used_exp_arities`.
 
-/-- OCaml: `omap_name_of_arity` (backend.ml:261). -/
+/-- OCaml: `omap_name_of_arity`. -/
 def omap_name_of_arity (n : Nat) : String :=
   if n = 1 then "OMap" else "OMap" ++ subscript_of_int n
 
--- `used_opt_arities : int list ref` (backend.ml:265): the field `Usage.used_opt_arities`.
+-- `used_opt_arities : int list ref`: the field `Usage.used_opt_arities`.
 
 /-! ## Helpers of `create_iter` and `create_upd_exp` (OCaml: local functions) -/
 
-/-- OCaml: the local `elem_name_generator` of `create_iter` (backend.ml:506). -/
+/-- OCaml: the local `elem_name_generator` of `create_iter`. -/
 def elem_name_generator (id : SpecTec.Il.Ast.Ident) : String := id.it ++ "_elem"
 
-/-- OCaml: the local `typed_binder_for_collection` of `create_iter` (backend.ml:526). -/
+/-- OCaml: the local `typed_binder_for_collection` of `create_iter`. -/
 def typed_binder_for_collection (ide : SpecTec.Il.Ast.Ident × Exp) : Result Fun_binder := do
   let elem_typ ← match ide.2.note with
     | ⟨.IterT t _, _⟩ => pure t
@@ -293,12 +287,12 @@ def typed_binder_for_collection (ide : SpecTec.Il.Ast.Ident × Exp) : Result Fun
   let ty ← create_typ elem_typ
   pure (.BracketedBinder_FB (.ExplicitParam ⟨.Ident_IOH (elem_name_generator ide.1), []⟩ ty))
 
-/-- OCaml: the local `typed_binder_for_index` of `create_iter` (backend.ml:551). Always `Nat`, since this case
+/-- OCaml: the local `typed_binder_for_index` of `create_iter`. Always `Nat`, since this case
 always uses `List.range`. -/
 def typed_binder_for_index (idx : SpecTec.Il.Ast.Ident) : Fun_binder :=
   .BracketedBinder_FB (.ExplicitParam ⟨.Ident_IOH idx.it, []⟩ (.Ident "Nat"))
 
-/-- OCaml: the local `go` of `create_zip` (backend.ml:598): `reversed_terms = [d, c, b, a]` gives
+/-- OCaml: the local `go` of `create_zip`: `reversed_terms = [d, c, b, a]` gives
 `a.map func |>.ap b |>.ap c |>.ap d`. -/
 def create_zip_go (reversed_terms : List Term) (func : Term) : Result Term :=
   match reversed_terms with
@@ -308,11 +302,11 @@ def create_zip_go (reversed_terms : List Term) (func : Term) : Result Term :=
     let nested ← create_zip_go rest func
     pure (.FunApp (.RightPipelineField nested (.Ident "ap")) ⟨.Term term, []⟩)
 
-/-- OCaml: the local `create_zip` of `create_iter` (backend.ml:576). -/
+/-- OCaml: the local `create_zip` of `create_iter`. -/
 def create_zip (list_terms : List Term) (zipping_func : Term) : Result Term :=
   create_zip_go list_terms.reverse zipping_func
 
-/-- OCaml: the local `create_list_modify` of `create_upd_exp` (backend.ml:762): `List.modify lst idx body`. -/
+/-- OCaml: the local `create_list_modify` of `create_upd_exp`: `List.modify lst idx body`. -/
 def create_list_modify (lst idx body : Term) : Term :=
   .FunApp (.DotProj (.Ident "List") (.Ident "modify")) ⟨.Term lst, [.Term idx, .Term body]⟩
 
@@ -323,7 +317,7 @@ inductive Seg_action where
   | IdxSeg (e : GenM Term)
   | SliceSeg (e1 e2 : GenM Term)
 
-/-- OCaml: the local `go` of `create_upd_exp` (backend.ml:768); `counter` is the value of the local `counter` ref. -/
+/-- OCaml: the local `go` of `create_upd_exp`; `counter` is the value of the local `counter` ref. -/
 def upd_go (operation_on_old_val : Term → GenM Term) (prev : Term) (segs : List Seg_action) (counter : Nat) :
     GenM Term :=
   match segs with
@@ -356,7 +350,7 @@ def upd_go (operation_on_old_val : Term → GenM Term) (prev : Term) (segs : Lis
 /-! ## Expressions (OCaml: `let rec create_exp … and create_iter … and create_arg … and create_upd_exp …`) -/
 
 mutual
-/-- OCaml: `create_exp` (backend.ml:268). -/
+/-- OCaml: `create_exp`. -/
 def create_exp (ctx : Ctx) (e : Exp) : GenM Term :=
   match e with
   | ⟨.VarE id, _, _⟩ => pure (.Ident id.it)
@@ -522,7 +516,7 @@ def create_exp (ctx : Ctx) (e : Exp) : GenM Term :=
   | _ => failwith "not implemented yet for create_exp"
 termination_by sizeOf e
 
-/-- OCaml: `create_iter` (backend.ml:463), e.g. `(a.map (fun w x y z => w + x + y + z)).ap b |>.ap c |>.ap d`. -/
+/-- OCaml: `create_iter`, e.g. `(a.map (fun w x y z => w + x + y + z)).ap b |>.ap c |>.ap d`. -/
 def create_iter (ctx : Ctx) (exp : Exp) (iterexp : Iterexp) : GenM Term :=
   match iterexp with
   | (iter, id_exp_list) => do
@@ -572,7 +566,7 @@ decreasing_by
     | omega
     | (have := SpecTec.Util.Wf.sizeOf_snd_lt_of_mem ‹_ ∈ id_exp_list›; omega)
 
-/-- OCaml: `create_arg` (backend.ml:715). -/
+/-- OCaml: `create_arg`. -/
 def create_arg (ctx : Ctx) (arg : Arg) : GenM Term :=
   match arg with
   | ⟨.ExpA exp, _⟩ => create_exp ctx exp
@@ -591,7 +585,7 @@ def flatten_path_actions (ctx : Ctx) (p : Path) : List Seg_action :=
   | ⟨.SliceP p' e1 e2, _, _⟩ => flatten_path_actions ctx p' ++ [.SliceSeg (create_exp ctx e1) (create_exp ctx e2)]
 termination_by sizeOf p
 
-/-- OCaml: `create_upd_exp` (backend.ml:740): `go (create_exp root) (flatten_path p)` (arguments right to left:
+/-- OCaml: `create_upd_exp`: `go (create_exp root) (flatten_path p)` (arguments right to left:
 the path is flattened first, then the root is translated). -/
 def create_upd_exp (ctx : Ctx) (root : Exp) (p : Path) (operation_on_old_val : Term → GenM Term) : GenM Term := do
   let segs := flatten_path_actions ctx p

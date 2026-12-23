@@ -1,5 +1,6 @@
 /-
-Port of `spectec/src/backend-lean/lean_ast.ml` ("A tiny subset of the grammar of Lean4").
+The Lean syntax tree that the backend builds and `Render.lean` prints ("A tiny subset of the grammar of Lean4"): a
+port of OCaml `lean_ast.ml` (at commit 2de84414c, see `Backend.lean`).
 
 The types of lean_ast.ml are ported with the constructors and fields that the backend builds. Pruned (never built, so
 the output does not depend on them): the types `level`, `let_opt`, `let_config_item`, `_slice_bounds`, `visibility`,
@@ -27,8 +28,8 @@ NAMING
 * Numbers: `LeanNat` carries a `Nat` (the OCaml invariant "non-negative" is a type invariant, as in `Xl.Num.Num.Nat`),
   `LeanInt` an `Int`, `LeanRat` an `Xl.Num.Q`, `LeanReal` a `Float`. The OCaml `int` of `priority` is an `Int`.
 -/
-import SpecTec.Util.Lib
-import SpecTec.Xl.Num
+import SpecTec.Backend.Lean.Util
+import SpecTec.Il.Ast
 
 namespace SpecTec.Backend.Lean.Lean_ast
 open SpecTec.Util.Lib SpecTec.Xl.Num

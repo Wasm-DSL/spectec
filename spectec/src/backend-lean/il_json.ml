@@ -1,6 +1,7 @@
 (*
-  JSON serialization of the final IL, for the Lean port of this backend (the Lake project in this directory, executable
-  spectec-lean). `spectec --lean-il-json` runs the same passes as `--lean` and then writes this.
+  JSON serialization of the final IL, the input of the Lean backend (the Lake project in this directory, executable
+  spectec-lean). `spectec --lean` writes it to a temporary file and runs spectec-lean on it;
+  `spectec --lean-il-json` runs the same passes and writes it instead.
 
   The normative description of the format is the module doc of SpecTec/Il/Json.lean (the
   reader). In short, the reader uses Lean's *derived* `FromJson` instances on the Lean copy of
@@ -505,7 +506,8 @@ and def' (b : out) (d : def') =
 
 (* Scripts *)
 
-(* The hint ids the Lean backend tests for (see the Lean module SpecTec.Middlend.Hintids). *)
+(* The hint ids the Lean backend tests for (see the Lean namespace SpecTec.Middlend.Hintids, in
+   SpecTec/Backend/Lean/Util.lean). *)
 let hint_ids = [
   "wf_rel_id", Middlend.Undep.wf_rel_id;
   "wf_func_id", Middlend.Undep.wf_func_id;

@@ -1,6 +1,8 @@
 /-
-Reading the IL from JSON (no OCaml counterpart: the writer is `il_json.ml` next to this Lake project, flag `spectec --lean-il-json`). This
-module doc is the normative description of the format: `il_json.ml` must write exactly this.
+The JSON reader of `spectec-lean`: `input_of_string` decodes the IL (the types of `Il/Ast.lean`) and the settings
+around it (`Input`) from the JSON that `il_json.ml` (next to this Lake project; `spectec --lean`, `spectec
+--lean-il-json`) writes. No OCaml counterpart. This module doc is the normative description of the format: `il_json.ml`
+must write exactly this.
 
 Most instances are DERIVED (`deriving instance FromJson`), so the format of an AST node is fixed by its Lean
 declaration in `Il/Ast.lean`:
@@ -25,7 +27,7 @@ Hand-written instances (compact formats for the leaf types that occur at every n
 The top level is `{"format": "spectec-il-json-2", "print_il_notes": bool, "hint_ids": {name: string, ...},
 "script": [def, ...]}`. `print_il_notes` is the `--print-il-notes` setting of the OCaml run (it changes the text of
 some failure messages, through `Il.Print.Config`); `hint_ids` are the hint-id strings of the OCaml that the backend
-tests for (`Main.lean` checks them against `SpecTec.Middlend.Hintids`).
+tests for (`Main.lean` checks them against `SpecTec.Middlend.Hintids`, in `Backend/Lean/Util.lean`).
 
 Limits of the JSON route (`il_json.ml` reports both as `<region>: IL JSON error: ...`, exit code 1; the region is that
 of the text literal, grammar text symbol or real literal, and empty for any other string):

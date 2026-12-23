@@ -1,4 +1,35 @@
 /-
+The IL printer of the backend, which prints IL in its failure messages: a byte-exact port of the parts of OCaml
+`Il.Print` (`spectec/src/il/print.ml`) that the backend uses (namespace `SpecTec.Il.Print`), and of OCaml
+`Xl.Num.to_string`, with which it prints numbers (namespace `SpecTec.Xl.Num`).
+-/
+import SpecTec.Backend.Lean.Util
+
+/-! # Printing numbers (OCaml `Xl.Num.to_string`)
+
+Port of `to_string` of `spectec/src/xl/num.ml`, the only operation of num.ml that the Lean backend needs (`Il.Print`
+prints `NumE` with it, in failure messages). The types are in `SpecTec/Il/Ast.lean`. The arithmetic of num.ml (`cvt`,
+`narrow`, `widen`, `abs`, `un`, `bin`, `bin_partial`, `cmp`, ...) is not ported: the Lean backend never evaluates IL
+expressions.
+-/
+
+namespace SpecTec.Xl.Num
+open SpecTec.Util.OCamlFloat (format_g)
+
+/-! ## Printing -/
+
+/-- `Nat n -> "n"`, `Int i -> "+i"` / `"-i"` (zero prints `+0`), `Rat q -> "num/den"` (always, also `3/1`, `1/0`),
+`Real r -> "%.17g"`. Zarith's `Z.to_string` is `toString` on `Int`, `Z.zero` is `0`, `Z.abs i` is `(i.natAbs : Int)`. -/
+def to_string : Num → String
+  | .Nat n => toString (n : Int)
+  | .Int i => (if i ≥ 0 then "+" else "-") ++ toString (i.natAbs : Int)
+  | .Rat q => toString (Q.num q) ++ "/" ++ toString (Q.den q : Int)
+  | .Real r => format_g 17 r
+
+end SpecTec.Xl.Num
+
+/-! # The IL printer (OCaml `Il.Print`)
+
 Port of `spectec/src/il/print.ml` (and `print.mli`): the pretty printer of the IL (byte-exact).
 
 The OCaml definitions that spectec-lean uses are ported (same names, same clause order): the Lean backend uses
@@ -27,14 +58,6 @@ Quirks reproduced:
 * `TupE []`/`TupT []` arguments print nothing; `print_notes` wraps every expression and every path (also `RootP`),
   not types or symbols; `string_of_typ_name` of `DotP (RootP, _)` uses the root's note.
 -/
-import SpecTec.Util.Source
-import SpecTec.Util.OCaml
-import SpecTec.Xl.Atom
-import SpecTec.Xl.Bool
-import SpecTec.Xl.Num
-import SpecTec.Xl.NumOps
-import SpecTec.Xl.Mixop
-import SpecTec.Il.AstBEq
 
 namespace SpecTec.Il.Print
 open SpecTec.Util

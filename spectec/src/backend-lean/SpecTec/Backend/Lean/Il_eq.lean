@@ -1,5 +1,7 @@
 /-
-Port of `spectec/src/il/eq.ml` / `eq.mli`: syntactic equality on the IL modulo regions, type notes and hints.
+Syntactic equality on the IL modulo regions, type notes and hints, with which the backend finds overlapping function
+clauses (`remove_overlapping_clauses` in `Types.lean`): a port of OCaml `Il.Eq` (`spectec/src/il/eq.ml` / `eq.mli`),
+namespace `SpecTec.Il.Eq`.
 
 The OCaml definitions that spectec-lean uses are ported (same names, same clause order, same fallbacks): the Lean
 backend uses `eq_list`, `eq_arg`, `eq_prem` and `eq_exp` (`remove_overlapping_clauses`). The others (`eq_deftyp`,
@@ -12,7 +14,7 @@ What `Il.Eq` compares:
   hints of type fields / cases;
 * EXCEPT where `eq.ml` falls back to OCaml's polymorphic `=` (`| _, _ -> e1.it = e2.it` & co.). The fallback is
   reached for leaf constructors (fine) and for constructors that have no explicit case, which then are compared
-  WITH regions, notes and atom info: `IfE` (eq.ml:107) and `NegPr` (eq.ml:152). This is reproduced exactly.
+  WITH regions, notes and atom info: `IfE` and `NegPr`. This is reproduced exactly.
 
 Deviations / representation choices (all behaviour-preserving):
 * OCaml's polymorphic `=` on the IL AST. In Lean the derived `BEq` of the nested mutual AST types (`Il/Ast.lean`) is a
@@ -34,7 +36,8 @@ Deviations / representation choices (all behaviour-preserving):
 * OCaml matches on `e1.it, e2.it`; Lean matches on the phrase itself (`⟨it, _, _⟩`) so that well-founded recursion
   sees the structural decrease. Same semantics.
 -/
-import SpecTec.Il.AstBEq
+import SpecTec.Il.Ast
+import SpecTec.Backend.Lean.Util
 
 namespace SpecTec.Il.Eq
 open SpecTec.Xl

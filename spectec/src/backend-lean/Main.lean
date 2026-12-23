@@ -1,6 +1,8 @@
 /-
-The executable `spectec-lean` (no OCaml file of its own: the `Lean` arm of `exe-spectec/main.ml` and the `with`
-exception handlers of its main function, for an IL that `spectec --lean-il-json` wrote).
+The executable `spectec-lean`, the Lean backend as a program: it reads an IL that `spectec --lean-il-json` wrote
+(`spectec --lean` writes it to a temporary file and runs `spectec-lean` on it, see README.md) and does what the `Lean`
+arm of the OCaml driver `exe-spectec/main.ml` and the exception handlers of its main function did with the OCaml
+backend (at commit 2de84414c, see `SpecTec/Backend/Lean/Backend.lean`).
 
 Usage: `spectec-lean IN.json [-o OUT.lean]`; `-h`/`-help`/`--help` prints the usage and the exit codes (exit 0).
 
@@ -8,7 +10,7 @@ Usage: `spectec-lean IN.json [-o OUT.lean]`; `-h`/`-help`/`--help` prints the us
   option (otherwise "unknown option", exit 2); the other arguments are input files until `-o`, and output files after
   it. Exactly one input file is accepted (otherwise the usage line, exit 2).
 * `IN.json` is decoded (`Il.Json.input_of_string`); its `hint_ids` must be exactly the hint-id constants of this
-  program (`SpecTec.Middlend.Hintids`), otherwise it stops with a message (exit 1): the JSON was written by a SpecTec
+  program (`SpecTec.Middlend.Hintids` in `SpecTec/Backend/Lean/Util.lean`), otherwise it stops with a message (exit 1): the JSON was written by a SpecTec
   whose hint ids differ from the ones this port was made for.
 * The backend (`Backend.create_script`, with the `--print-il-notes` setting that the JSON carries) and the renderer
   (`Render.render_script_to_string`) run; the warnings of the backend go to stderr, in order (OCaml prints them while
@@ -25,7 +27,7 @@ Usage: `spectec-lean IN.json [-o OUT.lean]`; `-h`/`-help`/`--help` prints the us
 * `$SPECTEC_LEAN_TIMING` set: the time of each phase goes to stderr (no OCaml counterpart).
 -/
 import SpecTec.Il.Json
-import SpecTec.Middlend.Hintids
+import SpecTec.Backend.Lean.Util
 import SpecTec.Backend.Lean.Backend
 import SpecTec.Backend.Lean.Render
 
@@ -57,7 +59,7 @@ def check_hint_ids (json_ids : List (String × String)) : Option String :=
     | none => none
 
 /-- `Printexc.to_string exn` for the exceptions that can escape the backend and the renderer. An `assert` site is
-given as `"file:line:column"` (`Util.Error.assert_` in `Backend/Prem.lean`); OCaml prints
+given as `"file:line:column"` (`Util.Error.assert_` in `SpecTec/Backend/Lean/Prem.lean`); OCaml prints
 `File "file", line L, characters C-(C+6): Assertion failed`. -/
 def uncaught_exception_string : Exn → String
   | .assert_failure loc =>

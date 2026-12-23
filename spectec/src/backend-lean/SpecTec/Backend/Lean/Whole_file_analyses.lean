@@ -1,6 +1,6 @@
 /-
-Port of `spectec/src/backend-lean/whole_file_analyses.ml` (the whole-script pre-pass of the Lean backend: type-class
-need inference, name tables, hint index, deriving categories).
+The whole-script pre-pass of the backend (type-class need inference, name tables, hint index, deriving categories):
+a port of OCaml `whole_file_analyses.ml` (at commit 2de84414c, see `Backend.lean`).
 
 Every OCaml top-level definition that spectec-lean uses is ported (clause order kept); `ids_with_hint` and
 `initial_analysis` (unused) and the sanity lemmas are pruned (see commit 5988846b5), the global `analysis` is NOT PORTED.
@@ -28,7 +28,7 @@ Design (representation choices; behaviour, error text and effect order are the O
 * `Il.Iter.Make(struct include Skip let visit_exp ... end)` with the captured `collected` ref
   (`gather_types_that_need_append_instances`): a visitor `Iter.Arg (ResultS (List String)) Unit`, the ref is the state.
   The OCaml polymorphic `e1.note.it <> e2.note.it` on `typ'` (it compares the regions inside the `id` phrases) is
-  `!beq_typ' ..` (`Il.AstBEq`: OCaml's `=` incl. regions and IEEE float equality).
+  `!beq_typ' ..` (`Il/Ast.lean`: OCaml's `=` incl. regions and IEEE float equality).
 * The OCaml global `analysis : whole_script_analysis ref` is NOT a global: `analyze_whole_script` returns the record
   and backend functions take it as an argument.
 * `analyze_whole_script` fills the record right to left in the order of the TYPE declaration (OCaml evaluates the
@@ -39,15 +39,9 @@ Design (representation choices; behaviour, error text and effect order are the O
   result, so the record has no field `defs_needing_catchall`.
 -/
 import Std.Data.TreeMap
-import SpecTec.Util.Source
-import SpecTec.Util.Error
-import SpecTec.Util.OCaml
-import SpecTec.Util.Monad
 import SpecTec.Il.Ast
-import SpecTec.Il.AstBEq
-import SpecTec.Il.Walk
-import SpecTec.Il.Iter
-import SpecTec.Middlend.Hintids
+import SpecTec.Backend.Lean.Util
+import SpecTec.Backend.Lean.Il_walk
 
 set_option linter.deprecated false
 set_option linter.unusedVariables false   -- `h` of `match h :` is used only by the `decreasing_by` proofs
@@ -143,7 +137,7 @@ theorem lookup_mem_keys {β : Type} (l : List (String × β)) (k : String) (v : 
 
 /-! ## Helpers -/
 
-/-- OCaml: `flatten_defs` (whole_file_analyses.ml:54): replaces each `RecD ds` by `flatten_defs ds` (nested). -/
+/-- OCaml: `flatten_defs`: replaces each `RecD ds` by `flatten_defs ds` (nested). -/
 def flatten_defs : List Def → List Def
   | [] => []
   | d :: ds =>
@@ -155,7 +149,7 @@ decreasing_by
   all_goals simp_wf
   all_goals (try omega)
 
-/-- OCaml: `map_over_decs il f` (:64): `(id.it, f …)` for every `DecD` of `flatten_defs il`, in order. -/
+/-- OCaml: `map_over_decs il f`: `(id.it, f …)` for every `DecD` of `flatten_defs il`, in order. -/
 def map_over_decs {α : Type} (il : Script)
     (f : Ident → List Param → Typ → List Clause → α) : List (String × α) :=
   (flatten_defs il).filterMap (fun (def_ : Def) => match def_.it with
@@ -172,7 +166,7 @@ def map_over_decsM {m : Type → Type} [Monad m] {α : Type} (il : Script)
       pure (some (id.it, r))
     | _ => pure none)
 
-/-- OCaml: `map_over_rels il f` (:82): `(id.it, f …)` for every `RelD` of `flatten_defs il`, in order. -/
+/-- OCaml: `map_over_rels il f`: `(id.it, f …)` for every `RelD` of `flatten_defs il`, in order. -/
 def map_over_rels {α : Type} (il : Script)
     (f : Ident → List Param → Mixop → Typ → List Rule → α) : List (String × α) :=
   (flatten_defs il).filterMap (fun (def_ : Def) => match def_.it with
@@ -181,18 +175,18 @@ def map_over_rels {α : Type} (il : Script)
 
 /-! ## Two-phase TypP-need analysis -/
 
-/-- OCaml: the local type `def_body` of `analyze_typp_needs` (:125): a generic function's body. -/
+/-- OCaml: the local type `def_body` of `analyze_typp_needs`: a generic function's body. -/
 inductive DefBody where
   | ClauseBody (clauses : List Clause)
   | RuleBody (rules : List Rule)
 
-/-- OCaml: `typp_names_of` (:113): the TypP names of a parameter list. -/
+/-- OCaml: `typp_names_of`: the TypP names of a parameter list. -/
 def typp_names_of (params : List Param) : List String :=
   params.filterMap (fun p => match p.it with
     | .TypP id => some id.it
     | _ => none)
 
-/-- OCaml: `collect_body` (:129): `List.concat_map (Il.Walk.collect_clause c) clauses` (clauses in list order),
+/-- OCaml: `collect_body`: `List.concat_map (Il.Walk.collect_clause c) clauses` (clauses in list order),
 generic in the result type of the collector (`cat` is the OCaml `List.concat`). -/
 def collect_body {m : Type → Type} [Monad m] {α : Type} (c : Walk.Collector m α) (cat : List α → α) :
     DefBody → m α
@@ -223,14 +217,14 @@ def Sub.flatten {S : List String} (ls : List (Sub S)) : Sub S :=
     obtain ⟨s, _, rfl⟩ := List.mem_map.mp hl
     exact s.2 x hxl⟩
 
-/-- OCaml: `make_direct_collector typp_names` (:161): the phase-1 collector.  `detect` is the caller-supplied
+/-- OCaml: `make_direct_collector typp_names`: the phase-1 collector.  `detect` is the caller-supplied
 pattern. -/
 def make_direct_collector (detect : List String → Exp → List String) (typp_names : List String) :
     Walk.Collector Id (List String) :=
   { Walk.base_collector (m := Id) [] (· ++ ·) with
     collect_exp := fun e => (detect typp_names e, true) }
 
-/-- OCaml: `propagate_callee` (:217): the TypP names of the caller that the call `callee(args)` forces to need the
+/-- OCaml: `propagate_callee`: the TypP names of the caller that the call `callee(args)` forces to need the
 type class.  `params_map` is the OCaml `params_map` (phase 0); `needs_map` the currently known needs.
 `List.combine` raises `Invalid_argument "List.combine"` when the callee's TypP count differs from the call's TypA
 count (even when the callee needs nothing). -/
@@ -288,7 +282,7 @@ def propagate_callee_sub (pm : List (String × List Param)) (typp_names : List S
   | .ok l => pure ⟨l, propagate_callee_mem pm typp_names nm callee args l h⟩
   | .error e => throw e
 
-/-- OCaml: `make_propagation_collector` (:267): propagate needs through `CallE` edges and `RulePr` edges (both hooks
+/-- OCaml: `make_propagation_collector`: propagate needs through `CallE` edges and `RulePr` edges (both hooks
 answer `(found, true)`: traversal continues into sub-expressions / sub-premises). -/
 def make_propagation_collector (params_map : List (String × List Param)) (typp_names : List String)
     (needs_map : List (String × List String)) : Walk.Collector Result (Sub typp_names) :=
@@ -305,7 +299,7 @@ def make_propagation_collector (params_map : List (String × List Param)) (typp_
         | _ => pure (Sub.empty typp_names))
       pure (found, true) }
 
-/-- OCaml: one iteration of the `fold_left` body of `one_step` (:299-326), on the state `(acc, any_changed)`:
+/-- OCaml: one iteration of the `fold_left` body of `one_step`, on the state `(acc, any_changed)`:
 a Gauss-Seidel step, a function that gains a need makes it immediately visible to the functions after it. -/
 def one_step_def (params_map : List (String × List Param)) (st : List (String × List String) × Bool)
     (d : String × (List Param × DefBody)) : Result (List (String × List String) × Bool) :=
@@ -328,7 +322,7 @@ def one_step_def (params_map : List (String × List Param)) (st : List (String �
             (name, merged) :: acc
         pure (updated, true)
 
-/-- OCaml: `one_step` (:299). -/
+/-- OCaml: `one_step`. -/
 def one_step (decs : List (String × (List Param × DefBody))) (params_map : List (String × List Param))
     (needs_map : List (String × List String)) : Result (List (String × List String) × Bool) :=
   decs.foldlM (one_step_def params_map) (needs_map, false)
@@ -519,7 +513,7 @@ theorem one_step_decreases (decs : List (String × (List Param × DefBody)))
   · exact absurd h1 (by simp)
   · exact h1
 
-/-- OCaml: `fixpoint` (:330): repeat `one_step` until no function gains a new need.  Terminates because every step
+/-- OCaml: `fixpoint`: repeat `one_step` until no function gains a new need.  Terminates because every step
 that reports a change records at least one new (def, TypP) pair of the finite set `potential decs`
 (`one_step_decreases`). -/
 def fixpoint (decs : List (String × (List Param × DefBody))) (params_map : List (String × List Param))
@@ -531,7 +525,7 @@ def fixpoint (decs : List (String × (List Param × DefBody))) (params_map : Lis
 termination_by measure_needs decs needs_map
 decreasing_by exact one_step_decreases decs params_map needs_map map' h
 
-/-- OCaml: `analyze_typp_needs il ~detect` (:106): for every function (`DecD` and `RelD`) with TypP parameters, the
+/-- OCaml: `analyze_typp_needs il ~detect`: for every function (`DecD` and `RelD`) with TypP parameters, the
 TypP names that need a type class (`detect` finds the direct needs, propagation through `CallE` / `RulePr` adds the
 rest).  Result: the least fixpoint.  `detect typp_names e` is OCaml's `detect ~typp_names e`. -/
 def analyze_typp_needs (il : Script) (detect : List String → Exp → List String) :
@@ -554,7 +548,7 @@ def analyze_typp_needs (il : Script) (detect : List String → Exp → List Stri
   -- phase 2
   fixpoint decs params_map initial_map
 
-/-- OCaml: `gather_defs_needing_beq` (:345): `[BEq X]` binders.  Fires on `MemE` and `CmpE (EqOp | NeOp)` whose
+/-- OCaml: `gather_defs_needing_beq`: `[BEq X]` binders.  Fires on `MemE` and `CmpE (EqOp | NeOp)` whose
 (left) operand has the bare type `VarT X` with `X` a TypP of the function. -/
 def gather_defs_needing_beq (il : Script) : Result (List (String × List String)) :=
   analyze_typp_needs il (fun typp_names e =>
@@ -567,7 +561,7 @@ def gather_defs_needing_beq (il : Script) : Result (List (String × List String)
        | _ => [])
     | _ => [])
 
-/-- OCaml: `gather_defs_needing_inhabited` (:366): `[Inhabited X]` binders.  Fires on `IdxE (l, _)` with
+/-- OCaml: `gather_defs_needing_inhabited`: `[Inhabited X]` binders.  Fires on `IdxE (l, _)` with
 `l.note = IterT (VarT X, _)`, `X` a TypP of the function. -/
 def gather_defs_needing_inhabited (il : Script) : Result (List (String × List String)) :=
   analyze_typp_needs il (fun typp_names e =>
@@ -580,13 +574,13 @@ def gather_defs_needing_inhabited (il : Script) : Result (List (String × List S
 
 /-! ## Name tables -/
 
-/-- OCaml: `gather_variant_type_names` (:383): the ids of `TypD`s whose single instance is a `VariantT`. -/
+/-- OCaml: `gather_variant_type_names`: the ids of `TypD`s whose single instance is a `VariantT`. -/
 def gather_variant_type_names (il : Script) : List String :=
   (flatten_defs il).filterMap (fun (def_ : Def) => match def_.it with
     | .TypD id _ [⟨.InstD _ _ ⟨.VariantT _, _⟩, _⟩] => some id.it
     | _ => none)
 
-/-- OCaml: `resolve` of `gather_alias_to_variant_map` (:432): follow the alias chain to a variant, with a
+/-- OCaml: `resolve` of `gather_alias_to_variant_map`: follow the alias chain to a variant, with a
 visited-list cycle guard.  Terminates: every recursive call visits a new alias key
 (measure: the keys not visited yet). -/
 def resolve_alias (raw_aliases : List (String × String)) (variant_names : List String)
@@ -604,7 +598,7 @@ decreasing_by
   · simpa using h1
   · simp
 
-/-- OCaml: `gather_alias_to_variant_map` (:405): non-parametric aliases that transitively resolve to a variant.
+/-- OCaml: `gather_alias_to_variant_map`: non-parametric aliases that transitively resolve to a variant.
 Only TOP-LEVEL defs are scanned (`il`, not `flatten_defs il`). -/
 def gather_alias_to_variant_map (il : Script) (variant_names : List String) : List (String × String) :=
   let raw_aliases : List (String × String) :=
@@ -617,7 +611,7 @@ def gather_alias_to_variant_map (il : Script) (variant_names : List String) : Li
     | some variant_name => some (alias_name, variant_name)
     | none => none)
 
-/-- OCaml: `gather_type_family_type_names` (:455; the result only feeds the dead catch-all analysis). -/
+/-- OCaml: `gather_type_family_type_names` (the result only feeds the dead catch-all analysis). -/
 def gather_type_family_type_names (il : Script) : List String :=
   let hint_id := type_family_hint_id
   (flatten_defs il).filterMap (fun (def_ : Def) => match def_.it with
@@ -625,7 +619,7 @@ def gather_type_family_type_names (il : Script) : List String :=
       if hints.any (fun h => h.hintid.it == hint_id) then some id.it else none
     | _ => none)
 
-/-- OCaml: `gather_projection_func_names` (:469). -/
+/-- OCaml: `gather_projection_func_names`. -/
 def gather_projection_func_names (il : Script) : List String :=
   let hint_id := projection_hint_id
   (flatten_defs il).filterMap (fun (def_ : Def) => match def_.it with
@@ -634,7 +628,7 @@ def gather_projection_func_names (il : Script) : List String :=
     | _ => none)
 
 mutual
-/-- OCaml: `is_tf_typ` of `gather_defs_needing_catchall` (:494): `VarT` in the type-family set, `IterT`, or a `TupT`
+/-- OCaml: `is_tf_typ` of `gather_defs_needing_catchall`: `VarT` in the type-family set, `IterT`, or a `TupT`
 containing one. -/
 def is_tf_typ (tf_names : List String) : Typ → Bool
   | ⟨.VarT id _, _⟩ => tf_names.contains id.it
@@ -649,13 +643,13 @@ def is_tf_typs (tf_names : List String) : List (Ident × Typ) → Bool
 termination_by xts => sizeOf xts
 end
 
-/-- OCaml: `is_decon` of `gather_defs_needing_catchall` (:502; mirrors backend.ml's `is_deconstruction`). -/
+/-- OCaml: `is_decon` of `gather_defs_needing_catchall` (mirrors `is_deconstruction` of the backend). -/
 def is_decon : Arg → Bool
   | ⟨.ExpA ⟨.VarE _, _, _⟩, _⟩ | ⟨.TypA ⟨.VarT _ _, _⟩, _⟩ | ⟨.DefA _, _⟩ => false
   | ⟨.ExpA _, _⟩ | ⟨.TypA _, _⟩ => true
   | _ => false
 
-/-- OCaml: `check` of `gather_defs_needing_catchall` (:508-538); raises `Invalid_argument` from `List.map2` /
+/-- OCaml: `check` of `gather_defs_needing_catchall`; raises `Invalid_argument` from `List.map2` /
 `List.for_all2` when clause arguments and parameters disagree in length. -/
 def check_catchall (proj_names tf_names : List String) (name : String) (params : List Param)
     (clauses : List Clause) : Result Bool :=
@@ -681,7 +675,7 @@ def check_catchall (proj_names tf_names : List String) (name : String) (params :
           let last_is_catchall ← Lst.for_all2 (fun decon arg => !decon || !(is_decon arg)) ever_decon last_args
           pure (!last_is_catchall)
 
-/-- OCaml: `gather_defs_needing_catchall` (:486): DEAD in the OCaml (no reader of the result), but it still runs
+/-- OCaml: `gather_defs_needing_catchall`: DEAD in the OCaml (no reader of the result), but it still runs
 and can raise `Invalid_argument`. -/
 def gather_defs_needing_catchall (il : Script) (proj_names : List String) : Result (List String) :=
   let tf_names := gather_type_family_type_names il
@@ -690,7 +684,7 @@ def gather_defs_needing_catchall (il : Script) (proj_names : List String) : Resu
     let rs ← map_over_decsM il (fun id params _typ clauses => check_catchall proj_names tf_names id.it params clauses)
     pure (rs.filterMap (fun p => if p.2 then some p.1 else none))
 
-/-- OCaml: the visitor of `gather_types_that_need_append_instances` (:549): `Il.Iter.Skip` with `visit_exp` on
+/-- OCaml: the visitor of `gather_types_that_need_append_instances`: `Il.Iter.Skip` with `visit_exp` on
 `CompE`; the `collected` ref is the state. -/
 def append_visitor : SpecTec.Il.Iter.Arg (ResultS (List String)) Unit :=
   { SpecTec.Il.Iter.Skip (ResultS (List String)) with
@@ -704,7 +698,7 @@ def append_visitor : SpecTec.Il.Iter.Arg (ResultS (List String)) Unit :=
            | _ => pure ())
       | _ => pure () }
 
-/-- OCaml: `gather_types_that_need_append_instances` (:547): the types `X` with a `CompE` over two `X`-typed
+/-- OCaml: `gather_types_that_need_append_instances`: the types `X` with a `CompE` over two `X`-typed
 operands.  Raises `Failure "CompE types don't match!"` on `CompE` operands whose notes differ (region-sensitive),
 and the `assert false` of `Il.Iter.iter (ListN _)`. -/
 def gather_types_that_need_append_instances (il : Script) : Result (List String) :=
@@ -712,7 +706,7 @@ def gather_types_that_need_append_instances (il : Script) : Result (List String)
   | (.ok (), collected) => pure (sort_uniq_string collected)
   | (.error e, _) => throw e
 
-/-- OCaml: `gather_relation_case_groups` (:575): for each `mutual` block (`RecD`) the rule ids of the `RelD`s
+/-- OCaml: `gather_relation_case_groups`: for each `mutual` block (`RecD`) the rule ids of the `RelD`s
 inside it; a standalone `RelD` is its own singleton group. -/
 def gather_relation_case_groups (il : Script) : List (List (String × List String)) :=
   let relation_cases (id : Ident) (rules : List Rule) : String × List String :=
@@ -726,7 +720,7 @@ def gather_relation_case_groups (il : Script) : List (List (String × List Strin
       if group = [] then [] else [group]
     | _ => [])
 
-/-- OCaml: `gather_colliding_relation_case_names` (:625): per relation, its own rule ids that occur more than once
+/-- OCaml: `gather_colliding_relation_case_names`: per relation, its own rule ids that occur more than once
 in its `mutual` group.  (The OCaml `Hashtbl` of counts is `List.count`.) -/
 def gather_colliding_relation_case_names (il : Script) : List (String × List String) :=
   (gather_relation_case_groups il).flatMap (fun (group : List (String × List String)) =>
@@ -764,7 +758,7 @@ def has_hint (index : t) (hint_id : String) (target_id : String) : Bool :=
 
 end Hint_index
 
-/-- OCaml: `gather_hints` (:728): index every `HintD` (also inside `RecD`) by the id it was declared against
+/-- OCaml: `gather_hints`: index every `HintD` (also inside `RecD`) by the id it was declared against
 (`RuleH` by its RULE id). -/
 def gather_hints (il : Script) : Hint_index.t :=
   (flatten_defs il).foldl (fun index (def_ : Def) => match def_.it with
@@ -777,7 +771,7 @@ def gather_hints (il : Script) : Hint_index.t :=
 
 /-! ## Deriving-clause classification -/
 
-/-- OCaml: `type deriving_category` (:766). -/
+/-- OCaml: `type deriving_category`. -/
 inductive Deriving_category where
   | RelationCategory
   | PlainDataCategory
@@ -786,7 +780,7 @@ inductive Deriving_category where
   | MutualGroupDataCategory
 
 mutual
-/-- OCaml: `typ_nests_self_ref` (:811): a self reference under an `IterT` or under a `VarT` with type arguments. -/
+/-- OCaml: `typ_nests_self_ref`: a self reference under an `IterT` or under a `VarT` with type arguments. -/
 def typ_nests_self_ref (parent_id : String) (under_wrapper : Bool) : Typ → Bool
   | ⟨.VarT id [], _⟩ => under_wrapper && id.it == parent_id
   | ⟨.VarT id args, _⟩ =>
@@ -812,7 +806,7 @@ termination_by l => sizeOf l
 end
 
 mutual
-/-- OCaml: `typ_refs_any` (:828): whether `t` references any id in `bad`. -/
+/-- OCaml: `typ_refs_any`: whether `t` references any id in `bad`. -/
 def typ_refs_any (bad : List String) : Typ → Bool
   | ⟨.VarT id args, _⟩ => bad.contains id.it || args_refs_any bad args
   | ⟨.IterT t' _, _⟩ => typ_refs_any bad t'
@@ -832,21 +826,21 @@ def typs_refs_any (bad : List String) : List (Ident × Typ) → Bool
 termination_by l => sizeOf l
 end
 
-/-- OCaml: `type deriving_shape` (:850). -/
+/-- OCaml: `type deriving_shape`. -/
 inductive Deriving_shape where
   | ShapeVariant (ts : List Typcase)
   | ShapeStruct (ts : List Typfield)
   | ShapeAlias (t : Typ)
   | ShapeRelation
 
-/-- OCaml: `field_typs_of_shape` (:856). -/
+/-- OCaml: `field_typs_of_shape`. -/
 def field_typs_of_shape : Deriving_shape → List Typ
   | .ShapeVariant ts => ts.map (fun tc => tc.2.1.1)
   | .ShapeStruct ts => ts.map (fun tf => tf.2.1.1)
   | .ShapeAlias t => [t]
   | .ShapeRelation => []
 
-/-- OCaml: `shape_of_def` (:884): `None` for anything that does not participate (`DecD`, `GramD`, `HintD`, wf-lemma
+/-- OCaml: `shape_of_def`: `None` for anything that does not participate (`DecD`, `GramD`, `HintD`, wf-lemma
 `RelD`, multi-instance `TypD`). -/
 def shape_of_def (hints : Hint_index.t) (def_ : Def) : Option (String × List Quant × Deriving_shape) :=
   match def_.it with
@@ -859,7 +853,7 @@ def shape_of_def (hints : Hint_index.t) (def_ : Def) : Option (String × List Qu
     else none
   | _ => none
 
-/-- OCaml: `gather_mutual_group_data_ids` (:913): every VariantT/StructT id of a top-level `RecD` (HintD members
+/-- OCaml: `gather_mutual_group_data_ids`: every VariantT/StructT id of a top-level `RecD` (HintD members
 stripped, more than one member left) all of whose members have a recognised shape. -/
 def gather_mutual_group_data_ids (il : Script) (hints : Hint_index.t) : List String :=
   il.flatMap (fun (def_ : Def) => match def_.it with
@@ -873,7 +867,7 @@ def gather_mutual_group_data_ids (il : Script) (hints : Hint_index.t) : List Str
       else []
     | _ => [])
 
-/-- The `additions` of one round of `gather_deriving_categories.fixpoint` (:953): the shape ids not yet bad whose
+/-- The `additions` of one round of `gather_deriving_categories.fixpoint`: the shape ids not yet bad whose
 field types reference a bad id. -/
 def deriving_additions (shapes : List (String × List Quant × Deriving_shape)) (bad : List String) :
     List String :=
@@ -908,7 +902,7 @@ theorem deriving_additions_mem (shapes : List (String × List Quant × Deriving_
         exact ⟨List.mem_map.mpr ⟨s, hs, rfl⟩, by simpa using hb⟩
       · simp at hsa
 
-/-- OCaml: `fixpoint` of `gather_deriving_categories` (:953).  Terminates: every round adds a shape id that was not
+/-- OCaml: `fixpoint` of `gather_deriving_categories`.  Terminates: every round adds a shape id that was not
 bad (measure: the shape ids not yet bad). -/
 def deriving_fixpoint (shapes : List (String × List Quant × Deriving_shape)) (bad : List String) :
     List String :=
@@ -927,7 +921,7 @@ decreasing_by
   · simpa using hb
   · simp [mem_sort_uniq, ha0]
 
-/-- OCaml: `gather_deriving_categories` (:936): classify every top-level VariantT/StructT/RelD id.  Precedence:
+/-- OCaml: `gather_deriving_categories`: classify every top-level VariantT/StructT/RelD id.  Precedence:
 mutual group > bad (self-nested or referencing a bad type) > polymorphic > plain; aliases take part in the fixpoint
 but get no category. -/
 def gather_deriving_categories (il : Script) : List (String × Deriving_category) :=
@@ -956,8 +950,8 @@ def gather_deriving_categories (il : Script) : List (String × Deriving_category
 
 /-! ## The whole-script analysis -/
 
-/-- OCaml: `type whole_script_analysis` (:982): the result of the whole-script pre-pass, consumed by the code
-generation of `backend.ml`. -/
+/-- OCaml: `type whole_script_analysis`: the result of the whole-script pre-pass, consumed by the code
+generation of the backend. -/
 structure Whole_script_analysis where
   types_needing_append_instances : List String
   variant_type_names : List String
@@ -975,7 +969,7 @@ structure Whole_script_analysis where
   /-- every top-level VariantT/StructT/RelD id → its deriving category -/
   deriving_categories : List (String × Deriving_category)
 
-/-- OCaml: `analyze_whole_script` (:1035).  The record fields are evaluated right to left in the order of the type
+/-- OCaml: `analyze_whole_script`.  The record fields are evaluated right to left in the order of the type
 declaration (OCaml's record-expression order), which decides which exception is raised when several analyses
 raise. -/
 def analyze_whole_script (il : Script) : Result Whole_script_analysis := do

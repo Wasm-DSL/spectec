@@ -1,6 +1,6 @@
 /-
-Port of `spectec/src/backend-lean/lean_builder.ml`: smart constructors and the fixed prologue commands of the generated
-Lean files.
+Smart constructors for `Lean_ast` and the fixed prologue commands of the generated Lean files: a port of OCaml
+`lean_builder.ml` (at commit 2de84414c, see `Backend.lean`).
 
 Pure data; every OCaml top-level value has a counterpart of the same name. The commented-out
 `write__abbrev` at the end of lean_builder.ml is dead code and not ported.
@@ -8,7 +8,7 @@ Pure data; every OCaml top-level value has a counterpart of the same name. The c
 Deviations: `NonEmptyList.from_list_unsafe [x; ...]` applied to a non-empty literal list (it cannot fail) is the
 structure literal `⟨x, [...]⟩`. The two long OCaml comments of `rat_to_nat` and `splice` are abridged.
 -/
-import SpecTec.Util.Lib
+import SpecTec.Backend.Lean.Util
 import SpecTec.Backend.Lean.Lean_ast
 
 namespace SpecTec.Backend.Lean.Lean_builder

@@ -1,8 +1,13 @@
 /-
-Port of `spectec/src/backend-lean/backend.ml`, part 4 of 4: from `create_def_construct` to `create_script` (function
+The Lean backend of SpecTec: `create_script` translates an IL script into a Lean syntax tree (`Lean_ast.lean`), which
+`Render.lean` prints. The translation is in four files, in import order `Exp.lean`, `Prem.lean`, `Types.lean` and this
+one (all in the namespace `SpecTec.Backend.Lean.Backend`; importing this file imports them all); this one has function
 definitions with match compilation, opaque definitions, mutual groups, the dispatcher `create_def`, the prologue and
-`create_script`). Parts 1-3: `Backend/Exp.lean`, `Backend/Prem.lean`, `Backend/Types.lean` (all re-exported by
-importing this file).
+`create_script`. The backend is a port of the OCaml backend, which was removed from the tree when this port replaced
+it; the OCaml original is the backend at commit 2de84414c (`git show 2de84414c:spectec/src/backend-lean/backend.ml`,
+and `lean_ast.ml`, `render.ml`, `lean_builder.ml`, `lean_utils.ml`, `whole_file_analyses.ml` next to it). Doc
+comments of the form "OCaml: `f`" name the OCaml function `f` there; the port is byte-identical to it (same output,
+warnings, error messages and exit codes).
 
 Effects
 * `create_def` & co. run in `DefM = ResultS St`, `St = {usage : Usage, warnings : List Warning}`: they record usage
@@ -30,9 +35,9 @@ Deviations (no behavioural difference)
   spec: DefToRel turns the functions of a mutual group of functions into relations or moves them out of the group,
   and no source with an abbreviation and a function in one group was found. Only a hand-made IL JSON reaches it.
 -/
-import SpecTec.Backend.Lean.Backend.Types
-import SpecTec.Il.Walk
-import SpecTec.Util.OCaml
+import SpecTec.Backend.Lean.Types
+import SpecTec.Backend.Lean.Il_walk
+import SpecTec.Backend.Lean.Util
 
 namespace SpecTec.Backend.Lean.Backend
 open SpecTec.Util.Monad SpecTec.Util.OCaml
@@ -58,7 +63,7 @@ def liftGen {α : Type} (x : GenM α) : DefM α :=
 /-! ## Function definitions -/
 
 /-- The signature builder of `create_def_construct` / the builtin arm of `create_opaque_construct`
-(backend.ml:2403-2451, 2890-2938): each TypP emits `(X : Type)`, then `[BEq X]` / `[Inhabited X]` as needed; ExpP
+(the parameter part of both): each TypP emits `(X : Type)`, then `[BEq X]` / `[Inhabited X]` as needed; ExpP
 and DefP one binder each. -/
 def params_as_binders (ctx : Ctx) (typp_names_needing_beq typp_names_needing_inhabited : List String)
     (params : List Param) : Result (List _Params) := do
@@ -83,7 +88,7 @@ def params_as_binders (ctx : Ctx) (typp_names_needing_beq typp_names_needing_inh
     | q => error q.at_ ("only ExpP or TypP should be here 2, got: " ++ SpecTec.Il.Print.string_of_param ctx.print_cfg q))
   pure bss.flatten
 
-/-- OCaml: the local `is_deconstruction` of `create_def_construct` (backend.ml:2501). -/
+/-- OCaml: the local `is_deconstruction` of `create_def_construct`. -/
 def is_deconstruction (ctx : Ctx) (arg : Arg) : Result Bool :=
   match arg with
   | ⟨.ExpA ⟨.VarE _, _, _⟩, _⟩ => pure false
@@ -102,12 +107,12 @@ def is_passthrough_arg (arg : Arg) : Bool :=
   | ⟨.DefA _, _⟩ => true
   | _ => false
 
-/-- OCaml: the local `clause_deconstruction_list` of `create_def_construct` (backend.ml:2511). -/
+/-- OCaml: the local `clause_deconstruction_list` of `create_def_construct`. -/
 def clause_deconstruction_list (ctx : Ctx) (clause : Clause) : Result (List Bool) :=
   match clause with
   | ⟨.DefD _ args _ _, _⟩ => args.mapM (is_deconstruction ctx)
 
-/-- OCaml: the local `arg_to_lhs_pattern ~is_passthrough arg` of `create_clause` (backend.ml:2577), e.g.
+/-- OCaml: the local `arg_to_lhs_pattern ~is_passthrough arg` of `create_clause`, e.g.
 `.mk_state s f`. Snoc / multi-element `CatE` patterns and iteration patterns are mis-rendered. -/
 def arg_to_lhs_pattern (ctx : Ctx) (is_passthrough : Bool) (arg : Arg) : GenM Term :=
   if is_passthrough then pure (.Hole .Hole)
@@ -130,23 +135,23 @@ def arg_to_lhs_pattern (ctx : Ctx) (is_passthrough : Bool) (arg : Arg) : GenM Te
     | _ => failwith "only TypA or ExpA should be here"
 
 /-- The transformer `{ Il.Walk.base_transformer with transform_var_id = fun id -> { id with it = subst_func id.it } }`
-(backend.ml:2669, 2679, 2744). -/
+(three copies in `create_clause`). -/
 def rename_transformer (subst_func : String → String) : SpecTec.Il.Walk.Transformer Id :=
   { SpecTec.Il.Walk.base_transformer with transform_var_id := fun id => pure { id with it := subst_func id.it } }
 
-/-- OCaml: the local `rename_il_vars` of `create_clause` (backend.ml:2667). -/
+/-- OCaml: the local `rename_il_vars` of `create_clause`. -/
 def rename_il_vars (subst_func : String → String) (exp : Exp) : Exp :=
   Id.run (SpecTec.Il.Walk.transform_exp (rename_transformer subst_func) exp)
 
-/-- Rename the variables of premises (backend.ml:2682, 2749). -/
+/-- Rename the variables of premises. -/
 def rename_il_prems (subst_func : String → String) (prems : List Prem) : List Prem :=
   prems.map (fun p => Id.run (SpecTec.Il.Walk.transform_prem (rename_transformer subst_func) p))
 
-/-- `try List.assoc id substs with Not_found -> id` (backend.ml:2662, 2743). -/
+/-- `try List.assoc id substs with Not_found -> id`. -/
 def subst_func_of (substs : List (String × String)) (id : String) : String :=
   (substs.lookup id).getD id
 
-/-- OCaml: the local `create_clause` of `create_def_construct` (backend.ml:2539): one match arm
+/-- OCaml: the local `create_clause` of `create_def_construct`: one match arm
 `| .mk_state s f => ((f.LOCALS)[v_localidx]!)`. -/
 def create_clause (ctx : Ctx) (clause : Clause) (params_from_parent : List Quant)
     (param_ever_deconstructed_list : List Bool) : GenM (List Term × Term) := do
@@ -180,7 +185,7 @@ def create_clause (ctx : Ctx) (clause : Clause) (params_from_parent : List Quant
     arg_to_lhs_pattern ctx (is_passthrough_arg arg) arg)
   pure (pats, body)
 
-/-- OCaml: the local `create_match_term` of `create_def_construct` (backend.ml:2694): the scrutinees. -/
+/-- OCaml: the local `create_match_term` of `create_def_construct`: the scrutinees. -/
 def create_match_term (ctx : Ctx) (params_from_parent : List Quant) (param_ever_deconstructed_list : List Bool) :
     Result (List Term) := do
   let pairs ← Lst.combine params_from_parent param_ever_deconstructed_list
@@ -191,7 +196,7 @@ def create_match_term (ctx : Ctx) (params_from_parent : List Quant) (param_ever_
       | ⟨.TypP id, _⟩ => pure (some (Term.Ident id.it))
       | q => error q.at_ ("only ExpP or TypP should be here 3, got: " ++ SpecTec.Il.Print.string_of_param ctx.print_cfg q))
 
-/-- OCaml: `create_def_construct` (backend.ml:2303): `def f (x : T) … : T' := match … with | … => …`. -/
+/-- OCaml: `create_def_construct`: `def f (x : T) … : T' := match … with | … => …`. -/
 def create_def_construct (ctx : Ctx) (def_ : Def) : DefM (List Command) :=
   match def_ with
   | ⟨.DecD id [] typ [⟨.DefD [] [] exp [], _⟩], _⟩ => do
@@ -237,7 +242,7 @@ def create_def_construct (ctx : Ctx) (def_ : Def) : DefM (List Command) :=
     pure [.Def (.DefAsgn (commented_modifier ctx def_) id.it signature body)]
   | _ => failwith "unreachable: get_top_level_construct_type already confirmed DefConstruct"
 
-/-- OCaml: `create_opaque_construct` (backend.ml:2765): `opaque f (x : T) : T' := by first | exact
+/-- OCaml: `create_opaque_construct`: `opaque f (x : T) : T' := by first | exact
 Inhabited.default | intros ; assumption`. -/
 def create_opaque_construct (ctx : Ctx) (def_ : Def) : Result (List Command) :=
   match def_ with
@@ -265,7 +270,7 @@ def create_opaque_construct (ctx : Ctx) (def_ : Def) : Result (List Command) :=
 
 /-! ## Mutual groups and the dispatcher -/
 
-/-- `is_inductive` of `create_mutual_construct` (backend.ml:2982). -/
+/-- `is_inductive` of `create_mutual_construct`. -/
 def is_inductive_construct (ctx : Ctx) (d : Def) : Bool :=
   match get_top_level_construct_type ctx d with
   | .InductiveRelationConstruct | .InductiveTypeConstruct => true
@@ -280,7 +285,7 @@ def find_structure (cmds : List Command) : Option _Structure :=
   cmds.findSome? (fun c => match c with | .Structure s => some s | _ => none)
 
 mutual
-/-- OCaml: `create_mutual_construct` (backend.ml:2955). wf-lemma RelDs are hoisted before the block; then by the
+/-- OCaml: `create_mutual_construct`. wf-lemma RelDs are hoisted before the block; then by the
 number of remaining members: none, one (no `mutual`), or a `mutual` of all inductives/structures (inductives first)
 or of all defs/abbrevs (defs first); any other mixture produces NOTHING. -/
 def create_mutual_construct (ctx : Ctx) (def_ : Def) : DefM (List Command) :=
@@ -325,7 +330,7 @@ termination_by (sizeOf def_, 0)
 decreasing_by
   all_goals (apply Prod.Lex.left; have := List.sizeOf_lt_of_mem ‹_ ∈ defs›; simp; omega)
 
-/-- OCaml: `create_def` (backend.ml:3052): dispatch on `get_top_level_construct_type`. -/
+/-- OCaml: `create_def`: dispatch on `get_top_level_construct_type`. -/
 def create_def (ctx : Ctx) (def_ : Def) : DefM (List Command) :=
   match get_top_level_construct_type ctx def_ with
   | .AbbrevConstruct => (create_abbrev_construct ctx def_ : Result _)
@@ -344,14 +349,14 @@ end
 
 /-! ## Script -/
 
-/-- OCaml: `prologue` (backend.ml:3080). -/
+/-- OCaml: `prologue`. -/
 def prologue : List Command := [list_ap, option_ap, rat_to_nat, splice]
 
 /-- OCaml `List.sort_uniq compare` on ints (no OCaml counterpart as a name). -/
 def sort_uniq_nat (l : List Nat) : List Nat :=
   (l.mergeSort (fun a b => a ≤ b)).eraseDups
 
-/-- The script body once the usage is known (no OCaml counterpart: backend.ml:3095-3113 after `generated`). -/
+/-- The script body once the usage is known (no OCaml counterpart: the part of `create_script` after `generated`). -/
 def assemble_script (u : Usage) (generated : List Command) : Result _Script := do
   let forall_defs ← (sort_uniq_nat u.used_prem_arities).mapM make_forall_def
   let map_defs ← (sort_uniq_nat u.used_exp_arities).mapM make_map_def
@@ -360,7 +365,7 @@ def assemble_script (u : Usage) (generated : List Command) : Result _Script := d
   pure { imports := if u.used_derive_deceq then ["ExtendedDeriveDecEq"] else [],
          commands := prologue ++ forall_defs ++ map_defs ++ omap_defs ++ generated }
 
-/-- OCaml: `create_script` (backend.ml:3088): the whole IL script as a Lean script, or the exception the OCaml raises;
+/-- OCaml: `create_script`: the whole IL script as a Lean script, or the exception the OCaml raises;
 with the warnings the OCaml prints on stderr before returning or raising, in order. -/
 def create_script (il : Script) (print_cfg : SpecTec.Il.Print.Config := {}) : Except Exn _Script × List Warning :=
   match analyze_whole_script il with

@@ -1,7 +1,8 @@
 /-
-The subset of the `pprint` library (version 20230830: `PPrintEngine.ml`, `PPrint.ml`) that `backend-lean/render.ml` uses,
-plus the post-processing of `render.ml:675-711` (`strip_trailing_whitespace_per_line`, `normalize_trailing_newline`).
-There is no single OCaml counterpart file: the library is third-party (`open PPrint` in render.ml).
+The documents that `Render.lean` builds and their rendering to text: the subset of the OCaml `pprint` library
+(version 20230830: `PPrintEngine.ml`, `PPrint.ml`) that the OCaml `render.ml` (at commit 2de84414c, see `Backend.lean`) uses, plus the
+post-processing at the end of `render.ml` (`strip_trailing_whitespace_per_line`, `normalize_trailing_newline`). There
+is no single OCaml counterpart file: the library is third-party (`open PPrint` in render.ml).
 
 Combinators ported (same names, `open SpecTec.Backend.Lean.Doc` gives the OCaml `open PPrint` experience):
   `string`, `empty`, `space`, `hardline`, `^^`, `nest`, `group`, `separate`, and `ToBuffer.pretty 1.0 80 buf` as `pretty`.
@@ -27,7 +28,7 @@ Deviations:
 * `strip_trailing_whitespace_per_line` / `normalize_trailing_newline` work on code points, OCaml on bytes: identical on
   valid UTF-8 because the characters tested (' ', '\t', '\n') are ASCII.
 -/
-import SpecTec.Util.OCaml
+import SpecTec.Backend.Lean.Util
 
 namespace SpecTec.Backend.Lean.Doc
 open SpecTec.Util
@@ -100,19 +101,19 @@ def render (d : Document) (i : Nat := 0) : String := renderAux d i ""
 /-- `PPrint.ToBuffer.pretty 1.0 80 buf doc; Buffer.contents buf` (the width and the ribbon do not matter, see the header). -/
 def pretty (d : Document) : String := render d 0
 
-/-! ## Post-processing of `render.ml:675-711` -/
+/-! ## Post-processing (the end of `render.ml`) -/
 
-/-- `strip_trailing_whitespace_per_line` (render.ml:681-692): drop the maximal suffix of `' '` / `'\t'` of every line. -/
+/-- `strip_trailing_whitespace_per_line`: drop the maximal suffix of `' '` / `'\t'` of every line. -/
 def strip_trailing_whitespace_per_line (s : String) : String :=
   String.intercalate "\n" ((OCaml.Str.split_on_char '\n' s).map (fun line =>
     -- `String.sub line 0 (last_non_blank (String.length line))`
     String.ofList ((line.toList.reverse.dropWhile (fun c => c == ' ' || c == '\t')).reverse)))
 
-/-- `normalize_trailing_newline` (render.ml:697-704): any run of trailing `'\n'` becomes exactly one. -/
+/-- `normalize_trailing_newline`: any run of trailing `'\n'` becomes exactly one. -/
 def normalize_trailing_newline (s : String) : String :=
   String.ofList ((s.toList.reverse.dropWhile (fun c => c == '\n')).reverse) ++ "\n"
 
-/-- The body of `render_script_to_string` (render.ml:706-711) after the document has been built:
+/-- The body of `render_script_to_string` after the document has been built:
 `pretty |> strip_trailing_whitespace_per_line |> normalize_trailing_newline`. -/
 def finalize (d : Document) : String :=
   normalize_trailing_newline (strip_trailing_whitespace_per_line (pretty d))

@@ -1,5 +1,6 @@
 /-
-Port of `spectec/src/backend-lean/render.ml`: `Lean_ast` → PPrint document → text, byte-exact.
+The printer of the generated Lean files: `Lean_ast` → document (`Doc.lean`) → text, a byte-exact port of OCaml
+`render.ml` (at commit 2de84414c, see `Backend.lean`).
 
 Every top-level definition of render.ml has a counterpart of the same name, except the renderers of the parts of
 lean_ast.ml that the backend never builds (pruned from `Lean_ast`: `render_level`, `render_let_opt`,
@@ -32,13 +33,10 @@ in `Text`/doc comments/`«»`, double spaces in `opaque X  : T`, `intros ;`, …
 (Since the OCaml commit c9516fbc6 "fix S3", the operand of `Not` is always parenthesised, and the left-hand side of a
 `FunType` is also parenthesised when it is a `→` application or a `FunType`.)
 The hole-free `pretty 1.0 80` is `Doc.pretty` (width/ribbon provably irrelevant, Doc.lean).
-`strip_trailing_whitespace_per_line` / `normalize_trailing_newline` (render.ml:681-704) are ported in `Doc.lean`.
+`strip_trailing_whitespace_per_line` / `normalize_trailing_newline` are ported in `Doc.lean`.
 -/
-import SpecTec.Util.Lib
-import SpecTec.Util.OCamlFloat
-import SpecTec.Util.Wf
-import SpecTec.Util.Error
-import SpecTec.Xl.Num
+import SpecTec.Backend.Lean.Util
+import SpecTec.Il.Ast
 import SpecTec.Backend.Lean.Lean_ast
 import SpecTec.Backend.Lean.Doc
 
@@ -49,7 +47,7 @@ open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Doc
 
 /-! ## Leaves (no `Term` inside) -/
 
-/-- OCaml `render_num` (render.ml:103-112). Zarith's `Z.to_string` is `toString` on `Int`, `Z.zero` is `0`,
+/-- OCaml `render_num`. Zarith's `Z.to_string` is `toString` on `Int`, `Z.zero` is `0`,
 `Z.abs i` is `(i.natAbs : Int)`; `%.17g` is `OCamlFloat.format_g 17`. -/
 def render_num (num : _Numtype) : Document :=
   match num with
@@ -62,7 +60,7 @@ def render_num (num : _Numtype) : Document :=
   | .LeanRat q => string (toString q.num ++ "/" ++ toString (Int.ofNat q.den))
   | .LeanReal r => string (format_g 17 r)
 
-/-- OCaml `render_id` (render.ml:151-156; the `TODO: adapt more properly` list is kept as is). -/
+/-- OCaml `render_id` (the `TODO: adapt more properly` list is kept as is). -/
 def render_id (a : String) : Document :=
   match a with
   | "rec" => string "rec_"
@@ -104,7 +102,7 @@ def render_premise (p : Term) (s : Document) : Document :=
 
 mutual
 
-/-- OCaml `render_argument` (render.ml:96-101). -/
+/-- OCaml `render_argument`. -/
 def render_argument (arg : Argument) : Document :=
   match arg with
   | .Term t =>
@@ -197,7 +195,7 @@ def render_premise_lines (lines : List Term) : List Document :=
   | p :: rest => render_premise p (render_term p) :: render_premise_lines rest
 termination_by sizeOf lines
 
-/-- OCaml `render_term` (render.ml:158-414). -/
+/-- OCaml `render_term`. -/
 def render_term (term : Term) : Document :=
   match term with
   | .Hole _ => string "_"
@@ -628,7 +626,7 @@ def render__script (script : _Script) : Document :=
   | [] => commands_str
   | _ => render__imports script.imports ^^ hardline ^^ hardline ^^ commands_str
 
--- OCaml `strip_trailing_whitespace_per_line` and `normalize_trailing_newline` (render.ml:681-704): PORTED in `Doc.lean`
+-- OCaml `strip_trailing_whitespace_per_line` and `normalize_trailing_newline`: PORTED in `Doc.lean`
 -- (`Doc.strip_trailing_whitespace_per_line`, `Doc.normalize_trailing_newline`), together with `Doc.finalize`.
 
 /-! ## `Premises []` (the one exception of the OCaml renderer) -/
@@ -781,7 +779,7 @@ def has_empty_premises (script : _Script) : Bool :=
 
 /-! ## Entry point -/
 
-/-- OCaml `render_script_to_string` (render.ml:706-711):
+/-- OCaml `render_script_to_string`:
 `PPrint.ToBuffer.pretty 1.0 80 buf (render__script script)` then `strip_trailing_whitespace_per_line` then
 `normalize_trailing_newline` (= `Doc.finalize`). Raises `Invalid_argument "option is None"` iff the script contains
 a `Premises []` (see the file header). -/

@@ -1,8 +1,8 @@
 /-
-Port of `spectec/src/backend-lean/backend.ml`, part 2 of 4: from `make_left_zip` to `append_prems_to_term` (the
-`Forall`/`Map`/`OMap` helper definitions, premises, premise lists as propositions / as guarded function bodies).
+Part 2 of the backend (see `Backend.lean`): OCaml `backend.ml` from `make_left_zip` to `append_prems_to_term`, i.e.
+the `Forall`/`Map`/`OMap` helper definitions, premises, premise lists as propositions and as guarded function bodies.
 
-Effects: as in `Backend/Exp.lean` (`GenM = ResultS Usage`; `used_prem_arities` is `Usage.used_prem_arities`).
+Effects: as in `Exp.lean` (`GenM = ResultS Usage`; `used_prem_arities` is `Usage.used_prem_arities`).
 OCaml evaluation order is kept where it decides which exception is raised first (comments at each site).
 
 Deviations
@@ -13,7 +13,7 @@ Deviations
   types `iter_component_il` / `iter_component_lean` are the structures `Iter_component_il` / `Iter_component_lean`.
 * `make_forall_def`/`make_map_def`/`make_omap_def` return `Result Command` because of their `assert (n >= 1)`.
 -/
-import SpecTec.Backend.Lean.Backend.Exp
+import SpecTec.Backend.Lean.Exp
 
 namespace SpecTec.Backend.Lean.Backend
 open SpecTec.Util.Lib
@@ -23,7 +23,7 @@ open SpecTec.Backend.Lean.Lean_ast SpecTec.Backend.Lean.Lean_builder SpecTec.Bac
 
 /-! ## IterPr helpers -/
 
-/-- OCaml: `make_left_zip` (backend.ml:878): `xs |>.zip (ys) |>.zip (zs)`. Only called for n ≥ 2.
+/-- OCaml: `make_left_zip`: `xs |>.zip (ys) |>.zip (zs)`. Only called for n ≥ 2.
 `List.fold_left f (List.hd cs) (List.tl cs)`: arguments right to left, so `List.tl` raises first on `[]`. -/
 def make_left_zip (collections : List Term) : Result Term :=
   match collections with
@@ -31,7 +31,7 @@ def make_left_zip (collections : List Term) : Result Term :=
   | c :: cs =>
     pure (cs.foldl (fun acc coll => .FunApp (.RightPipelineField acc (.Ident "zip")) ⟨.Term coll, []⟩) c)
 
-/-- OCaml: `make_proj i n base` (backend.ml:907): the projection for element `i` of a left-nested tuple of depth
+/-- OCaml: `make_proj i n base`: the projection for element `i` of a left-nested tuple of depth
 `n` rooted at `base` (n=1 → base; i = n-1 → base.2; otherwise proj i (n-1) base.1). -/
 def make_proj (i : Nat) : Nat → Term → Term
   | 0, base => base   -- OCaml diverges here (unreachable, see header)
@@ -40,18 +40,18 @@ def make_proj (i : Nat) : Nat → Term → Term
     if i = n + 1 then .DotProj base (.Ident "2")
     else make_proj i (n + 1) (.DotProj base (.Ident "1"))
 
-/-- OCaml: `forall_with_arity` (backend.ml:935). -/
+/-- OCaml: `forall_with_arity`. -/
 def forall_with_arity (n : Nat) : String :=
   if n = 1 then "Forall" else "Forall" ++ subscript_of_int n
 
--- `used_prem_arities : int list ref` (backend.ml:947): the field `Usage.used_prem_arities`.
+-- `used_prem_arities : int list ref`: the field `Usage.used_prem_arities`.
 
 /-- The type variable `α₁, α₂, …` of the helper definitions (OCaml: local `type_var`). -/
 def type_var (i : Nat) : String := "α" ++ subscript_of_int (i + 1)
 /-- The collection variable `xs₁, xs₂, …` of the helper definitions (OCaml: local `coll_var`). -/
 def coll_var (i : Nat) : String := "xs" ++ subscript_of_int (i + 1)
 
-/-- OCaml: `make_forall_def n` (backend.ml:954): the `def` of the n-ary `Forall` predicate. -/
+/-- OCaml: `make_forall_def n`: the `def` of the n-ary `Forall` predicate. -/
 def make_forall_def (n : Nat) : Result Command := do
   assert_ (n ≥ 1) "src/backend-lean/backend.ml:955:2"
   let indices := List.range n
@@ -102,18 +102,18 @@ def make_map_like_def (container : String) (name : String) (n : Nat) (loc : Stri
     (.FunApp (.RightPipelineField (.Ident (coll_var 0)) (.Ident "map")) ⟨.Term (.Ident "f"), []⟩)
   pure (.Def (.DefAsgn empty_modifier name ([type_binder, f_binder] ++ coll_binders, some return_type) body))
 
-/-- OCaml: `make_map_def n` (backend.ml:1025): `def Map₂ {α₁ α₂ β : Type} (f : α₁ → α₂ → β) (xs₁ : List α₁)
+/-- OCaml: `make_map_def n`: `def Map₂ {α₁ α₂ β : Type} (f : α₁ → α₂ → β) (xs₁ : List α₁)
 (xs₂ : List α₂) : List β := xs₁.map f |>.ap xs₂`. -/
 def make_map_def (n : Nat) : Result Command :=
   make_map_like_def "List" (map_name_of_arity n) n "src/backend-lean/backend.ml:1026:2"
 
-/-- OCaml: `make_omap_def n` (backend.ml:1094): the `Option` analogue of `make_map_def`. -/
+/-- OCaml: `make_omap_def n`: the `Option` analogue of `make_map_def`. -/
 def make_omap_def (n : Nat) : Result Command :=
   make_map_like_def "Option" (omap_name_of_arity n) n "src/backend-lean/backend.ml:1095:2"
 
 /-! ## Premises -/
 
-/-- OCaml: the local `create_exp_as_prop` of `create_prem` (backend.ml:1188): `BinE`/`CmpE`/`NotOp` as Props. -/
+/-- OCaml: the local `create_exp_as_prop` of `create_prem`: `BinE`/`CmpE`/`NotOp` as Props. -/
 def create_exp_as_prop (ctx : Ctx) (exp : Exp) : GenM Term :=
   match exp with
   | ⟨.BinE op _ e1 e2, _, _⟩ => do
@@ -130,13 +130,13 @@ def create_exp_as_prop (ctx : Ctx) (exp : Exp) : GenM Term :=
   | _ => create_exp ctx exp
 termination_by sizeOf exp
 
-/-- OCaml: `type iter_component_il` (backend.ml:1150): one participant of an iterated premise, an iteration variable
+/-- OCaml: `type iter_component_il`: one participant of an iterated premise, an iteration variable
 and the collection it ranges over, as in the IL (used in `create_iter_prem`). -/
 structure Iter_component_il where
   id : SpecTec.Il.Ast.Ident
   exp : Exp
 
-/-- OCaml: `type iter_component_lean` (backend.ml:1154): one participant of an iterated premise in Lean: the binder
+/-- OCaml: `type iter_component_lean`: one participant of an iterated premise in Lean: the binder
 name, its type and the (list) term it ranges over. -/
 structure Iter_component_lean where
   iteration_variable : String
@@ -175,7 +175,7 @@ def typed_binder (c : Iter_component_lean) : Fun_binder :=
   .BracketedBinder_FB (.ExplicitParam ⟨.Ident_IOH c.iteration_variable, []⟩ c.iteration_variable_typ)
 
 mutual
-/-- OCaml: `create_prem` (backend.ml:1160): an IL premise as a Lean term (a Prop). -/
+/-- OCaml: `create_prem`: an IL premise as a Lean term (a Prop). -/
 def create_prem (ctx : Ctx) (p : Prem) : GenM Term :=
   match p with
   | ⟨.RulePr id rel_args _mixop exp, _⟩ => do
@@ -198,7 +198,7 @@ def create_prem (ctx : Ctx) (p : Prem) : GenM Term :=
   | ⟨.LetPr _ _ _, _⟩ => failwith "LetPr should have been handled separately"
 termination_by sizeOf p
 
-/-- OCaml: `create_iter_prem` (backend.ml:1214): `IterPr(p, (iter, xes))` as a `Forall`/`Forall_k` application.
+/-- OCaml: `create_iter_prem`: `IterPr(p, (iter, xes))` as a `Forall`/`Forall_k` application.
 Each iteration component is one iteration variable, its type and the collection it ranges over: for `ListN (n, i)`
 first the index (`i`, or `_` without a name, over `List.range n`), then one per `(x, xs)` of the iterexp (`x_elem`
 over `xs`, `Option.toList xs` for `Opt`); 1 component gives `Forall (fun (x_elem : T) => p) xs`, k ≥ 2 components
@@ -249,7 +249,7 @@ decreasing_by
   all_goals (cases iterexp; simp; omega)
 end
 
-/-- OCaml: `filter_else_prems` (backend.ml:1431): `ElsePr` ("-- otherwise") carries no condition; drop it. -/
+/-- OCaml: `filter_else_prems`: `ElsePr` ("-- otherwise") carries no condition; drop it. -/
 def filter_else_prems (prems : List Prem) : List Prem :=
   prems.filter (fun p => match p with | ⟨.ElsePr, _⟩ => false | _ => true)
 
@@ -259,11 +259,11 @@ def is_let_prem (p : Prem) : Bool :=
   | ⟨.LetPr _ _ _, _⟩ => true
   | _ => false
 
-/-- OCaml: `separate_out_let_prems_in_order` (backend.ml:1444): the `LetPr`s and the others, each in IL order. -/
+/-- OCaml: `separate_out_let_prems_in_order`: the `LetPr`s and the others, each in IL order. -/
 def separate_out_let_prems_in_order (prems : List Prem) : List Prem × List Prem :=
   prems.partition is_let_prem
 
-/-- OCaml: `append_prems_to_prop` (backend.ml:1462): for inductive proposition constructors, each premise on its
+/-- OCaml: `append_prems_to_prop`: for inductive proposition constructors, each premise on its
 own line. -/
 def append_prems_to_prop (ctx : Ctx) (conclusion : Term) (prems : List Prem) : GenM Term := do
   let prems := filter_else_prems prems
@@ -273,7 +273,7 @@ def append_prems_to_prop (ctx : Ctx) (conclusion : Term) (prems : List Prem) : G
     let ts ← prems.mapM (fun p => create_prem ctx p)
     pure (.Premises (ts ++ [conclusion]))
 
-/-- OCaml: the local `prepend_let_prem` of `prepend_let_prems` (backend.ml:1469). Record `{pat; type_; value}`
+/-- OCaml: the local `prepend_let_prem` of `prepend_let_prems`. Record `{pat; type_; value}`
 evaluated right to left: `value` (`exp2`) first. -/
 def prepend_let_prem (ctx : Ctx) (p : Prem) (next : Term) : GenM Term :=
   match p with
@@ -283,12 +283,12 @@ def prepend_let_prem (ctx : Ctx) (p : Prem) (next : Term) : GenM Term :=
     pure (.Let (.LetPatDecl { pat := pat, type_ := none, value := value }) next)
   | _ => failwith "create_let_prems: expected only LetPr"
 
-/-- OCaml: `prepend_let_prems` (backend.ml:1468): `List.fold_right prepend_let_prem prems next` (the last
+/-- OCaml: `prepend_let_prems`: `List.fold_right prepend_let_prem prems next` (the last
 premise is translated first, as `List.foldrM`). -/
 def prepend_let_prems (ctx : Ctx) (prems : List Prem) (next : Term) : GenM Term :=
   prems.foldrM (fun p acc => prepend_let_prem ctx p acc) next
 
-/-- OCaml: `append_prems_to_term` (backend.ml:1486): for definition bodies, `let`s first, then a flat
+/-- OCaml: `append_prems_to_term`: for definition bodies, `let`s first, then a flat
 `P₁ → … → term` chain. -/
 def append_prems_to_term (ctx : Ctx) (term : Term) (prems : List Prem) : GenM Term := do
   let prems := filter_else_prems prems

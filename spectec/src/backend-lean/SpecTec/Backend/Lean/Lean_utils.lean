@@ -1,6 +1,7 @@
 /-
-Port of `spectec/src/backend-lean/lean_utils.ml`: `subst_lean_term`. (The generic pre-order mapper of lean_utils.ml,
-`walk_term` with `mapper`/`base_mapper`, has no other user and is not ported: see below.)
+Substitution of variables in Lean terms (`subst_lean_term`), the part of OCaml `lean_utils.ml` (at commit 2de84414c, see `Backend.lean`)
+that the backend uses. (The generic pre-order mapper of lean_utils.ml, `walk_term` with `mapper`/`base_mapper`, has no
+other user and is not ported: see below.)
 
 Pure and total; no OCaml exception is reachable.
 
@@ -20,8 +21,7 @@ Deviations
   NOT visited, binder types of `Lambda` are NOT visited, the field of `DotProj` and the 2nd term of
   `RightPipelineField` are not variables): all reproduced.
 -/
-import SpecTec.Util.Lib
-import SpecTec.Util.Wf
+import SpecTec.Backend.Lean.Util
 import SpecTec.Backend.Lean.Lean_ast
 
 namespace SpecTec.Backend.Lean.Lean_utils

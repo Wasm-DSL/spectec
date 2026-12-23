@@ -2,22 +2,25 @@ name = "spectec-lean-backend"
 version = "0.1.0"
 defaultTargets = ["spectec-lean"]
 
+# The Lean backend of SpecTec, a Lean program (README.md). `spectec --lean` runs it on the IL, which it passes as JSON.
+# It replaced the OCaml backend, which is at commit 2de84414c.
+
 # Toolchain: this project is built with the Lean version in ./lean-toolchain (v4.36.0, the version the port was
 # developed and tested with). That is independent of the Lean version the GENERATED files target: they are checked
 # with the toolchain of spectec/test-lean/test-environment (v4.32.0), a separate Lake project.
 
-# The Lean backend of SpecTec, written in Lean (a port of the OCaml backend, whose last version is at commit
-# 2de84414c), and the parts of the IL it needs.
+# SpecTec/Il/Ast.lean: the IL embedded in Lean. SpecTec/Il/Json.lean: its JSON reader.
+# SpecTec/Backend/Lean/*.lean: the backend (Backend.lean) and its support code.
 [[lean_lib]]
 name = "SpecTec"
-globs = ["SpecTec.+"]
+globs = ["SpecTec.Il.+", "SpecTec.Backend.Lean.+"]
 
-# Reads the IL as JSON (`spectec --lean-il-json`) and writes the Lean file `spectec --lean` would write.
+# Main.lean: reads the IL as JSON (`spectec --lean-il-json`) and writes the Lean file (what `spectec --lean` writes).
 [[lean_exe]]
 name = "spectec-lean"
 root = "Main"
 
-# TEST ONLY (not default targets): `lk build json-roundtrip`. Re-encodes a decoded IL JSON file with ToJson instances
+# TEST ONLY (not default targets): `lake build json-roundtrip`. Re-encodes a decoded IL JSON file with ToJson instances
 # that mirror SpecTec/Il/Json.lean (Test/IlToJson.lean), to check that the JSON reader loses and misreads nothing.
 [[lean_lib]]
 name = "SpecTecTest"
