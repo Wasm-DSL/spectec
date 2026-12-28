@@ -53,7 +53,7 @@ setup: document
 .PHONY: splice
 
 splice: setup $(SPECCLONE)
-	cd $(SPHINXDIR) && $(EXE) -l ../$(SPECCLONE)/*.$(EXT) --sideconditions --splice-sphinx -o $(SPLICEOUTPUT) -p $(SPLICEINPUT)
+	cd $(SPHINXDIR) && $(EXE) -l ../$(SPECCLONE)/*.$(EXT) --splice-sphinx -o $(SPLICEOUTPUT) -p $(SPLICEINPUT)
 	rm -f $(INPUTFILES)
 	cd ..
 
