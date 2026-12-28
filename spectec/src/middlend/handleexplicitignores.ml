@@ -5,26 +5,61 @@ open Il.Ast
 (*
 
 A pass that:
-- Removes all definitions marked hint(nobackendrender)
+- Removes all definitions marked hint(ignore "<backend name 1>" "<backend name 2>" ...)
 - If any remaining code references the removed definitions, throw an error. In
   this way, the user is responsible for making sure that the definitions marked
-  hint(nobackendrender) can all be removed cleanly.
+  hint(ignore "<backend name 1>" "<backend name 2>" ...) can all be removed cleanly.
 
 *)
 
+(* Hint a spec writer places manually on a def to mean "no backend named in the
+   hint should emit anything derived from this" -- see
+   middlend/handleexplicitignores.ml, which strips any def (and everything
+   referencing it) carrying this hint before any other pass runs. *)
+let hint_ignore = "ignore"
+
 let error at msg = Error.error at "handle-explicit-ignores" msg
 
-(* Gather a list of every id marked with hint(nobackendrender) *)
-let gather_ignored_ids (il : script) : string list =
-  List.filter_map (fun (d : def) -> match d.it with
-    | HintD { it = TypH (id, hints); _ }
-    | HintD { it = RelH (id, hints); _ }
-    | HintD { it = DecH (id, hints); _ }
-    | HintD { it = GramH (id, hints); _ }
-      when List.exists (fun h -> h.hintid.it = Il.Hints.hint_ignore_in_backend) hints ->
-      Some id.it
-    | _ -> None
-  ) il
+type backend = Lean | Rocq | Isabelle
+
+let backend_of_exp (e : El.Ast.exp) : backend =
+  match e.it with
+  | El.Ast.TextE "lean" -> Lean
+  | El.Ast.TextE "rocq" -> Rocq
+  | El.Ast.TextE "isabelle" -> Isabelle
+  | _ -> error e.at "expected \"lean\", \"rocq\" or \"isabelle\" in ignore hint"
+
+let get_backends (h : hint) : backend list =
+  match h.hintid.it with
+  | hid when hid = hint_ignore -> 
+    (
+      match h.hintexp.it with
+      | El.Ast.SeqE [] -> error h.hintid.at "ignore hint must name at least one backend"
+      | El.Ast.SeqE es -> List.map backend_of_exp es
+      | _ -> [backend_of_exp h.hintexp] (* Mainly covers expected TextE case, but also allows backend_of_exp to handle errors in case of malformed input *)
+    )
+  | _ -> []
+
+(* Gather a list of every id marked with hint(ignore) that also names this
+backend *)
+let gather_ignored_ids (il : script) ~(b : backend option) : string list =
+  match b with
+  | None -> []
+  | Some bb ->
+    List.filter_map (fun (d : def) -> match d.it with
+      | HintD { it = TypH (id, hints); _ }
+      | HintD { it = RelH (id, hints); _ }
+      | HintD { it = DecH (id, hints); _ }
+      | HintD { it = GramH (id, hints); _ }
+        ->
+          let backends = List.concat_map get_backends hints in
+          (
+            match backends with
+            | [] -> None
+            | bs -> if List.mem bb bs then Some id.it else None
+          )
+      | _ -> None
+    ) il
 
 (* Collect all ids that are referenced in the code snippet `il`. *)
 let gather_all_referenced_ids (il : script) : (string * region) list =
@@ -56,8 +91,8 @@ let rec filter_def (ignored : string list) (d : def) : def option =
      | [] -> None
      | defs' -> Some { d with it = RecD defs' })
 
-let transform (il : script) : script =
-  let ids_to_ignore : text list = gather_ignored_ids il in
+let transform (il : script) ~(b : backend option) : script =
+  let ids_to_ignore : text list = gather_ignored_ids il ~b:b in
 
   (* Remove all definitions for ids that should be ignored *)
   let top_level_defs_after_scrubbing_ignores : script =
@@ -80,7 +115,7 @@ let transform (il : script) : script =
     | Some (_, at) ->
       error at
         (Printf.sprintf
-            "`%s` is tagged hint(nobackendrender) but is still referenced here -- \
+            "`%s` is tagged hint(ignore \"<backend name 1>\" \"<backend name 2>\" ...) but is still referenced here -- \
             remove the reference, or remove the hint"
             id_to_ignore)
     | None -> ()

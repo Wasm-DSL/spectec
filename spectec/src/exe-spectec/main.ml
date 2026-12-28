@@ -119,6 +119,11 @@ type file_kind =
   | Patch
   | Output
 
+let ignore_backend : target -> Middlend.Handleexplicitignores.backend option = function
+  | Lean -> Some Middlend.Handleexplicitignores.Lean
+  | Rocq -> Some Middlend.Handleexplicitignores.Rocq
+  | Check | Ast | Latex | Prose _ | Splice _ | Interpreter _ -> None
+
 let target = ref Check
 let logging = ref false    (* log execution steps *)
 let in_place = ref false   (* splice patch files in place *)
@@ -238,7 +243,7 @@ let pass_desc = function
   | LetIntroMech -> "Let Premise introduction for mechanization backends"
   | DatatypeDiet -> "Remove datatypes with over 50 constructors"
   | SinglePatternMatch -> "Remove functions that pattern-match on several arguments"
-  | HandleExplicitIgnores -> "Strip defs tagged hint(nobackendrender), and everything derived from them, before any other pass runs"
+  | HandleExplicitIgnores -> "Strip defs tagged hint(ignore \"<backend name 1>\" \"<backend name 2>\" ...), and everything derived from them, before any other pass runs"
 
 (* Doc string for --custom-pass-sequence: one line per selectable pass, in the
 same (alphabetical) order as the names in parse_pass's error message. *)
@@ -267,7 +272,7 @@ let run_pass : pass -> Il.Ast.script -> Il.Ast.script = function
   | ElseSimp -> Middlend.Elsesimp.transform
   | DatatypeDiet -> Middlend.Datatypediet.transform
   | SinglePatternMatch -> Middlend.Singlepatternmatch.transform
-  | HandleExplicitIgnores -> Middlend.Handleexplicitignores.transform
+  | HandleExplicitIgnores -> Middlend.Handleexplicitignores.transform ~b:(ignore_backend !target)
 
 
 (* Argument parsing - Specific for undep pass *)
