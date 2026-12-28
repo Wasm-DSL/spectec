@@ -28009,6 +28009,70 @@ relation Config_ok: `|-%:%`(config, resulttype)
     -- wf_state: `%`(`%;%`_state(s, f),)
 
 ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
+def $allocX(syntax X, syntax Y, store : store, X : X, Y : Y) : (store, addr)
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
+relation allocX_is_wf(syntax X, syntax Y): `%%%%`(store : store, X_0 : X, Y_0 : Y, ret_val : (store, addr))
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
+  rule allocX_is_wf_0{syntax X, syntax Y, store : store, X_0 : X, Y_0 : Y, ret_val : (store, addr)}:
+    `%%%%`(store, X_0, Y_0, ret_val)
+    -- wf_store: `%`(store,)
+    -- if (ret_val = $allocX(syntax X, syntax Y, store, X_0, Y_0))
+    -- wf_store: `%`(ret_val.0,)
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
+rec {
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+relation fun_allocXs_before_fun_allocXs_case_2(syntax X, syntax Y): `%%%`(store, X*, Y*)
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+  rule fun_allocXs_case_1{syntax X, syntax Y, s : store, X : X, `X'*` : X*, Y : Y, `Y'*` : Y*, a : addr, s_1 : store, s_2 : store, `a'*` : addr*, var_0 : (store, addr*)?}:
+    `%%%`(s, [X] ++ X'#1*{X'#1 <- `X'*`}, [Y] ++ Y'#1*{Y'#1 <- `Y'*`})
+    -- fun_allocXs(syntax X, syntax Y): `%%%%`(s_1, X'#2*{X'#2 <- `X'*`}, Y'#2*{Y'#2 <- `Y'*`}, var_0)
+    -- if ((s_1, a) = $allocX(syntax X, syntax Y, s, X, Y))
+    -- if (var_0 =/= ?())
+    -- if ((s_2, a'#1*{a'#1 <- `a'*`}) = !(var_0))
+
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+  rule fun_allocXs_case_0{syntax X, syntax Y, s : store}:
+    `%%%`(s, [], [])
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+relation fun_allocXs(syntax X, syntax Y): `%%%%`(store, X*, Y*, (store, addr*)?)
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+  rule fun_allocXs_case_0{syntax X, syntax Y, s : store}:
+    `%%%%`(s, [], [], ?((s, [])))
+
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+  rule fun_allocXs_case_1{syntax X, syntax Y, s : store, X : X, `X'*` : X*, Y : Y, `Y'*` : Y*, a : addr, s_1 : store, s_2 : store, `a'*` : addr*, var_0 : (store, addr*)?}:
+    `%%%%`(s, [X] ++ X'#1*{X'#1 <- `X'*`}, [Y] ++ Y'#1*{Y'#1 <- `Y'*`}, ?((s_2, [a] ++ a'*{a' <- `a'*`})))
+    -- fun_allocXs(syntax X, syntax Y): `%%%%`(s_1, X'#2*{X'#2 <- `X'*`}, Y'#2*{Y'#2 <- `Y'*`}, var_0)
+    -- if ((s_1, a) = $allocX(syntax X, syntax Y, s, X, Y))
+    -- if (var_0 =/= ?())
+    -- if ((s_2, a'#1*{a'#1 <- `a'*`}) = !(var_0))
+
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+  rule fun_allocXs_case_2{syntax X, syntax Y, x2 : store, x3 : X*, x4 : Y*}:
+    `%%%%`(x2, x3, x4, ?())
+    -- ~ fun_allocXs_before_fun_allocXs_case_2(syntax X, syntax Y): `%%%`(x2, x3, x4)
+}
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
+rec {
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+relation allocXs_is_wf(syntax X, syntax Y): `%%%%`(store : store, `var_0*` : X*, `var_1*` : Y*, ret_val : (store, addr*))
+  ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec:32.6-32.14
+  rule allocXs_is_wf_0{syntax X, syntax Y, store : store, `var_0*` : X*, `var_1*` : Y*, ret_val : (store, addr*), var_0 : (store, addr*)?}:
+    `%%%%`(store, `var_0*`, `var_1*`, ret_val)
+    -- fun_allocXs(syntax X, syntax Y): `%%%%`(store, `var_0*`, `var_1*`, var_0)
+    -- wf_store: `%`(store,)
+    -- if (var_0 =/= ?())
+    -- if (ret_val = !(var_0))
+    -- wf_store: `%`(ret_val.0,)
+}
+
+;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
 def $instrdots : instr*
 
 ;; ../../../../specification/wasm-3.0/X.3-notation.execution.spectec
