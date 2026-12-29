@@ -7,6 +7,14 @@ A pass that:
   hint(ignore "<backend name 1>" "<backend name 2>" ...) can all be removed cleanly.
 
 *)
-type backend = Lean | Rocq | Isabelle
+type backend =
+ | Check
+ | Ast
+ | Latex
+ | Prose
+ | Splice
+ | Interpreter
+ | Rocq
+ | Lean
 
 val transform : Il.Ast.script -> b:backend option -> Il.Ast.script

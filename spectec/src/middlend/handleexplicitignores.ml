@@ -20,14 +20,27 @@ let hint_ignore = "ignore"
 
 let error at msg = Error.error at "handle-explicit-ignores" msg
 
-type backend = Lean | Rocq | Isabelle
+type backend =
+ | Check
+ | Ast
+ | Latex
+ | Prose
+ | Splice
+ | Interpreter
+ | Rocq
+ | Lean
 
 let backend_of_exp (e : El.Ast.exp) : backend =
   match e.it with
-  | El.Ast.TextE "lean" -> Lean
+  | El.Ast.TextE "check" -> Check
+  | El.Ast.TextE "ast" -> Ast
+  | El.Ast.TextE "latex" -> Latex
+  | El.Ast.TextE "prose" -> Prose
+  | El.Ast.TextE "splice" -> Splice
+  | El.Ast.TextE "interpreter" -> Interpreter
   | El.Ast.TextE "rocq" -> Rocq
-  | El.Ast.TextE "isabelle" -> Isabelle
-  | _ -> error e.at "expected \"lean\", \"rocq\" or \"isabelle\" in ignore hint"
+  | El.Ast.TextE "lean" -> Lean
+  | _ -> error e.at "expected \"lean\", \"rocq\", etc in ignore hint"
 
 let get_backends (h : hint) : backend list =
   match h.hintid.it with

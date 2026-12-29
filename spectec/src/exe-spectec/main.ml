@@ -120,9 +120,14 @@ type file_kind =
   | Output
 
 let ignore_backend : target -> Middlend.Handleexplicitignores.backend option = function
-  | Lean -> Some Middlend.Handleexplicitignores.Lean
+  | Check -> Some Middlend.Handleexplicitignores.Check
+  | Ast -> Some Middlend.Handleexplicitignores.Ast
+  | Latex -> Some Middlend.Handleexplicitignores.Latex
+  | Prose _ -> Some Middlend.Handleexplicitignores.Prose
+  | Splice _ -> Some Middlend.Handleexplicitignores.Splice
+  | Interpreter _ -> Some Middlend.Handleexplicitignores.Interpreter
   | Rocq -> Some Middlend.Handleexplicitignores.Rocq
-  | Check | Ast | Latex | Prose _ | Splice _ | Interpreter _ -> None
+  | Lean -> Some Middlend.Handleexplicitignores.Lean
 
 let target = ref Check
 let logging = ref false    (* log execution steps *)
