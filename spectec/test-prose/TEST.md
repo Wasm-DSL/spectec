@@ -38,7 +38,7 @@ The function type :math:`{t_1^\ast}~\rightarrow~{t_2^?}` is always :ref:`valid <
 
 
 
-The global type :math:`({\mathsf{mut}^?}~t)` is always :ref:`valid <valid-val>`.
+The global type :math:`({{\mathit{mut}}^?}~t)` is always :ref:`valid <valid-val>`.
 
 
 
@@ -436,7 +436,7 @@ The instruction :math:`(\mathsf{global{.}get}~x)` is :ref:`valid <valid-val>` wi
 
    * The global type :math:`C{.}\mathsf{globals}{}[x]` exists.
 
-   * The global type :math:`C{.}\mathsf{globals}{}[x]` is of the form :math:`({\mathit{mut}}~t)`.
+   * The global type :math:`C{.}\mathsf{globals}{}[x]` is of the form :math:`({{\mathit{mut}}^?}~t)`.
 
 
 
@@ -682,7 +682,7 @@ The global :math:`(\mathsf{global}~{\mathit{gt}}~{\mathit{expr}})` is :ref:`vali
 
    * The global type :math:`{\mathit{gt}}` is :ref:`valid <valid-val>`.
 
-   * The global type :math:`{\mathit{gt}}` is of the form :math:`({\mathit{mut}}~t)`.
+   * The global type :math:`{\mathit{gt}}` is of the form :math:`({{\mathit{mut}}^?}~t)`.
 
    * The expression :math:`{\mathit{expr}}` is :ref:`valid <valid-val>` with the number type :math:`t`.
 
@@ -1021,7 +1021,7 @@ The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` wit
 The context :math:`C` is :ref:`valid <valid-val>` if:
 
 
-   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{\mathit{rt}}^\ast},\;\allowbreak \mathsf{return}~{{\mathit{rt}'}^?} \}`.
+   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{({t^?})^\ast},\;\allowbreak \mathsf{return}~{{{t'}^?}^?} \}`.
 
    * For all :math:`{\mathit{ft}}` in :math:`{{\mathit{ft}}^\ast}`:
 
@@ -1307,10 +1307,10 @@ The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{
 
 
 
-The global instance :math:`\{ \mathsf{type}~({\mathit{mut}}~t),\;\allowbreak \mathsf{value}~{\mathit{val}} \}` is :ref:`valid <valid-val>` with the global type :math:`({\mathit{mut}}~t)` if:
+The global instance :math:`\{ \mathsf{type}~({{\mathit{mut}}^?}~t),\;\allowbreak \mathsf{value}~{\mathit{val}} \}` is :ref:`valid <valid-val>` with the global type :math:`({{\mathit{mut}}^?}~t)` if:
 
 
-   * The global type :math:`({\mathit{mut}}~t)` is :ref:`valid <valid-val>`.
+   * The global type :math:`({{\mathit{mut}}^?}~t)` is :ref:`valid <valid-val>`.
 
    * The value :math:`{\mathit{val}}` is :ref:`valid <valid-val>` with the number type :math:`t`.
 
@@ -3615,7 +3615,7 @@ Functype_ok
 - the function type t_1* -> t_2? is always valid.
 
 Globaltype_ok
-- the global type (MUT? t) is always valid.
+- the global type (mut? t) is always valid.
 
 Tabletype_ok
 - the table type limits is valid if:
@@ -3822,7 +3822,7 @@ Instr_ok/local.tee
 Instr_ok/global.get
 - the instruction (GLOBAL.GET x) is valid with the function type [] -> [t] if:
   - the global type C.GLOBALS[x] exists.
-  - C.GLOBALS[x] is (mut t).
+  - C.GLOBALS[x] is (mut? t).
 
 Instr_ok/global.set
 - the instruction (GLOBAL.SET x) is valid with the function type [t] -> [] if:
@@ -3948,7 +3948,7 @@ Func_ok
 Global_ok
 - the global (GLOBAL gt expr) is valid with the global type gt if:
   - gt is valid.
-  - gt is (mut t).
+  - gt is (mut? t).
   - the expression expr is valid with the number type ?(t).
   - expr is constant.
 
@@ -4120,7 +4120,7 @@ Externaddr_ok/sub
 
 Context_ok
 - the context C is valid if:
-  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; LOCALS: lct*; LABELS: ?(rt)*; RETURN: ?(rt'?) }.
+  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; LOCALS: lct*; LABELS: t?*; RETURN: t'?? }.
   - For all ft in ft*:
     - the function type ft is valid.
   - For all gt in gt*:
@@ -4268,8 +4268,8 @@ Expr_ok2
   - admininstr* is valid with [] -> t?.
 
 Globalinst_ok
-- the global instance { TYPE: (mut t); VALUE: val } is valid with the global type (mut t) if:
-  - (mut t) is valid.
+- the global instance { TYPE: (mut? t); VALUE: val } is valid with the global type (mut? t) if:
+  - (mut? t) is valid.
   - the value val is valid with the number type t.
 
 Meminst_ok
@@ -5366,7 +5366,7 @@ The function type :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}` is always :ref:`vali
 
 
 
-The global type :math:`({\mathsf{mut}^?}~t)` is always :ref:`valid <valid-val>`.
+The global type :math:`({{\mathit{mut}}^?}~t)` is always :ref:`valid <valid-val>`.
 
 
 
@@ -5994,7 +5994,7 @@ The instruction :math:`(\mathsf{global{.}get}~x)` is :ref:`valid <valid-val>` wi
 
    * The global type :math:`C{.}\mathsf{globals}{}[x]` exists.
 
-   * The global type :math:`C{.}\mathsf{globals}{}[x]` is of the form :math:`({\mathit{mut}}~t)`.
+   * The global type :math:`C{.}\mathsf{globals}{}[x]` is of the form :math:`({{\mathit{mut}}^?}~t)`.
 
 
 
@@ -6506,7 +6506,7 @@ The global :math:`(\mathsf{global}~{\mathit{gt}}~{\mathit{expr}})` is :ref:`vali
 
    * The global type :math:`{\mathit{gt}}` is :ref:`valid <valid-val>`.
 
-   * The global type :math:`{\mathit{gt}}` is of the form :math:`({\mathit{mut}}~t)`.
+   * The global type :math:`{\mathit{gt}}` is of the form :math:`({{\mathit{mut}}^?}~t)`.
 
    * The expression :math:`{\mathit{expr}}` is :ref:`valid <valid-val>` with the value type :math:`t`.
 
@@ -6925,7 +6925,7 @@ The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` wit
 The context :math:`C` is :ref:`valid <valid-val>` if:
 
 
-   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{elems}~{{\mathit{et}}^\ast},\;\allowbreak \mathsf{datas}~{{\mathit{ok}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{\mathit{rt}}^\ast},\;\allowbreak \mathsf{return}~{{\mathit{rt}'}^?} \}`.
+   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{elems}~{{\mathit{et}}^\ast},\;\allowbreak \mathsf{datas}~{{\mathit{ok}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{t^\ast}^\ast},\;\allowbreak \mathsf{return}~{({{t'}^\ast})^?} \}`.
 
    * For all :math:`{\mathit{ft}}` in :math:`{{\mathit{ft}}^\ast}`:
 
@@ -7350,10 +7350,10 @@ The frame :math:`\{ \mathsf{locals}~{{\mathit{val}}^\ast},\;\allowbreak \mathsf{
 
 
 
-The global instance :math:`\{ \mathsf{type}~({\mathit{mut}}~t),\;\allowbreak \mathsf{value}~{\mathit{val}} \}` is :ref:`valid <valid-val>` with the global type :math:`({\mathit{mut}}~t)` if:
+The global instance :math:`\{ \mathsf{type}~({{\mathit{mut}}^?}~t),\;\allowbreak \mathsf{value}~{\mathit{val}} \}` is :ref:`valid <valid-val>` with the global type :math:`({{\mathit{mut}}^?}~t)` if:
 
 
-   * The global type :math:`({\mathit{mut}}~t)` is :ref:`valid <valid-val>`.
+   * The global type :math:`({{\mathit{mut}}^?}~t)` is :ref:`valid <valid-val>`.
 
    * The value :math:`{\mathit{val}}` is :ref:`valid <valid-val>` with the value type :math:`t`.
 
@@ -12332,7 +12332,7 @@ Functype_ok
 - the function type t_1* -> t_2* is always valid.
 
 Globaltype_ok
-- the global type (MUT? t) is always valid.
+- the global type (mut? t) is always valid.
 
 Tabletype_ok
 - the table type (limits reftype) is valid if:
@@ -12664,7 +12664,7 @@ Instr_ok/local.tee
 Instr_ok/global.get
 - the instruction (GLOBAL.GET x) is valid with the function type [] -> [t] if:
   - the global type C.GLOBALS[x] exists.
-  - C.GLOBALS[x] is (mut t).
+  - C.GLOBALS[x] is (mut? t).
 
 Instr_ok/global.set
 - the instruction (GLOBAL.SET x) is valid with the function type [t] -> [] if:
@@ -12929,7 +12929,7 @@ Func_ok
 Global_ok
 - the global (GLOBAL gt expr) is valid with the global type gt if:
   - gt is valid.
-  - gt is (mut t).
+  - gt is (mut? t).
   - the expression expr is valid with the value type t.
   - expr is constant.
 
@@ -13143,7 +13143,7 @@ Externaddr_ok/sub
 
 Context_ok
 - the context C is valid if:
-  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; ELEMS: et*; DATAS: ok*; LOCALS: lct*; LABELS: [rt*]; RETURN: ?(rt'?) }.
+  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; ELEMS: et*; DATAS: ok*; LOCALS: lct*; LABELS: t**; RETURN: t'*? }.
   - For all ft in ft*:
     - the function type ft is valid.
   - For all gt in gt*:
@@ -13364,8 +13364,8 @@ Expr_ok2
   - admininstr* is valid with [] -> t*.
 
 Globalinst_ok
-- the global instance { TYPE: (mut t); VALUE: val } is valid with the global type (mut t) if:
-  - (mut t) is valid.
+- the global instance { TYPE: (mut? t); VALUE: val } is valid with the global type (mut? t) if:
+  - (mut? t) is valid.
   - the value val is valid with the value type t.
 
 Meminst_ok
@@ -16569,8 +16569,6 @@ The reference type :math:`(\mathsf{ref}~{{\mathsf{null}}_1^?}~{\mathit{ht}}_1)` 
       * :math:`{{\mathsf{null}}_2^?}` is absent.
 
    * Or:
-
-      * :math:`{{\mathsf{null}}_1^?}` is of the form :math:`{\mathsf{null}^?}`.
 
       * :math:`{{\mathsf{null}}_2^?}` is of the form :math:`\mathsf{null}`.
 
@@ -29930,7 +29928,7 @@ Heaptype_ok/bot
 - the heap type BOT is always valid.
 
 Reftype_ok
-- the reference type (REF NULL? heaptype) is valid if:
+- the reference type (REF null? heaptype) is valid if:
   - the heap type heaptype is valid.
 
 Valtype_ok
@@ -29992,7 +29990,7 @@ Resulttype_ok
     - the value type t is valid.
 
 Fieldtype_ok
-- the field type (MUT? storagetype) is valid if:
+- the field type (mut? storagetype) is valid if:
   - the storage type storagetype is valid.
 
 Storagetype_ok
@@ -30041,7 +30039,7 @@ Comptype_ok/func
   - the result type t_2* is valid.
 
 Subtype_ok2
-- the sub type (SUB FINAL? typeuse* comptype) is valid for (OK i) if:
+- the sub type (SUB final? typeuse* comptype) is valid for (OK i) if:
   - |typeuse*| is less than or equal to 1.
   - For all typeuse in typeuse*:
     - the type use typeuse is valid.
@@ -30308,7 +30306,6 @@ Reftype_sub
     - null_1? is ?().
     - null_2? is ?().
   - Or:
-    - null_1? is NULL?.
     - null_2? is ?(NULL).
 
 Reftype_sub/nonnull
@@ -30316,7 +30313,7 @@ Reftype_sub/nonnull
   - the heap type ht_1 matches the heap type ht_2.
 
 Reftype_sub/null
-- the reference type (REF NULL? ht_1) matches the reference type (REF ?(NULL) ht_2) if:
+- the reference type (REF null? ht_1) matches the reference type (REF ?(NULL) ht_2) if:
   - the heap type ht_1 matches the heap type ht_2.
 
 Valtype_sub
@@ -30407,7 +30404,7 @@ Instrtype_ok
     - the local C.LOCALS[x] exists.
 
 Subtype_ok
-- the sub type (SUB FINAL? (_IDX x)* comptype) is valid for the type index (OK x_0) if:
+- the sub type (SUB final? (_IDX x)* comptype) is valid for the type index (OK x_0) if:
   - |x*| is less than or equal to 1.
   - For all x in x*:
     - the index x is less than x_0.
@@ -30448,7 +30445,7 @@ Tagtype_ok
   - The :ref:`expansion <aux-expand-typeuse>` of C is (FUNC t_1* -> []).
 
 Globaltype_ok
-- the global type (MUT? t) is valid if:
+- the global type (mut? t) is valid if:
   - the value type t is valid.
 
 Memtype_ok
@@ -30753,7 +30750,7 @@ Instr_ok/br_on_null
 Instr_ok/br_on_non_null
 - the instruction (BR_ON_NON_NULL l) is valid with the instruction type t* :: [(REF ?(NULL) ht)] -> t* if:
   - the label C.LABELS[l] exists.
-  - C.LABELS[l] is t* :: [(REF NULL? ht)].
+  - C.LABELS[l] is t* :: [(REF null? ht)].
 
 Instr_ok/br_on_cast
 - the instruction (BR_ON_CAST l rt_1 rt_2) is valid with the instruction type t* :: [rt_1] -> t* :: [reftype] if:
@@ -31479,7 +31476,7 @@ Tag_ok
 Global_ok
 - the global (GLOBAL globaltype expr) is valid with the global type globaltype if:
   - globaltype is valid.
-  - globaltype is (MUT? t).
+  - globaltype is (mut? t).
   - the expression expr is valid with the value type t.
   - expr is constant.
 

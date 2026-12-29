@@ -38,7 +38,7 @@ grammar Ttable_(I)/abbrev : (table, idctxt) = ...
   | "(" "table" Tid? tt:Ttabletype_(I) ")" ==
     "(" "table" Tid? tt:Ttabletype_(I) "(" "ref.null" ht:Theaptype_(I) ")" ")"
     ----
-    -- if tt = at lim (REF NULL? ht)
+    -- if tt = at lim (REF null? ht)
 
 
 ;; Functions

@@ -13,8 +13,8 @@ rule Context_ok:
       LOCALS lct*,
       DATAS ok*,
       ELEMS et*,
-      LABELS rt*,
-      RETURN rt'?,
+      LABELS (t*)*,
+      RETURN (t'*)?,
     }
   -- (Functype_ok: |- ft : OK)*
   -- (Globaltype_ok: |- gt : OK)*
@@ -140,8 +140,8 @@ relation Eleminst_ok: store |- eleminst : elemtype
 relation Exportinst_ok: store |- exportinst : OK
 
 rule Globalinst_ok:
-  s |- {TYPE mut t, VALUE val} : mut t
-  -- Globaltype_ok: |- mut t : OK
+  s |- {TYPE mut? t, VALUE val} : mut? t
+  -- Globaltype_ok: |- mut? t : OK
   -- Val_ok: s |- val : t
 
 rule Meminst_ok:
@@ -238,8 +238,8 @@ relation Extend_eleminst: eleminst `<= eleminst
 relation Extend_store: store `<= store
 
 rule Extend_globalinst:
-  {TYPE mut t, VALUE val} `<= {TYPE mut t, VALUE val'}
-  -- if mut = MUT \/ val = val'
+  {TYPE mut? t, VALUE val} `<= {TYPE mut? t, VALUE val'}
+  -- if mut? = MUT \/ val = val'
 
 rule Extend_meminst:
   {TYPE `[n..m?] PAGE, BYTES b*} `<= {TYPE `[n'..m?] PAGE, BYTES b'*}
