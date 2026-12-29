@@ -12156,7 +12156,7 @@ inductive Functype_ok : functype → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-2.0/6-typing.spectec:21.1-21.66 -/
 inductive Globaltype_ok : globaltype → Prop where
-  | mk_Globaltype_ok (v_mut : «mut») (t : valtype) : Globaltype_ok (globaltype.mk_globaltype v_mut t)
+  | mk_Globaltype_ok (t : valtype) : Globaltype_ok (globaltype.mk_globaltype (some r_MUT.MUT) t)
 
 
 /- Inductive Relations Definition at: ../_specification/wasm-2.0/6-typing.spectec:22.1-22.65 -/
@@ -14752,7 +14752,7 @@ abbrev nopt : Type := List u32
 
 /- Inductive Relations Definition at: ../_specification/wasm-2.0/B-soundness.spectec:3.1-3.61 -/
 inductive Context_ok : context → Prop where
-  | mk_Context_ok (C : context) (ft_lst : List functype) (ft_2_lst : List functype) (gt_lst : List globaltype) (tt_lst : List tabletype) (mt_lst : List memtype) (et_lst : List elemtype) (ok_lst : List datatype) (lct_lst : List valtype) (t_lst_lst : List (List valtype)) (t'_lst_opt : Option (List valtype)) :
+  | mk_Context_ok (C : context) (ft_lst : List functype) (ft_2_lst : List functype) (gt_lst : List globaltype) (tt_lst : List tabletype) (mt_lst : List memtype) (et_lst : List elemtype) (ok_lst : List datatype) (lct_lst : List valtype) (rt_lst : List reftype) (rt'_opt : Option reftype) :
     C = ({
       TYPES := ft_lst
       FUNCS := ft_2_lst
@@ -14762,8 +14762,8 @@ inductive Context_ok : context → Prop where
       ELEMS := et_lst
       DATAS := ok_lst
       LOCALS := lct_lst
-      LABELS := Map (fun (t_lst_elem : List valtype) => .mk_list t_lst_elem) t_lst_lst
-      RETURN := OMap (fun (t'_lst_elem : List valtype) => .mk_list t'_lst_elem) t'_lst_opt : context
+      LABELS := [.mk_list (Map (fun (rt_elem : reftype) => valtype_reftype rt_elem) rt_lst)]
+      RETURN := some (.mk_list (Option.toList (OMap (fun (rt'_elem : reftype) => valtype_reftype rt'_elem) rt'_opt))) : context
     }) →
     Forall (fun (ft_elem : functype) => Functype_ok ft_elem) ft_lst →
     Forall (fun (gt_elem : globaltype) => Globaltype_ok gt_elem) gt_lst →
@@ -14780,8 +14780,8 @@ inductive Context_ok : context → Prop where
       ELEMS := et_lst
       DATAS := ok_lst
       LOCALS := lct_lst
-      LABELS := Map (fun (t_lst_elem : List valtype) => .mk_list t_lst_elem) t_lst_lst
-      RETURN := OMap (fun (t'_lst_elem : List valtype) => .mk_list t'_lst_elem) t'_lst_opt : context
+      LABELS := [.mk_list (Map (fun (rt_elem : reftype) => valtype_reftype rt_elem) rt_lst)]
+      RETURN := some (.mk_list (Option.toList (OMap (fun (rt'_elem : reftype) => valtype_reftype rt'_elem) rt'_opt))) : context
     }) →
     Context_ok C
 

@@ -6363,11 +6363,11 @@ inductive Heaptype_ok : context → heaptype → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:10.1-10.91 -/
 inductive Reftype_ok : context → reftype → Prop where
-  | mk_Reftype_ok (C : context) (null_opt : Option null) (v_heaptype : heaptype) :
+  | mk_Reftype_ok (C : context) (v_heaptype : heaptype) :
     Heaptype_ok C v_heaptype →
     wf_context C →
-    wf_reftype (reftype.REF null_opt v_heaptype) →
-    Reftype_ok C (reftype.REF null_opt v_heaptype)
+    wf_reftype (reftype.REF (some null.NULL) v_heaptype) →
+    Reftype_ok C (reftype.REF (some null.NULL) v_heaptype)
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:11.1-11.91 -/
 inductive Valtype_ok : context → valtype → Prop where
@@ -6419,11 +6419,11 @@ inductive Resulttype_ok : context → resulttype → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:92.1-92.104 -/
 inductive Fieldtype_ok : context → fieldtype → Prop where
-  | mk_Fieldtype_ok (C : context) (mut_opt : Option «mut») (v_storagetype : storagetype) :
+  | mk_Fieldtype_ok (C : context) (v_storagetype : storagetype) :
     Storagetype_ok C v_storagetype →
     wf_context C →
-    wf_fieldtype (fieldtype.mk_fieldtype mut_opt v_storagetype) →
-    Fieldtype_ok C (fieldtype.mk_fieldtype mut_opt v_storagetype)
+    wf_fieldtype (fieldtype.mk_fieldtype (some mut.MUT) v_storagetype) →
+    Fieldtype_ok C (fieldtype.mk_fieldtype (some mut.MUT) v_storagetype)
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:93.1-93.106 -/
 inductive Storagetype_ok : context → storagetype → Prop where
@@ -6458,7 +6458,7 @@ inductive Comptype_ok : context → comptype → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:97.1-97.126 -/
 inductive Subtype_ok2 : context → subtype → oktypenat → Prop where
-  | mk_Subtype_ok2 (C : context) (final_opt : Option final) (typeuse_lst : List typeuse) (v_comptype : comptype) (i : Nat) (comptype'_lst : List comptype) (typeuse'_lst_lst : List (List typeuse)) (var_0_lst : List subtype) :
+  | mk_Subtype_ok2 (C : context) (typeuse_lst : List typeuse) (v_comptype : comptype) (i : Nat) (comptype'_lst : List comptype) (typeuse'_lst_lst : List (List typeuse)) (var_0_lst : List subtype) :
     (List.length var_0_lst) = (List.length typeuse_lst) →
     Forall₂ (fun (var_0_elem : subtype) (v_typeuse_elem : typeuse) => fun_unrollht_ C (heaptype_typeuse v_typeuse_elem) var_0_elem) var_0_lst typeuse_lst →
     (List.length typeuse_lst) ≤ 1 →
@@ -6473,9 +6473,9 @@ inductive Subtype_ok2 : context → subtype → oktypenat → Prop where
     Forall (fun (comptype'_elem : comptype) => Comptype_sub C v_comptype comptype'_elem) comptype'_lst →
     wf_context C →
     Forall (fun (var_0_elem : subtype) => wf_subtype var_0_elem) var_0_lst →
-    wf_subtype (subtype.SUB final_opt typeuse_lst v_comptype) →
+    wf_subtype (subtype.SUB (some final.FINAL) typeuse_lst v_comptype) →
     Forall₂ (fun (comptype'_elem : comptype) (typeuse'_lst_elem : List typeuse) => wf_subtype (subtype.SUB none typeuse'_lst_elem comptype'_elem)) comptype'_lst typeuse'_lst_lst →
-    Subtype_ok2 C (subtype.SUB final_opt typeuse_lst v_comptype) (oktypenat.OK i)
+    Subtype_ok2 C (subtype.SUB (some final.FINAL) typeuse_lst v_comptype) (oktypenat.OK i)
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:98.1-98.126 -/
 inductive Rectype_ok2 : context → rectype → oktypenat → Prop where
@@ -6723,12 +6723,12 @@ inductive Reftype_sub : context → reftype → reftype → Prop where
     wf_reftype (reftype.REF none ht_1) →
     wf_reftype (reftype.REF none ht_2) →
     Reftype_sub C (reftype.REF none ht_1) (reftype.REF none ht_2)
-  | null (C : context) (null_opt : Option null) (ht_1 : heaptype) (ht_2 : heaptype) :
+  | null (C : context) (ht_1 : heaptype) (ht_2 : heaptype) :
     Heaptype_sub C ht_1 ht_2 →
     wf_context C →
-    wf_reftype (reftype.REF null_opt ht_1) →
+    wf_reftype (reftype.REF (some null.NULL) ht_1) →
     wf_reftype (reftype.REF (some null.NULL) ht_2) →
-    Reftype_sub C (reftype.REF null_opt ht_1) (reftype.REF (some null.NULL) ht_2)
+    Reftype_sub C (reftype.REF (some null.NULL) ht_1) (reftype.REF (some null.NULL) ht_2)
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.2-validation.subtyping.spectec:11.1-11.103 -/
 inductive Valtype_sub : context → valtype → valtype → Prop where
@@ -6847,7 +6847,7 @@ inductive wf_oktypeidx : oktypeidx → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:95.1-95.126 -/
 inductive Subtype_ok : context → subtype → oktypeidx → Prop where
-  | mk_Subtype_ok (C : context) (final_opt : Option final) (x_lst : List idx) (v_comptype : comptype) (x_0 : idx) (comptype'_lst : List comptype) (yy_lst_lst : List (List typeuse)) (var_0_lst : List subtype) :
+  | mk_Subtype_ok (C : context) (x_lst : List idx) (v_comptype : comptype) (x_0 : idx) (comptype'_lst : List comptype) (yy_lst_lst : List (List typeuse)) (var_0_lst : List subtype) :
     (List.length var_0_lst) = (List.length x_lst) →
     Forall (fun (x_elem : idx) => (proj_uN_0 x_elem) < (List.length (C.TYPES))) x_lst →
     Forall₂ (fun (var_0_elem : subtype) (x_elem : idx) => fun_unrolldt ((C.TYPES)[proj_uN_0 x_elem]!) var_0_elem) var_0_lst x_lst →
@@ -6862,10 +6862,10 @@ inductive Subtype_ok : context → subtype → oktypeidx → Prop where
     Forall (fun (comptype'_elem : comptype) => Comptype_sub C v_comptype comptype'_elem) comptype'_lst →
     wf_context C →
     Forall (fun (var_0_elem : subtype) => wf_subtype var_0_elem) var_0_lst →
-    wf_subtype (subtype.SUB final_opt (Map (fun (x_elem : idx) => typeuse._IDX x_elem) x_lst) v_comptype) →
+    wf_subtype (subtype.SUB (some final.FINAL) (Map (fun (x_elem : idx) => typeuse._IDX x_elem) x_lst) v_comptype) →
     wf_oktypeidx (oktypeidx.OK x_0) →
     Forall₂ (fun (comptype'_elem : comptype) (yy_lst_elem : List typeuse) => wf_subtype (subtype.SUB none yy_lst_elem comptype'_elem)) comptype'_lst yy_lst_lst →
-    Subtype_ok C (subtype.SUB final_opt (Map (fun (x_elem : idx) => typeuse._IDX x_elem) x_lst) v_comptype) (oktypeidx.OK x_0)
+    Subtype_ok C (subtype.SUB (some final.FINAL) (Map (fun (x_elem : idx) => typeuse._IDX x_elem) x_lst) v_comptype) (oktypeidx.OK x_0)
 
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:96.1-96.126 -/
@@ -6908,11 +6908,11 @@ inductive Tagtype_ok : context → tagtype → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:208.1-208.100 -/
 inductive Globaltype_ok : context → globaltype → Prop where
-  | mk_Globaltype_ok (C : context) (mut_opt : Option «mut») (t : valtype) :
+  | mk_Globaltype_ok (C : context) (t : valtype) :
     Valtype_ok C t →
     wf_context C →
-    wf_globaltype (globaltype.mk_globaltype mut_opt t) →
-    Globaltype_ok C (globaltype.mk_globaltype mut_opt t)
+    wf_globaltype (globaltype.mk_globaltype (some mut.MUT) t) →
+    Globaltype_ok C (globaltype.mk_globaltype (some mut.MUT) t)
 
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.1-validation.types.spectec:209.1-209.97 -/
@@ -7405,9 +7405,9 @@ inductive Instr_ok : context → instr → instrtype → Prop where
     wf_instr (instr.BR_ON_NULL l) →
     wf_instrtype (instrtype.mk_instrtype (.mk_list (t_lst ++ [valtype.REF (some null.NULL) ht])) [] (.mk_list (t_lst ++ [valtype.REF none ht]))) →
     Instr_ok C (instr.BR_ON_NULL l) (instrtype.mk_instrtype (.mk_list (t_lst ++ [valtype.REF (some null.NULL) ht])) [] (.mk_list (t_lst ++ [valtype.REF none ht])))
-  | br_on_non_null (C : context) (l : labelidx) (t_lst : List valtype) (ht : heaptype) (null_opt : Option null) :
+  | br_on_non_null (C : context) (l : labelidx) (t_lst : List valtype) (ht : heaptype) :
     (proj_uN_0 l) < (List.length (C.LABELS)) →
-    ((C.LABELS)[proj_uN_0 l]!) = (.mk_list (t_lst ++ [valtype.REF null_opt ht])) →
+    ((C.LABELS)[proj_uN_0 l]!) = (.mk_list (t_lst ++ [valtype.REF (some null.NULL) ht])) →
     wf_context C →
     wf_instr (instr.BR_ON_NON_NULL l) →
     wf_instrtype (instrtype.mk_instrtype (.mk_list (t_lst ++ [valtype.REF (some null.NULL) ht])) [] (.mk_list t_lst)) →
@@ -8427,13 +8427,13 @@ inductive Tag_ok : context → tag → tagtype → Prop where
 
 /- Inductive Relations Definition at: ../_specification/wasm-3.0/2.4-validation.modules.spectec:9.1-9.99 -/
 inductive Global_ok : context → global → globaltype → Prop where
-  | mk_Global_ok (C : context) (v_globaltype : globaltype) (v_expr : expr) (mut_opt : Option «mut») (t : valtype) :
+  | mk_Global_ok (C : context) (v_globaltype : globaltype) (v_expr : expr) (t : valtype) :
     Globaltype_ok C v_globaltype →
-    v_globaltype = (globaltype.mk_globaltype mut_opt t) →
+    v_globaltype = (globaltype.mk_globaltype (some mut.MUT) t) →
     Expr_ok_const C v_expr t →
     wf_context C →
     wf_global (global.GLOBAL v_globaltype v_expr) →
-    wf_globaltype (globaltype.mk_globaltype mut_opt t) →
+    wf_globaltype (globaltype.mk_globaltype (some mut.MUT) t) →
     Global_ok C (global.GLOBAL v_globaltype v_expr) v_globaltype
 
 
