@@ -13,8 +13,8 @@ rule Context_ok:
       LOCALS lct*,
       DATAS ok*,
       ELEMS et*,
-      LABELS (t*)*,
-      RETURN (t'*)?,
+      LABELS rt*,
+      RETURN rt'?,
     }
   -- (Functype_ok: |- ft : OK)*
   -- (Globaltype_ok: |- gt : OK)*

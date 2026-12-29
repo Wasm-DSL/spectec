@@ -403,6 +403,6 @@ def $ieee_ hint(wfopt)
 
 ;; X.3-notation.execution.spectec
 def $instrdots hint(wfopt)
-def $allocX hint(wfopt) hint(nobackendrender)
-def $allocXs hint(nobackendrender)
+def $allocX hint(wfopt) hint(ignore "lean" "rocq" "isabelle")
+def $allocXs hint(ignore "lean" "rocq" "isabelle")
 

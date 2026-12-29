@@ -13,8 +13,6 @@ spectec 0.5 generator
 == IL Validation...
 == Running pass sideconditions...
 == IL Validation after pass sideconditions...
-== Running pass sideconditions...
-== IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
 ../../../../specification/wasm-1.0/B-soundness.spectec:121.8-121.45: prem_to_instrs: Yet `Externaddr_ok: `%|-%:%`(s, FUNC_externaddr(fa), FUNC_externtype(ft))`
@@ -3661,8 +3659,6 @@ spectec 0.5 generator
 == IL Validation...
 == Running pass sideconditions...
 == IL Validation after pass sideconditions...
-== Running pass sideconditions...
-== IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
 ../../../../specification/wasm-1.0/B-soundness.spectec:121.8-121.45: prem_to_instrs: Yet `Externaddr_ok: `%|-%:%`(s, FUNC_externaddr(fa), FUNC_externtype(ft))`
@@ -5433,8 +5429,6 @@ spectec 0.5 generator
 == IL Validation...
 == Running pass sideconditions...
 == IL Validation after pass sideconditions...
-== Running pass sideconditions...
-== IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
 
@@ -5459,7 +5453,7 @@ The function type :math:`{t_1^\ast}~\rightarrow~{t_2^\ast}` is always :ref:`vali
 
 
 
-The global type :math:`({\mathit{mut}}~t)` is always :ref:`valid <valid-val>`.
+The global type :math:`({\mathsf{mut}^?}~t)` is always :ref:`valid <valid-val>`.
 
 
 
@@ -7018,7 +7012,7 @@ The external value :math:`{\mathit{externaddr}}` is :ref:`valid <valid-val>` wit
 The context :math:`C` is :ref:`valid <valid-val>` if:
 
 
-   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{elems}~{{\mathit{et}}^\ast},\;\allowbreak \mathsf{datas}~{{\mathit{ok}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{t^\ast}^\ast},\;\allowbreak \mathsf{return}~{({{t'}^\ast})^?} \}`.
+   * The context :math:`C` is of the form :math:`\{ \mathsf{types}~{{\mathit{ft}}^\ast},\;\allowbreak \mathsf{funcs}~{{\mathit{ft}}_2^\ast},\;\allowbreak \mathsf{globals}~{{\mathit{gt}}^\ast},\;\allowbreak \mathsf{tables}~{{\mathit{tt}}^\ast},\;\allowbreak \mathsf{mems}~{{\mathit{mt}}^\ast},\;\allowbreak \mathsf{elems}~{{\mathit{et}}^\ast},\;\allowbreak \mathsf{datas}~{{\mathit{ok}}^\ast},\;\allowbreak \mathsf{locals}~{{\mathit{lct}}^\ast},\;\allowbreak \mathsf{labels}~{{\mathit{rt}}^\ast},\;\allowbreak \mathsf{return}~{{\mathit{rt}'}^?} \}`.
 
    * For all :math:`{\mathit{ft}}` in :math:`{{\mathit{ft}}^\ast}`:
 
@@ -8305,9 +8299,9 @@ The configuration :math:`(s, f)~;~{{\mathit{instr}}^\ast}` is :ref:`valid <valid
 
 #. Let :math:`{{\mathit{ci}}^\ast}` be :math:`{{\mathrm{lanes}}}_{{{\mathsf{i}}{n}}{\mathsf{x}}{M}}(c_2)`.
 
-#. Assert: Due to validation, :math:`{(k < {|{{\mathit{ci}}^\ast}|})^{k<M}}`.
-
 #. Assert: Due to validation, :math:`{({{\mathit{ci}}^\ast}{}[k] < {|{{c'}^\ast}|})^{k<M}}`.
+
+#. Assert: Due to validation, :math:`{(k < {|{{\mathit{ci}}^\ast}|})^{k<M}}`.
 
 #. Let :math:`c` be :math:`{{\mathrm{inv}}_{{\mathit{lanes}}}}_{{{\mathsf{i}}{n}}{\mathsf{x}}{M}}({{{c'}^\ast}{}[{{\mathit{ci}}^\ast}{}[k]]^{k<M}})`.
 
@@ -12486,8 +12480,6 @@ spectec 0.5 generator
 == IL Validation...
 == Running pass sideconditions...
 == IL Validation after pass sideconditions...
-== Running pass sideconditions...
-== IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
 Limits_ok
@@ -12501,7 +12493,7 @@ Functype_ok
 - the function type t_1* -> t_2* is always valid.
 
 Globaltype_ok
-- the global type (mut t) is always valid.
+- the global type (MUT? t) is always valid.
 
 Tabletype_ok
 - the table type (limits reftype) is valid if:
@@ -13312,7 +13304,7 @@ Externaddr_ok/sub
 
 Context_ok
 - the context C is valid if:
-  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; ELEMS: et*; DATAS: ok*; LOCALS: lct*; LABELS: t**; RETURN: t'*? }.
+  - C is { TYPES: ft*; FUNCS: ft_2*; GLOBALS: gt*; TABLES: tt*; MEMS: mt*; ELEMS: et*; DATAS: ok*; LOCALS: lct*; LABELS: [rt*]; RETURN: ?(rt'?) }.
   - For all ft in ft*:
     - the function type ft is valid.
   - For all gt in gt*:
@@ -13941,8 +13933,8 @@ Step_pure/vswizzle Pnn X M
 4. Pop the value (V128.CONST c_1) from the stack.
 5. Let c'* be $lanes_(Pnn X M, c_1) :: 0^(256 - M).
 6. Let ci* be $lanes_(Pnn X M, c_2).
-7. Assert: Due to validation, (k < |ci*|)^(k<M).
-8. Assert: Due to validation, (ci*[k] < |c'*|)^(k<M).
+7. Assert: Due to validation, (ci*[k] < |c'*|)^(k<M).
+8. Assert: Due to validation, (k < |ci*|)^(k<M).
 9. Let c be $inv_lanes_(Pnn X M, c'*[ci*[k]]^(k<M)).
 10. Push the value (V128.CONST c) to the stack.
 
@@ -15928,8 +15920,6 @@ spectec 0.5 generator
 == IL Validation...
 == Running pass sideconditions...
 == IL Validation after pass sideconditions...
-== Running pass sideconditions...
-== IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
 
@@ -16777,6 +16767,8 @@ The reference type :math:`(\mathsf{ref}~{{\mathsf{null}}_1^?}~{\mathit{ht}}_1)` 
       * :math:`{{\mathsf{null}}_2^?}` is absent.
 
    * Or:
+
+      * :math:`{{\mathsf{null}}_1^?}` is of the form :math:`{\mathsf{null}^?}`.
 
       * :math:`{{\mathsf{null}}_2^?}` is of the form :math:`\mathsf{null}`.
 
@@ -30179,8 +30171,6 @@ spectec 0.5 generator
 == IL Validation...
 == Running pass sideconditions...
 == IL Validation after pass sideconditions...
-== Running pass sideconditions...
-== IL Validation after pass sideconditions...
 == Translating to AL...
 == Prose Generation...
 Expand
@@ -30248,7 +30238,7 @@ Heaptype_ok/bot
 - the heap type BOT is always valid.
 
 Reftype_ok
-- the reference type (REF null? heaptype) is valid if:
+- the reference type (REF NULL? heaptype) is valid if:
   - the heap type heaptype is valid.
 
 Valtype_ok
@@ -30310,7 +30300,7 @@ Resulttype_ok
     - the value type t is valid.
 
 Fieldtype_ok
-- the field type (mut? storagetype) is valid if:
+- the field type (MUT? storagetype) is valid if:
   - the storage type storagetype is valid.
 
 Storagetype_ok
@@ -30359,7 +30349,7 @@ Comptype_ok/func
   - the result type t_2* is valid.
 
 Subtype_ok2
-- the sub type (SUB final? typeuse* comptype) is valid for (OK i) if:
+- the sub type (SUB FINAL? typeuse* comptype) is valid for (OK i) if:
   - |typeuse*| is less than or equal to 1.
   - For all typeuse in typeuse*:
     - the type use typeuse is valid.
@@ -30626,6 +30616,7 @@ Reftype_sub
     - null_1? is ?().
     - null_2? is ?().
   - Or:
+    - null_1? is NULL?.
     - null_2? is ?(NULL).
 
 Reftype_sub/nonnull
@@ -30633,7 +30624,7 @@ Reftype_sub/nonnull
   - the heap type ht_1 matches the heap type ht_2.
 
 Reftype_sub/null
-- the reference type (REF null? ht_1) matches the reference type (REF ?(NULL) ht_2) if:
+- the reference type (REF NULL? ht_1) matches the reference type (REF ?(NULL) ht_2) if:
   - the heap type ht_1 matches the heap type ht_2.
 
 Valtype_sub
@@ -30724,7 +30715,7 @@ Instrtype_ok
     - the local C.LOCALS[x] exists.
 
 Subtype_ok
-- the sub type (SUB final? (_IDX x)* comptype) is valid for the type index (OK x_0) if:
+- the sub type (SUB FINAL? (_IDX x)* comptype) is valid for the type index (OK x_0) if:
   - |x*| is less than or equal to 1.
   - For all x in x*:
     - the index x is less than x_0.
@@ -30765,7 +30756,7 @@ Tagtype_ok
   - The :ref:`expansion <aux-expand-typeuse>` of C is (FUNC t_1* -> []).
 
 Globaltype_ok
-- the global type (mut? t) is valid if:
+- the global type (MUT? t) is valid if:
   - the value type t is valid.
 
 Memtype_ok
@@ -31070,7 +31061,7 @@ Instr_ok/br_on_null
 Instr_ok/br_on_non_null
 - the instruction (BR_ON_NON_NULL l) is valid with the instruction type t* :: [(REF ?(NULL) ht)] -> t* if:
   - the label C.LABELS[l] exists.
-  - C.LABELS[l] is t* :: [(REF null? ht)].
+  - C.LABELS[l] is t* :: [(REF NULL? ht)].
 
 Instr_ok/br_on_cast
 - the instruction (BR_ON_CAST l rt_1 rt_2) is valid with the instruction type t* :: [rt_1] -> t* :: [reftype] if:
@@ -31796,7 +31787,7 @@ Tag_ok
 Global_ok
 - the global (GLOBAL globaltype expr) is valid with the global type globaltype if:
   - globaltype is valid.
-  - globaltype is (mut? t).
+  - globaltype is (MUT? t).
   - the expression expr is valid with the value type t.
   - expr is constant.
 
