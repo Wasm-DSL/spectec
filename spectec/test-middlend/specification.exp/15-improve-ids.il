@@ -7314,11 +7314,11 @@ relation Heaptype_ok: `%|-%:OK`(context, heaptype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:10.1-10.91
 relation Reftype_ok: `%|-%:OK`(context, reftype)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:30.1-32.37
-  rule mk_Reftype_ok{C : context, v_heaptype : heaptype}:
-    `%|-%:OK`(C, REF_reftype(?(NULL_null), v_heaptype))
+  rule mk_Reftype_ok{C : context, null_opt : null?, v_heaptype : heaptype}:
+    `%|-%:OK`(C, REF_reftype(null_opt, v_heaptype))
     -- Heaptype_ok: `%|-%:OK`(C, v_heaptype)
     -- wf_context: `%`(C,)
-    -- wf_reftype: `%`(REF_reftype(?(NULL_null), v_heaptype),)
+    -- wf_reftype: `%`(REF_reftype(null_opt, v_heaptype),)
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:11.1-11.91
 relation Valtype_ok: `%|-%:OK`(context, valtype)
@@ -7384,11 +7384,11 @@ relation Resulttype_ok: `%|-%:OK`(context, resulttype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:92.1-92.104
 relation Fieldtype_ok: `%|-%:OK`(context, fieldtype)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:130.1-132.43
-  rule mk_Fieldtype_ok{C : context, v_storagetype : storagetype}:
-    `%|-%:OK`(C, mk_fieldtype_fieldtype(?(MUT_mut), v_storagetype))
+  rule mk_Fieldtype_ok{C : context, mut_opt : mut?, v_storagetype : storagetype}:
+    `%|-%:OK`(C, mk_fieldtype_fieldtype(mut_opt, v_storagetype))
     -- Storagetype_ok: `%|-%:OK`(C, v_storagetype)
     -- wf_context: `%`(C,)
-    -- wf_fieldtype: `%`(mk_fieldtype_fieldtype(?(MUT_mut), v_storagetype),)
+    -- wf_fieldtype: `%`(mk_fieldtype_fieldtype(mut_opt, v_storagetype),)
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:93.1-93.106
 relation Storagetype_ok: `%|-%:OK`(context, storagetype)
@@ -7432,8 +7432,8 @@ relation Comptype_ok: `%|-%:OK`(context, comptype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:97.1-97.126
 relation Subtype_ok2: `%|-%:%`(context, subtype, oktypenat)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:167.1-176.49
-  rule mk_Subtype_ok2{C : context, typeuse_lst : typeuse*, v_comptype : comptype, i : nat, comptype'_lst : comptype*, typeuse'_lst_lst : typeuse**, var_0_lst : subtype*}:
-    `%|-%:%`(C, SUB_subtype(?(FINAL_final), typeuse_lst, v_comptype), OK_oktypenat(i))
+  rule mk_Subtype_ok2{C : context, final_opt : final?, typeuse_lst : typeuse*, v_comptype : comptype, i : nat, comptype'_lst : comptype*, typeuse'_lst_lst : typeuse**, var_0_lst : subtype*}:
+    `%|-%:%`(C, SUB_subtype(final_opt, typeuse_lst, v_comptype), OK_oktypenat(i))
     -- (fun_unrollht_: `%%%`(C, $heaptype_typeuse(v_typeuse), var_0))*{var_0 <- var_0_lst, v_typeuse <- typeuse_lst}
     -- if (|typeuse_lst| <= 1)
     -- (Typeuse_ok: `%|-%:OK`(C, v_typeuse))*{v_typeuse <- typeuse_lst}
@@ -7445,7 +7445,7 @@ relation Subtype_ok2: `%|-%:%`(context, subtype, oktypenat)
     -- (Comptype_sub: `%|-%<:%`(C, v_comptype, comptype'))*{comptype' <- comptype'_lst}
     -- wf_context: `%`(C,)
     -- (wf_subtype: `%`(var_0,))*{var_0 <- var_0_lst}
-    -- wf_subtype: `%`(SUB_subtype(?(FINAL_final), typeuse_lst, v_comptype),)
+    -- wf_subtype: `%`(SUB_subtype(final_opt, typeuse_lst, v_comptype),)
     -- (wf_subtype: `%`(SUB_subtype(?(), typeuse'_lst, comptype'),))*{comptype' <- comptype'_lst, typeuse'_lst <- typeuse'_lst_lst}
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec:98.1-98.126
@@ -7722,11 +7722,11 @@ relation Reftype_sub: `%|-%<:%`(context, reftype, reftype)
     -- wf_reftype: `%`(REF_reftype(?(), ht_2),)
 
   ;; ../../../../specification/wasm-3.0/2.2-validation.subtyping.spectec:109.1-111.37
-  rule null{C : context, ht_1 : heaptype, ht_2 : heaptype}:
-    `%|-%<:%`(C, REF_reftype(?(NULL_null), ht_1), REF_reftype(?(NULL_null), ht_2))
+  rule null{C : context, null_opt : null?, ht_1 : heaptype, ht_2 : heaptype}:
+    `%|-%<:%`(C, REF_reftype(null_opt, ht_1), REF_reftype(?(NULL_null), ht_2))
     -- Heaptype_sub: `%|-%<:%`(C, ht_1, ht_2)
     -- wf_context: `%`(C,)
-    -- wf_reftype: `%`(REF_reftype(?(NULL_null), ht_1),)
+    -- wf_reftype: `%`(REF_reftype(null_opt, ht_1),)
     -- wf_reftype: `%`(REF_reftype(?(NULL_null), ht_2),)
 
 ;; ../../../../specification/wasm-3.0/2.2-validation.subtyping.spectec:11.1-11.103
@@ -7860,8 +7860,8 @@ relation wf_oktypeidx: `%`(oktypeidx,)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
 relation Subtype_ok: `%|-%:%`(context, subtype, oktypeidx)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
-  rule mk_Subtype_ok{C : context, x_lst : idx*, v_comptype : comptype, x_0 : idx, comptype'_lst : comptype*, yy_lst_lst : typeuse**, var_0_lst : subtype*}:
-    `%|-%:%`(C, SUB_subtype(?(FINAL_final), _IDX_typeuse(x)*{x <- x_lst}, v_comptype), OK_oktypeidx(x_0))
+  rule mk_Subtype_ok{C : context, final_opt : final?, x_lst : idx*, v_comptype : comptype, x_0 : idx, comptype'_lst : comptype*, yy_lst_lst : typeuse**, var_0_lst : subtype*}:
+    `%|-%:%`(C, SUB_subtype(final_opt, _IDX_typeuse(x)*{x <- x_lst}, v_comptype), OK_oktypeidx(x_0))
     -- (fun_unrolldt: `%%`(C.TYPES_context[$proj_uN_0(x).0], var_0))*{var_0 <- var_0_lst, x <- x_lst}
     -- if (|x_lst| <= 1)
     -- (if ($proj_uN_0(x).0 < $proj_uN_0(x_0).0))*{x <- x_lst}
@@ -7873,7 +7873,7 @@ relation Subtype_ok: `%|-%:%`(context, subtype, oktypeidx)
     -- (Comptype_sub: `%|-%<:%`(C, v_comptype, comptype'))*{comptype' <- comptype'_lst}
     -- wf_context: `%`(C,)
     -- (wf_subtype: `%`(var_0,))*{var_0 <- var_0_lst}
-    -- wf_subtype: `%`(SUB_subtype(?(FINAL_final), _IDX_typeuse(x)*{x <- x_lst}, v_comptype),)
+    -- wf_subtype: `%`(SUB_subtype(final_opt, _IDX_typeuse(x)*{x <- x_lst}, v_comptype),)
     -- wf_oktypeidx: `%`(OK_oktypeidx(x_0),)
     -- (wf_subtype: `%`(SUB_subtype(?(), yy_lst, comptype'),))*{comptype' <- comptype'_lst, yy_lst <- yy_lst_lst}
 
@@ -7924,11 +7924,11 @@ relation Tagtype_ok: `%|-%:OK`(context, tagtype)
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
 relation Globaltype_ok: `%|-%:OK`(context, globaltype)
   ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
-  rule mk_Globaltype_ok{C : context, t : valtype}:
-    `%|-%:OK`(C, mk_globaltype_globaltype(?(MUT_mut), t))
+  rule mk_Globaltype_ok{C : context, mut_opt : mut?, t : valtype}:
+    `%|-%:OK`(C, mk_globaltype_globaltype(mut_opt, t))
     -- Valtype_ok: `%|-%:OK`(C, t)
     -- wf_context: `%`(C,)
-    -- wf_globaltype: `%`(mk_globaltype_globaltype(?(MUT_mut), t),)
+    -- wf_globaltype: `%`(mk_globaltype_globaltype(mut_opt, t),)
 
 ;; ../../../../specification/wasm-3.0/2.1-validation.types.spectec
 relation Memtype_ok: `%|-%:OK`(context, memtype)
@@ -8410,10 +8410,10 @@ relation Instr_ok: `%|-%:%`(context, instr, instrtype)
     -- wf_instrtype: `%`(mk_instrtype_instrtype(mk_list_resulttype(t_lst ++ [REF_valtype(?(NULL_null), ht)],), [], mk_list_resulttype(t_lst ++ [REF_valtype(?(), ht)],)),)
 
   ;; ../../../../specification/wasm-3.0/2.3-validation.instructions.spectec:92.1-94.40
-  rule br_on_non_null{C : context, l : labelidx, t_lst : valtype*, ht : heaptype}:
+  rule br_on_non_null{C : context, l : labelidx, t_lst : valtype*, ht : heaptype, null_opt : null?}:
     `%|-%:%`(C, BR_ON_NON_NULL_instr(l), mk_instrtype_instrtype(mk_list_resulttype(t_lst ++ [REF_valtype(?(NULL_null), ht)],), [], mk_list_resulttype(t_lst,)))
     -- if ($proj_uN_0(l).0 < |C.LABELS_context|)
-    -- if (C.LABELS_context[$proj_uN_0(l).0] = mk_list_resulttype(t_lst ++ [REF_valtype(?(NULL_null), ht)],))
+    -- if (C.LABELS_context[$proj_uN_0(l).0] = mk_list_resulttype(t_lst ++ [REF_valtype(null_opt, ht)],))
     -- wf_context: `%`(C,)
     -- wf_instr: `%`(BR_ON_NON_NULL_instr(l),)
     -- wf_instrtype: `%`(mk_instrtype_instrtype(mk_list_resulttype(t_lst ++ [REF_valtype(?(NULL_null), ht)],), [], mk_list_resulttype(t_lst,)),)
@@ -9604,14 +9604,14 @@ relation Tag_ok: `%|-%:%`(context, tag, tagtype)
 ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
 relation Global_ok: `%|-%:%`(context, global, globaltype)
   ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
-  rule mk_Global_ok{C : context, v_globaltype : globaltype, v_expr : expr, t : valtype}:
+  rule mk_Global_ok{C : context, v_globaltype : globaltype, v_expr : expr, mut_opt : mut?, t : valtype}:
     `%|-%:%`(C, GLOBAL_global(v_globaltype, v_expr), v_globaltype)
     -- Globaltype_ok: `%|-%:OK`(C, v_globaltype)
-    -- if (v_globaltype = mk_globaltype_globaltype(?(MUT_mut), t))
+    -- if (v_globaltype = mk_globaltype_globaltype(mut_opt, t))
     -- Expr_ok_const: `%|-%:%CONST`(C, v_expr, t)
     -- wf_context: `%`(C,)
     -- wf_global: `%`(GLOBAL_global(v_globaltype, v_expr),)
-    -- wf_globaltype: `%`(mk_globaltype_globaltype(?(MUT_mut), t),)
+    -- wf_globaltype: `%`(mk_globaltype_globaltype(mut_opt, t),)
 
 ;; ../../../../specification/wasm-3.0/2.4-validation.modules.spectec
 relation Mem_ok: `%|-%:%`(context, mem, memtype)
@@ -26577,8 +26577,8 @@ grammar Bfuncsec : typeidx*
 ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
 grammar Btable : table
   ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
-  prod{tt : tabletype, ht : heaptype, at : addrtype, lim : limits} tt:Btabletype => TABLE_table(tt, [REF_NULL_instr(ht)])
-    -- if (tt = mk_tabletype_tabletype(at, lim, REF_reftype(?(NULL_null), ht)))
+  prod{tt : tabletype, ht : heaptype, at : addrtype, lim : limits, null_opt : null?} tt:Btabletype => TABLE_table(tt, [REF_NULL_instr(ht)])
+    -- if (tt = mk_tabletype_tabletype(at, lim, REF_reftype(null_opt, ht)))
   ;; ../../../../specification/wasm-3.0/5.4-binary.modules.spectec
   prod{tt : tabletype, e : expr} {{0x40} {0x00} {tt:Btabletype} {e:Bexpr}} => TABLE_table(tt, e)
 
