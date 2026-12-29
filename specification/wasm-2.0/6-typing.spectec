@@ -33,7 +33,7 @@ rule Functype_ok:
   |- t_1* -> t_2* : OK
 
 rule Globaltype_ok:
-  |- mut t : OK
+  |- mut? t : OK
 
 rule Tabletype_ok:
   |- limits reftype : OK
@@ -378,7 +378,7 @@ rule Instr_ok/local.tee:
 
 rule Instr_ok/global.get:
   C |- GLOBAL.GET x : eps -> t
-  -- if C.GLOBALS[x] = mut t
+  -- if C.GLOBALS[x] = mut? t
 
 rule Instr_ok/global.set:
   C |- GLOBAL.SET x : t -> eps
@@ -591,7 +591,7 @@ rule Func_ok:
 rule Global_ok:
   C |- GLOBAL gt expr : gt
   -- Globaltype_ok: |- gt : OK
-  -- if gt = mut t
+  -- if gt = mut? t
   -- Expr_ok_const: C |- expr : t CONST
 
 rule Table_ok:

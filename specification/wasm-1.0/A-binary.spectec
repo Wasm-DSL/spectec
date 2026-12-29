@@ -101,7 +101,7 @@ grammar Bfunctype : functype =
 
 ;; External types
 
-grammar Bmut : mut =
+grammar Bmut : mut? =
   | 0x00 => eps
   | 0x01 => MUT
 
@@ -110,7 +110,7 @@ grammar Blimits : limits =
   | 0x01 n:Bu32 m:Bu32 => `[n .. m]
 
 grammar Bglobaltype : globaltype =
-  | t:Bvaltype mut:Bmut => mut t
+  | t:Bvaltype mut?:Bmut => mut? t
 
 grammar Btabletype : tabletype =
   | 0x70 lim:Blimits => lim

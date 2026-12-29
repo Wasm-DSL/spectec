@@ -159,13 +159,13 @@ syntax Lnn hint(show I#n) = lanetype
 
 ;; External types
 
-syntax mut = MUT?
+syntax mut = MUT
 
 syntax limits hint(desc "limits") =
   `[u32 .. u32?]
 
 syntax globaltype hint(desc "global type") =
-  mut valtype
+  mut? valtype
 syntax functype hint(desc "function type") =
   resulttype -> resulttype
 syntax tabletype hint(desc "table type") =
