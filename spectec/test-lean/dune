@@ -1,0 +1,52 @@
+(rule
+  (alias lean2.0-gen)
+  (targets wasm2.0.lean.act)
+  (action
+    (run
+      ../src/exe-spectec/main.exe
+      %{spec}
+      --lean
+      -o
+      "wasm2.0.lean.act")
+  )
+  (deps
+    (file ../src/exe-spectec/main.exe)
+    (:spec (glob_files ../_specification/wasm-2.0/*.spectec))
+  )
+)
+(rule
+  (alias lean2.0)
+  (action
+    (diff
+      test-environment/wasm2.0/wasm2.0.lean
+      wasm2.0.lean.act))
+)
+
+(rule
+  (alias lean3.0-gen)
+  (targets wasm3.0.lean.act)
+  (action
+    (run
+      ../src/exe-spectec/main.exe
+      %{spec}
+      --lean
+      -o
+      "wasm3.0.lean.act")
+  )
+  (deps
+    (file ../src/exe-spectec/main.exe)
+    (:spec (glob_files ../_specification/wasm-3.0/*.spectec))
+  )
+)
+(rule
+  (alias lean3.0)
+  (action
+    (diff
+      test-environment/wasm3.0/wasm3.0.lean
+      wasm3.0.lean.act))
+)
+
+(alias (name runtest) (deps (alias lean2.0) (alias lean3.0)))
+
+; prevent `dune build` from running tests, because these tests take awhile
+(rule (alias default) (action (progn)))

@@ -54,7 +54,7 @@ jobs:
           ocaml-compiler: 5.04.x
       - name: Setup Dune
         if: ${{ matrix.spec == 'core' }}
-        run: opam install --yes dune menhir mdx zarith && opam exec dune --version
+        run: opam install --yes dune menhir mdx zarith pprint && opam exec dune --version
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

@@ -102,3 +102,37 @@ struct
   let replace pattern replacement s =
     Str.global_replace (Str.regexp_string pattern) replacement s
 end
+
+module NonEmptyList =
+struct
+  type 'a t = {
+    head: 'a;
+    tail: 'a list;
+  }
+
+  let from_single_elem (e : 'a) : 'a t = {head = e; tail = []}
+
+  (* This is just sugar so that you can have NonEmptyList.xxx instead of a
+  mysterious unlabeled record *)
+  let from_single_elem_with_rest (h : 'a) (t : 'a list) = {head = h; tail = t}
+
+  let from_list_unsafe (l : 'a list) : 'a t =
+    match l with
+    | [] -> failwith "NonEmptyList.from_list_unsafe: empty list"
+    | head::tail -> { head; tail }
+
+  let from_list (l : 'a list) : 'a t option =
+    match l with
+    | [] -> None
+    | l -> Some (from_list_unsafe l)
+
+  let to_list (nel : 'a t) : 'a list =
+    nel.head :: nel.tail
+
+  let map (f : 'a -> 'b) (nel : 'a t) : 'b t =
+    {
+      head = f nel.head;
+      tail = List.map f nel.tail
+    }
+
+end
