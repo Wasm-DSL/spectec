@@ -38,9 +38,15 @@ end
 
 module NonEmptyList :
 sig
-  type 'a t
+  type 'a t = {
+    head : 'a;
+    tail : 'a list
+  }
 
+  val from_single_elem : 'a -> 'a t
+  val from_single_elem_with_rest : 'a -> 'a list -> 'a t
   val from_list : 'a list -> 'a t option
   val from_list_unsafe : 'a list -> 'a t
   val to_list : 'a t -> 'a list
+  val map : ('a -> 'b) -> 'a t -> 'b t
 end

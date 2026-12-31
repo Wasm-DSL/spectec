@@ -110,7 +110,11 @@ struct
     tail: 'a list;
   }
 
+  let from_single_elem (e : 'a) : 'a t = {head = e; tail = []}
 
+  (* This is just sugar so that you can have NonEmptyList.xxx instead of a
+  mysterious unlabeled record *)
+  let from_single_elem_with_rest (h : 'a) (t : 'a list) = {head = h; tail = t}
 
   let from_list_unsafe (l : 'a list) : 'a t =
     match l with
@@ -124,5 +128,11 @@ struct
 
   let to_list (nel : 'a t) : 'a list =
     nel.head :: nel.tail
+
+  let map (f : 'a -> 'b) (nel : 'a t) : 'b t =
+    {
+      head = f nel.head;
+      tail = List.map f nel.tail
+    }
 
 end

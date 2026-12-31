@@ -11,7 +11,8 @@ let empty_modifier : decl_modifier = {
 
 let simple_lambda (param : ident) (body : term) : term =
   Lambda {
-    params = NonEmptyList.from_list_unsafe [Ident_FB param];
+    params = NonEmptyList.from_single_elem (Ident_FB param);
+    (* params = NonEmptyList.from_list_unsafe [Ident_FB param]; *)
     (* params = { head = Ident_FB param; tail = [] }; TODO: non empty list util *)
     body = body
   }
@@ -77,7 +78,7 @@ let rat_to_nat : command =
     id = "rat_to_nat";
     signature = (
       [ BracketedBinder (ExplicitParam (
-          NonEmptyList.from_list_unsafe [Ident_IOH "r"],
+          NonEmptyList.from_single_elem (Ident_IOH "r"),
           Ident "Rat"
         )) ],
       Some (Ident "Nat")
@@ -85,9 +86,9 @@ let rat_to_nat : command =
     body = DotProj (
       FunApp (
         DotProj (DotProj (Ident "r", Ident "num"), Ident "tdiv"),
-        NonEmptyList.from_list_unsafe [
-          Term (FunApp (Ident "Int.ofNat", NonEmptyList.from_list_unsafe [Term (DotProj (Ident "r", Ident "den"))]))
-        ]
+        NonEmptyList.from_single_elem (
+          Term (FunApp (Ident "Int.ofNat", NonEmptyList.from_single_elem (Term (DotProj (Ident "r", Ident "den")))))
+        )
       ),
       Ident "toNat"
     );
@@ -102,15 +103,15 @@ let list_ap : command =
     modifier = empty_modifier;
     id = "List.ap";
     signature = (
-      [ BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "fs"],
-          FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (FunType (Ident "α", Ident "β"))])));
-        BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "xs"],
-          FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident "α")]))) ],
-      Some (FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident "β")]))
+      [ BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "fs"),
+          FunApp (Ident "List", NonEmptyList.from_single_elem (Term (FunType (Ident "α", Ident "β"))))));
+        BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "xs"),
+          FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident "α"))))) ],
+      Some (FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident "β"))))
     );
     body = FunApp (
-      FunApp (DotProj (Ident "List", Ident "zipWith"), NonEmptyList.from_list_unsafe [Term AnonymousApp]),
-      NonEmptyList.from_list_unsafe [Term (Ident "fs"); Term (Ident "xs")]
+      FunApp (DotProj (Ident "List", Ident "zipWith"), NonEmptyList.from_single_elem (Term AnonymousApp)),
+      NonEmptyList.from_single_elem_with_rest (Term (Ident "fs")) [Term (Ident "xs")]
     );
   })
 
@@ -123,18 +124,18 @@ let option_ap : command =
     modifier = empty_modifier;
     id = "Option.ap";
     signature = (
-      [ BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "f"],
-          FunApp (Ident "Option", NonEmptyList.from_list_unsafe [Term (FunType (Ident "α", Ident "β"))])));
-        BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "x"],
-          FunApp (Ident "Option", NonEmptyList.from_list_unsafe [Term (Ident "α")]))) ],
-      Some (FunApp (Ident "Option", NonEmptyList.from_list_unsafe [Term (Ident "β")]))
+      [ BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "f"),
+          FunApp (Ident "Option", NonEmptyList.from_single_elem (Term (FunType (Ident "α", Ident "β"))))));
+        BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "x"),
+          FunApp (Ident "Option", NonEmptyList.from_single_elem (Term (Ident "α"))))) ],
+      Some (FunApp (Ident "Option", NonEmptyList.from_single_elem (Term (Ident "β"))))
     );
     body = FunApp (
       DotProj (Ident "f", Ident "bind"),
-      NonEmptyList.from_list_unsafe [Term (Lambda {
-        params = NonEmptyList.from_list_unsafe [Ident_FB "f"];
-        body = FunApp (DotProj (Ident "x", Ident "map"), NonEmptyList.from_list_unsafe [Term (Ident "f")])
-      })]
+      NonEmptyList.from_single_elem (Term (Lambda {
+        params = NonEmptyList.from_single_elem (Ident_FB "f");
+        body = FunApp (DotProj (Ident "x", Ident "map"), NonEmptyList.from_single_elem (Term (Ident "f")))
+      }))
     );
   })
 
@@ -167,13 +168,13 @@ let splice : command =
     modifier = empty_modifier;
     id = "splice";
     signature = (
-      [ BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "orig"],
-          FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident "α")])));
-        BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "payload"],
-          FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident "α")])));
-        BracketedBinder (ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH "insertion_index"],
+      [ BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "orig"),
+          FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident "α")))));
+        BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "payload"),
+          FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident "α")))));
+        BracketedBinder (ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH "insertion_index"),
           Ident "Nat")) ],
-      Some (FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident "α")]))
+      Some (FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident "α"))))
     );
     body =
       Let {
@@ -181,8 +182,7 @@ let splice : command =
         let_decl = LetPatDecl {
           pat = Ident "capped_insertion_index";
           type_ = None;
-          value = FunApp (DotProj (Ident "Min", Ident "min"), NonEmptyList.from_list_unsafe [
-            Term (Ident "insertion_index");
+          value = FunApp (DotProj (Ident "Min", Ident "min"), NonEmptyList.from_single_elem_with_rest (Term (Ident "insertion_index")) [
             Term (DotProj (Ident "orig", Ident "length"))
           ]);
         };
@@ -191,8 +191,7 @@ let splice : command =
           let_decl = LetPatDecl {
             pat = Ident "capped_payload_length";
             type_ = None;
-            value = FunApp (DotProj (Ident "Min", Ident "min"), NonEmptyList.from_list_unsafe [
-              Term (DotProj (Ident "payload", Ident "length"));
+            value = FunApp (DotProj (Ident "Min", Ident "min"), NonEmptyList.from_single_elem_with_rest (Term (DotProj (Ident "payload", Ident "length"))) [
               Term (BinaryInfixFunApp (
                 Term (DotProj (Ident "orig", Ident "length")),
                 Ident "-",
@@ -203,17 +202,17 @@ let splice : command =
           body = BinaryInfixFunApp (
             Term (BinaryInfixFunApp (
               Term (FunApp (DotProj (Ident "orig", Ident "take"),
-                NonEmptyList.from_list_unsafe [Term (Ident "capped_insertion_index")])),
+                NonEmptyList.from_single_elem (Term (Ident "capped_insertion_index")))),
               Ident "++",
               Term (FunApp (DotProj (Ident "payload", Ident "take"),
-                NonEmptyList.from_list_unsafe [Term (Ident "capped_payload_length")]))
+                NonEmptyList.from_single_elem (Term (Ident "capped_payload_length"))))
             )),
             Ident "++",
-            Term (FunApp (DotProj (Ident "orig", Ident "drop"), NonEmptyList.from_list_unsafe [
+            Term (FunApp (DotProj (Ident "orig", Ident "drop"), NonEmptyList.from_single_elem (
               Term (BinaryInfixFunApp (
                 Term (Ident "capped_insertion_index"), Ident "+", Term (Ident "capped_payload_length")
               ))
-            ]))
+            )))
           );
         };
       };

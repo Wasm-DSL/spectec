@@ -9,28 +9,6 @@ open Whole_file_analyses
 let error at msg = Util.Error.error at "Lean4 translation" msg
 module NonEmptyList = Util.Lib.NonEmptyList
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-(* let convert_alias (id : string) () *)
-
 let rec create_curried_func (term_chain : term list) : term
   = match term_chain with
     | [] -> failwith "create_curried_func: empty term_chain"
@@ -47,22 +25,23 @@ let create_numtyp (nt : Il.Ast.numtyp) : term
 
 let rec create_iter_typ (iter : Il.Ast.iter) (t : typ) : term
   = match iter with
-    | Opt -> FunApp (Ident "Option", NonEmptyList.from_list_unsafe [Term (create_typ t)])
-    | List -> FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (create_typ t)])
-    | List1 -> FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (create_typ t)])
-    | ListN _ -> FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (create_typ t)])
+    | Opt -> FunApp (Ident "Option", NonEmptyList.from_single_elem (Term (create_typ t)))
+    | List -> FunApp (Ident "List", NonEmptyList.from_single_elem (Term (create_typ t)))
+    | List1 -> FunApp (Ident "List", NonEmptyList.from_single_elem (Term (create_typ t)))
+    | ListN _ -> FunApp (Ident "List", NonEmptyList.from_single_elem (Term (create_typ t)))
 
 and create_typ (t : Il.Ast.typ) : term
   = match t.it with
     | VarT (id, []) -> Ident id.it
-    | VarT (id, args) ->
+    | VarT (id, arg :: args) ->
+      let args' = NonEmptyList.from_single_elem_with_rest arg args in
       (* Genuine parameterised type application, e.g. list(valtype).
          TypA args are type arguments; ExpA/DefA/GramA are not valid here. *)
-      let arg_terms = List.map (fun a -> match a.it with
+      let arg_terms = NonEmptyList.map (fun a -> match a.it with
         | TypA typ -> Term (create_typ typ)
         | _ -> error t.at ("non-TypA arg in parameterised VarT: " ^ id.it)
-      ) args in
-      FunApp (Ident id.it, NonEmptyList.from_list_unsafe arg_terms)
+      ) args' in
+      FunApp (Ident id.it, arg_terms)
     | BoolT -> Ident "Bool"
     | NumT nt -> create_numtyp nt
     | TextT -> Ident "String"
@@ -96,15 +75,16 @@ let create_inductive_type_with_params_applied
   : term
   = match params with
     | [] -> Ident parent_type.it
-    | _
+    | p :: ps
       when List.for_all (fun p -> match p.it with TypP _ -> true | _ -> false) params
       ->
-        let args = List.map (
+        let params' = NonEmptyList.from_single_elem_with_rest p ps in
+        let args = NonEmptyList.map (
           fun p -> match p.it with
             | TypP t -> Term (Ident t.it)
             | _ -> failwith "all params of a typecase should be TypP"
-        ) params in
-        FunApp (Ident parent_type.it, NonEmptyList.from_list_unsafe args)
+        ) params' in
+        FunApp (Ident parent_type.it, args)
     | _ -> failwith "all params of a typecase should be TypP"
 
 let standard_deriving : _deriving = {
@@ -169,7 +149,7 @@ let deceq_commands_for (names : string list) (deriving : _deriving) : command li
     | [] -> []
     | representative :: _ ->
       used_derive_deceq := true;
-      [DeriveDeceq (NonEmptyList.from_list_unsafe [representative])]
+      [DeriveDeceq (NonEmptyList.from_single_elem representative)]
 
 let create_unop_bool (op : Il.Ast.unop) : term
   = match op with
@@ -281,7 +261,7 @@ let rec create_exp (e : Il.Ast.exp) : term
     | UnE (op, _, e)
       -> FunApp (
         create_unop_bool op,
-        NonEmptyList.from_list_unsafe [Term (create_exp e)]
+        NonEmptyList.from_single_elem (Term (create_exp e))
       )
     | BinE (op, _, e1, e2)
       -> BinaryInfixFunApp (
@@ -352,18 +332,20 @@ let rec create_exp (e : Il.Ast.exp) : term
           | _ -> LeadingDot (Ident (mixop_to_id mixop))
         in
         
-        if List.length mixop_args = 0 then
-          namespaced_mixop
-        else
-          FunApp (
-            namespaced_mixop,
-            NonEmptyList.from_list_unsafe
-              (List.map (fun arg -> Term arg) mixop_args)
-          )
+        (
+          match mixop_args with
+          | [] -> namespaced_mixop
+          | arg :: args ->
+            let mixop_args' = NonEmptyList.from_single_elem_with_rest arg args in
+            FunApp (
+              namespaced_mixop,
+              NonEmptyList.map (fun arg -> Term arg) mixop_args'
+            )
+        )
     | UncaseE (exp, mixop) -> error exp.at "Uncase should have been eliminated by uncase-removal pass!"
-    | OptE (Some exp) -> FunApp (Ident "some", NonEmptyList.from_list_unsafe [Term (create_exp exp)])
+    | OptE (Some exp) -> FunApp (Ident "some", NonEmptyList.from_single_elem (Term (create_exp exp)))
     | OptE (None) -> Ident "none"
-    | TheE exp -> FunApp (DotProj (Ident "Option", Ident "get!"), NonEmptyList.from_list_unsafe [Term (create_exp exp)])
+    | TheE exp -> FunApp (DotProj (Ident "Option", Ident "get!"), NonEmptyList.from_single_elem (Term (create_exp exp)))
     | StrE (struct_fields, _)
       ->
         let field_terms = List.map (
@@ -383,9 +365,9 @@ let rec create_exp (e : Il.Ast.exp) : term
       -> DotProj (create_exp exp, Ident (create_atom atom))
     | CompE (e1, e2) -> BinaryInfixFunApp (Term (create_exp e1), Ident "++", Term (create_exp e2))
     | ListE exps -> List (List.map create_exp exps)
-    | LiftE option_term -> FunApp (DotProj (Ident "Option", Ident "toList"), NonEmptyList.from_list_unsafe [Term (create_exp option_term)])
-    | MemE (e1, e2) -> FunApp (DotProj (Ident "List", Ident "contains"), NonEmptyList.from_list_unsafe [Term (create_exp e2); Term (create_exp e1)])
-    | LenE e1 -> FunApp (DotProj (Ident "List", Ident "length"), NonEmptyList.from_list_unsafe [Term (create_exp e1)])
+    | LiftE option_term -> FunApp (DotProj (Ident "Option", Ident "toList"), NonEmptyList.from_single_elem (Term (create_exp option_term)))
+    | MemE (e1, e2) -> FunApp (DotProj (Ident "List", Ident "contains"), NonEmptyList.from_single_elem_with_rest (Term (create_exp e2)) [Term (create_exp e1)])
+    | LenE e1 -> FunApp (DotProj (Ident "List", Ident "length"), NonEmptyList.from_single_elem (Term (create_exp e1)))
     (* TODO: tackle pattern matching version of CatE *)
     | CatE (e1, e2) -> BinaryInfixFunApp (Term (create_exp e1), Ident "++", Term (create_exp e2))
     | IdxE (e1, e2) -> Index {
@@ -398,16 +380,12 @@ let rec create_exp (e : Il.Ast.exp) : term
            Lean's xs[i:j] syntax gives Subarray (not List), so use List combinators. *)
         FunApp (
           DotProj (Ident "List", Ident "take"),
-          NonEmptyList.from_list_unsafe [
-            Term (create_exp e3);
-            Term (FunApp (
+          NonEmptyList.from_single_elem_with_rest
+            (Term (create_exp e3))
+            [Term (FunApp (
               DotProj (Ident "List", Ident "drop"),
-              NonEmptyList.from_list_unsafe [
-                Term (create_exp e2);
-                Term (create_exp e1)
-              ]
-            ))
-          ]
+              (NonEmptyList.from_single_elem_with_rest (Term (create_exp e2)) [Term (create_exp e1)])
+            ))]
         )
     | UpdE (e1, p, e2) -> create_upd_exp e1 p (fun _ -> create_exp e2)
     | ExtE (e1, p, e2) ->
@@ -433,17 +411,17 @@ let rec create_exp (e : Il.Ast.exp) : term
       let arg_terms = List.map (fun arg -> Term (create_arg arg)) args in
       (match arg_terms with
        | [] -> func
-       | _ -> FunApp (func, NonEmptyList.from_list_unsafe arg_terms))
+       | t :: ts -> FunApp (func, NonEmptyList.from_single_elem_with_rest t ts))
     | IterE (exp, iterexp) -> create_iter exp iterexp
     | CvtE (exp, `IntT, `NatT) ->
       FunApp (
         DotProj (Ident "Int", Ident "toNat"),
-        NonEmptyList.from_list_unsafe [Term (create_exp exp)]
+        NonEmptyList.from_single_elem (Term (create_exp exp))
       )
     | CvtE (exp, `RatT, `NatT) | CvtE (exp, `RealT, `NatT) ->
       FunApp (
         Ident "rat_to_nat",
-        NonEmptyList.from_list_unsafe [Term (create_exp exp)]
+        NonEmptyList.from_single_elem (Term (create_exp exp))
       )
     | CvtE (exp, _numtyp1, numtyp2) ->
       BinaryInfixFunApp (
@@ -451,13 +429,6 @@ let rec create_exp (e : Il.Ast.exp) : term
         Ident ":",
         Term (create_numtyp numtyp2)
       )
-      (* let func = Ident "cast" in
-      let arg_terms = NonEmptyList.from_list_unsafe [
-        Term (create_exp exp);
-        Term (create_numtyp numtyp1);
-        Term (create_numtyp numtyp2);
-      ] in
-      FunApp (func, arg_terms) *)
     | _ -> failwith "not implemented yet for create_exp"
     
 and create_iter
@@ -530,7 +501,7 @@ and create_iter
       in
       BracketedBinder_FB (
         ExplicitParam (
-          NonEmptyList.from_list_unsafe [Ident_IOH (elem_name_generator id)],
+          NonEmptyList.from_single_elem (Ident_IOH (elem_name_generator id)),
           create_typ elem_typ
         )
       )
@@ -551,7 +522,7 @@ and create_iter
     let typed_binder_for_index (idx : Il.Ast.id) : fun_binder =
       BracketedBinder_FB (
         ExplicitParam (
-          NonEmptyList.from_list_unsafe [Ident_IOH idx.it],
+          NonEmptyList.from_single_elem (Ident_IOH idx.it),
           Ident "Nat" (* This is safe because this case always uses List.range *)
         )
       )
@@ -608,8 +579,8 @@ and create_iter
           let term = List.hd reversed_terms in
           FunApp (
             (RightPipelineField (term, Ident "map")),
-            NonEmptyList.from_list_unsafe
-              [Term func]
+            NonEmptyList.from_single_elem
+              (Term func)
           )
         | _ ->
           let term = List.hd reversed_terms in
@@ -619,26 +590,26 @@ and create_iter
               nested,
               Ident "ap"
             ),
-            NonEmptyList.from_list_unsafe
-              [Term term]
+            NonEmptyList.from_single_elem
+              (Term term)
           )
       in
 
       go (List.rev list_terms) zipping_func
     in
 
-    match arity, iter with
-    | 0, ListN (n_exp, None) ->
+    match id_exp_list, iter with
+    | [], ListN (n_exp, None) ->
       (*
         List.replicate n_exp exp
       *)
       FunApp (
         DotProj (Ident "List", Ident "replicate"),
-        NonEmptyList.from_list_unsafe
-          [Term (create_exp n_exp); Term (create_exp exp)]
+        NonEmptyList.from_single_elem_with_rest
+          (Term (create_exp n_exp)) [Term (create_exp exp)]
       )
 
-    | 0, ListN (n_exp, Some idx) ->
+    | [], ListN (n_exp, Some idx) ->
       (*
         List.range n_exp |>.map (fun idx => exp)
       *)
@@ -646,64 +617,64 @@ and create_iter
         RightPipelineField (
           FunApp (
             DotProj (Ident "List", Ident "range"),
-            NonEmptyList.from_list_unsafe [Term (create_exp n_exp)]
+            NonEmptyList.from_single_elem (Term (create_exp n_exp))
           ),
           Ident "map"
         ),
-        NonEmptyList.from_list_unsafe
-          [
+        NonEmptyList.from_single_elem
+          (
             Term (Lambda {
-              params = NonEmptyList.from_list_unsafe [typed_binder_for_index idx];
+              params = NonEmptyList.from_single_elem (typed_binder_for_index idx);
               body;
             })
-          ]
+          )
       )
 
-    | arity, (List | List1 | ListN (_, None)) when arity > 0 ->
+    | e :: es, (List | List1 | ListN (_, None)) when arity > 0 ->
 
       let lambda_func : term =
         Lambda {
-          params = NonEmptyList.from_list_unsafe (List.map typed_binder_for_collection id_exp_list);
+          params = NonEmptyList.map typed_binder_for_collection (NonEmptyList.from_single_elem_with_rest e es);
           body;
         }
       in
       used_exp_arities := arity :: !used_exp_arities;
       FunApp (
         Ident (map_name_of_arity arity),
-        NonEmptyList.from_list_unsafe (
-          Term lambda_func :: List.map (fun c -> Term c) collections
-        )
+        NonEmptyList.from_single_elem_with_rest
+          (Term lambda_func)
+          (List.map (fun c -> Term c) collections)
       )
 
-    | arity, Opt when arity > 0 ->
+    | e :: es, Opt when arity > 0 ->
 
       let lambda_func : term =
         Lambda {
-          params = NonEmptyList.from_list_unsafe (List.map typed_binder_for_collection id_exp_list);
+          params = NonEmptyList.map typed_binder_for_collection (NonEmptyList.from_single_elem_with_rest e es);
           body;
         }
       in
       used_opt_arities := arity :: !used_opt_arities;
       FunApp (
         Ident (omap_name_of_arity arity),
-        NonEmptyList.from_list_unsafe (
-          Term lambda_func :: List.map (fun c -> Term c) collections
-        )
+        NonEmptyList.from_single_elem_with_rest
+          (Term lambda_func)
+          (List.map (fun c -> Term c) collections)
       )
 
-    | arity, ListN (n_exp, Some idx) when arity > 0 ->
+    | _ :: _, ListN (n_exp, Some idx) when arity > 0 ->
 
       let range_term =
         FunApp (
           DotProj (Ident "List", Ident "range"),
-          NonEmptyList.from_list_unsafe [Term (create_exp n_exp)]
+          NonEmptyList.from_single_elem (Term (create_exp n_exp))
         )
       in
 
       let lambda_with_index = Lambda {
-          params = NonEmptyList.from_list_unsafe (
-            typed_binder_for_index idx :: List.map typed_binder_for_collection id_exp_list
-          );
+          params = NonEmptyList.from_single_elem_with_rest
+            (typed_binder_for_index idx)
+            (List.map typed_binder_for_collection id_exp_list);
           body;
         }
       in
@@ -718,23 +689,6 @@ and create_arg (arg : Il.Ast.arg) : term
     | TypA typ -> create_typ typ
     | DefA id -> Ident id.it
     | GramA _ -> failwith "not implemented yet"
-
-
-    (* | BinE (op, t, e1, e2) -> *)
-
-    (* | VarE (_, _) -> error e.at "arg list in VarE must be empty because they should be eliminated by undep!"
-    | BoolE b -> if b then Ident "true" else Ident "false"
-    | NumE n -> Num n
-    | TextE s -> Text s
-    | TupE [] -> Unit
-    | TupE l -> Tuple (List.map create_exp l)
-    | CatE (e1, e2) -> FunApp (Ident "List.append", NonEmptyList.from_list_unsafe [Term (create_exp e1); Term (create_exp e2)])
-    | BinE (op, typ, e1, e2) ->
-      let op_str = match op with
-        | AddOp -> "+"
-        | SubOp -> "-"
-        | MulOp -> "*"
-        | DivOp -> "/" *)
 
 (* TODO check AI-generated *)
 and create_upd_exp
@@ -761,7 +715,7 @@ and create_upd_exp
   (* List.modify lst idx body *)
   let create_list_modify (lst : term) (idx : term) (body : term) =
     FunApp (DotProj (Ident "List", Ident "modify"),
-            NonEmptyList.from_list_unsafe [Term lst; Term idx; Term body])
+            NonEmptyList.from_single_elem_with_rest (Term lst) [Term idx; Term body])
   in
 
 
@@ -831,15 +785,15 @@ and create_upd_exp
         (* e2_t : term  ----  e.g.  j *)
         let drop_e1 : term =
           FunApp (DotProj (prev, Ident "drop"),
-                  NonEmptyList.from_list_unsafe [Term e1_t]) in
+                  NonEmptyList.from_single_elem (Term e1_t)) in
         (* drop_e1 : term  ----  e.g.  elem_1.BYTES.drop i *)
         let old_slice : term =
           FunApp (DotProj (drop_e1, Ident "take"),
-                  NonEmptyList.from_list_unsafe [Term e2_t]) in
+                  NonEmptyList.from_single_elem (Term e2_t)) in
         (* old_slice : term  ----  e.g.  (elem_1.BYTES.drop i).take j  = bytes[i..i+j) *)
         let new_middle : term = go old_slice rest in
         (* new_middle : term  ----  terminal: b*;  non-terminal: List.modify old_slice k ... *)
-        FunApp (Ident "splice", NonEmptyList.from_list_unsafe [Term prev; Term new_middle; Term e1_t])
+        FunApp (Ident "splice", NonEmptyList.from_single_elem_with_rest (Term prev) [Term new_middle; Term e1_t])
         (* result : term  ----  e.g.  splice elem_1.BYTES b* i. `splice` (prologue
            helper, lean_builder.ml) clamps the offset and the effective write
            length against prev's real length before splicing, so this can never
@@ -882,7 +836,7 @@ let make_left_zip (collections : term list) : term =
       (* acc.zip coll  →  FunApp(RightPipelineField(acc, "zip"), [coll]) *)
       FunApp (
         RightPipelineField (acc, Ident "zip"),
-        NonEmptyList.from_list_unsafe [Term coll]
+        NonEmptyList.from_single_elem (Term coll)
       ))
     (List.hd collections)    (* start with xs *)
     (List.tl collections)    (* fold in ys, then zs, etc. *)
@@ -973,15 +927,15 @@ let make_forall_def (n : int) : command =
 
   (* (P : α₁ → … → αN → Prop) *)
   let p_binder = BracketedBinder (ExplicitParam (
-    NonEmptyList.from_list_unsafe [Ident_IOH "P"],
+    NonEmptyList.from_single_elem (Ident_IOH "P"),
     p_type
   )) in
 
   (* (xs₁ : List α₁) … (xsN : List αN) *)
   let coll_binders = List.map (fun i ->
     BracketedBinder (ExplicitParam (
-      NonEmptyList.from_list_unsafe [Ident_IOH (coll_var i)],
-      FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident (type_var i))])
+      NonEmptyList.from_single_elem (Ident_IOH (coll_var i)),
+      FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident (type_var i))))
     ))
   ) indices in
 
@@ -990,7 +944,7 @@ let make_forall_def (n : int) : command =
       BoundedForall {
         var        = elem_var;
         collection = Ident (coll_var 0);
-        body       = FunApp (Ident "P", NonEmptyList.from_list_unsafe [Term (Ident elem_var)]);
+        body       = FunApp (Ident "P", NonEmptyList.from_single_elem (Term (Ident elem_var)));
       }
     else
       let collections = List.map (fun i -> Ident (coll_var i)) indices in
@@ -1042,21 +996,21 @@ let make_map_def (n : int) : command =
     indices (Ident "β")
   in
   let f_binder = BracketedBinder (ExplicitParam (
-    NonEmptyList.from_list_unsafe [Ident_IOH "f"],
+    NonEmptyList.from_single_elem (Ident_IOH "f"),
     f_type
   )) in
 
   (* (xs₁ : List α₁) … (xsN : List αN) *)
   let coll_binders = List.map (fun i ->
     BracketedBinder (ExplicitParam (
-      NonEmptyList.from_list_unsafe [Ident_IOH (coll_var i)],
-      FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident (type_var i))])
+      NonEmptyList.from_single_elem (Ident_IOH (coll_var i)),
+      FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident (type_var i))))
     ))
   ) indices in
 
   (* return type : List β *)
   let return_type =
-    FunApp (Ident "List", NonEmptyList.from_list_unsafe [Term (Ident "β")])
+    FunApp (Ident "List", NonEmptyList.from_single_elem (Term (Ident "β")))
   in
 
   (* body: xs₁.map f |>.ap xs₂ |>.ap xs₃ ... *)
@@ -1065,12 +1019,12 @@ let make_map_def (n : int) : command =
       (fun acc i ->
         FunApp (
           RightPipelineField (acc, Ident "ap"),
-          NonEmptyList.from_list_unsafe [Term (Ident (coll_var i))]
+          NonEmptyList.from_single_elem (Term (Ident (coll_var i)))
         )
       )
       (FunApp (
         RightPipelineField (Ident (coll_var 0), Ident "map"),
-        NonEmptyList.from_list_unsafe [Term (Ident "f")]
+        NonEmptyList.from_single_elem (Term (Ident "f"))
       ))
       (List.tl indices)
   in
@@ -1109,19 +1063,19 @@ let make_omap_def (n : int) : command =
     indices (Ident "β")
   in
   let f_binder = BracketedBinder (ExplicitParam (
-    NonEmptyList.from_list_unsafe [Ident_IOH "f"],
+    NonEmptyList.from_single_elem (Ident_IOH "f"),
     f_type
   )) in
 
   let coll_binders = List.map (fun i ->
     BracketedBinder (ExplicitParam (
-      NonEmptyList.from_list_unsafe [Ident_IOH (coll_var i)],
-      FunApp (Ident "Option", NonEmptyList.from_list_unsafe [Term (Ident (type_var i))])
+      NonEmptyList.from_single_elem (Ident_IOH (coll_var i)),
+      FunApp (Ident "Option", NonEmptyList.from_single_elem (Term (Ident (type_var i))))
     ))
   ) indices in
 
   let return_type =
-    FunApp (Ident "Option", NonEmptyList.from_list_unsafe [Term (Ident "β")])
+    FunApp (Ident "Option", NonEmptyList.from_single_elem (Term (Ident "β")))
   in
 
   let body =
@@ -1129,12 +1083,12 @@ let make_omap_def (n : int) : command =
       (fun acc i ->
         FunApp (
           RightPipelineField (acc, Ident "ap"),
-          NonEmptyList.from_list_unsafe [Term (Ident (coll_var i))]
+          NonEmptyList.from_single_elem (Term (Ident (coll_var i)))
         )
       )
       (FunApp (
         RightPipelineField (Ident (coll_var 0), Ident "map"),
-        NonEmptyList.from_list_unsafe [Term (Ident "f")]
+        NonEmptyList.from_single_elem (Term (Ident "f"))
       ))
       (List.tl indices)
   in
@@ -1216,10 +1170,11 @@ let rec create_prem (p : Il.Ast.prem) : term = match p.it with
     let args = List.map create_arg rel_args @ flattened_mixop_args in
     (match args with
       | [] -> Ident id.it
-      | args ->
+      | e :: es ->
+        let args' = NonEmptyList.from_single_elem_with_rest e es in
         FunApp (
           Ident id.it,
-          NonEmptyList.from_list_unsafe (List.map (fun arg -> Term arg) args)
+          NonEmptyList.map (fun arg -> Term arg) args'
         ))
   | IfPr (
     (exp : Il.Ast.exp)
@@ -1271,7 +1226,7 @@ and create_iter_prem
     | Opt ->
         FunApp (
           DotProj (Ident "Option", Ident "toList"),
-          NonEmptyList.from_list_unsafe [Term t]
+          NonEmptyList.from_single_elem (Term t)
         )
     | _ -> t
   in
@@ -1287,7 +1242,7 @@ and create_iter_prem
 
   let typed_binder (name : string) (typ : term) : fun_binder =
     BracketedBinder_FB (
-      ExplicitParam (NonEmptyList.from_list_unsafe [Ident_IOH name], typ)
+      ExplicitParam (NonEmptyList.from_single_elem (Ident_IOH name), typ)
     )
   in
 
@@ -1315,7 +1270,7 @@ and create_iter_prem
          [(idx.it,
            FunApp (
              DotProj (Ident "List", Ident "range"),
-             NonEmptyList.from_list_unsafe [Term (create_exp n_exp)]
+             NonEmptyList.from_single_elem (Term (create_exp n_exp))
            ),
            Ident "Nat")]
      | _ -> [])
@@ -1324,9 +1279,6 @@ and create_iter_prem
         id_exp_list
   in
 
-  let params_of (entries : (string * term * term) list) : fun_binder list =
-    List.map (fun (name, _, typ) -> typed_binder name typ) entries
-  in
   let colls_of (entries : (string * term * term) list) : term list =
     List.map (fun (_, coll, _) -> coll) entries
   in
@@ -1351,17 +1303,16 @@ and create_iter_prem
       used_prem_arities := 1 :: !used_prem_arities;
       FunApp (
         Ident (forall_with_arity 1),
-        NonEmptyList.from_list_unsafe [
+        NonEmptyList.from_single_elem_with_rest (
           Term (Lambda {
-            params = NonEmptyList.from_list_unsafe [typed_binder name typ];
+            params = NonEmptyList.from_single_elem (typed_binder name typ);
             body;
-          });
-          Term coll_term;
-        ]
+          })
+        ) [Term coll_term]
       )
 
   (* ── Arity ≥ 2 ────────────────────────────────────────────────────────── *)
-  | _ ->
+  | e :: es ->
       (*
         Emit:  ForallN (fun (id₁_elem : T₁) … (idN_elem : TN) => body) xs₁ … xsN
 
@@ -1372,12 +1323,15 @@ and create_iter_prem
       let arity = List.length entries in
       used_prem_arities := arity :: !used_prem_arities;
       let lambda = Lambda {
-        params = NonEmptyList.from_list_unsafe (params_of entries);
+        params =
+          NonEmptyList.map
+            (fun (name, _, typ) -> typed_binder name typ)
+            (NonEmptyList.from_single_elem_with_rest e es);
         body;
       } in
       FunApp (
         Ident (forall_with_arity arity),
-        NonEmptyList.from_list_unsafe (Term lambda :: List.map (fun c -> Term c) (colls_of entries))
+        NonEmptyList.from_single_elem_with_rest (Term lambda) (List.map (fun c -> Term c) (colls_of entries))
       )
 
 
@@ -1524,7 +1478,7 @@ let create_typcase
                 end else id.it
               in
               BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH name],
+                NonEmptyList.from_single_elem (Ident_IOH name),
                 create_typ typ
               ))
             ) id_typ_list
@@ -1539,7 +1493,7 @@ let create_typcase
               | IterT (t', _) -> name_of_typ t'
             in
             [BracketedBinder(ExplicitParam(
-              NonEmptyList.from_list_unsafe [Ident_IOH ("v_" ^ name_of_typ typ)],
+              NonEmptyList.from_single_elem (Ident_IOH ("v_" ^ name_of_typ typ)),
               create_typ typ
             ))]
   in
@@ -1702,7 +1656,7 @@ let create_inductive_type_construct (def : Il.Ast.def) : command list =
         let create_typ_binder (quant : Il.Ast.quant) : _params
           = match quant.it with
             | TypP id -> BracketedBinder(ExplicitParam(
-              NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+              NonEmptyList.from_single_elem (Ident_IOH id.it),
               Type None
             ))
             | _ -> failwith "only TypP should be here"
@@ -1806,10 +1760,9 @@ let create_structure_construct (def : Il.Ast.def) : command list =
                   (* Option composition: b overrides a if present, else fall back to a *)
                   FunApp (
                     DotProj (Ident "Option", Ident "orElse"),
-                    NonEmptyList.from_list_unsafe [
-                      Term a;
+                    NonEmptyList.from_single_elem_with_rest (Term a) [
                       Term (Lambda {
-                        params = NonEmptyList.from_list_unsafe [Hole_FB];
+                        params = NonEmptyList.from_single_elem Hole_FB;
                         body = b;
                       })
                     ]
@@ -1839,7 +1792,7 @@ let create_structure_construct (def : Il.Ast.def) : command list =
                 signature = (
                   [
                     BracketedBinder(ExplicitParam(
-                      NonEmptyList.from_list_unsafe [Ident_IOH arg1; Ident_IOH arg2],
+                      NonEmptyList.from_single_elem_with_rest (Ident_IOH arg1) [Ident_IOH arg2],
                       struct_type
                     ));
                   ],
@@ -1862,9 +1815,9 @@ let create_structure_construct (def : Il.Ast.def) : command list =
               [],
               FunApp (
                 Ident "Append",
-                NonEmptyList.from_list_unsafe [
+                NonEmptyList.from_single_elem (
                   Term (Ident id.it)
-                ]
+                )
               )
             );
             body = [
@@ -1943,11 +1896,11 @@ let create_wf_lemma_theorem_construct (def : Il.Ast.def) : command list =
         let signature = (
           List.map (fun q -> match q.it with
             | ExpP (id, typ) -> BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                NonEmptyList.from_single_elem (Ident_IOH id.it),
                 create_typ typ
               ))
             | TypP id -> BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                NonEmptyList.from_single_elem (Ident_IOH id.it),
                 Type None
               ))
             (* A higher-order function quantifier (e.g. the wf-lemma for a
@@ -1962,7 +1915,7 @@ let create_wf_lemma_theorem_construct (def : Il.Ast.def) : command list =
                 | _ -> failwith "only ExpP should be here"
               ) params in
               BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                NonEmptyList.from_single_elem (Ident_IOH id.it),
                 create_curried_func (param_types @ [create_typ typ])
               ))
             | _ -> failwith "only ExpP, TypP, and DefP should be here"
@@ -2038,26 +1991,26 @@ let create_inductive_relation_construct (def : Il.Ast.def) : command list =
                 | _ -> failwith "only ExpP should be here"
               ) params in
               [BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                NonEmptyList.from_single_elem (Ident_IOH id.it),
                 (* create_typ typ *)
                 create_curried_func (param_types @ [create_typ typ])
               ))]
             | TypP t ->
               let explicit : _params = BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH t.it],
+                NonEmptyList.from_single_elem (Ident_IOH t.it),
                 Type None                                                 (* (X : Type) -- always emitted *)
               )) in
               let beq : _params list =
                 if List.mem t.it typp_names_needing_beq then
                   [BracketedBinder(InstanceParam(                         (* [BEq X] *)
-                    FunApp(Ident "BEq", NonEmptyList.from_list_unsafe [Term (Ident t.it)])
+                    FunApp(Ident "BEq", NonEmptyList.from_single_elem (Term (Ident t.it)))
                   ))]
                 else []
               in
               let inhabited : _params list =
                 if List.mem t.it typp_names_needing_inhabited then
                   [BracketedBinder(InstanceParam(                         (* [Inhabited X] *)
-                    FunApp(Ident "Inhabited", NonEmptyList.from_list_unsafe [Term (Ident t.it)])
+                    FunApp(Ident "Inhabited", NonEmptyList.from_single_elem (Term (Ident t.it)))
                   ))]
                 else []
               in
@@ -2125,11 +2078,11 @@ let create_inductive_relation_construct (def : Il.Ast.def) : command list =
               let param_from_arg (q : Il.Ast.quant) : _params option
                 = match q.it with
                   | ExpP (id, typ) -> Some(BracketedBinder(ExplicitParam(
-                      NonEmptyList.from_list_unsafe [Ident_IOH id.it;], (* TODO: disambiguate Ident *)
+                      NonEmptyList.from_single_elem (Ident_IOH id.it), (* TODO: disambiguate Ident *)
                       create_typ typ
                     )))
                   | TypP id -> Some(BracketedBinder(ExplicitParam(
-                      NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                      NonEmptyList.from_single_elem (Ident_IOH id.it),
                       Type None
                     )))
                   | DefP _ -> None
@@ -2326,26 +2279,26 @@ let create_def_construct (def : Il.Ast.def) : command list =
               fun p -> match p.it with
                 | TypP t ->
                   let explicit : _params = BracketedBinder(ExplicitParam(
-                    NonEmptyList.from_list_unsafe [Ident_IOH t.it],
+                    NonEmptyList.from_single_elem (Ident_IOH t.it),
                     Type None                                                (* (X : Type) -- always emitted *)
                   )) in
                   let beq : _params list =
                     if List.mem t.it typp_names_needing_beq then
                       [BracketedBinder(InstanceParam(                        (* [BEq X] -- e.g. for setminus1_ *)
-                        FunApp(Ident "BEq", NonEmptyList.from_list_unsafe [Term (Ident t.it)])
+                        FunApp(Ident "BEq", NonEmptyList.from_single_elem (Term (Ident t.it)))
                       ))]
                     else []
                   in
                   let inhabited : _params list =
                     if List.mem t.it typp_names_needing_inhabited then
                       [BracketedBinder(InstanceParam(                        (* [Inhabited X] -- e.g. for fun_relaxed2 *)
-                        FunApp(Ident "Inhabited", NonEmptyList.from_list_unsafe [Term (Ident t.it)])
+                        FunApp(Ident "Inhabited", NonEmptyList.from_single_elem (Term (Ident t.it)))
                       ))]
                     else []
                   in
                   [explicit] @ beq @ inhabited
                 | ExpP (id, typ) -> [BracketedBinder(ExplicitParam(
-                  NonEmptyList.from_list_unsafe [Ident_IOH id.it;], (* (var_0_lst : List X) *)
+                  NonEmptyList.from_single_elem (Ident_IOH id.it), (* (var_0_lst : List X) *)
                   create_typ typ
                 ))]
                 | DefP (
@@ -2360,7 +2313,7 @@ let create_def_construct (def : Il.Ast.def) : command list =
                   [
                     (* (f_ : N → iN → iN) *)
                     BracketedBinder(ExplicitParam(
-                      NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                      NonEmptyList.from_single_elem (Ident_IOH id.it),
                       create_curried_func (param_types @ [create_typ typ])
                     ))
                   ]
@@ -2711,11 +2664,11 @@ let create_opaque_construct (def : Il.Ast.def) : command list =
           List.map (
             fun p -> match p.it with
               | TypP t -> BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH t.it;], (* (X : Type) *)
+                NonEmptyList.from_single_elem (Ident_IOH t.it), (* (X : Type) *)
                 Type None
               ))
               | ExpP (id, typ) -> BracketedBinder(ExplicitParam(
-                NonEmptyList.from_list_unsafe [Ident_IOH id.it;], (* (v_state : state) *)
+                NonEmptyList.from_single_elem (Ident_IOH id.it), (* (v_state : state) *)
                 create_typ typ
               ))
               | _ -> error p.at ("only ExpP or TypP should be here 1, got: " ^ Il.Print.string_of_param p)
@@ -2813,26 +2766,26 @@ let create_opaque_construct (def : Il.Ast.def) : command list =
               fun p -> match p.it with
                 | TypP t ->
                   let explicit : _params = BracketedBinder(ExplicitParam(
-                    NonEmptyList.from_list_unsafe [Ident_IOH t.it],
+                    NonEmptyList.from_single_elem (Ident_IOH t.it),
                     Type None                                                (* (X : Type) -- always emitted *)
                   )) in
                   let beq : _params list =
                     if List.mem t.it typp_names_needing_beq then
                       [BracketedBinder(InstanceParam(                        (* [BEq X] -- e.g. for setminus1_ *)
-                        FunApp(Ident "BEq", NonEmptyList.from_list_unsafe [Term (Ident t.it)])
+                        FunApp(Ident "BEq", NonEmptyList.from_single_elem (Term (Ident t.it)))
                       ))]
                     else []
                   in
                   let inhabited : _params list =
                     if List.mem t.it typp_names_needing_inhabited then
                       [BracketedBinder(InstanceParam(                        (* [Inhabited X] -- e.g. for fun_relaxed2 *)
-                        FunApp(Ident "Inhabited", NonEmptyList.from_list_unsafe [Term (Ident t.it)])
+                        FunApp(Ident "Inhabited", NonEmptyList.from_single_elem (Term (Ident t.it)))
                       ))]
                     else []
                   in
                   [explicit] @ beq @ inhabited
                 | ExpP (id, typ) -> [BracketedBinder(ExplicitParam(
-                  NonEmptyList.from_list_unsafe [Ident_IOH id.it;], (* (var_0_lst : List X) *)
+                  NonEmptyList.from_single_elem (Ident_IOH id.it), (* (var_0_lst : List X) *)
                   create_typ typ
                 ))]
                 | DefP (
@@ -2847,7 +2800,7 @@ let create_opaque_construct (def : Il.Ast.def) : command list =
                   [
                     (* (f_ : N → iN → iN) *)
                     BracketedBinder(ExplicitParam(
-                      NonEmptyList.from_list_unsafe [Ident_IOH id.it;],
+                      NonEmptyList.from_single_elem (Ident_IOH id.it),
                       create_curried_func (param_types @ [create_typ typ])
                     ))
                   ]
